@@ -11,6 +11,15 @@ verbatim; deviate only when the column budget forbids, logging the exception in 
 Audit: `python3 -X utf8 tools/g1align.py` lists every shared JP string whose game-2 wording
 differs (the two name rows are sanctioned full-name rulings).
 
+## Box budgets (measured on screen, pass 11 + dialogue shots)
+
+The engine hard-wraps at a FIXED cell count per line and cuts MID-WORD - never trust it to
+wrap nicely. Measured per-line English-cell budgets: speech bubble **16**, bottom dialogue
+box **25**, purple commentary/analysis box **27**, menu-description box **10**, score panel
+**10**. Insert the `↓` break yourself at a word boundary when a line exceeds the box's
+budget. `enwidth.py`'s JP-derived budget overestimates bubble capacity (~2x) - on-screen
+audit of bubble-block lines longer than 16 cells without a `↓` is still pending.
+
 ## Control tokens
 
 `textins.py` re-encodes each line as cp932, so a control byte is written as **the glyph that

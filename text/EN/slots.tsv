@@ -159,7 +159,7 @@
 0x6F0214	LEVEL 10
 
 # Hikaru's own match lines (table 6B1440)
-0x6B1440	All right! A win again today!
+0x6B1440	All right!↓A win again today!
 0x6B1444	All right, let's do this!
 0x6B1448	I want the strength to believe in myself!↓I want to get stronger!
 0x6B144C	All right! I'll keep this winning streak going.
@@ -222,22 +222,22 @@
 0x6C454C	Keep aiming at the Move of the Gods,↓and keep at your daily practice.
 
 # nigiri (who plays Black) - all four tables; ① is the engine's marker glyph
-0x6D0470	All right, I'll take Black.
-0x6D0474	I'll be the one with Black.
-0x6D0478	Shall I take Black...
-0x6D047C	All right, I'll take Black.
+0x6D0470	All right,↓I'll take Black.
+0x6D0474	I'll take the↓black stones.
+0x6D0478	Shall I take↓Black...
+0x6D047C	Well then,↓I'll take Black.
 0x6D0480	I'll take Black.
 0x6D0484	I'll take Black.
 0x6D0488	I'll↓take Black.
 0x6D048C	Come, let's begin.
 0x6D0490	All right,↓I'll take Black.
-0x6D0494	I'LL TAKE THE BLACK STONES
+0x6D0494	I'll take↓the black stones.
 0x6D049C	I'll take Black.
-0x6D04A0	I'll take Black, then.
+0x6D04A0	I'll take Black,↓then.
 0x6D04A4	All right,↓I'll take Black.
 0x6D04A8	Good.↓I'll take Black.
 0x6D04AC	I'll take Black.
-0x6D04B0	I'm the one who takes Black, right?
+0x6D04B0	I'm the one↓that takes Black,↓right?
 0x6D04B4	A hit! ① plays↓Black!
 0x6D04B8	You're first, then.
 0x6D04BC	① has the first move.
@@ -521,7 +521,7 @@
 0x6B8360	... I have lost.
 0x6B8364	I... I'm a pro here.
 0x6B8368	I threw that one, obviously!
-0x6BA730	Not excited you↓for how this goes?
+0x6BA730	Don't ya wonder↓how this'll go?
 0x6BA734	Harder, sharper,↓keener moves↓than yours!
 0x6BA738	Right by the joseki.
 0x6BA73C	Attack in one rush
