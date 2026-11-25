@@ -1,0 +1,38 @@
+# options: cold boot -> Management submenu -> オプション (options screen). Proven 2026-11-25 (f2550+).
+# Items: 名前変更 (name change - reuses the name-entry screen), バックアップ初期化 (backup init/erase),
+# キー配置 (KEY CONFIG - reassignable controls; relevant for route keys later). Bottom engine line
+# `性別・名前の変更` + HIKARU no GO2 band; banner is the 4bpp HG04 `EE124C` family.
+# Same prefix as rankrec.txt; after the submenu opens (A on マネージメントモード), down*3 then A.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 down
+120 -
+2 a
+120 -
+2 down
+60 -
+2 down
+60 -
+2 down
+60 -
+2 a
+900 -
