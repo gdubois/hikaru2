@@ -83,6 +83,14 @@
   slots / 296 strings;
   reassemble byte-exact **114/114** streams (`tests/test_textex.py`).
 
+- **English batch 2a - opponent-dialogue block, 2026-11-25** - entry:
+  `docs/passes/pass-12-english-batch-2a-the-opponent-dialogue-block-2026-11-25.md`.
+  All 527 translatable slots in `0x6B26A0-0x6DE454` (33 tables + the record streams
+  inside the block) appended to `text/EN/slots.tsv`; new column-budget gate
+  `tools/enwidth.py` + `tests/test_enwidth.py` (0 over-budget lines in the block);
+  game-1 alignment per controller ruling (10 shared sentences, 8 adopted verbatim,
+  1 budget exception `0x6C1CD4`); scratch overlay cp932-clean, reassemble 114/114.
+
 ## In progress
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
@@ -134,3 +142,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-08-phase-5-marker-insertion-the-text-to-screen-loop-2026-11-25.md
 - docs/passes/pass-09-phase-4-extension-the-record-pass-2026-11-25.md
 - docs/passes/pass-10-english-batch-1-slot-overlay-2026-11-25.md
+- docs/passes/pass-12-english-batch-2a-the-opponent-dialogue-block-2026-11-25.md

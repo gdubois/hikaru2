@@ -15,7 +15,7 @@ import textins  # noqa: E402
 
 ROOT = os.path.join(HERE, "..")
 ROM = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
-SLOTS = {0x6FB608: "YES", 0x6FB60C: "NO"}
+SLOTS = {0x6FB608: "Yes", 0x6FB60C: "No"}  # game-1 title case (g1align)
 
 if not os.path.exists(ROM):
     pytest.skip("needs the shipped ROM", allow_module_level=True)
@@ -34,3 +34,11 @@ def test_marker_scratch_repoints_and_decodes():
         assert blob == want.encode("cp932")
         assert off >= 0xFB4488, "must land in the zero tail, not over data"
     assert rom[0x6FB608:0x6FB610] != new[0x6FB608:0x6FB610]
+
+
+def test_en_accepts_file_and_dir_and_empty_fails():
+    ov = textins.read_overrides(os.path.join(ROOT, "text", "EN", "slots.tsv"))
+    assert ov == textins.read_overrides(os.path.join(ROOT, "text", "EN")), \
+        "--en takes one .tsv or a dir of them"
+    with pytest.raises(SystemExit):
+        textins.insert(open(ROM, "rb").read(), [])

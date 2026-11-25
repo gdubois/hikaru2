@@ -3,6 +3,14 @@
 Binding additions to `glossary.md`'s rulings for **engine-drawn text** placed through
 `tools/textins.py`. Only what the glossary does not already say lives here.
 
+## Game-1 wording is the authority
+
+The two games share characters and set phrases. Before writing new English, grep the exact JP
+string in `../hikaru/text/script.tsv` (cols: slot, len, jp, en, refs) and reuse game-1's wording
+verbatim; deviate only when the column budget forbids, logging the exception in the pass log.
+Audit: `python3 -X utf8 tools/g1align.py` lists every shared JP string whose game-2 wording
+differs (the two name rows are sanctioned full-name rulings).
+
 ## Control tokens
 
 `textins.py` re-encodes each line as cp932, so a control byte is written as **the glyph that

@@ -21,10 +21,11 @@ sys.path.insert(0, TOOLS)
 from freespace import runs_of  # noqa: E402
 
 
-def read_overrides(en_dir):
-    """[(slot_offset, english)] from every text/EN/*.tsv, filename order."""
+def read_overrides(en):
+    """[(slot_offset, english)] from an EN dir (*.tsv) or one .tsv file."""
+    paths = [en] if os.path.isfile(en) else sorted(glob.glob(os.path.join(en, "*.tsv")))
     out = []
-    for path in sorted(glob.glob(os.path.join(en_dir, "*.tsv"))):
+    for path in paths:
         for line in open(path, encoding="utf-8"):
             line = line.strip()
             if not line or line.startswith("#"):
@@ -36,6 +37,8 @@ def read_overrides(en_dir):
 
 def insert(rom, overrides):
     """(new_rom, [(slot, str_off, bytes)]) - place all strings in one 0x00 cave."""
+    if not overrides:
+        raise SystemExit("no overrides found - check --en path (file or dir)")
     blobs = [(slot, text.encode("cp932") + b"\x00") for slot, text in overrides]
     need = sum(len(b) for _, b in blobs)
     run = max(runs_of(rom, 0x00, need), key=lambda r: r[1])

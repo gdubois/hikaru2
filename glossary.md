@@ -35,6 +35,15 @@ here, with the contradiction noted.
 | 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
 | 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
 | イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
+| 和谷義高 | Waya Yoshitaka | - | insei; name table 6873E4, schedule rows 6D7B30/... | |
+| 伊角慎一郎 | Sumikoro Shinichiro | - | insei, Morishita-sensei's pupil (table 6B7450); name table 6873E4, schedule 6D7B34/6D7B58 | |
+| 福井雄太 | Fukui Yuta | - | boy insei (child voice, tables 6B2EB0/6BBD10); name table 6873E4 | |
+| 奈瀬明日美 | Nase Asami | - | girl insei, aims at pro (tables 6B37F0/6BC440); name table 6873E4 | |
+| 越智康介 | Ochi Kosuke | - | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
+| 門脇龍彦 | Kadowaki Tatsuhiko | - | insei shihan (院生師範), ex student triple crown (table 6B53F0); name table 6873E4 | |
+| 椿俊郎 | Tsubaki Toshiro | - | pool 0x687404 (batch 1: Tsubaki Toshiro), schedule row 6D7B4C | "Toshirou" |
+| 森下 | Morishita | - | pro; 森下師匠 = Morishita-sensei (0x6B7464/78), 森下家 = Morishita's (0x6D7B60) | |
+| フク | Fuku | - | nickname in the schedule row 6D7B38 ("A plan with Fuku") - kept as heard | |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -79,6 +88,11 @@ here, with the contradiction noted.
 | 通信設定 | LINK / SETUP | 64 px | link-cable menu title, two 32 px cells (0x4F31BC, 0x4F30BC) - v0.3 has no wording for the menu | "MULTIPLAYER" (77 px), "COMM." |
 | 接続 | CONNECT | 64 px | link-cable menu button (0x4F32D4) | "LINK UP" |
 | 自宅へ戻る | RETURN HOME | 80 px | link-cable menu button (0x4F36FC +0x280, one run right-to-left) | "BACK", "HOME" |
+| 日本棋院 | Ki-in | - | schedule row 0x6D7B6C "To the Ki-in" (Japan Go Association) | "Nihon Ki-in" in engine lines (too long) |
+| 碁会所 | Go parlor | - | schedule row 0x6D7B74 | "Go hall" |
+| 学生三冠 | student triple crown | - | Kadowaki's title (0x6B53F4); 元学生三冠 = former champion | |
+| 院生師範 | insei leader | - | Kadowaki's role, schedule row 0x6D7B80 | |
+| 研究生 (Korea) | (Korean) insei | - | the Korean trainee's self-wording (0x6B6570/0x6B6590) | "trainee" |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).

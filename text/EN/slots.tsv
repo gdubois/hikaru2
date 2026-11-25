@@ -2,8 +2,8 @@
 # Phase-5 marker: the confirm-dialog Yes/No buttons. These two slots are
 # record-embedded pointers, NOT one of the 101 extracted tables - grep finds
 # no text/<TABLE>.tsv owning 0x6FB608/0x6FB60C.
-0x6FB608	YES
-0x6FB60C	NO
+0x6FB608	Yes
+0x6FB60C	No
 
 # ---- batch 1 (pass 10). Convention: control codes are written as the cp932
 # glyph textins re-encodes to the original bytes - the line break is the ↓
@@ -21,22 +21,22 @@
 
 # はい / いいえ button copies - every pair the engine ships (docs/re/text.md
 # "Batch gotchas": each dialog carries its own copy, so every pair gets one)
-0x6C4550	YES
-0x6C4554	NO
-0x6C7444	YES
-0x6C7448	NO
-0x6D3250	YES
-0x6D3254	NO
-0x6FE064	YES
-0x6FE060	NO
-0x6F8A34	YES
-0x6F8A30	NO
-0x75C604	NO
-0x6DFFC4	NO
+0x6C4550	Yes
+0x6C4554	No
+0x6C7444	Yes
+0x6C7448	No
+0x6D3250	Yes
+0x6D3254	No
+0x6FE064	Yes
+0x6FE060	No
+0x6F8A34	Yes
+0x6F8A30	No
+0x75C604	No
+0x6DFFC4	No
 
 # agree-to-end-game dialog (key-icon pictographs kept in place)
-0x11D1C	Agree to END the game?↓Д:YES↓Е:NO
-0x11D20	Agree to END the game?↓Ё:YES↓ЗИ:NO
+0x11D1C	End game?↓Д:Yes↓Е:No
+0x11D20	End game?↓Ё:Yes↓ЗИ:No
 
 # rank records (成績管理): the VS rows and the career line
 0x2DC8C	W%2d L%2d D%2d
@@ -271,7 +271,7 @@
 0x6D0534	A miss. I'm Black.
 0x6D0538	A miss! I'm Black.
 0x6D053C	2P is choosing
-0x6D0540	Choose odd or even
+0x6D0540	Odd or even
 0x6D0544	A miss. ①↓has the first move.
 0x6D0548	A hit.↓Your opponent has the first move.
 0x6D054C	A hit. ①↓has the first move.
@@ -283,3 +283,536 @@
 0xD3CC	A link error occurred.
 0xDD80	A link error occurred.
 0xDBC4	Please wait a moment.
+
+# ---- batch 2a (pass 12): the opponent-dialogue block 0x6B26A0-0x6DE454
+# (33 tables + the record streams inside the block). Every line fits its JP
+# column budget (tools/enwidth.py, 0 over-budget). Left Japanese: スヨンとの
+# 約束 (0x6D7B50, same ruling as 洪秀英) and the 0x6D7774 stub records
+# ([01].. control-code arguments and 0/H/` data, not text).
+0x6B26A0	Well, let's go.
+0x6B26A4	I grant your strength,↓but it's not that I↓think you beat me.
+0x6B26A8	No! Don't lose heart!
+0x6B26AC	My Go -↓it's what holds me up.
+0x6B26B0	For now, nothing to fear,↓I'd say.
+0x6B26B4	This one's mine, but now↓here on: you and me!
+0x6B26B8	You're not the only one growing.↓I'll believe in myself more now.
+0x6B26BC	Good, I won!↓Thank you for the game.
+0x6B26C0	That was a fine game.
+0x6B26C4	Thank you.↓I believe in my Go now.
+0x6B26C8	Not like you...↓A misread?
+0x6B26CC	I... I have lost.
+0x6B26D0	Damn...↓I never got to play my Go...
+0x6B26D4	A total loss.↓Will you give me a rematch?
+0x6B26D8	Ah, too soft!↓I was looking down on you!
+0x6B26DC	So, this far...
+0x6B26E0	You've grown strong...
+0x6B26E4	I lost...
+0x6B26E8	But I can't lose my nerve here↓to keep on moving forward!
+0x6B26EC	Yeah. We played well.
+0x6B2EB0	Oo-kay! I won't lose!
+0x6B2EB4	You play me today, eh?↓Can't wait!
+0x6B2EB8	Aww～↓Go easy on me!
+0x6B2EBC	I won! Let's play again!
+0x6B2EC0	Yay! It's my win!
+0x6B2EC4	Hee hee...↓I really won!
+0x6B2EC8	Hooray! Go is so much fun!
+0x6B2ECC	Hee hee...↓Pretty strong, hm?
+0x6B2ED0	Wow! I really won the game!
+0x6B2ED4	Huh? What happened?
+0x6B2ED8	Huh? Did I really lose?
+0x6B2EDC	I lost...
+0x6B2EE0	But Go is fun, isn't it?↓Once more, OK?
+0x6B2EE4	I lost after all!
+0x6B2EE8	So strong!
+0x6B2EEC	Whoa, I lost!
+0x6B2EF0	Hmm... no good...
+0x6B2EF4	Aww, I can't win at all...
+0x6B2EF8	Whoa!? A draw!
+0x6B37F0	I won't go easy on you.
+0x6B37F4	Well then, let's begin.
+0x6B37F8	Now, let's both do our best today.
+0x6B37FC	Slack off and I won't forgive you!
+0x6B3800	Hmph, I won't lose!
+0x6B3804	Fufu. That was close.
+0x6B3808	Let's play again!
+0x6B380C	Phew. Glad I won～
+0x6B3810	With Go like this...↓I can never give up on going pro.
+0x6B3814	Thank you for the game.↓That was fun.
+0x6B3818	That felt really good!
+0x6B381C	If I could always play like↓this...
+0x6B3820	Thank you for the game!↓A game I'm proud of!
+0x6B3824	What?↓You've still got moves!
+0x6B3828	Playing like this↓is bad for me, really...
+0x6B382C	Ugh, that's the worst.↓Just awful.
+0x6B3830	Aww, it was so close.↓Such a shame.
+0x6B3834	I'm shocked.↓You've gotten this strong...
+0x6B3838	Oh dear, I lost...
+0x6B383C	Want to blow off steam at karaoke?
+0x6B3840	I can't win...
+0x6B3844	But I'm still growing,↓I tell you!
+0x6B3848	A draw, huh,
+0x6B384C	I'll take it!
+0x6B4260	I don't even see you.
+0x6B4264	Good chance.↓I've wanted a game with you↓for a while.
+0x6B4268	If I win this game,
+0x6B426C	Will you accept me as↓your rival?
+0x6B4270	Not impressive at all.
+0x6B4274	Hmph. Good this time.
+0x6B4278	A game to savor.
+0x6B427C	This is not enough for me.
+0x6B4280	My goals sit far higher than this.
+0x6B4284	Now you know!
+0x6B4288	I don't think↓about you for a second!
+0x6B428C	Hah!↓I lost out by seeing you↓as a rival...
+0x6B4290	What a letdown,
+0x6B4294	My biggest hurdle was↓supposed to be you...
+0x6B4298	What is this one thinking?
+0x6B429C	I'll settle this...
+0x6B42A0	You can look down on me↓for now.
+0x6B42A4	I know why I lost this.
+0x6B42A8	I won't repeat one mistake.
+0x6B42AC	This here went wrong for me...↓If only this... yes,↓here is what I should play...
+0x6B42B0	Next one's mine, the next!
+0x6B42B4	Strong...↓People will be buzzing...
+0x6B42B8	I win next time.
+0x6B4BA0	Show me your real power!
+0x6B4BA4	Well, shall we begin.
+0x6B4BA8	You will do as my opponent,↓begin!
+0x6B4BAC	You are not my rival yet.
+0x6B4BB0	I only go forward,↓always onward!
+0x6B4BB4	Is this your true strength?
+0x6B4BB8	Is this all?↓Don't disappoint me.
+0x6B4BBC	So easily↓let you near me at all -↓never!
+0x6B4BC0	Onward I go.
+0x6B4BC4	I go far beyond↓your reach entirely.
+0x6B4BC8	...↓So I am underestimated...
+0x6B4BCC	Closer and closer,↓I hear your steps near...
+0x6B4BD0	You truly are my rival!
+0x6B4BD4	I can't win...
+0x6B4BD8	But when next we meet,↓I will not be as I am now.
+0x6B4BDC	Impossible!↓How could this...
+0x6B4BE0	So this is your strength↓... this far, hm...
+0x6B4BE4	Is it you!?↓You are the sai!?
+0x6B4BE8	Don't tell me you think↓this makes us even now.
+0x6B53F0	Let me test your skill↓will you?
+0x6B53F4	I am the student triple crown.
+0x6B53F8	I'll play you seriously.
+0x6B53FC	Hmm, as expected.
+0x6B5400	Strong, right?↓I could even sign autographs.
+0x6B5404	Former champ's Go,↓got it now, I hope?
+0x6B5408	Well then, thank you for that!
+0x6B540C	Hmph, I can still cut it at all.
+0x6B5410	So, how is my strength?
+0x6B5414	Hey, are you even trying?
+0x6B5418	...I lost.
+0x6B541C	Back to training,↓me too...
+0x6B5420	You aren't secretly a pro,↓are you?
+0x6B5424	I took Go far too lightly.
+0x6B5428	For real...
+0x6B542C	Strong!
+0x6B5430	Too strong...
+0x6B5434	How long have you↓been playing Go?
+0x6B5438	A draw...
+0x6B543C	It's been a while; so be it.
+0x6B5CC0	I couldn't sleep last night,↓I wanted this so much.
+0x6B5CC4	Yo, good to see ya!
+0x6B5CC8	Today, I win!
+0x6B5CCC	Hah, thanks for the win.
+0x6B5CD0	That's it.↓Grace in losing is the best.
+0x6B5CD4	My bad.↓Don't let this get you down.↓I get that feeling.
+0x6B5CD8	Hmph!↓Beat me? Ten years too soon.
+0x6B5CDC	What, one loss - forget it!
+0x6B5CE0	Wahahaha!
+0x6B5CE4	Whoo!↓Thanks to you,↓I'm all fired up now!
+0x6B5CE8	You idiot!↓You don't throw the game!
+0x6B5CEC	Damn,↓luck won't come again soon.↓Next one's mine!
+0x6B5CF0	Ah, I lost, I lost.↓Time to blow off steam.
+0x6B5CF4	Well I'll be, you're strong!
+0x6B5CF8	I lost... utterly.
+0x6B5CFC	Pah!↓I am not giving up, you hear!
+0x6B5D00	You kept on growing,↓and I never changed...
+0x6B5D04	That gap!
+0x6B5D08	Huh!? A draw?
+0x6B5D0C	Not satisfying, this...
+0x6B6570	This Korean here↓never grows soft like you!
+0x6B6574	If I should lose to you,↓I'll remember your name!
+0x6B6578	I show you now, my power!
+0x6B657C	You are not even my foe!
+0x6B6580	If I lose here to you,↓so ends me.
+0x6B6584	If you think Japan stays↓top, you're all wrong.
+0x6B6588	Rather than face you,↓playing the customers here↓is better
+0x6B658C	Feel my power now!
+0x6B6590	A Korean insei's hidden depth!
+0x6B6594	Me - are you mocking me!?
+0x6B6598	I'm burning with rage!
+0x6B659C	I'll remember↓your name, boy
+0x6B65A0	Even!↓I'll never accept defeat!
+0x6B65A4	Ch, this is not amusing!
+0x6B65A8	I admit it:↓quite strong, I must say
+0x6B65AC	So bitter a game,↓not felt in long time...
+0x6B65B0	I'll take this to next time!
+0x6B6CE0	OK, let's play.
+0x6B6CE4	Yes! I won't lose.
+0x6B6CE8	Let's begin!
+0x6B6CEC	Good, on track
+0x6B6CF0	Yeah, yeah.↓Thank you for the game.
+0x6B6CF4	Yes, it works!
+0x6B6CF8	Well, don't worry.↓You tried, at least.
+0x6B6CFC	That was a good game, hm.
+0x6B6D00	Yes! I won!↓Prime form
+0x6B6D04	Hm?↓I really won this
+0x6B6D08	I... I have lost.
+0x6B6D0C	Damn! I couldn't win...!
+0x6B6D10	Ugh, urgh... I have lost.
+0x6B6D14	No! What a blunder!
+0x6B6D18	You have grown strong...
+0x6B6D1C	Worthy, ①.↓Next time, I won't lose.
+0x6B6D20	Yeah. Good game, that.
+0x6B7450	Well, let's.↓I won't go easy.
+0x6B7454	Let's begin.
+0x6B7458	Go easy, I beg you.
+0x6B745C	That was a fine game.↓You can grow even more.
+0x6B7460	Thank you very much.
+0x6B7464	Phew.↓Morishita-sensei won't↓yell today.
+0x6B7468	Yeah, try harder now.↓Play me again if that's OK.
+0x6B746C	Just a bit more.↓I still won't go easy next.
+0x6B7470	Yes, splendid indeed.
+0x6B7474	Hm? You can go on.↓Feeling unwell, hm?
+0x6B7478	Oh gosh.↓Morishita-sensei↓will chew me out...
+0x6B747C	I have lost.↓I must keep on training.
+0x6B7480	I lost!↓① is strong
+0x6B7484	What a shock.↓① got this↓strong! Amazing!
+0x6B7488	Hmm, I was outplayed.
+0x6B748C	Wow...↓You passed me right by,↓so fast...
+0x6B7490	Hmm～ a draw.↓I'd better start getting↓serious now.
+0x6B7B90	Scared of what?
+0x6B7B94	Did you sleep last night?↓...I see.
+0x6B7B98	Tch!↓①, huh...
+0x6B7B9C	That's only natural.
+0x6B7BA0	Hey you.↓This Go of yours, is it OK?
+0x6B7BA4	No big deal after all...
+0x6B7BA8	My target: pro exam.↓I can't afford to lose here↓at all.
+0x6B7BAC	Hmph. I won't lose to you yet.
+0x6B7BB0	What, this is all?
+0x6B7BB4	You sure?↓A win's a win.
+0x6B7BB8	Ch! To a guy like...
+0x6B7BBC	Damn! I lost...
+0x6B7BC0	Me...↓maybe quit insei life...↓that much I see.
+0x6B7BC4	I read that dead wrong.↓I'm so dumb.
+0x6B7BC8	Fast growers fall hard↓So hey -↓watch your step, pal
+0x6B7BCC	You, kid...↓you've changed...
+0x6B7BD0	① and me, no gap in↓power, is it...?
+0x6B8320	Win, you?↓over me...?
+0x6B8324	An insei, hm↓can't let up, eh.
+0x6B8328	Pro vs insei, watch↓the real gap.
+0x6B832C	Me? Lose? Never.↓I'm a pro, see.
+0x6B8330	If I lose to insei↓losing's so lame.
+0x6B8334	Hehehe.↓That's pro power, kid!
+0x6B8338	See! I won, obviously.
+0x6B833C	Being a pro means↓I just can't lose easily↓to an insei, you see.
+0x6B8340	This is the pro's power.↓Don't forget it.
+0x6B8344	Hey, hey
+0x6B8348	I'm a pro, but look↓no need to run.
+0x6B834C	What, did I lose!?
+0x6B8350	Tsk!↓Unless you pass the pro exam↓it's worth nothing!
+0x6B8354	Winning this means nothing↓to me, see!
+0x6B8358	No way!↓I was just off-form today!!
+0x6B835C	I let you have that!↓Don't get cocky.
+0x6B8360	... I have lost.
+0x6B8364	I... I'm a pro here.
+0x6B8368	I threw that one, obviously!
+0x6BA730	Not excited you↓for how this goes?
+0x6BA734	Harder, sharper,↓keener moves↓than yours!
+0x6BA738	Right by the joseki.
+0x6BA73C	Attack in one rush
+0x6BA740	Gotta defend here.
+0x6BA744	The life and death↓here is huge!
+0x6BA748	Right by the joseki.
+0x6BA74C	Is the game↓decided here?
+0x6BA750	Whoa! My slip!
+0x6BA754	This bit is mine
+0x6BA758	You came...↓I meant no four,↓this point...
+0x6BA75C	This ends it!
+0x6BA760	So now↓time to end?
+0x6BA764	Yes, game over.
+0x6BA768	Hmm?... Nope,↓this game is not↓over yet, see!
+0x6BA76C	I have lost.
+0x6BAE70	First,↓matters most, eh
+0x6BAE74	Here↓yield not an inch
+0x6BAE78	This one move. How↓answer this?
+0x6BAE7C	This ends it!
+0x6BAE80	You came
+0x6BAE84	Play it↓anywhere!
+0x6BAE88	This one move. How↓answer this?
+0x6BAE8C	Here this is right↓... yes.
+0x6BAE90	Serious!?
+0x6BAE94	My bad,↓these are mine
+0x6BAE98	Hah,↓not bad at all!
+0x6BAE9C	Yes, it works!
+0x6BAEA0	End, then?
+0x6BAEA4	Yeah that's it.
+0x6BAEA8	Not yet!↓the game's not over
+0x6BAEAC	Well, I lost.
+0x6BB5C0	Keep my head↓and I'm fine...
+0x6BB5C4	Don't get↓timid!
+0x6BB5C8	Good, right on plan.
+0x6BB5CC	Steady now
+0x6BB5D0	I'll stay defended.
+0x6BB5D4	Here this is fine.
+0x6BB5D8	Good, right on plan.
+0x6BB5DC	If it goes↓like this.
+0x6BB5E0	Too careless!
+0x6BB5E4	Phew,↓that eases things.
+0x6BB5E8	So you do that...
+0x6BB5EC	Good, that's it.
+0x6BB5F0	Well now↓to call it done?
+0x6BB5F4	Game's over, then
+0x6BB5F8	The game is not↓yet over...
+0x6BB5FC	Ugh,↓... I have lost.
+0x6BBD10	Um...↓here we go!
+0x6BBD14	I won't lose!
+0x6BBD18	Hehe,↓nice shape I made!
+0x6BBD1C	Shoo!↓Attack away!
+0x6BBD20	Awa-wa!↓Must defend!
+0x6BBD24	Now I feel safe.
+0x6BBD28	Hehe,↓nice shape I made!
+0x6BBD2C	Almost at↓the goal!
+0x6BBD30	Aww,↓①②↓so grabby!
+0x6BBD34	Yay!↓I took a whole pile!
+0x6BBD38	Oh no, I slipped
+0x6BBD3C	Here I go,↓ya!
+0x6BBD40	Game over now.
+0x6BBD44	Yeah, it's↓all over.
+0x6BBD48	Not yet,↓no way～!
+0x6BBD4C	...I resign.
+0x6BC440	Come, let's go!
+0x6BC444	Don't panic now
+0x6BC448	This is right,↓this one
+0x6BC44C	Just watch me!
+0x6BC450	Now I must endure.
+0x6BC454	Kind of right
+0x6BC458	This is right,↓this one
+0x6BC45C	Right to↓the end, no slack!
+0x6BC460	Huh!?↓No way!!
+0x6BC464	Hehe, that's mine!
+0x6BC468	...!↓I hadn't thought of that
+0x6BC46C	Feeling great!
+0x6BC470	Time to end, yes
+0x6BC474	Yes, time to end.
+0x6BC478	Just hold on,↓I can still play
+0x6BC47C	Haa...↓Nothing left
+0x6BCB60	Hmph, hm...
+0x6BCB64	Hah!↓I won't lose!
+0x6BCB68	Practice↓is paying off!
+0x6BCB6C	Take that!
+0x6BCB70	Damn!↓Defend is all
+0x6BCB74	Soft!
+0x6BD2E0	What!?
+0x6BCB78	Practice↓is paying off!
+0x6BCB7C	close in now
+0x6BCB80	Hah!↓Got hit!
+0x6BCB84	Behold!
+0x6BCB88	Wait...↓not good!
+0x6BCB8C	This works,↓this one
+0x6BCB90	Can we call it here?
+0x6BCB94	Fine.↓all over, hm
+0x6BCB98	What's that talk,↓play it↓out to end!
+0x6BCB9C	...I lost.
+0x6BD2C0	A few moves and↓I know your power
+0x6BD2C4	This attack↓I give not↓one inch!
+0x6BD2C8	Here,↓by the shape
+0x6BD2CC	... not yet,↓no defense yet
+0x6BD2D0	That sort of move↓fails on me
+0x6BD2D4	Here, this↓is mine...
+0x6BD2D8	Here,↓by the shape
+0x6BD2DC	My lead↓won't shift...
+0x6BD2E4	Slipped up!
+0x6BD2E8	You came
+0x6BD2EC	no closing on me
+0x6BD2F0	Still playing?
+0x6BD2F4	Yes, it's over now
+0x6BD2F8	not yet↓not over, it seems
+0x6BD2FC	...I resign.
+0x6BD9E0	Let me see, then,↓your skill...
+0x6BD9E4	This part stays mine
+0x6BD9E8	It's coming back!
+0x6BD9EC	Form's coming back
+0x6BD9F0	You wish
+0x6BD9F4	Good, feels right
+0x6BD9F8	It's coming back!
+0x6BD9FC	Close it up.
+0x6BDA00	Ugh!↓This is bad...
+0x6BDA04	Sorry,↓I'll take these.
+0x6BDA08	Huh, what!?
+0x6BDA0C	hm hm hm♪
+0x6BDA10	Time to wrap it up.
+0x6BDA14	Yeah, time to end.
+0x6BDA18	Hey, hey,↓don't be so hasty.
+0x6BDA1C	...I lost.
+0x6BE1C0	First steps count,↓see, eh
+0x6BE1C4	I↓give no ground!
+0x6BE1C8	Places like this↓skill↓wins the day.
+0x6BE1CC	Can you stop↓this one, hm!?
+0x6BE1D0	Defend once,↓I guess...
+0x6BE1D4	These↓stones work for me↓at the end
+0x6BE1D8	Places like this↓skill↓wins the day.
+0x6BE1DC	All right,↓final touch↓it's time.
+0x6BE1E0	Gaaah!↓What the!?
+0x6BE1E4	Ta, thank you!
+0x6BE1E8	Mmm,↓not bad, you.
+0x6BE1EC	Any time↓now, we go...
+0x6BE1F0	Well, hm↓game over, eh?
+0x6BE1F4	Ah, that's the end.
+0x6BE1F8	What,↓not over it is
+0x6BE1FC	... Nothing left.
+0x6BE910	First, from here!
+0x6BE914	Each move↓I can't relax...
+0x6BE918	Here↓this is right.
+0x6BE91C	I press in at once
+0x6BE920	Ugh...↓can't get rattled!
+0x6BE924	This↓may open eyes.
+0x6BE928	Here↓this is right.
+0x6BE92C	I'll close in here
+0x6BE930	Ugh!!
+0x6BE934	Yes, see↓this is your all
+0x6BE938	That↓not in my plans...
+0x6BE93C	This one↓I settle it!
+0x6BE940	Time to end, hm.
+0x6BE944	End, hm?
+0x6BE948	Yet↓not over yet!
+0x6BE94C	Go like this↓is just no good.↓no urge.
+0x6BF7A0	By the joseki...
+0x6BF7A4	I won't lose!
+0x6BF7A8	Here,↓by the joseki...
+0x6BF7AC	Attack in one rush
+0x6BF7B0	Tough it out
+0x6BF7B4	Just right!
+0x6BF7B8	Here,↓by the joseki...
+0x6BF7BC	Now the finish.
+0x6BF7C0	Waaah!
+0x6BF7C4	All mine!
+0x6BF7C8	Ah!↓I slipped!
+0x6BF7CC	How's this now
+0x6BF7D0	We're near the end
+0x6BF7D4	Yes, time to end
+0x6BF7D8	Hm?↓the game's not over.
+0x6BF7DC	I have lost.
+0x6BFF10	The start matters.
+0x6BFF14	I won't lose
+0x6BFF18	This is right...
+0x6BFF1C	Attack now!
+0x6BFF20	Must defend now...
+0x6BFF24	Safe now, hm
+0x6BFF28	This is right...
+0x6BFF2C	Here this fits↓... yes.
+0x6BFF30	Oh no!↓What do I do...
+0x6BFF34	Yay.↓I take it
+0x6BFF38	Ah, not good!
+0x6BFF3C	I go now.
+0x6BFF40	Near end↓isn't it?
+0x6BFF44	Yes, all over.
+0x6BFF48	Not yet.
+0x6BFF4C	I lost～...
+0x6C0700	Yes, about right.
+0x6C0704	Up we go↓I yield no ground!
+0x6C0708	OK,↓let's stay calm!
+0x6C070C	Now the fight!
+0x6C0710	Here I ought↓to defend.
+0x6C0714	Here↓this is safe, then
+0x6C0718	OK,↓let's stay calm!
+0x6C071C	If it goes↓like this.
+0x6C0720	I slipped!
+0x6C0724	Yes!↓That's mine!
+0x6C0728	I won't make it↓easy for you!
+0x6C072C	Good, good
+0x6C0730	End of game...
+0x6C0734	Hmm,↓yes, time to end.
+0x6C0738	Hmm,↓you can play on.
+0x6C073C	Keep playing on↓and the gap won't↓close...
+0x6C0E70	Come on, go!
+0x6C0E74	Yes,↓it's getting fun.
+0x6C0E78	In spots like↓experience↓wins the day
+0x6C0E7C	Time to push in.
+0x6C0E80	Like so.
+0x6C0E84	Here, something...
+0x6C0E88	In spots like↓experience↓wins the day
+0x6C0E8C	I'll close in first
+0x6C0E90	Ah...↓I've been had↓...
+0x6C0E94	My bad,↓I'm taking these
+0x6C0E98	Ooh.↓good spot, that.
+0x6C0E9C	So, how now,↓do you play?
+0x6C0EA0	Time to end↓isn't it?
+0x6C0EA4	Yes, game over
+0x6C0EA8	Not over↓not over yet.
+0x6C0EAC	...I resign.
+0x6C1580	Steady now,↓we're OK
+0x6C1584	Damn,↓I won't let you!
+0x6C1588	Yes, it works!
+0x6C158C	No!↓I lose? Never!
+0x6C1590	Defend, hm...
+0x6C1594	Sure↓and steady now...
+0x6C1598	Yes, it works!
+0x6C159C	Soon, then...
+0x6C15A0	Bad loss↓Damn!
+0x6C15A4	Hahaha...
+0x6C15A8	Tch!
+0x6C15AC	Take that!
+0x6C15B0	Time to end now.
+0x6C15B4	Yes, time to end.
+0x6C15B8	I can still↓play on!
+0x6C15BC	Haa...↓Nothing left
+0x6C1CA0	I'll teach basics.
+0x6C1CA4	Hmmm, hm hm↓...
+0x6C1CA8	This is the way.
+0x6C1CAC	Come on then!
+0x6C1CB0	Hmph!↓just defend, then
+0x6C1CB4	This part is mine!
+0x6C1CB8	This is the way.
+0x6C1CBC	Close in here.
+0x6C1CC0	Mmmmmmmmm...
+0x6C1CC4	Hehehe.↓That's mine.
+0x6C1CC8	AAARGH!!!
+0x6C1CCC	Hehehe.↓Just watch～
+0x6C1CD0	Time to end?
+0x6C1CD4	Game ends
+0x6C1CD8	Game isn't↓over yet!
+0x6C1CDC	Ugh, ugh...↓Nothing left
+0x6D7B08	You have↓no plans
+0x6D7B28	Drop the plan
+0x6D7B2C	A plan with↓Hikaru
+0x6D7B30	A plan with↓Waya
+0x6D7B34	A plan with↓Sumikoro
+0x6D7B38	A plan with↓Fuku
+0x6D7B3C	A plan with↓Nase
+0x6D7B40	A plan with↓Ochi
+0x6D7B44	A plan with↓Akira
+0x6D7B48	A plan with↓Kadowaki
+0x6D7B4C	A plan with↓Tsubaki
+0x6D7B54	Trip to the↓burger↓shop
+0x6D7B58	To see↓Sumikoro
+0x6D7B5C	To see↓Hikaru
+0x6D7B60	To Morishita's
+0x6D7B64	To the Ochi home
+0x6D7B68	To the Go↓center
+0x6D7B6C	To the↓Ki-in
+0x6D7B70	Trip to town
+0x6D7B74	To the Go parlor
+0x6D7B78	Trip to the Go↓festival
+0x6D7B7C	With Sai,↓review the Go↓rules
+0x6D7B80	Insei leader↓coaching
+0x6D7B84	Insei↓training
+0x6D7B88	Qualifying↓exam
+0x6D7B8C	Pro exam↓final
+0x6D7B90	????
+0x6D7B94	????
+0x6DE454	0 points.
+0x6DE458	1 point.
+0x6DE45C	2 points.
+0x6DE460	3 points.
+0x6DE464	4 points.
+0x6DE468	5 points.
+0x6DE46C	6 points.
+0x6DE470	7 points.
+0x6DE474	8 points.
+0x6DE478	9 points.
+0x6DE47C	10 points.
