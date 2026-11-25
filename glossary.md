@@ -50,6 +50,12 @@ here, with the contradiction noted.
 |---|---|---|---|---|
 | クツワ | Kutsuwa | - | town Heihachi beat Inoue in (0x31c5c3, 0x31c7ca) | |
 | 海王中 | Kaio junior high | - | 海王 = Kaio; "打倒海王" = beat Kaio | "Kaiou" |
+| 天元の間 | the Tengen room | - | the campaign parlour menu, table 75C618 - 天元 = tengen, the centre point; the 14-column field only fits "Go to Tengen" | |
+| 記者室 | the press room | - | table 75C618 (the field fits only "Go to press") | |
+| 大広間 | the great hall | - | table 75C618 ("Go to hall" in the 12-column field) | |
+| ロビー | the lobby | - | table 75C618 | |
+| 指導碁コーナー | the Go class | - | table 75C640; 指導碁 = a teaching game (v0.3 "teach at this classroom") | |
+| 囲碁講座コーナー | the Go lectures | - | table 75C640 | |
 
 ## Items / skills / terms
 | JP | EN | max | notes | Avoid |
@@ -93,6 +99,15 @@ here, with the contradiction noted.
 | 学生三冠 | student triple crown | - | Kadowaki's title (0x6B53F4); 元学生三冠 = former champion | |
 | 院生師範 | insei leader | - | Kadowaki's role, schedule row 0x6D7B80 | |
 | 研究生 (Korea) | (Korean) insei | - | the Korean trainee's self-wording (0x6B6570/0x6B6590) | "trainee" |
+| 青竜 / 白虎 / 朱雀 / 玄武 / 麒麟 | Seiryu / Byakko / Suzaku / Genbu / Kirin | 10 cols | the BG effect-line names, table 6F74C4 - romanised because "Blue Dragon" (11) and "Vermilion Bird" do not fit the 10-column field | "Blue Dragon", "Vermilion Bird", "Black Tortoise" |
+| コウ | kou | - | game-1 tutorial notation kept throughout the problem-course and tutorial analysis (75D120-77FDE0, 7BECC4) | "ko" |
+| 目 | moku | - | game-1 counts in moku; the problem results read "W wins by 7 moku." (774D34 family) - 減点 is penalty "points", not moku | "points" for 目 |
+| 中手 | nakade | - | the placement that leaves one eye (7BECC4); ３目中手 = "3-moku nakade"; the JP itself glosses the reading (ナカデ) | "throw-in" |
+| 欠け眼 | fake eye | - | game-1 v0.3 wording, reused in the 7BECC4 tutorial | "defective eye" |
+| 打ち欠き | uchi-oki | - | the throw-in that makes the fake eye (0x7C1000); no game-1 wording exists | |
+| サバキ | sabaki | - | 0x777BB0 - settling with light shape; no game-1 wording | |
+| 味 | aji | - | 0x777BB4 (味が残っている = bad aji remains) | "taste" |
+| 黒／白 (analysis lines) | B / W | per-line budget | game 1's tutorial notation in the problem-course and life-and-death analysis (1W, 2B, "W2 captures"); move labels B1/W2, point labels A-D | "Black"/"White" in the budget-tight analysis boxes |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).

@@ -816,3 +816,573 @@
 0x6DE474	8 points.
 0x6DE478	9 points.
 0x6DE47C	10 points.
+
+# --- english batch 2b: the tutorial / analysis block (pass 13) ---
+# problem-course choices 75C600/75C618/75C640, the problem-course result and
+# analysis tables 75D120-77FDE0 (46 tables), the life-and-death tutorial
+# commentary stream 7BECC4, the life-and-death status words 7BEC10 and the
+# BG effect-line names 6F74C4.
+# Notation: B/W = Black/White, move labels B1/W2, point labels A-D; kou, moku,
+# atari, yose, sente/gote, dame, nakade, fake eye (欠け眼), sabaki, aji per
+# game 1's tutorial vocabulary (docs/passes/pass-13-*.md).
+0x75C600	Yes
+0x75C614	Back
+0x75C63C	Go
+0x75C670	Back
+0x75C674	Level 1 problems
+0x75C678	Level 2 problems
+0x75C67C	Quit
+0x75C680	Buy them a hamburger
+0x75C684	Start the game
+0x75C688	A type
+0x75C68C	B type
+0x75C690	Both
+0x75C694	O type
+0x75C698	Stop by
+0x75C6A0	One more hamburger
+0x75CB48	　↓   ＜Time is up＞
+0x75CB58	　↓＜All into the game room＞
+0x75CB88	　↓ ＜Well then, please begin＞
+0x75C618	Go to lobby
+0x75C61C	Go to Tengen
+0x75C620	Go to hall
+0x75C624	Go to lobby
+0x75C628	Go to press
+0x75C62C	Go to hall
+0x75C630	Go to lobby
+0x75C634	Go to press
+0x75C638	Go to Tengen
+0x75C640	Don't go
+0x75C644	Go to parlor
+0x75C648	Go to karaoke
+0x75C64C	Go to bowling
+0x75C650	Step in and stop them
+0x75C654	Just leave it be
+0x75C658	Flee the place alone
+0x75C65C	Go to karaoke
+0x75C660	Go to bowling
+0x75C664	Play
+0x75C668	Go to the Go class
+0x75C66C	Go to the Go lectures
+0x7BEC10	Alive
+0x7BEC14	Dead
+0x7BEC18	2-6↓Life↓Capture↓ ↓ ↓ДPlay
+0x7BEC1C	2-6↓Life↓Capture↓ ↓ДPlay↓ЕEnd
+0x6F74C4	Seiryu FX
+0x6F74C8	Byakko FX
+0x6F74CC	Suzaku FX
+0x6F74D0	Genbu FX
+0x6F74D4	Kirin FX
+0x75D120	No W stones captured.
+0x75D124	Captured 1W stone.
+0x75D128	A small loss, but↓captured a big W group.
+0x75D12C	Captured a big W group.
+0x75D8A0	No W stones captured.
+0x75D8A4	Failed, but↓a good move existed.
+0x75D8A8	Failed, but↓so close now!
+0x75D8AC	Failed, but↓one step away.
+0x75D8B0	Captured a big W group.
+0x75DFF0	No W stones captured.
+0x75DFF4	Captured 1W stone.
+0x75DFF8	Captured half of the W.
+0x75DFFC	You took W stones and↓made a big B area.
+0x75E000	Took W stones,↓made big B territory.
+0x75E460	No W stones captured.
+0x75E464	Captured 1W stone.
+0x75E468	Took 1W stone,↓shrank W territory.
+0x75E46C	Captured a big W group.
+0x75F3A0	No W stones captured.
+0x75F3A4	Failed, but↓one more step.
+0x75F3A8	You took W stones and↓made a big B area.
+0x75F3AC	Took W stones,↓made big B territory.
+0x760770	B stones cut,↓and then captured.
+0x760774	W territory↓shrank a bit.
+0x760778	Failed, but↓a good move existed.
+0x76077C	Half of them connected.
+0x760780	The B stones connected well.
+0x760E20	B stones cut,↓and then captured.
+0x760E24	B territory grew some,↓but the B stones died.
+0x760E28	No connection, but the B stones lived.
+0x760E2C	It became a kou.
+0x760E30	The B stones connected well.
+0x762000	The B stones got cut.
+0x762004	Failed, but↓a good move existed.
+0x762008	Failed, but↓a bit closer.
+0x76200C	It became a kou.
+0x762010	The B stones connected well.
+0x763640	The W stones connected.
+0x763644	Failed, but↓a bit closer.
+0x763648	Failed, but↓one step away.
+0x76364C	You cut off the W.
+0x764040	The W stones connected.
+0x764044	W territory was hit,↓but the W was not cut off.
+0x764048	Failed, but↓a few W stones taken.
+0x76404C	The W was cut off, but↓the W on the right lived.
+0x764050	The W was cut off↓and captured.
+0x764A00	The W stones connected fully.
+0x764A04	Captured 1W stone.
+0x764A08	A few W stones taken,↓failed,↓but one step away.
+0x764A0C	You took a few W stones.
+0x764A10	The W was cut off↓and captured.
+0x764E00	All the W stones connected.
+0x764E04	Captured 1W stone.
+0x764E08	The W was cut off, but↓it lived.
+0x764E0C	The W was cut off, but↓it turned into a kou.
+0x764E10	The W was cut off↓and captured.
+0x765490	The W stones connected fully.
+0x765494	Failed, but↓one more step.
+0x765498	You took a few W stones.
+0x76549C	It became a kou.
+0x7654A0	The W was cut off↓and captured.
+0x7661E0	The W stones connected fully.
+0x7661E4	W territory shrank some.
+0x7661E8	W territory was hit,↓but W connected its main group.
+0x7661EC	B lost some territory, but a big W group fell.
+0x7661F0	The W was cut off↓and captured.
+0x768D10	The move had little effect.
+0x768D14	No stones were taken,↓W territory was hit.
+0x768D18	Took 1W stone↓and broke into W.
+0x768D1C	Took 1W stone↓and much W land broken.
+0x768D20	You made a kou of it.
+0x768D24	Captured a big W group.
+0x769C60	B could not connect.
+0x769C64	The top side was invaded.
+0x769C68	No connection was made,↓B area grew solid.
+0x769C6C	Half of B got captured.
+0x769C70	Half of B was caught in a kou.
+0x769C74	It became a kou.
+0x769C78	The top B stones connected.
+0x76B400	B could not connect.
+0x76B404	It turned into a kou.
+0x76B408	B territory shrank a little.
+0x76B40C	It became a kou.
+0x76B410	The top B stones connected.
+0x76B414	The top B connected correctly.
+0x76C0D0	The W territory grew large.
+0x76C0D4	W territory shrank a little.
+0x76C0D8	A few W stones were taken.
+0x76C0DC	A stylish move, but a failure here.
+0x76C0E0	Took W stones,↓and shrank W territory.
+0x76C0E4	Failed, but↓one step away.
+0x76C0E8	You took W stones,↓W land fell a lot.
+0x76C0EC	It became a kou.
+0x76C0F0	B connected safely and badly damaged W ground.
+0x76CFE0	A big W territory appeared.
+0x76CFE4	Half of it turned into a kou.
+0x76CFE8	W territory shrank some.
+0x76CFEC	It became a kou.
+0x76CFF0	B was linked up,↓and W land shrank a lot.
+0x76DB40	The W stones connected.
+0x76DB44	It became a kou.
+0x76DB48	You cut off the W.
+0x76DB4C	The right W stones got cut.
+0x76E970	The W stones connected fully.
+0x76E974	Failed, but↓one step away.
+0x76E978	It became a kou.
+0x76E97C	The W was cut off cleanly.
+0x76F070	The W stones connected.
+0x76F074	Failed, but↓one step away.
+0x76F078	A small W group was cut.
+0x76F07C	A big W group was cut off.
+0x76FE40	W connected, so↓the top side is big W land.
+0x76FE44	Failed, but↓a kou arose just too late.
+0x76FE48	It became a kou.
+0x76FE4C	The W was cut off, but↓it cost a little.
+0x76FE50	You cut off the W.
+0x770740	The B stones died.
+0x770744	Half the B stones are in a kou.
+0x770748	B failed to live, but it was one step away.
+0x77074C	It became a kou.
+0x770750	Half the B stones lived.
+0x770754	A fine life, but↓gote loses some points.
+0x770758	A fine life in sente.
+0x771600	The W stones lived.
+0x771604	W lived, but the attack was only fair.
+0x771608	W lived, but you were one step away.
+0x77160C	Now the W stones cannot live at all.
+0x771CC0	B stones could not live.
+0x771CC4	The B stones did not live, but a fair move.
+0x771CC8	The B stones did not live, but a fine move.
+0x771CCC	The B stones did not live, but one step away.
+0x771CD0	B was able to live in the corner.
+0x772EA0	You could not shrink W territory much.
+0x772EA4	A little yose.
+0x772EA8	A lot of yose.
+0x772EAC	W territory badly cut.
+0x7736F0	B territory lost a great deal.
+0x7736F4	W got deep into the B area.
+0x7736F8	Quite a loose move.
+0x7736FC	A little loose.
+0x773700	A fair way to block.
+0x773704	Blocked quite well.
+0x773708	A good block, but↓B territory shrank a little.
+0x77370C	The W invasion was stopped.
+0x774460	W territory was hardly reduced at all.
+0x774464	W land shrank a bit.
+0x774468	Little yose, in gote.
+0x77446C	W territory shrank fairly.
+0x774470	W territory shrank.
+0x774474	Huge W cuts, still in sente.
+0x774D20	2-24↓Yose it out↓to the end.↓No komi, no↓prisoners
+0x774D24	One move left. Where↓do you play next?
+0x774D28	Correct.
+0x774D2C	Incorrect.
+0x774D30	Right move: here.
+0x774D34	W wins by 7 moku.
+0x774D38	W wins by 6 moku.
+0x774D3C	W wins by 5 moku.
+0x774D40	W wins by 4 moku.
+0x774D44	W wins by 2 moku.
+0x774D48	W wins by 1 moku.
+0x774D4C	It's a draw.
+0x774D50	B wins by 1 moku.
+0x774D54	B wins by 2 moku.
+0x775990	2-25↓Yose it out↓to the end.↓No komi, no↓prisoners
+0x775994	One move left. Where↓do you play next?
+0x775998	Correct.
+0x77599C	Incorrect.
+0x7759A0	Right move: here.
+0x7759A4	W wins by 6 moku.
+0x7759A8	W wins by 5 moku.
+0x7759AC	W wins by 3 moku.
+0x7759B0	It's a draw.
+0x7759B4	B wins by 1 moku.
+0x7760D0	Now the B stones die.
+0x7760D4	W ground was cut.
+0x7760D8	W ground was cut very well.
+0x7760DC	A perfect cut into W.
+0x7769B0	The B stones got cut off.
+0x7769B4	The left side got cut off.
+0x7769B8	A kou arises, but↓it is hard.
+0x7769BC	Half is a kou.
+0x7769C0	Half the B stones were taken.
+0x7769C4	You captured the W stones.
+0x7769C8	Taking the W,↓the B got connected.
+0x777180	The top-right B territory shrank badly.
+0x777184	It was defended a little.
+0x777188	It was defended, but↓a weakness remains.
+0x77718C	It was defended, but↓it grew smaller.
+0x777190	Failed, but↓one step away.
+0x777194	It was defended fairly well.
+0x777198	Defended much, still in sente.
+0x77719C	A big B corner was secured.
+0x777BB0	B's sabaki failed.
+0x777BB4	B lived, but↓bad aji remains.
+0x777BB8	B lived, but↓it hardened the W ground.
+0x777BBC	Sabaki by giving up the corner.
+0x777BC0	B lived big in the corner.
+0x7781A0	The B stones were trapped.
+0x7781A4	One step short, B was sealed.
+0x7781A8	The W fence gave way.
+0x7781AC	The W fence was broken well.
+0x778930	First: the↓big empty↓corner.
+0x778934	Guard the B↓territory on↓the right.
+0x778938	Defend the B↓territory? Or↓cut into W?
+0x77893C	Look closely↓at the top B↓stones.
+0x778940	One move to↓the end.↓Where do you↓play next?
+0x778944	Solid, but W↓plays 2 and↓pulls↓ahead.
+0x778948	Playing here↓fails. W 2,↓then W 4↓seals B in.
+0x77894C	W2 and W4↓cut the side↓off: B is↓worse.
+0x778950	B1 is solid↓but needless↓B connects↓anyway
+0x778954	W2 is first↓and B falls↓behind in↓points.
+0x778958	B1 goes too↓far.
+0x77895C	W2 and W4↓capture B1.
+0x778960	W2 captures↓the top 2B↓stones.
+0x778964	W2 captures↓the B1.
+0x778968	W territory↓could shrink↓some more.
+0x779600	After the↓corners: the↓sides.
+0x779604	Look closely↓at the B↓stones below
+0x779608	Where should↓B make it↓firm? Center,↓or top-right
+0x77960C	Defend the B↓area, or press↓the W?
+0x779610	One move to↓the end.↓Where do you↓play next?
+0x779614	B1 makes the↓B land firm,↓but it grows↓no more.
+0x779618	W2 plays and↓B is left↓back.
+0x77961C	After W2, B1↓is caught in↓a ladder.
+0x779620	W2 and W4↓take the B↓stones below
+0x779624	If the one B↓center stone↓is cut off,↓W territory↓grows too↓much.
+0x779628	B1 is too↓timid. There↓was a harder↓move.
+0x77962C	This defense↓was not due↓yet.
+0x779630	W2 lets the↓chance slip.
+0x779634	B territory↓lost 1 moku.
+0x779638	B territory↓lost 2 moku.
+0x77A230	W left the↓open corner↓alone.↓How should B↓play?
+0x77A234	Fight so the↓bottom right↓B stones are↓not cut off.
+0x77A238	Size up the↓situation on↓both sides.
+0x77A23C	Where is the↓biggest spot↓of all?
+0x77A240	One move to↓the end.↓Where do you↓play next?
+0x77A244	Firm defense↓but the open↓top-left is↓the big spot.
+0x77A248	The B at the↓bottom right↓was cut off.
+0x77A24C	The B links↓were thin. W↓took the top↓side.
+0x77A250	B1 is a good↓guard, yet↓missed the↓chance.
+0x77A254	W2 ruins the↓bottom-right↓corner.
+0x77A258	B1 is a dame↓that gains↓nothing.
+0x77A25C	W2 was the↓last yose.
+0x77A260	B1 cost B↓1 moku of↓territory.
+0x77AEE0	Keep the B↓stones you↓drove in↓from being↓shut in.
+0x77AEE4	Link the B↓bottom right↓with the top↓right corner
+0x77AEE8	Size up the↓situation on↓both sides.
+0x77AEEC	Is the B at↓top-left all↓right?
+0x77AEF0	One move to↓the end.↓Where do you↓play next?
+0x77AEF4	W2 shuts the↓B into the↓left side.
+0x77AEF8	After W2 the↓B stones at↓bottom right↓are isolated
+0x77AEFC	B1 can take↓the △W, but
+0x77AF00	W2 makes it↓double atari↓right away.
+0x77AF04	Either △B↓stone is now↓captured.
+0x77AF08	W2 cuts into↓the top-left↓B territory.
+0x77AF0C	Against B1,↓White plays 2
+0x77AF10	The top-left↓corner beats↓two W stones↓by far.
+0x77AF14	B1 goes too↓far.
+0x77AF18	W2 captures↓the B1.
+0x77AF1C	W2 answers;↓B1 is then↓captured.
+0x77BB10	Fight so the↓driven-in B↓is not taken
+0x77BB14	Link the B↓bottom right↓with the top↓right corner
+0x77BB18	How far can↓B grow the↓top side?
+0x77BB1C	A guard here↓is needed.
+0x77BB20	One move to↓the end.↓Where do you↓play next?
+0x77BB24	W2 cut apart↓B1 and △B.
+0x77BB28	If W2 leaves↓△B with no↓move, it fails
+0x77BB2C	W2 has cut↓the B on the↓right off.
+0x77BB30	B1 goes too↓far.
+0x77BB34	B1 does not↓press hard.
+0x77BB38	W2 and W4↓take the B↓at bottom↓left.
+0x77BB3C	After W2 B1↓is simply↓taken.
+0x77C730	Weigh which↓stones are↓strong; then↓aim big.
+0x77C734	Which move↓guards the B↓top right?
+0x77C738	Which move↓presses hard↓the center W
+0x77C73C	Size up the↓situation on↓both sides.
+0x77C740	One move to↓the end.↓Where do you↓play next?
+0x77C744	W2 makes the↓△B stones↓weak.
+0x77C748	B1 is not a↓guard at all
+0x77C74C	Once W joins↓up, B can no↓longer↓touch the W.
+0x77C750	W2 captures↓the 2B.
+0x77C754	B territory↓lost 1 moku.
+0x77C758	B territory↓lost 2 moku.
+0x77D450	W plays next↓to its own↓stone. How↓should B↓answer?
+0x77D454	How do you↓judge the W↓push to △?
+0x77D458	W plays yose↓now.↓Size up the↓position and↓guard it well.
+0x77D45C	Size up the↓situation on↓both sides.
+0x77D460	One move to↓the end.↓Where do you↓play next?
+0x77D464	W2 cuts the↓△B stones↓away.
+0x77D468	B1 is timid.
+0x77D46C	B1 lacks↓good technique
+0x77D470	W2 lets a↓chance go.
+0x77D474	B1 is risky↓in this case.
+0x77D478	W2 hits the↓weak points↓and B is↓crushed.
+0x77D47C	W2 cuts deep↓into the B.
+0x77D480	B1 neatly↓punishes the↓W's flaw, but
+0x77D484	W2 and W4↓take all of↓the B.
+0x77D488	W2 captures↓the B stones
+0x77D48C	B1 is a dame↓that gains↓nothing.
+0x77D490	After W2,
+0x77D494	B3 becomes↓needed: B↓loses 1 moku↓of ground.
+0x77E2A0	See through↓the aim of↓△.
+0x77E2A4	The W force↓at top right↓beats the B↓below.
+0x77E2A8	Does B need↓defense, or↓should B go↓grow more?
+0x77E2AC	Where does B↓play to grow↓its land big
+0x77E2B0	One move to↓the end.↓Where do you↓play next?
+0x77E2B4	If W2 takes↓the B stones↓the shape is↓bad for B.
+0x77E2B8	If W2 makes↓the top-right↓solid, B is↓short of↓land.
+0x77E2BC	W4 presses↓back, and B↓at top right↓cannot live.
+0x77E2C0	After B1, W2↓and W4 widen↓the W ground
+0x77E2C4	B1 is not↓needed.
+0x77E2C8	W2 takes the↓left side as↓W land.
+0x77E2CC	Firm, but W2↓widens the W↓ground.
+0x77E2D0	The B1 defense↓lets W2 in.
+0x77E2D4	W2 and W4↓answer B1;↓the B ground↓is broken in
+0x77E2D8	B1 does not↓guard the B↓land at all.
+0x77E2DC	After W2,
+0x77E2E0	B3 becomes↓needed: B↓loses 1 moku↓of ground.
+0x77F0B0	Which side↓is largest?
+0x77F0B4	A chance to↓cut the W
+0x77F0B8	Hit the flaw↓in W's shape
+0x77F0BC	W's △ makes↓a kou. How↓should B↓play?
+0x77F0C0	One move to↓the end.↓Where do you↓play next?
+0x77F0C4	After B1, W2↓turns to the↓big top side
+0x77F0C8	After B1, W2↓presses B at↓bottom left.↓W swings to↓the huge top
+0x77F0CC	B1 and B3↓live in the↓corner,
+0x77F0D0	W4 hits the↓center; B is↓badly off.
+0x77F0D4	W joins up:↓corner B can↓hardly move,↓so B is off↓balance.
+0x77F0D8	W2 lives big↓after B1.
+0x77F0DC	B1 leads to↓W6: the B is↓captured.
+0x77F0E0	Retaking the↓kou at once↓is a loss↓by foul.
+0x77F0E4	B is full of↓flaws:↓a kou fight↓is worth it.
+0x77F0E8	W2 captures↓the B1.
+0x77F0EC	B1 cannot↓live.
+0x77F0F0	Then, after↓W2 is played,
+0x77F0F4	B3 becomes↓needed: B↓loses 1 moku↓of ground.
+0x77FDE0	Weigh which↓stones are↓strong; then↓aim big.
+0x77FDE4	How much of↓the B lives?
+0x77FDE8	Size up the↓situation on↓both sides.
+0x77FDEC	A chance to↓punish the W↓flaw.
+0x77FDF0	One move to↓the end.↓Where do you↓play next?
+0x77FDF4	W2 cuts the↓top-right B↓off alone.
+0x77FDF8	B1 adds no↓B territory.
+0x77FDFC	After B1 is↓taken by W2,↓the cut at A↓remains.
+0x77FE00	B1 overdoes↓it.
+0x77FE04	W2 grabs the↓bottom; the↓corners can↓hardly live.
+0x77FE08	W2 rounds up↓and captures↓all of B.
+0x77FE0C	W2 captures↓the 1B stone
+0x77FE10	W2 defends;↓the chance↓slips away.
+0x77FE14	With B1, A↓is B ground,↓but...
+0x77FE18	After W2, B↓is W ground.
+0x77FE1C	B1 lets W2↓and W4 play,
+0x77FE20	B5 becomes↓needed: B↓loses 1 moku↓of ground.
+0x7BECC4	Once two eyes are made, however much you surround them
+0x7BECEC	you cannot capture them at all.
+0x7BED40	With one eye like this, however open the space,
+0x7BED8C	B △ will close in, and
+0x7BEDB8	finally B1 captures them all.
+0x7BEE10	Isolate the enemy and enclose:
+0x7BEE38	rather than ringing them tightly in,
+0x7BEE60	the key is to deny them two eyes.
+0x7BEEC0	A W stone driven into hard B ground like W1 -
+0x7BEEE8	W can hardly make two eyes there.
+0x7BEF38	Quite right.
+0x7BEF60	W stones like these
+0x7BEF88	can be hunted down and captured quite easily.
+0x7BEFC8	But if the stones you chase
+0x7BF01C	hold this much ground - three moku or more -
+0x7BF044	you need the technique to keep them dead.
+0x7BF078	In this shape, if W plays W1 it lives, remember?
+0x7BF0A0	Once that happens, B can do nothing more to the W.
+0x7BF0D8	So before W lives, the B move that leaves W with one eye is
+0x7BF10C	the B1 here: a good move.
+0x7BF134	It plays the middle of 3 moku: a 3-moku nakade.
+0x7BF164	Try it as White and see?
+0x7BF1D8	Then B1 plays the 3-moku nakade.
+0x7BF208	Confirm this W cannot make two eyes.
+0x7BF288	No playing there.
+0x7BF2E0	Oops.↓that is not it.
+0x7BF338	Enough for now?
+0x7BF3DC	After the nakade, this W can only ever make one eye here.
+0x7BF404	This W has no other eye, so one eye cannot live.
+0x7BF454	No matter how W plays, it cannot make two eyes.
+0x7BF47C	With the right nakade, that space is only one eye.
+0x7BF4D0	Not only 3 moku -
+0x7BF4F8	with 4 to 6 moku too, some shapes take a nakade.
+0x7BF560	This shape's 4 moku
+0x7BF594	B1 is the nakade.
+0x7BF5E4	So it is a 4-moku nakade.
+0x7BF60C	Even so, W still can make only one eye in here.
+0x7BF65C	Try it as White and see?
+0x7BF6D0	Then B1 plays the 4-moku nakade.
+0x7BF700	Confirm this W cannot make two eyes.
+0x7BF780	No playing there.
+0x7BF7D8	Oops.↓that is not it.
+0x7BF830	Enough for now?
+0x7BF8A8	For reference, I'll show
+0x7BF8E8	Other 4-moku shapes look like these too.
+0x7BF910	The A stones: W has only one eye here.
+0x7BF944	Even after W1,
+0x7BF978	B2: a 3-moku nakade.
+0x7BF9A0	The W at B, C, D
+0x7BF9C8	Surround the 4 moku like this: W already lives.
+0x7BF9FC	The W at B: B3 next,
+0x7BFA30	W4 answers and B has no more moves.
+0x7BFA64	The W at C: B5 next,
+0x7BFA98	W6 answers and B has no more moves.
+0x7BFACC	The W at D: B7 next,
+0x7BFB00	W8 answers and B has no more moves.
+0x7BFB50	You grow used to it as you play games,
+0x7BFB78	no need to learn it now.
+0x7BFBE4	With 5 moku, these two shapes take a nakade.
+0x7BFC44	However big the ring here,
+0x7BFC6C	a nakade leaves it with just one eye.
+0x7BFCBC	Try it as White and see?
+0x7BFD38	Confirm this W cannot make two eyes.
+0x7BFDBC	No playing there.
+0x7BFE14	Oops.↓that is not it.
+0x7BFE80	Right - play both of these spots and you live,
+0x7BFEA8	But play alternates, so you cannot take both.
+0x7BFF00	Enough for now?
+0x7BFF78	Last: a 6-moku space
+0x7BFFCC	Rare, but this shape takes a nakade for one eye.
+0x7BFFF4	I'll just show it here.
+0x7C001C	Even holding ground this wide,
+0x7C0050	In this shape B1 leaves it one eye only.
+0x7C00A4	But you need not learn it now.
+0x7C00F4	Of the life-and-death basics, one is the fake eye.
+0x7C011C	You met this before, so let's review it once more.
+0x7C0168	Are these W stones alive, or are they dead?
+0x7C01CC	Well read. Shall I explain the fake eye?
+0x7C0238	At first these W stones look alive.
+0x7C0298	You'd think A and B are both eyes.
+0x7C02F4	But in this shape, B1 plays and...
+0x7C0350	△W is in atari.
+0x7C03A8	So B is allowed to play here as B3.
+0x7C0408	If B can play inside, then this was never an eye.
+0x7C0458	Quite right.
+0x7C04C0	Back to the start,
+0x7C04E8	A looks like an eye, but looks alone
+0x7C0510	in truth it does nothing at all to keep W alive.
+0x7C0538	This is called a fake eye.
+0x7C059C	Say in a game you meet W stones like these.
+0x7C05C4	How should Hikaru attack them?
+0x7C0620	First, B1 shrinks the W ground.
+0x7C067C	W2 blocks, and B1 is now in atari.
+0x7C06CC	But W has 3 moku left.
+0x7C0700	If W plays A it makes two eyes and lives.
+0x7C0738	B3 is the 3-moku nakade. Now this W has one eye.
+0x7C0788	Yes - as expected of Hikaru.
+0x7C07C4	If W4 captures,
+0x7C07F8	B5 blocks, and W4 is in atari.
+0x7C082C	So A is a fake eye.
+0x7C0854	The corner is a nakade eye,
+0x7C087C	This W has only one eye, so it cannot live.
+0x7C08D0	In your games, attack W stones with this same flow.
+0x7C0920	Shall we practice a↓bit?
+0x7C09A0	Play Black: keep these W stones dead.
+0x7C09D0	Take a few, but the main group must stay dead.
+0x7C0A48	No playing there.
+0x7C0AAC	Two eyes - they live. B can never take these W now.
+0x7C0B00	Try the challenge once more?
+0x7C0B74	Well played.
+0x7C0B9C	Now W has only one eye.
+0x7C0BE0	Practice more?
+0x7C0C5C	Play Black: keep these W stones dead.
+0x7C0CF0	No playing there.
+0x7C0D54	Two eyes - they live. B can never take these W now.
+0x7C0D7C	Go on, check it.
+0x7C0DF4	This is not such a good move.
+0x7C0E1C	W lives without a move, but still
+0x7C0E50	play W1 and B cannot take them now.
+0x7C0E78	Go on, check it.
+0x7C0ED0	Enough for now?
+0x7C0F3C	Try the challenge once more?
+0x7C0FB0	Well played.
+0x7C0FD8	By letting the B stones be taken and making the left side
+0x7C1000	is called an uchi-oki.
+0x7C1028	So W has just the right eye.
+0x7C106C	Practice more?
+0x7C10E8	Play Black: keep these W stones dead.
+0x7C1170	No playing there.
+0x7C11D4	Two eyes - they live. B can never take these W now.
+0x7C1250	So close↓just one step off.
+0x7C1278	With that, W is now alive.
+0x7C12CC	Try the challenge once more?
+0x7C1334	Wonderful!↓It's a 5-moku nakade.
+0x7C1390	Never drop your guard.
+0x7C1404	Now W cannot make two eyes at all.
+0x7C1454	Well played.
+0x7C14A4	That was splendid.
+0x7C14CC	Now go and play life and death properly in your games.
+0x7C151C	Now go and play life and death properly in your games.
+# the FX-pick screen control hints (stream 6F7320; its asset-name rows are
+# still open - the 2-8 column name fields need the screen on camera)
+0x6F761C	Controls↓   ＋:Move↓   Ａ:OK↓  L,R:Set FX↓B+L,R:Set BG↓A+L,R:Board↓START:End
+# problem-course answer choices (record stream 6DF4C0, next to batch 1's
+# 6DF4F0 menus), the last はい/いいえ pair and Hikaru's breath at 6B1D9C
+0x6B1D9C	Phew,
+0x6DF4C0	A
+0x6DF4C4	B
+0x6DF4C8	C
+0x6DF4CC	A
+0x6DF4D0	B
+0x6DF4D4	Leave it be
+0x6DF4D8	A
+0x6DF4DC	B
+0x6DF4E0	Give up here
+0x6DF4E4	B
+0x6DF4E8	W
+0x6DF4EC	Tie (draw)
+0x6DFFC0	Yes

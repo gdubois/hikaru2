@@ -59,3 +59,35 @@ def test_dialogue_block_within_budget():
                                     os.path.join(ROOT, "text", "EN", "slots.tsv"))
            if r[3] and r[0] in slots]
     assert not bad, "\n".join(f"0x{s:06X} {p}" for s, _, _, p in bad)
+
+
+# The tutorial / analysis block of english batch 2b (pass 13): the
+# problem-course choice lists, the 46 problem-course result and analysis
+# tables, the life-and-death tutorial commentary stream, the life-and-death
+# status words and the BG effect-line names.
+TUTORIAL_TABLES = """75C600 75C618 75C640 75D120 75D8A0 75DFF0 75E460 75F3A0 760770 760E20 762000
+763640 764040 764A00 764E00 765490 7661E0 768D10 769C60 76B400 76C0D0 76CFE0 76DB40
+76E970 76F070 76FE40 770740 771600 771CC0 772EA0 7736F0 774460 774D20 775990 7760D0
+7769B0 777180 777BB0 7781A0 778930 779600 77A230 77AEE0 77BB10 77C730 77D450 77E2A0
+77F0B0 77FDE0 7BEC10 7BECC4 6F74C4""".split()
+
+
+def test_tutorial_block_within_budget():
+    slots = set()
+    for t in TUTORIAL_TABLES:
+        for line in open(os.path.join(ROOT, "text", t + ".tsv"), encoding="utf-8"):
+            if line.startswith("#") or line.startswith("kind"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            if len(c) >= 5 and c[0] in ("ptr", "rec") and c[1]:
+                slots.add(int(c[1], 16))
+    bad = [r for r in enwidth.audit(os.path.join(ROOT, "text"),
+                                    os.path.join(ROOT, "text", "EN", "slots.tsv"))
+           if r[3] and r[0] in slots]
+    assert not bad, "\n".join(f"0x{s:06X} {p}" for s, _, _, p in bad)
+    # every slot of the block carries an overlay line
+    # (0x75C604 aside: batch 1 already put "No" there)
+    overlaid = {r[0] for r in enwidth.audit(os.path.join(ROOT, "text"),
+                                            os.path.join(ROOT, "text", "EN", "slots.tsv"))}
+    missing = sorted(slots - overlaid)
+    assert not missing, f"block slots with no EN line: {[hex(s) for s in missing]}"

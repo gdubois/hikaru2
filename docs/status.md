@@ -1,7 +1,15 @@
 # Status
 
 ## Resume here (2026-11-25, after pass 11)
-- **No translation has started** (user ruling 2026-11-25: tools and knowledge first). Phase 0 done;
+- **English text (batches 1 + 2a + 2b, pass 13)**: `text/EN/slots.tsv` holds 1322 English lines;
+  batch 2b added 557 - the tutorial/analysis block `75C600`-`77FDE0`, the life-and-death words
+  `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names `6F74C4` and the
+  leftovers pass 12 listed. Open now: `6F7320`'s 105 FX-picker name rows (field widths never
+  measured), 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, and 3 rows the JP ROM
+  already ships in English. Gates green: `tools/enwidth.py` (0 over-budget), `pytest
+  tests/test_enwidth.py`, `tools/g1align.py` (12 shared strings, 2 sanctioned name diffs);
+  on-screen proof waits on the tutorial routes.
+- The old ruling "no translation until tools/knowledge are done" is spent; Phase 0 done;
   **Phase 1 done for every reachable screen** - text architecture (pass 01), graphics-text survey with the
   record-pairing rule cracked (pass 04, `docs/re/graphics.md`). Phase 2 in progress: every main-menu screen
   is reached cold - menu/Management/options/records plus the mode entries `champion.txt` (キャンペーン),
@@ -98,6 +106,13 @@
   `tools/enwidth.py` + `tests/test_enwidth.py` (0 over-budget lines in the block);
   game-1 alignment per controller ruling (10 shared sentences, 8 adopted verbatim,
   1 budget exception `0x6C1CD4`); scratch overlay cp932-clean, reassemble 114/114.
+- **English batch 2b - the tutorial / analysis block, 2026-11-25** - entry:
+  `docs/passes/pass-13-english-batch-2b-the-tutorial-analysis-block-2026-11-25.md`.
+  557 lines appended (49 named tutorial tables + `7BEC10`/`7BECC4`/`6F74C4` + the pass-12
+  leftovers); new pytest gate `test_tutorial_block_within_budget` (0 over-budget, every block
+  slot overlaid); game-1 wording reused (`正解です。` -> `Correct.`), one budget exception
+  (`0x7C09D0`); remainder enumerated exactly (149 rows, 4 tables); overlay cp932-clean,
+  reassemble 114/114.
 
 - **In-match routes + dialogue box widths, 2026-11-25** - entry:
   `docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md`. Four routes
@@ -165,3 +180,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-10-english-batch-1-slot-overlay-2026-11-25.md
 - docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md
 - docs/passes/pass-12-english-batch-2a-the-opponent-dialogue-block-2026-11-25.md
+- docs/passes/pass-13-english-batch-2b-the-tutorial-analysis-block-2026-11-25.md
