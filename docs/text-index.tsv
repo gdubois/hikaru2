@@ -1,10 +1,8 @@
 # id	screen	kind	encoding	jp	en	palette	box	stage	ranges	status	notes
-# Phase 1 recon 2026-11-25: one row per text target (engine string, painted tile art,
-# deliberate non-target). Record a probe finding with tools/textindex.py --found ID.
 t01	script conversations	script	sjis						0x6B1440+0x60,0x6B37F0+0x60,0x6D7B28+0x70	open	tables of 16-28 slots in the 0x6B0000-0x6DA000 bank; all 101 tables in docs/re/text-tables.tsv; NUL-separated pools, 0x81AB is the line break (docs/re/text.md)
 t02	script bank B - record-embedded pointers	script	sjis						0x700000+0xD0000	open	busiest 64K banks of the dump; pointers live in fixed-stride records (stride 8-0x58), no contiguous table - needs its own extraction pass
 t03	bank C strings	script	sjis						0xF00000+0xB4000	open	ends where the 310K zero tail begins (0xFB4488) - the append-and-repoint space
 t04	pointers outside the 101 tables	script	sjis						0x00D3CC+0x4	open	6882 slots point at run starts, only 1104 sit in tables of >=4; the rest are code literal pools and record headers (work/g2recon/ptrdetail.py)
 g01	name entry: male/female toggle, portrait frame, name box, keyboard panel, the kana/katakana/latin buttons, OK bar	painted				HG03 0xF441B4 (live), 0xF44164	240x160		0xF447D0+0xB910	open	HG04 bpp=8 record, 740 tiles at 0xF447D0+0x10; 1059 of 1124 screen tiles verbatim in ROM, 65 composed at run time (tools/lzmatch.py); reached by tools/routes/name_entry.txt
-g02	title screen: ヒカルの碁 2 logo, GO! burst, PUSH START BUTTON, both copyright lines	painted								open	tile source not looked up yet; ~5 px per ASCII char measured on the shot, baked art vs blitted font unproven
+g02	title screen: ヒカルの碁 2 logo, GO! burst, PUSH START BUTTON, both copyright lines	painted							0xEE124C+0x1F90,0xEE8AD8+0xA80,0xEE96E4+0xA80,0xEEB0F4+0x1940,0xEECF04+0x1680,0xEEEA54+0x2800,0xEF17C4+0x100,0xEF4D20+0x3180,0xEF8280+0x5E80,0xEFEAC8+0x2340	open	title card by f4100: backdrop proven = the sky atlas (HG04 0xF447D0, shared with g01); the box logo, PUSH START and the copyright band are unmapped - these nine HG04 records fed the f600 attract frame
 g03	pre-title rules/copyright page (Japanese block on white)	script							0x002050+0x1	open	reached at f300-f460 by tools/routes/title.txt; 0x002050 is the first SJIS run, the page's real source is unconfirmed

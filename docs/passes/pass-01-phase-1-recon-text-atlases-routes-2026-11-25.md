@@ -25,8 +25,9 @@ VRAM blocks, 2,060 with a single ROM address, in `0xF441F4`-`0xF55B50`; the atla
 non-flat 64-byte VRAM blocks, 65 are in neither the image nor the LZ corpus - composed at run time
 (`tools/lzmatch.py`).
 
-**Routes** (`tools/routes/`): `title.txt` - A f240, A f302, START f364 reaches the title screen (logo art,
-PUSH START BUTTON, both copyright lines) and it is still up at f760. `name_entry.txt` - the title needs **two**
+**Routes** (`tools/routes/`): `title.txt` - A f240, A f302, START f364. *Corrected the same day (pass 02): the
+f540-f760 frames are an attract sequence, not the title card; the card with `PUSH START BUTTON` is up by f4100.*
+`name_entry.txt` - the title needs **two**
 START presses (one at f606 alone does nothing; a second ~f700 loads the name-entry screen by f830: male/female
 toggle, portrait, name box, kana grid, kana/katakana/latin mode buttons, OK bar). `boot.txt` remains game 1's
 keys and only clears the splash.
@@ -39,6 +40,6 @@ targets), `--check` green, `docs/text-index.md` regenerated.
 sampling, `txtmap`/`lzmatch` originals).
 
 **Not done in Phase 1**: the glyph cell of engine-drawn text (title-screen band measures ~5 px/ASCII char,
-baked art vs blitted font unproven - no tile lookup run for the title screen); the record -> BG-map/palette
+baked art vs blitted font unproven; the f4400 tile lookup named the backdrop atlas, not the text tiles); the record -> BG-map/palette
 pairing table; HG02/HG05/HG06 grammars; routes past name entry, so no `qa_tour.py` `SCREENS` rewrite and no
-drawn-text battery.
+drawn-text battery. The shared tool package is now a declared dependency (`docs/decisions.md` 12); see pass 02.

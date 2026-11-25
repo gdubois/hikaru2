@@ -159,7 +159,9 @@ def region_bytes(core, name: str) -> bytes:
     if name == "vramfull":
         return bytes(bytearray(ffi.buffer(core._native.video.vram, 0x20000)))
     region = getattr(core.memory, name)
-    return bytes(bytearray(region.u8[0:]))
+    # the shim's u8[0:] stops one short of the region (palette lands 1023 of 0x400), and a
+    # truncated palette breaks every tool that reads it as u16 pairs
+    return bytes(bytearray(region.u8[0:region.size]))
 
 
 def main():

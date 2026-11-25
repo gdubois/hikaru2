@@ -1,9 +1,12 @@
 # title: cold boot up to the title screen (game 2). Taps are 2-frame spans.
-# Proven 2026-11-25 cold: A at f240 and f302 -> KONAMI logo to the Japanese rules/copyright page
-# (f300-460), START at f364 -> title screen: ヒカルの碁 2 logo art, "PUSH START BUTTON", the
-# © ぽったゆみ・HMC・小畑健・ノエル / © 集英社・テレビ東京・電通・スタジオぴえろ /
-# © 2002 KONAMI & Konami Computer Entertainment Japan lines. Still title at f700 and f760.
-# The title ignores a first START (see name_entry.txt: it takes two).
+# Proven 2026-11-25 cold, frame map re-read from shots (the first pass mislabelled the intro as the title):
+# A at f240 and f302 -> KONAMI logo, then the Japanese rules/copyright page at f300-f360 (three © lines:
+# ぽったゆみ・HMC・小畑健・ノエル / 集英社・テレビ東京・電通・スタジオぴえろ / 2002 KONAMI & KCEJ), white at f400.
+# START at f364 -> an attract sequence on a goban: yellow board f400-f1000, anime stills with stones dropping
+# f1600-f3400 (the Latin wordmark "HIKARU no GO2" flies through at ~f700), box logo ヒカルの碁2 on sky ~f3900.
+# The real title card - logo, "PUSH START BUTTON", the © lines and a bottom Japanese band - is up by f4100 and
+# holds through f4650. Use --frames 4400+ and shot 4100+. A first START from the card is ignored; the name-entry
+# screen wants two (see name_entry.txt).
 240 -
 2 a
 60 -

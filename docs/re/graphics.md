@@ -48,11 +48,33 @@ So this screen's drawn Japanese (`男` / `女` toggles, `ひらがな` / `カタ
 the `OK` bar, the keyboard panel art) is 8bpp tile art at `0xF447D0`+0x10, editable in place - no codec
 work needed, only the cell->tile mapping (game 1's `tools/hgmap.py` rules, once the pairing table is found).
 
+## Title card (route `title.txt`, dump at f4400)
+
+`--dump vramfull:0:131072 --dump palette:0:1024` at f4400, then `vramfind.py` | `vramsum.py`: **2,095 of
+2,191 non-blank VRAM blocks match verbatim in ROM** (2,050 at one address), clustered in
+`0xF441F4`-`0xF4FFE0` (1,473) and `0xF50000`-`0xF55B50` (613) - **the same bank as name entry**, so the two
+screens share one atlas bank. `hg04_sheet.py --from 0xF447E0 --to 0xF500E0 --pal <f4400 palette>` renders
+those 740 tiles as the **sky/cloud background**, so `0xF447D0` is the title *backdrop*, not the logo: the
+box logo, `PUSH START BUTTON` and the © band live elsewhere (candidates: the nine HG04 records in
+`0xEE124C`-`0xF00E18`, which fed the f600 attract frame). The ~96 blocks absent from the image are the
+runtime-composed suspects; `lzmatch.py` has not been run on this dump yet.
+
+Inside the atlas span sit **HG02/HG05 pairs**, adjacent and count-matched: `0xF500E0` (`HG02 cd 13 00 00 00`)
+then `0xF50188` (`HG05 00 13 00 08 cd`); again at `0xF54AF0`/`0xF54B20` and `0xF54E90`/`0xF54EC0` (both
+count `04`), then HG03 palettes at `0xF55B70`-`0xF55D50`, an HG01 at `0xF55D80` and an HG04 at `0xF56240`.
+That adjacency is the strongest candidate so far for game 2's record -> map/palette pairing structure
+(game 1's `0x2CF250` analogue).
+
+Harness note: `mgba_run.py --dump palette:0:1024` used to write **1023** bytes (the shim's
+`memory.<region>.u8[0:]` stops one short of `region.size`), which made `hg04_sheet.py --pal` die on a
+non-even buffer. Fixed here 2026-11-25 by slicing `u8[0:region.size]`; game 1 carries the same bug
+(port-back owed, and the shared package should own the fix).
+
 ## Still open
 
 - the glyph cell for engine-drawn text (8 px grid vs a narrow advance): the title-screen `PUSH START
   BUTTON` and the two copyright lines measure ~5 px per ASCII char with ~10 px full-width, read off the
-  240x160 shot at +-1 px, but whether that band is baked art (part of the title atlas) or a blitted font
-  is **not proven** - the tile-source lookup for the title screen has not been run.
+  240x160 shot at +-1 px, but whether that band is baked art or a blitted font is **not proven** - the
+  f4400 tile lookup names the backdrop atlas, not the text tiles.
 - which record pairs with which BG map / palette on this dump (game 1's `0x2CF250` table has no twin yet).
 - HG02's tag constant, HG05/HG06 grammars, and whether the 2,136 LZ blocks hold any UI art at all.

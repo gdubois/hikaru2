@@ -1,10 +1,16 @@
 # Status
 
-## Resume here (2026-11-25, mid Phase 1)
-- **Phase 0 done; Phase 1 (recon) partly done** - text architecture, container families, LZ facts, free
-  space and two routes are settled; the graphics-text survey is not. Entry:
-  `docs/passes/pass-01-phase-1-recon-text-atlases-routes-2026-11-25.md`. Nothing is patched yet: `build.py` is
-  still an identity build, `patches/` is empty, `GFX_STAGES` is `()`, `docs/text-index.tsv` has 7 open rows.
+## Resume here (2026-11-25, after pass 02)
+- **No translation has started** (user ruling 2026-11-25: tools and knowledge first). Phase 0 done; Phase 1
+  (recon) partly done - text architecture, container families, LZ facts, free space, three routes; the
+  graphics-text survey is not. `docs/passes/pass-01-...-2026-11-25.md`,
+  `docs/passes/pass-02-shared-tool-package-seeded-seam-measured-2026-11-25.md`.
+- **The shared tool package is a declared dependency**: submodule `tools/shared` ->
+  `github.com/gdubois/gba-re-tools` (contract and seam in its README, inventories `tools/shared/seam-*.tsv`).
+  Nothing is imported from it yet - this repo still runs its own `tools/` copy, so the extraction pass is one
+  clean move with every caller updated. Ruling `docs/decisions.md` 12; `AGENTS.md` Paths carries the numbers.
+- Nothing is patched: `build.py` is an identity build, `patches/` is empty, `GFX_STAGES` is `()`,
+  `docs/text-index.tsv` has 7 open rows.
 - Proven at seeding, don't re-prove it:
   - `python3 -X utf8 build.py` accepts the pinned dump (`tools/check_rom.py`) and writes
     `build/Hikaru no Go 2 (English).gba` whose sha1 equals the base ROM's `c2ba3a59…22869908` (identity),
@@ -40,23 +46,25 @@
   documents what lands there.
 
 ## In progress
-- Nothing running. Phase 1 continues with the items under Next.
+- Nothing running; no subagents dispatched.
 
 ## Next
-1. **Title-screen tile source** (`mgba_run.py --route tools/routes/title.txt --dump vramfull:0:131072 --shot 540`,
-   then `vramfind.py` | `vramsum.py`): settles whether the `PUSH START BUTTON` / copyright band is baked art or a
-   blitted font, and locates the title atlas (g02). This is the glyph-cell question in `docs/re/graphics.md`.
-2. **Find the record -> BG map/palette pairing table** for this dump (game 1's `hgmap.py` `0x2CF250` equivalent),
-   then map name-entry cells to tiles in HG04 `0xF447D0` and draw the first g01 replacement.
-3. **Routes past name entry** (OK from the keyboard -> what?): more screens, then rewrite `tools/qa_tour.py`
-   `SCREENS` and run `tools/qa_shots.py` for the drawn-text survey that finishes Phase 1.
-4. **HG02 tag constant, HG05/HG06 grammars** - only needed if a target turns out to live in those families.
-5. **Text extraction plan** (Phase 3-4): walk the 101 tables first, then the record-embedded pointers; append
-   English to the `0xFB4488` tail and repoint.
-6. **Port-back discipline** until the shared tool package is extracted (ruling 9): list any generally useful tool
-   fix made here so `../hikaru` can take it. Owed there: `tools/smoke.py` treated its first flag as the ROM path,
-   so `smoke.py --smoke` died in `emu.py` argument parsing - fixed here by picking the first non-flag argument;
-   game 1 has the same bug.
+1. **The extraction pass** (the reason the dependency exists). Triage the 42 generic rows in
+   `tools/shared/seam-hikaru2.tsv` against `../hikaru`'s copy: move the tools that are genuinely
+   game-agnostic into `tools/shared/tools/`, parameterize the ones that bake a game's tables, and leave the
+   gate tools (`check.py`, `textindex.py`, `splitstatus.py`) plus single-dump probes in the game repos with a
+   docstring saying why. Update every caller (the seam is 69 of 152 files here juggling `sys.path`), move the
+   tests that do not assert shipped addresses, then do the same cut in `../hikaru` so both repos point at one
+   copy. Land the `mgba_run.py` region-dump fix (`u8[0:region.size]`, fixed here 2026-11-25) in the shared
+   copy; `smoke.py`'s first-flag-is-the-ROM-path bug is still owed to game 1.
+2. **Finish Phase 1's graphics-text survey**: the title card (by f4100) logo/text source - nine HG04 records
+   in `0xEE124C`-`0xF00E18` are the candidates, the `0xF447D0` atlas is only the sky backdrop; the record ->
+   BG map/palette pairing table (count-matched HG02/HG05 pairs at `0xF500E0`/`0xF50188`, `0xF54AF0`/`0xF54B20`,
+   `0xF54E90`/`0xF54EC0` are the lead); routes past name entry, then `tools/qa_tour.py` `SCREENS` and
+   `tools/qa_shots.py` for the drawn-text battery.
+3. **HG02 tag constant, HG05/HG06 grammars** - only if a target turns out to live in those families.
+4. **Text extraction plan** (Phase 3-4, after the user lifts the freeze): walk the 101 tables first, then the
+   record-embedded pointers; append English to the `0xFB4488` zero tail and repoint.
 
 ## Open bugs
 - None.
@@ -68,3 +76,4 @@ that is missing from the list or missing from disk.
 
 - docs/passes/pass-00-seeded-from-game-1-2026-11-25.md
 - docs/passes/pass-01-phase-1-recon-text-atlases-routes-2026-11-25.md
+- docs/passes/pass-02-shared-tool-package-seeded-seam-measured-2026-11-25.md

@@ -12,6 +12,7 @@ tools/*/
 !tools/lua/
 !tools/hooks/
 !tools/fonts/
+!tools/shared/
 *.sfc
 *.smc
 *.gba
