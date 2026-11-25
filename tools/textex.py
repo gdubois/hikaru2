@@ -449,20 +449,23 @@ def coverage(rom_path, tables_path, text_dir):
             if b in claimed_pad or b in row_bytes:
                 continue
             unaccounted.append(b)
+    # classify only pad-universe bytes carried by pad rows: rec-stream pad
+    # rows can spill outside the table hulls, and rec claims can overlap runs
     for s, e in pad_rows:
         for ps, pe in pads:
             a, z = max(s, ps), min(e, pe)
-            if a >= z:
-                continue
-            b = rom[a:z]
-            if b == b"\x00" * (z - a):
-                cls["zero"] += z - a
-            elif a % 4 == 0 and (z - a) % 4 == 0 and \
-                    all(0x08000000 <= int.from_bytes(rom[x:x + 4], "little") < 0x09000000
-                        for x in range(a, z, 4)):
-                cls["u32-ptr-array"] += z - a
-            else:
-                cls["binary-record-data"] += z - a
+            for b in range(a, z):
+                if b in claimed_pad:
+                    continue
+                q = b & ~3
+                if a <= q and q + 4 <= z and all(
+                        0x08000000 <= int.from_bytes(rom[x:x + 4], "little")
+                        < 0x09000000 for x in range(q, q + 4, 4)):
+                    cls["u32-ptr-array"] += 1
+                elif rom[b] == 0:
+                    cls["zero"] += 1
+                else:
+                    cls["binary-record-data"] += 1
     n_str = len({t for t in strs})
     print("pad universe: %d B in %d runs (inside the 101 tables' hulls)" %
           (pad_total, len(pads)))
@@ -473,7 +476,9 @@ def coverage(rom_path, tables_path, text_dir):
     print("  unaccounted: %d" % len(unaccounted))
     if unaccounted:
         print("    first: %s" % ["%06X" % b for b in unaccounted[:10]])
-    return len(unaccounted) == 0
+    balanced = len(claimed_pad) + sum(cls.values()) == pad_total
+    print("  claims + pad rows == pad universe: %s" % balanced)
+    return len(unaccounted) == 0 and balanced
 
 
 def main():

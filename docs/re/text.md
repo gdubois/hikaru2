@@ -155,14 +155,20 @@ outside it (`0x6F6B18` label pool, `0x6DF440` menu strings). Stream hulls
 carry their own pad rows for the opcode bytes between slots.
 
 `tools/textex.py coverage` proves the decomposition of the 8,898 B pad
-universe: **5,542 B claimed by rec rows + 724 B all-zero + 3,151 B
-binary-record pad + 0 unaccounted**. The binary pad is not text (verified
-byte-pattern): u32 record tables (`0x6D7368`-`0x6D7774`, values like
-`00 00 04 00 70 04 00 00`), script opcode streams (`F5/E0/FB/F7/10/11/16/18/
-54/55`-tagged words, `0x6D78xx`-`0x6D7Bxx`, `0x6DE339`+), rejected control
-stubs a scattered slot names (`18 00`, `58 00` at `0x75C4B0`), and u16 menu
-data (`0x75C41E`-`0x75C5FC`). `reassemble` stays byte-exact across **114/114
-streams** (101 tables + 13 record streams), pinned in `tests/test_textex.py`.
+universe: **5,542 B claimed by rec rows + 2,127 B all-zero + 428 B
+4-aligned u32 cross-pointer quads + 801 B other binary-record pad + 0
+unaccounted**, and asserts claims + pad rows == universe. None of the pad
+is text (verified byte-patterns; `work/recordtext/probe2.py` enumerates
+every unclaimed pointer quad): they all name binary record interiors (u16
+size header at `0x6D7770`, shared sub-records at `0x6D7A8C`, bank pointers
+at `0x6DE354`+) or already-claimed table/rec strings - no unclaimed string
+hides behind one. The rest: u32 record tables (`0x6D7368`-`0x6D7774`,
+values like `00 00 04 00 70 04 00 00`), script opcode streams (`F5/E0/FB/
+F7/10/11/16/18/54/55`-tagged words, `0x6D78xx`-`0x6D7Bxx`, `0x6DE339`+),
+rejected control stubs a scattered slot names (`18 00`, `58 00` at
+`0x75C4B0`), and u16 menu data (`0x75C41E`-`0x75C5FC`). `reassemble` stays
+byte-exact across **114/114 streams** (101 tables + 13 record streams),
+pinned in `tests/test_textex.py`.
 
 Deliberately out of this pass (text-index t03/t04 stay open): code-literal-pool
 pointers in low ROM (e.g. `0x00D3CC` -> `0x0809A4` 通信エラー...) and the

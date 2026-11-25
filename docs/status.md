@@ -78,8 +78,9 @@
 - **Phase 4 extension - record pass, 2026-11-25** - entry:
   `docs/passes/pass-09-phase-4-extension-the-record-pass-2026-11-25.md`.
   `tools/textex.py` record pass + `coverage`: the 8,898 B pad universe decomposes
-  to 5,542 B rec-claimed + 724 B zero + 3,151 B binary-record pad + **0
-  unaccounted**; 13 new `text/` streams, 332 `rec` slots / 296 strings;
+  to 5,542 B rec-claimed + 2,127 B zero + 428 B record cross-pointers +
+  801 B binary pad + **0 unaccounted**; 13 new `text/` streams, 332 `rec`
+  slots / 296 strings;
   reassemble byte-exact **114/114** streams (`tests/test_textex.py`).
 
 ## In progress
