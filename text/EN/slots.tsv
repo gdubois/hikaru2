@@ -2966,3 +2966,6 @@
 0x7A50A0	Without B1's defense, B2↓still takes W1.
 0x7A50F8	If W1 plays here, a double↓atari takes either B△ or↓B□, and
 0x7A5120	The left B territory is↓broken into.
+
+# entry-screen engine token, must match the painted bars (pass 19 copy)
+0x6CE240	NEW GAME
