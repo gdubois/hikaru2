@@ -88,7 +88,7 @@ Composed maps of the `0xED0000`-`0xF05300` bank (`tools/hgbank.py --scan`, shots
 
 | record pair (map + atlas) | content | action |
 |---|---|---|
-| `EDC908`+`EDC990`, `EDCB60`+`EDCBE8`, `EDCF38`+`EDCFC0`, `EDD190`+`EDD218` (30x2, 4bpp) | mode-menu item bars: `成績管理` etc. | redraw |
+| `EDC908`+`EDC990`, `EDCB60`+`EDCBE8`, `EDCF38`+`EDCFC0`, `EDD190`+`EDD218` (30x2, 4bpp) | mode-menu item bars: `成績管理` etc. | **not these** - the live bars are HG02+HG05 label pairs, see §Redraw pipeline pass 19 |
 | `EDD3E8`+`EDD490`, `EDDAE0`+`EDDB88` (19x4) | SCORE panel (EN baked, JP label area) | check for JP |
 | `EDDF98`+`EDE0E8`, `EDF8F8`+`EDFA48` (10x16) | attract Hikaru portrait | art, no text |
 | `EE11B8`+`EE124C` (22x3) | `オプションモード` bar | redraw |
@@ -180,6 +180,48 @@ Final labels (glossary v0.3 + pass-11 naming; nothing shortened — every word f
 Shot proof: `work/gfx/p11/en/scratch_gba_f006{3,6,9}00.png` — 10/10 English, both highlight
 states colour-correct, no artifacts. Test: `tests/test_gfx_hg05plate.py` (in-place, palette-safe,
 stage round-trips through `gfxpatch`).
+
+## Redraw pipeline pass 19: menu, mode-entry, management and options bars (2026-11-25)
+
+The same pipeline (`tools/gfx_hg05plate.py`, now a pair-keyed `SPEC`) painted four more
+families. Attribution recipe per screen: `mgba_run.py --probe F --dump vramfull/palette/oam` on
+the proven frame, `tools/gfx_pairscreen.py VRAM.BIN ROM` (index the dump's 32-byte OBJ blocks,
+match every HG02+HG05 pair's runs against them), `objmap.py --runs` for the boxes, then
+`tools/gfx_pairrender.py ROM O.BIN PAL.BIN OUT.PNG PAIR..` to read each pair's items in OAM
+(y,x) order - the Japanese text and the left-to-right item order (`SPEC` needs that order; HG05
+item order is right-to-left in all four families).
+
+| family (proven frame) | label pairs | canvas per bar | painted words |
+|---|---|---|---|
+| main menu mode bars (menu f2100) | `0xF71B30` `0xF717E0` `0xF71490` `0xF71140` | 96 px = 3 x 32x16 | CAMPAIGN / FREE GAME / SURVIVAL / MANAGEMENT |
+| mode-entry bars (champion/freeplay/server f2200) | `0x8692D0` `0x869560` `0x8697F0` | 72 px = 2 x 32x16 + 1 x 8x16 | NEW GAME / LOAD / LINK GAME |
+| management submenu (mgmt f2100) | `0xF72300` `0xF71E80` `0xF720C0` `0xF725D0` | 80 / 64 / 64 / 64 px | COLLECTION / RECORDS / GAMES / OPTIONS |
+| options screen (options f2550) | `0xEE219C` `0xEE235C` `0xEE26AC` | 48 / 96 / 56 px | RENAME / ERASE DATA / KEY SETUP |
+
+Words follow `glossary.md` (RENAME, ERASE DATA, 棋譜 = GAMES - REPLAY is an Avoid) and
+`docs/style-guide.md` (フリー対局 = FREE GAME, 通信対局 = LINK GAME). One shortening is physical,
+not editorial: 碁石コレクション's plate is 80 px and `STONE COLLECTION` needs 95 px in the house
+5x7 caps, so that bar reads COLLECTION. `0xF71140` (MANAGEMENT) doubles as the management
+submenu's title bar, and `0x8692D0`/`0x869560` serve all three mode entries.
+
+Palette-safety re-proved per family, as in pass 15: the label runs sit at the same VRAM
+addresses with identical bytes in both highlight states (menu f2100 == the warp f1100 frame with
+the highlight moved; mgmt f2100 == f2400 with 成績管理 highlighted), so the pill recolours and
+the label tile never changes. Stages: `patches/gfx_{menu,entry,mgmt,options}_bars.tsv`
+(catalogue rows `g05`-`g08`). `tests/test_gfx_hg05plate.py` now runs for every `SPEC` pair and
+also fails if a shipped stage no longer matches the table.
+
+Side facts from the same probes:
+- The HG04 atlas at `0xEE124C` declares `tiles=0xF40`, so it ends at `0xEE219C`; the three
+  options label pairs start exactly there (the survey's old `+0x1F90` claim in `g02` covered
+  them and has been trimmed).
+- 成績管理's right-panel words (RANK / 通算成績 / 本因坊 / キャンペーン成績 / 問題達成度) are **not**
+  label pairs: the only screen-exclusive pairs on rankrec f2450 are `0x810DD0`/`0x811000`/
+  `0x811230`/`0x811460`/`0x8125E0`, and those render as the four opponent portraits (16 tiles,
+  512 B each). The panel words are engine-drawn text (`text/` rows), so there is no plate there.
+- The mode-entry **title banners** (キャンペーンモード / フリー対局モード / サーバイバルモード, the
+  two 64x32 items of `0x867490`/`0x828210`/`0x9B08F4`/`0xEABDC0`) and the options banner
+  (`0xEE124C` HG04 atlas) are still Japanese - the next plate if wanted.
 
 ## Still open
 
