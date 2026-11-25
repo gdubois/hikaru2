@@ -56,9 +56,11 @@
   `tools/hgbank.py`, `tests/test_hgbank.py`, `tools/routes/menu.txt`.
 
 ## In progress
-- **`ExtractionPass` subagent still running** (pass 03 landing: caller updates in both game repos beyond
-  its first commit `a43e603`; `docs/status.md` pass log already lists its entry). While it runs, expect
-  uncommitted `tools/*.py` diffs and keep the repo's tools callable (`sys.path` bootstrap in each file).
+- **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
+  25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
+  + `--dump palette` writing a full 1024 B with the shim resolved from cwd). Seam re-measured:
+  hikaru2 109 tools / 17 generic stayed; AGENTS.md command paths already name them; the moved/stayed
+  inventory is in `tools/shared/README.md`. Nothing pushed anywhere (user's say-so needed).
 - Proven cold routes now: `title.txt`, `name_entry.txt`, `menu.txt` (main menu), `mgmt.txt` (Management
   submenu), `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen).
 
