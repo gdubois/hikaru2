@@ -18,7 +18,7 @@ subprocess.run([sys.executable, "tools/check_rom.py"], check=True)
 # Drawn-label stages (tile-byte swaps in the base ROM), applied in order.
 # `tools/audit.py` and `tests/test_stage_shape.py` read this tuple out of this file, so a new
 # pass adds one line here and nowhere else.
-GFX_STAGES = ("patches/gfx_matchbars.tsv",)
+GFX_STAGES = ("patches/gfx_matchbars.tsv", "patches/code_rankname.tsv")
 
 os.makedirs("build", exist_ok=True)
 shutil.copyfile(BASE, OUT)

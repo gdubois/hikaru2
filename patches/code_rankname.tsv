@@ -1,0 +1,12 @@
+# pass 17: rankrec (成績管理) opponent names 13 -> 14 chars (routine 0x0802D780, docs/re/engine-patches.md).
+# The 24-byte row record (array at *[0x02028CD4]) held name[13] at +0x08 with the opponent id byte at
+# +0x15, so `memcpy(name, ROM name table, strlen+1)` plus `strb r7,[r0,#0x15]` cut every longer name
+# at 13 chars and left the id byte inside the string (a junk glyph after the 13th char on rows 1+).
+# The name field stays at +0x08; the id moves to +0x04 and the win count to +0x06 (the record's two
+# free slots), freeing +0x15..+0x17, and the two readers (count display, portrait id) follow.
+# 14 bytes = the field's pixel budget: the name runs x=48..119 and the row portrait starts at x=120.
+186520	0132	0e22
+186530	4775	0771
+186544	c882	c880
+187460	1625	0625
+187510	407d	0079

@@ -83,6 +83,14 @@
   `title.txt` and `name_entry.txt` are proven cold (the title wants two START presses).
 
 ## Done
+
+- **Rank-records name field widened (first engine patch), 2026-11-25** - entry:
+  `docs/passes/pass-17-rank-records-opponent-names-the-cap-was-a-record-layout-not-a-cell-count-2026-11-25.md`.
+  The 13-character limit on the 成績管理 VS rows was the 24-byte row record's layout (name at
+  `+0x08`, opponent id byte at `+0x15`), not a composer cell cap: `patches/code_rankname.tsv`
+  bounds the copy to 14 bytes, moves the id to `+0x04` and the win count to `+0x06`, and fixes the
+  two readers (`0x2DC44`, `0x2DC76`). Names now render to the row's 72-px field; `docs/re/engine-patches.md`
+  is the new engine-patch write-up, catalogue row `e01`.
 - **Inline story / label streams extracted + the bubble speaks English, 2026-11-25** - entry:
   `docs/passes/pass-16-inline-story-and-tutorial-streams-extracted-bubble-speaks-english-2026-11-25.md`.
   `tools/textex.py` inline pass (opcode-operand / short-table / code-literal acceptance rules),
@@ -190,10 +198,12 @@
    like table slots (bubble / lesson / label budgets and the cave arithmetic in `docs/re/text.md`).
 
 ## Open bugs
-- The rank-records VS rows clip the English opponent names (`Shindou Hikaru`,
-  `Sumikoro Shinichiro`) - the row field is built for a 5-kanji name. Needs a wider engine field or a
-  controller ruling on a short form; the copy itself is glossary-correct. Pass 10, shot
-  `work/g2recon/batch1/scratch_gba_f002650.png`.
+- Rank-records names: fixed at the engine in pass 17 (`patches/code_rankname.tsv`) - the VS rows now
+  print 14 characters (`Shindou Hikaru`, `Waya Yoshitaka`, `Fukui Yuta` whole) and the junk glyph that
+  followed the 13th character is gone. `Sumikoro Shinichiro` (19 chars) still reads `Sumikoro Shini`: the
+  row's name run is 72 px (x=48..119, portrait object at x=120) and 19 glyphs of the engine font need
+  ~92 px, so the remaining fix is a <=14-character display form (`S. Shinichiro`) in `text/EN/slots.tsv`
+  row `0x6873EC`. Measurements and the record layout: `docs/re/engine-patches.md`.
 
 ## Pass log
 One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by number. A new entry is a new file (heading slugged, lowercase) plus its line here - `python3 tools/splitstatus.py --check` fails on a file that is missing from the list or missing from disk.
@@ -215,3 +225,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-14-campaign-tutorial-and-fx-collection-routes-proven-2026-11-25.md
 - docs/passes/pass-15-in-match-menu-bars-the-hg05-plate-redraw-pipeline-2026-11-25.md
 - docs/passes/pass-16-inline-story-and-tutorial-streams-extracted-bubble-speaks-english-2026-11-25.md
+- docs/passes/pass-17-rank-records-opponent-names-the-cap-was-a-record-layout-not-a-cell-count-2026-11-25.md

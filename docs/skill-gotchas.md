@@ -72,3 +72,11 @@
 - tooling: **`re.finditer(pat, rom[lo:hi])` yields slice-relative offsets.** A probe walking a ROM range must
   use `re.compile(pat).finditer(rom, lo, hi)`; the slice form makes every later full-image index off by `lo`
   and silently mislabels headers (cost two debug rounds in `tools/hgbank.py`).
+- emulator (mGBA python): **stepped byte-window tracing attributes a store to the loop body, and a
+  later store in the same frame can be the real culprit.** Diffing a RAM window after every
+  `core.step()` shows the memcpy bytes *and* the one-byte `strb` that clobbers the last character -
+  read the writer list, not just the first hit. RAM is `getattr(core.memory,"wram").u8[addr]` (there
+  is no `core.memory.windows`), and `core.cpu.pc` after a step is the *next* instruction (hikaru2 pass 17).
+- tooling: **scan `bl` with `(h & 0xF800) == 0xF000` for the first halfword** and
+  `(h2 & 0xF800) == 0xF800` for the second; testing the halves the other way round (0xF800-0xFFFF
+  first) decodes nothing and reports "no callers" (hikaru2 pass 17).
