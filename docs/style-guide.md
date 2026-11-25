@@ -19,6 +19,9 @@ box **25**, purple commentary/analysis box **27**, menu-description box **10**, 
 **10**. Insert the `↓` break yourself at a word boundary when a line exceeds the box's
 budget. `enwidth.py`'s JP-derived budget overestimates bubble capacity (~2x) - on-screen
 audit of bubble-block lines longer than 16 cells without a `↓` is still pending.
+Rank-record name fields are engine-widened to **14 chars** (pass 17); names longer than that use
+the game-1 record-screen display form (`family name + initial`, e.g. `Sumikoro S.`) - the only
+sanctioned abbreviation class.
 
 ## Control tokens
 

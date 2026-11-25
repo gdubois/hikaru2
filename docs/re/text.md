@@ -74,8 +74,9 @@ repoint is just a new offset; 12 slots re-point an earlier string of the same ta
 sharing); `0x6B1440` etc. sit 15-2,007 B before their pool, but the 4 label tables `0x035D6C`,
 `0x682B28`, `0x6873E4`, `0x6875F8` point across the ROM into one low-ROM label pool
 (`0x080EEC`-`0x081BED`), so their TSVs hold two clusters. None of the 101 tables is in the
-`0xF00000`-`0xFB4000` cluster - that bank's text is reachable only through record-embedded/code
-pointers (rows `t02`/`t03`/`t04` of the text index stay open).
+`0xF00000`-`0xFB4000` cluster - and that cluster holds no text at all: a whole-ROM pointer scan
+finds only 11 pointers into it, all landing on tile-art noise (probe 2026-11-25, docs/text-index.tsv
+`t03=nothing`); `t02`/`t04` were closed by the record + inline passes.
 
 Control bytes (full census in `text/CONTROL.md`): `0x81AB` line-break x819; `0x8740` ① x32 and
 `0x8741` ② x2 decode ONLY under cp932 (plain `shift_jis` raises - a re-encoder must use cp932 or
