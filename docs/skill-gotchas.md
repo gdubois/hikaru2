@@ -34,10 +34,11 @@
   JP ink left in one cell, while whole-cell pixel extents still look plausible. The check is decoding
   the composited OBJ VRAM and comparing tiles 1:1 with the patched strip (here: VRAM 0x11D00 ==
   `0x4EB8D4`, 16/16 tiles by ink count).
-- platform-gba: `mgba_run.py --dump palette` writes what the game DMA'd, and Hikaru's dumps are 1023
-  bytes, not 1024. Fed to `gfx_blocksheet.py --pal`, a 4bpp sheet then reads one entry short and every
-  colour is shifted - the sheet still proves shape and blanking, but its hues are meaningless on OBJ
-  canvases. Pad the dump to 1024 or read colour off the screenshot.
+- platform-gba: `mgba_run.py --dump palette:0:1024` used to write **1023** bytes - the shim's
+  `memory.<region>.u8[0:]` stops one byte short of `region.size`. Fed to a `--pal` sheet tool, a 4bpp sheet
+  reads one entry short and every colour shifts: the sheet still proves shape and blanking, but its hues are
+  meaningless (game 1's pass 48 paid this and blamed the cart). Fixed in both repos 2026-11-25 -
+  `region_bytes` slices `u8[0:region.size]` (proven here at f4400: 1024 bytes). Do not pad palette dumps.
 - emulator-qa: mGBA >= 0.11 quick saves (`.ss0`) are **PNG files**: a screenshot plus the state zlib-compressed in a custom `gbAs` chunk (SRAM in `gbAx`). `core.load_raw_state` rejects them with "is not an mGBA state for this ROM". Inflating `gbAs` gives exactly the 397312-byte v7 raw stream mgba 0.10 writes, so unwrap and hand it to `mgba_warp.py` (`tools/ss_png2raw.py`, `tests/test_ss_png2raw.py`).
 - emulator-qa: a **scratch** ROM carries one painter stage, so Japanese art from *another* stage
   inside that pass's shot is no evidence about the built image. Pass 49 chased "the ring centre is
