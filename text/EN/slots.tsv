@@ -2969,3 +2969,1019 @@
 
 # entry-screen engine token, must match the painted bars (pass 19 copy)
 0x6CE240	NEW GAME
+0x72EA24	Hey, ①.
+0x72EA44	Calling me over today?↓You've got some nerve!
+0x72EA64	Heh heh, that's right.
+0x72EA7C	It's my birthday!
+0x72EA9C	Now, what should I↓have you treat me to?
+0x72EABC	It has to be sushi on a↓day like this, right.↓Sushi.
+0x72EAD4	For once, let's go to a↓sushi place without↓the conveyor belts!
+0x72EB00	. . . . . .
+0x72EB24	Kidding, just kidding.
+0x72EB44	I know what's inside↓your wallet.
+0x72EB64	Hamburgers are fine.↓The usual place!
+0x72EC58	Aw, that's awkward.↓Well, it's only once a↓year.
+0x72EC78	So now we've eaten,↓what's next?
+0x72ECC8	Huh?↓What are you on about?
+0x72ECE8	Pro exam finals start↓next month! Sure, you↓might want a breather↓after the qualifier!
+0x72ED00	Birthday or not, who's↓fooling around at a↓time like this!
+0x72ED18	If you have time, spend↓it studying. The fight↓has already started!
+0x72ED34	Alright!　↓Today: hard training↓against the Go parlor↓regulars!　
+0x72ED4C	Let's go, ①!
+0x72ED84	Alright.↓Now that's more like↓it!
+0x72EDA4	Oh, but we just went↓there.
+0x72EDC8	Then it's training↓against the regulars at↓a different parlor!
+0x72EDE8	Let's go, ①!
+0x72EE1C	Huh?↓Can I have another one?
+0x72EE3C	You mean it!↓Truth is, one never↓fills me up!
+0x72EE54	Then I won't hold back!
+0x72EE84	Aw, that's awkward.↓Well, this too is once↓a year.
+0x72EEA4	So now I'm stuffed,↓what's next?
+0x72EEF0	Huh!　You mean it!
+0x72EF10	What should I do...↓Put it that way and I↓can't say no...
+0x72EF30	Then, let's eat!
+0x72EF60	Aw, that's awkward.↓Well, this hardly ever↓happens.
+0x72EF80	So I've eaten myself↓to death. What's next?
+0x72EFD4	That's right. I just↓love hamburgers.
+0x72EFF4	Wait - could I really↓eat that much!
+0x72F7A0	Morning.↓You're here too, ①?
+0x72F7C0	I had business nearby↓and stopped by on the↓way.
+0x72F7E0	Say, ① only just↓joined - you don't know↓much about the place,↓do you?
+0x72F7F8	If you like, I can↓show you around the↓Ki-in now.
+0x72F854	Then let me show you↓around.
+0x72F874	First up...
+0x72F89C	This is the lobby.↓There's a shop here too.
+0x72F8AC	Everyone has to pass↓through here, so you↓might run into all↓sorts of people.
+0x72F8E8	Let's go upstairs.
+0x72F924	I see.↓Was that meddling?↓Ha ha ha...
+0x72F94C	. . . . . .
+0x72F96C	Oh, no!↓I promised to meet↓Waya and forgot all↓about it!
+0x72F98C	Sorry, I have to go...
+0x72F9AC	Then see you on a↓practice day.
+0x72F9CC	...Waya must be furious↓by now.
+0x72FA90	This is the press room.
+0x72FAB8	You can watch games↓from the other rooms↓on the monitor.
+0x72FAF4	Let's go to the 6th↓floor next.
+0x72FBDC	This is the Tengen room.
+0x72FC04	It's the anteroom we↓always use on practice↓days.
+0x72FC14	But it's not just an↓anteroom - games and↓study groups meet↓here too.
+0x72FC24	You took the insei↓exam here too, right?
+0x72FC58	Well, let's move on.
+0x72FD40	This is the great↓hall.
+0x72FD68	We practice in this↓room. Its real name is↓the Senshin room.
+0x72FD78	The pro exam qualifier↓is held here too.
+0x72FDB4	Well, that's about all↓I can show you now.
+0x72FDD4	Let's head back to↓the lobby.
+0x72FED8	So?　Was it useful?↓If anything is unclear,↓ask me anything.
+0x72FEF0	I haven't been an↓insei all this time↓for nothing.
+0x72FF10	...which doesn't↓really count as↓bragging...
+0x72FF30	Say.↓Why not play a game↓with me sometime?
+0x72FF48	There's a Go parlor I↓go to a lot. How↓about there?
+0x72FF60	Drop me a word when↓it suits you.
+0x72FF80	. . . . . .
+0x72FFA0	Oh, no!↓I promised to meet↓Waya and forgot all↓about it!
+0x72FFC0	Sorry, I have to go...
+0x72FFE0	Take care on your way↓home, ①.
+0x730000	...Waya must be furious↓by now.
+0x730438	Hey, ①.↓Did I keep you↓waiting?
+0x730458	Thanks for coming all↓this way today.
+0x730478	Well then, let's play↓a game right away.
+0x730504	My... that's a↓surprise...
+0x73051C	So what Shindou said↓was true after all?
+0x73053C	①, please play another↓game with me.
+0x73055C	Well, I'll be heading↓home.
+0x73057C	See you, ①.
+0x730614	That was a good game.
+0x73062C	①, please play another↓game with me.
+0x73064C	Well, I'll be heading↓home.
+0x73066C	See you, ①.
+0x73070C	Hey, ①.
+0x73072C	Let's get today's game↓under way.
+0x7307B8	Playing ①, I can feel↓my own strength↓growing.
+0x7307D0	Well, I'm off now.
+0x7307F0	See you, ①.
+0x730888	①, please play another↓game with me.
+0x7308A0	Well, I'm off now.
+0x7308C0	See you, ①.
+0x730960	Hey, ①.↓Thanks for always↓humoring me.
+0x730980	Say.↓Why not play at my↓place sometime?
+0x7309A0	This place is nice, but↓at mine there's no table↓charge. Ha ha ha.
+0x7309C0	For today, let's play↓right here then.
+0x730BFC	Morning, ①.↓You're in group 1 too.
+0x730C1C	I'm your opponent↓today. Let's have a↓good game.
+0x730C3C	Well then, let's begin.
+0x730CC8	You're definitely↓stronger than before...
+0x730CE0	So I can't afford to↓relax.
+0x730D00	Say, ①.↓I'll treat you to a↓meal today.
+0x730D18	It's also to celebrate↓your move up to group↓1.
+0x730D30	Come on, let's go.
+0x730FE4	. . . . . .
+0x731078	Hey, ①.
+0x731098	Did Sumikoro-san tell↓you anything about↓today's game?
+0x7310B8	Sumikoro-san lost to↓Shindou.
+0x7310D0	When I was watching,↓it was almost a win↓for Sumikoro-san.
+0x7310F0	But it ended while I↓went to watch Waya's↓game...
+0x731110	...what on earth↓happened from that↓position...
+0x7313FC	　↓　　　　(ding-dong!)
+0x731420	. . . . . . . .
+0x731440	　↓　　　　(ding-dong!)
+0x731464	...Yes?
+0x731474	!?
+0x731484	...①...
+0x731494	. . . . . . . .
+0x7314A4	...I'm sorry, but could↓you go home today...
+0x7314E0	...sorry, I want to↓be alone......
+0x731504	...as for me, I'm↓all right...
+0x731514	Could you leave me↓alone...
+0x731550	...I'm truly sorry...↓......
+0x731574	. . . . . . . .
+0x731584	...all right...↓wait a moment...
+0x7315B8	Wait for me.↓I'm coming your way↓now.
+0x7315C8	. . . . . . . .
+0x7315E8	Come in.
+0x731614	. . . . . . . .
+0x731624	Sorry, ① - let me be↓alone.
+0x73167C	　↓　　　　(ding-dong!)
+0x7316A0	. . . . . . . .
+0x7316C8	　↓　　　　(ding-dong!)
+0x7316F0	...Yes?
+0x731700	!?
+0x731710	...①...
+0x731720	. . . . . . . .
+0x731730	...I'm sorry, but could↓you go home today...
+0x731740	. . . . . . . .
+0x731750	...sorry, I want to↓be alone......
+0x731A74	I guess↓I worried you...
+0x731A9C	. . . . . .
+0x731AC4	...①!
+0x731AE8	Will you... will you↓play a game with me?
+0x731B24	I'm sorry...
+0x731B60	I see...
+0x731B80	No, it's fine.
+0x731BA4	. . . . . .
+0x731BCC	①, could you really↓leave me alone today...
+0x731BEC	I'm truly sorry...
+0x731CC4	. . . . . . . .
+0x731CE0	...①...
+0x731D00	Thank you...
+0x731D20	This game feels like↓it gave me the answer.
+0x731D40	I'm grateful. It was↓the start of my way↓back.
+0x731D58	Thank you, really.
+0x7320EC	Hey, ①.
+0x732104	Over there,↓Sumikoro-san and Ochi↓are playing. Let's go↓watch together.
+0x7322F8	. . . . . . . .
+0x732370	...feels like the first↓time I've seen Waya's↓face in ages.
+0x7323B4	...①...
+0x7323CC	Thank you.
+0x7323E4	That day, when you↓came to my house...
+0x7323FC	That game showed me...
+0x732414	...I hadn't lost my↓confidence. My Go is↓what holds me up.
+0x73242C	①.↓The pro exam isn't↓over yet.
+0x732444	This is where it↓starts. For you and↓for me.
+0x7324B8	. . . . . . . .
+0x732504	...I lost.
+0x732574	...I'll clear up.
+0x7325F0	Oh - Sumikoro-san's↓ahead...
+0x732664	What was the move↓order here?
+0x7326E0	Sumikoro-san is back.
+0x732718	What's that supposed↓to mean.
+0x732790	I watched it. From↓here it went like↓this...
+0x732804	And Black caved right↓there.
+0x73283C	Oh, I'll do it.
+0x732BA4	　　　　↓　　　　　＜. . .！＞
+0x732BCC	　　　　↓　　　　　＜. . .！＞
+0x732BF4	＜the last of the pass↓　  　slots are settled!＞
+0x732C28	　　↓　　　＜. . . . . . .！＞
+0x732C50	　　　↓　　＜. . . . . . . .！＞
+0x732CC0	. . . . . . . . . .
+0x732CE4	...①...
+0x732D08	I just heard the↓results...
+0x732D20	This is what came of↓my best effort.
+0x732D38	Some regrets remain,↓but they made me↓grow too.
+0x732D58	The winners move up.↓Everyone in this↓world accepts that.
+0x732D70	With that settled,↓we've all talked and↓shared until now...
+0x732D90	I have no regrets.
+0x732DA8	...①...
+0x732DC8	...I'm not quitting Go.
+0x732DE0	So wait for me...
+0x7330B4	. . . . . .
+0x7330D8	①.
+0x7330F0	You've grown strong,↓too.
+0x733108	But you're not the↓only one who grows.↓I still have room to↓grow.
+0x733128	Which of us is the↓better one...
+0x733148	Let's settle it.
+0x733174	Let's begin.
+0x73320C	. . . . . .
+0x733230	①.
+0x733248	You've gotten strong.
+0x733260	Wasn't today's game↓the best Go we've↓played yet?
+0x733278	Thank you for the game.
+0x733304	Thank you for the game.
+0x733324	From now on I'll↓believe in my own↓strength more...
+0x733670	Thanks for coming.
+0x733690	My room's bare, but↓there's a goban, rest↓assured.
+0x7336C4	①.↓Good of you to come.
+0x7336E4	My room's bare, but↓there's a goban, rest↓assured.
+0x733718	①.↓Good of you to come.
+0x733738	The pro exam is close.↓Let's build our↓strength and face it↓with confidence.
+0x73376C	①.↓Good of you to come.
+0x73378C	The finals have begun.↓No let-up in the days↓ahead.
+0x7337B4	Well then, let's begin.
+0x733840	Phew, you beat me.
+0x733860	Thank you. That was↓good practice.
+0x733880	Come again. You're↓always welcome.
+0x733914	Good.↓My win.
+0x733938	If you'd played here,↓it would have been a↓closer game.
+0x733954	Come again. You're↓always welcome.
+0x733FFC	It's ①.↓What a coincidence.
+0x73401C	Huh?↓Not a coincidence?
+0x734068	What is it - do you↓need something?
+0x734088	Oh - my birthday?
+0x7340A8	Ha ha ha, thanks for↓remembering.
+0x7340C8	Fair enough.↓You came all this↓way - come over to my↓place instead.
+0x7340E0	Then let's go.
+0x734114	Right, ha ha ha.
+0x734134	While we're at it,↓let's play a game.
+0x734180	Is that so? Then it's↓fine. Ha ha ha.
+0x7341A0	Well, see you.
+0x73423C	Thank you for the game.
+0x73425C	Well, see you.
+0x734348	Well, come in.
+0x734360	Wait a second. I'll↓bring some drinks...
+0x7343A4	Sorry to keep you.↓Is tea all right?
+0x7343C4	Hm, my room, huh.
+0x7343E4	There's nothing here.↓Well, Go is about the↓only thing I care for.
+0x734404	Tidy? Well, I can't↓stand a mess, so...
+0x734434	. . . . . .
+0x734454	Say, ①.↓Since it's my birthday↓- what blood type do↓you guess I am?
+0x7344A8	Hey, you got it. Ha ha↓ha. Do I look tense, I↓wonder.
+0x7344E0	Well, the answer is↓type A. If that's what↓you think, fine.
+0x734508	They say, by the way,↓that type O suits↓pros best...
+0x734528	But there's no use↓worrying - you can't↓change your type.
+0x734540	Meijin Touya, the top↓pro, is type B. In the↓end, you don't play Go↓with your blood.
+0x734560	Either way, our only↓path is to aim for↓pro and keep on↓studying.
+0x734578	① has only just become↓an insei, but our goal↓is the same.
+0x734598	It's hard at times,↓but let's hang in.
+0x7345B0	Thanks for today. It↓was a fun birthday.
+0x7345D0	I'll walk you home.
+0x7348D0	Good morning, everyone.
+0x7348E8	Well then, let's begin.
+0x734958	Let's begin.
+0x734A00	Aww～, I lost～.
+0x734A24	①② are strong.↓But I won't lose next↓time.
+0x734A3C	Then↓I'll clear up the↓rest.
+0x734B30	Yay, I won!
+0x734B54	Thanks for the game!
+0x7350DC	①-kun, what brings↓you here?
+0x7350FC	Hm?↓Ah, are you asking↓about Fukui-kun?
+0x73511C	Every week after↓practice, Fukui-kun↓stays behind and↓studies alone.
+0x735134	You have a lot to↓learn from Fukui-kun,↓①-kun.
+0x73517C	Oh my, you've noticed.
+0x73519C	We were just talking↓about Fukui-kun.
+0x7351D4	I said you should↓follow Fukui-kun's↓example, ①-kun.
+0x73520C	But Fukui-kun, we↓must close this room↓soon.
+0x73522C	Sorry, but carry it↓on in another room.
+0x73524C	Well then, good luck.
+0x7352D4	Let's see...↓...here goes here,↓and...
+0x7352EC	...if I do this......↓Hmm, no, no...
+0x735320	Oh!　①②!
+0x73537C	What's wrong?　①②.
+0x7353B4	Huh?　Me?
+0x7353EC	Hee hee.
+0x73541C	Okay!
+0x73545C	Is practice over for↓today?
+0x73547C	Oh!
+0x735494	①②, I was just↓reviewing today's game↓with ①②!
+0x7354AC	I learned a lot, so↓I want to play ①②↓again.
+0x7354CC	①② are who I most↓want to play. Please!
+0x735510	Really?　Thank you!
+0x735528	Then let's start now!
+0x735548	Oh, right - this room↓is closed already...
+0x735568	I know!
+0x73558C	Let's go to the↓hamburger place nearby!
+0x7355A8	I always carry my↓magnetic Go set!
+0x7355C0	Let's play there!　Okay?
+0x7355FC	I see.
+0x73561C	Okay, I get it.↓Sorry.
+0x735AAC	Hee hee.↓I just love hamburgers.
+0x735ACC	Alright, now let's↓start!
+0x735B68	Hmm.↓I lost again～
+0x735B88	But Go really is fun.
+0x735BA8	Let's play here again↓sometime!
+0x735BC8	We can come here↓anytime.
+0x735BE8	And eat hamburgers↓too. Hee hee.
+0x735C00	Bye-bye, ①②.
+0x735C8C	Hee hee, I won this↓time.
+0x735CAC	Maybe my studying↓paid off a little.
+0x735CCC	Let's play here again↓sometime!
+0x735CEC	We can come here↓anytime.
+0x735D0C	And eat hamburgers↓too. Hee hee.
+0x735D24	Bye-bye, ①②.
+0x735DC4	①②!
+0x735DE0	What kind of burger↓should I eat today?↓Fu fu.
+0x735E04	Let's start once I've↓bought the burgers!
+0x735F2C	Hmm.↓I lost again～
+0x735F4C	You're strong, ①②.
+0x735F6C	Let's play here again↓sometime!
+0x735F84	I won't lose this↓time!
+0x735FAC	. . . . . . . .
+0x735FD0	Hmm, should I eat↓one more hamburger...
+0x736060	Hee hee, I won!
+0x736080	Maybe I'm getting↓stronger too. Fu fu.
+0x736098	Let's play here again↓sometime!
+0x7360B0	I won't lose next↓time!
+0x7360D8	. . . . . . . .
+0x7360FC	Oh, I do wish I'd↓had that shake...
+0x73646C	Mornin', ①②.
+0x736488	You're playing me↓today.
+0x7364A0	Let's both try hard～
+0x736530	Alright.
+0x736550	I'll do my best!
+0x73657C	Let's begin!
+0x73662C	Hey!
+0x736644	Let's get fired up↓today too, okay!↓Gahahaha!
+0x7366EC	...I lost...
+0x736704	That makes me 1 win,↓2 losses...
+0x73671C	...maybe it's just↓impossible for me...
+0x73673C	. . . . . . . . . .
+0x736760	No, that's not true!↓I've studied a lot!
+0x73677C	I'll try harder next↓time!
+0x736808	I won!
+0x736828	I'm↓definitely stronger↓than before!
+0x736848	Maybe it's because of↓①②.
+0x736870	I'll try hard next↓time too!
+0x736B90	Mornin', ①.↓What a coincidence.
+0x736BB0	Huh?　Fuku?↓I haven't seen him.
+0x736BD0	He's probably not↓here.
+0x736BF0	See you at the Ki-in.
+0x736C94	Mornin', ①.↓We meet again.
+0x736CB4	Huh?　Fuku?↓Again?
+0x736CD4	No, I haven't.
+0x736CF4	Well then.↓You like hamburgers↓too, huh.
+0x736D14	...oh, me too.
+0x73723C	Mornin', ①.
+0x737274	So Fuku is ①'s↓opponent today.
+0x737294	He's already lost↓three games now.
+0x7372B4	If he loses today↓too, he's out.
+0x7372EC	Oh, right - ① and↓Fuku are friends.
+0x73730C	Oops, sorry.↓That was thoughtless.
+0x737364	Oh, let's go.
+0x7373DC	Good morning, ①.
+0x737414	Hikaru!
+0x73744C	Listen, ①.
+0x737470	Some win, some lose.↓That's the world of↓competition.
+0x737490	Give it everything.↓That is how you show↓Fuku kindness.
+0x7374B0	Steady your heart and↓look only at the↓board, please.
+0x737534	①②.
+0x737554	I'm sorry.↓I'm the one who asked↓for the study group↓and then left early.
+0x73756C	But I wanted to get↓so much better.
+0x73758C	Because I didn't want↓to lose to ①②...
+0x7375AC	. . . . . . . . . .
+0x7375C8	I've gotten stronger.↓I won't lose!
+0x7375F8	Let's begin.
+0x737770	...I lost...
+0x737788	It's frustrating...↓I didn't want to lose↓to ①②, so I studied↓on my own.
+0x7377A0	If I did what ①②↓did, I'd never catch↓up, I thought.
+0x7377C0	. . . . . . . . . .
+0x7377DC	①②...↓You really are amazing.
+0x7378C4	I won!
+0x7378DC	I beat ①②!
+0x7378F4	Thanks for the game!
+0x737BD0	. . . . . . . . . .
+0x737BEC	The pro exam is over,↓huh.
+0x737C14	Aah,↓it didn't go very↓well.
+0x737C38	①② are amazing. You↓turned pro in no time↓at all.
+0x737C58	I have to try again↓next year.
+0x737C84	. . . . . . . . . .
+0x737CA4	Failing the exam was↓frustrating, but...
+0x737CC8	The games with ①②↓were truly fun.
+0x737CE0	I've never had that↓much fun!
+0x737D00	I'm↓definitely stronger↓than before!
+0x737D20	Maybe it's because↓of ①②.
+0x737D40	I know!
+0x737D60	Hey, hey, ①②.↓You'll be pros next↓year - be my teachers!
+0x737D78	Okay!　From now on ①②↓are my teachers!!
+0x737D94	①-sensei!!↓Let's keep going↓together!
+0x73820C	①②!
+0x738228	Fu fu, fu fu.
+0x738248	Hee hee hee.↓You know, today is my↓birthday!
+0x738260	I turned twelve today!↓I'm so happy.
+0x7382C8	Really!　You mean it!
+0x7382EC	I'm so happy.
+0x738304	Then let's go buy↓something now!
+0x73836C	Hee hee hee.↓I had so much fun.
+0x738384	I've never enjoyed↓myself this much.
+0x73839C	Fries, and a shake, and↓the biggest hamburger↓they have!
+0x7383BC	Can I eat it all...
+0x738434	Ugh, I ate too much...
+0x738458	But I'm fine!
+0x738474	Because ①② treated↓me.↓I'm so happy!
+0x738484	. . . . . . . .
+0x7384AC	...sorry after all.↓I'm heading home now.
+0x7384C4	I'm too full to play.
+0x7384D4	. . . . . . . .
+0x7384F0	Bye-bye!
+0x73852C	Okay!　Let's do that!
+0x738544	My first game as a↓twelve-year-old!↓Here I go!
+0x738AB8	Phew, I'm tired.
+0x738AD8	Oh, ①②.
+0x738AF8	How have things been↓going?
+0x738B18	I've had enough.
+0x738B38	Losing really does↓build up stress.
+0x738B84	Oh!
+0x738B9C	H-hello...
+0x738BDC	Oh, you startled me.
+0x738BFC	Hey!　When you arrive↓like that, at least↓say hello!
+0x738C1C	Huh?↓Don't you know who↓that was?
+0x738C3C	You don't know↓Ogata-sensei? Ogata↓9-dan is a top pro!
+0x738C5C	I'm speechless～
+0x738C7C	Not knowing Ogata↓sensei means you don't↓know much of the Go↓world.
+0x738C9C	How can you...↓Then let me teach you↓a little about the↓Go world.
+0x738CBC	Hmm... let's meet in↓town sometime that↓suits you.
+0x738CDC	See you, then.
+0x738D60	. . . . . .
+0x739454	Oh, there you are.
+0x739474	Shall we drop into a↓Go parlor nearby?
+0x739544	Now, I was telling you↓about pros, right.
+0x739564	It's a bit late for↓this, but...
+0x739588	Listen:↓pro ranks run from↓1-dan to 9-dan.
+0x7395AC	The Ogata-sensei you↓saw is 9-dan - one of↓the very top pros!
+0x7395CC	Famous top pros include↓Meijin Touya and↓Honinbo Kuwabara...
+0x7395EC	But that's for later.
+0x73960C	Now it's your turn.↓You know why we came↓into a parlor, right?
+0x73962C	Fu fu fu.↓Honestly, I just want↓a relaxed game. Will↓you play one?
+0x739668	That's the spirit!↓Let's start!
+0x7396AC	Huh?↓You don't want to?
+0x7396CC	Hardy any insei turn↓down a game like that.
+0x7396EC	Fine. I'll play the↓other customers then.↓You can head off if↓you like.
+0x739704	See you.
+0x739830	Aww, I lost.
+0x739850	But Go really is fun.
+0x739868	We've played enough -↓shall we head out?
+0x739908	Good!↓My win!
+0x739920	Fu fu fu.↓Playing for fun really↓is the best way!
+0x739938	We've played enough -↓shall we head out?
+0x7399DC	Well, I should head↓home today.
+0x739A20	If you'll play like↓this again, I'll keep↓you company.
+0x739A4C	That was fun.↓Let's do it again.
+0x739A6C	See you, ①.
+0x739B78	Hello, ①.
+0x739B98	What shall we do↓today?
+0x739BE8	Good!↓That's more like it.
+0x739C00	Here we go.↓①.
+0x739C44	Huh!↓Karaoke?
+0x739C64	Hmm.↓I really came to play↓Go today, though...
+0x739C94	Huh!↓Bowling?
+0x739CB4	Hmm.↓I really came to play↓Go today, though...
+0x739D40	Let's get started.
+0x739D60	Let's begin.
+0x739E2C	Oh, ①.　↓There you are.
+0x739E4C	Right, let's go!
+0x73A464	Hello, ①.
+0x73A484	You saw me in a↓funny spot the other↓day.
+0x73A4A4	You were listening,↓weren't you. To me↓and the insei leader.
+0x73A4C4	Hee hee hee...↓"You look a little↓tired," I was told.
+0x73A4E4	Well.↓The stress does pile↓up.
+0x73A504	So, what shall we do↓today?
+0x73A544	Let's do that.
+0x73A55C	Then let's go.
+0x73A590	Huh?↓Karaoke?
+0x73A5B0	I've actually↓been wanting to go!
+0x73A5C8	All right!　Let's go!
+0x73A5FC	Huh?↓Bowling?
+0x73A61C	I've actually↓been wanting to go!
+0x73A634	All right!　Let's go!
+0x73A684	That was fun!
+0x73A69C	I feel refreshed!↓That blew off steam!
+0x73A6BC	①, you asked me out↓to cheer me up,↓didn't you. Thanks.
+0x73A6DC	Thanks to you, I feel↓ready to try again↓tomorrow.
+0x73A6F4	Well, see you.
+0x73A7AC	Let's begin.
+0x73A868	I lost.
+0x73A888	Shall we head out?
+0x73A92C	My win.
+0x73A944	Shall we head out?
+0x73A9E4	Well, I should head↓home today.
+0x73AA04	See you, ①.
+0x73AAD4	Hello, ①.
+0x73AAF4	What shall we do↓today?
+0x73AB34	Good!　That's the spirit!
+0x73AB4C	Here we go, ①.
+0x73AB90	Bowling?
+0x73ABC0	Karaoke?
+0x73ABE8	You think I'd be glad↓if you took me to↓places like that.
+0x73AC08	Wrong.↓I'm not in the mood↓today.
+0x73AC28	Now - to the Go↓parlor, the parlor!
+0x73AC40	I've been itching to↓play today!
+0x73B13C	Mornin'.
+0x73B164	It's the first time↓① and I meet at↓insei practice.
+0x73B18C	I thought you had only↓just made group 2. Now↓we're both in group↓1.
+0x73B1B4	I have to try harder↓too.
+0x73B25C	Thank you... for the↓game.
+0x73B314	Thanks for the game!
+0x73B32C	Phew, glad I won.
+0x73B34C	Well then, ①.↓See you.
+0x73B420	Hey, ①.↓You beat Nase today!↓You're on a roll!
+0x73B458	I'm looking forward↓to playing ① too!
+0x73B480	See you!
+0x73B500	So it seems. Winning↓in group 1 is no↓easy thing.
+0x73B518	I can see ①'s growth.
+0x73B548	Good day to you.
+0x73B594	Nase-kun, a moment.
+0x73B5B4	...Yes.
+0x73B618	Not a good result↓today either, eh.
+0x73B648	If these results go↓on... you could fall↓back to group 2. I'm↓sure you know that.
+0x73B680	Right now I'm more↓concerned with your↓Go itself than the↓score.
+0x73B6A0	You look a little↓tired. Even breaks↓are necessary.
+0x73B6B8	Well then, goodbye.
+0x73B748	Yes.
+0x73B778	Yes.
+0x73B7A8	Thank you for the game.
+0x73B7E4	. . . . . . . .
+0x73B804	Oh, ①.
+0x73B824	I'm heading home↓first.
+0x73B83C	Well then.
+0x748CB8	Mornin', ①.
+0x748CD0	You know, today there's↓a place I want to take↓① to.
+0x748CE8	Sumikoro-san and Waya↓took me somewhere↓really amazing lately...
+0x748D64	Loudmouth.↓You don't have to say↓extra things.
+0x748D84	What'll you do?↓I was just about to go↓now, actually.
+0x748D9C	Won't ① come along?
+0x748DE8	All right, it's set!↓Then let's go right↓now!
+0x748E2C	Too bad...↓It's a pretty good↓place, though...
+0x748E4C	Well, if you don't want↓to, never mind.
+0x748E6C	Then we'll head out for↓a bit.↓Let's play another↓time.
+0x748E8C	See you, ①.
+0x748EFC	Oh, the Go parlor.
+0x748F14	① should go too.↓It's a wonderful place↓to learn.
+0x748F38	Thanks to it, even↓Hikaru got over his↓weakness.
+0x748FA4	Yay, that sounds fun!
+0x748FE4	Good day to you, ①.
+0x7491F4	Well, here we are. This↓is the...
+0x749234	Oh, there he is.
+0x74924C	Let me introduce you.↓This is ホン・スヨン.↓A Korean insei, from↓their Ki-in.
+0x749284	Quit it... what?↓Sai, can you understand↓a word he says?
+0x7492C8	Um... let's see...,↓today... this guy...
+0x74930C	Y-you...↓I get it...
+0x749324	So... you see...↓the one who plays you↓isn't me...
+0x749368	Oh, come on!!↓Would you shut up!!
+0x74939C	Play. A. Game.↓With this guy!!↓Got it!?
+0x7493E4	Really...!?
+0x749434	I barely understood a↓word, but it got↓through somehow.
+0x74944C	①, try playing him.
+0x7494B4	Shindou Hikaru!↓I've been waiting!
+0x7494E4	What are you saying!↓Come, play me!
+0x74962C	. . . . . . . . . .
+0x749644	Is he telling me to↓play this guy?
+0x7496BC	(...Hmph, I don't↓ play the likes of↓you...)
+0x7496CC	(...My opponent is↓Shindou. I'd never↓lose to the likes of↓him...)
+0x7496EC	Very well. But in↓exchange - if you beat↓this one, Shindou↓Hikaru...
+0x74970C	Next is your turn!!
+0x749784	No...↓I don't understand↓either...
+0x749808	That won't get through↓to him, Hikaru.
+0x74988C	That was plain Japanese,↓Hikaru...
+0x749908	Hikaru...↓I think that somehow↓worked...
+0x749984	①, do your best!
+0x749AA4	I... I lost...↓. . . . . . . . . .↓...Ugh... urgh...
+0x749AC4	Ugh...↓To lose to Shindou,↓and then to this↓one too...
+0x749ADC	Your name...↓it was ①, wasn't it.
+0x749AF4	I won't forget...↓Neither Shindou nor↓you...
+0x749B0C	I refuse to↓accept defeat!!!↓Next time I will not↓lose!!!
+0x749B84	Nice one!　①!
+0x749BBC	Yeah, I know. I have to↓get stronger too...
+0x749BD4	And I'm going to pass↓the pro exam, no↓matter what!
+0x749BF4	①, in the finals too, I↓absolutely won't hand↓you a win!
+0x749C2C	Alright, Sai!↓Let's head home and↓play a game too!
+0x749C64	Yeah.↓I can't afford to lose↓to ① either!
+0x749C7C	Today it's hard training↓when we get home!
+0x749CAC	Well, see you, ①.
+0x749D18	That was a splendid↓game, ①.
+0x749D30	Hikaru can't afford to↓relax either.
+0x749D68	Uh-huh.
+0x749D9C	Yay, yay!↓Is that true, Hikaru?
+0x749DCC	Yes!
+0x749DE4	Hikaru, Hikaru,↓let's go home and play↓right away. Please!
+0x749F1C	Ha ha.
+0x749F34	I don't play the likes↓of you.
+0x749F74	Come, Shindou Hikaru.↓It's a promise!↓Play me!
+0x749FF0	Well? What's the matter,↓Shindou Hikaru!↓Play me! Play me!
+0x74A058	①, that was close.
+0x74A070	It wasn't a bad game...
+0x74A0A8	W-what?↓I don't get what↓you're saying.
+0x74A0E0	Huh?　With me!?
+0x74A120	All right, all right...
+0x74A138	①, I'm playing this↓guy a game before I go↓home, so sorry, but↓head back without me.
+0x74A158	Well, see you, ①.
+0x74A1C0	Don't you want to play↓Hikaru?
+0x74A3EC	. . . . . . . . . .
+0x74A7A8	. . . . . . . . . .
+0x74A7BC	. . . . . . . . . .
+0x74A7D4	That's odd..........
+0x74A7F0	Usually, at this hour,↓someone comes to pick↓me up...
+0x74A808	What are they doing...
+0x74A820	When I get home I'm↓telling Grandpa...
+0x74A830	. . . . . . . . . .
+0x74A854	Can't they hurry up...
+0x74AC2C	It's ①.
+0x74AC44	What brings you on a↓day like this? The pro↓exam finals are on -↓you go to the other side.
+0x74AC64	...Hmph.↓I've been watching↓your record closely.
+0x74AC7C	Well, do your best.↓Ku ku ku.
+0x74AE40	Oh, ①.
+0x74AE50	. . . . . . . .
+0x74AE74	.........You failed,↓huh.
+0x74AEA0	. . . . . . . .
+0x74AEC4	Tch.
+0x74B1C4	Hey... good work.
+0x74B1F4	Worry about your own↓record, not mine.
+0x74B21C	. . . . . . . .
+0x74B240	What's it to you...
+0x74B278	Iijima-kun!
+0x74B2D8	How did today go?
+0x74B318	. . . . . . . .
+0x74B33C	Iijima-kun really is↓surly.
+0x74B850	Hm?↓Who are you?
+0x74B868	An insei?↓A new one?
+0x74B880	Hm? Me?
+0x74B8A0	I'm 'pro Go player'↓Makishiba Mitsuru.
+0x74B8B8	Last year I was the only↓insei to pass!　Don't↓forget it!
+0x74B8D0	Ha ha ha ha ha.
+0x74B8E8	Well～ then!
+0x74B978	. . . . . .
+0x74B99C	Oh honestly!　That↓boy! How rude!
+0x74B9B4	Listen:↓there's no need to↓take any notice of↓what he says!
+0x74B9CC	In the Young Lion↓tournament the other↓day, Sumikoro-kun↓trounced him!
+0x74BA04	Sumikoro-kun!↓You're strong, so be↓a bit more confident!
+0x74BAEC	Not exactly↓trounced, though...
+0x74BB24	...Yes, I'll try harder.
+0x74BE3C	. . . . . .
+0x74BE58	Dammit.
+0x74BE6C	. . . . . .
+0x74BE98	!
+0x74BEB0	What are you staring↓at! Get lost!↓Shoo, shoo!
+0x74BED0	Dammit...
+0x74BF54	Oh, what's wrong?
+0x74BF74	Oh, it's Makishiba.
+0x74BF8C	His rated games are↓losing one after↓another, so he's sour.
+0x74BFAC	It's nothing new. Don't↓mind him.
+0x74C204	Hey, ①. What's up?
+0x74C224	I came because I had↓business with my teacher.
+0x74C244	Oh, right. Sumikoro-san↓and the others and I↓are off to eat - you↓coming?
+0x74C25C	Don't worry about it.↓If ① comes along,↓everyone will be glad...
+0x74C27C	Come on, let's go!
+0x74C50C	Oh, ①. You're still↓here! Let's head home↓together!
+0x74C544	Huh?
+0x74C564	Ah, that old man?↓He's the Honinbo. The↓Honinbo.
+0x74C588	Oh, ①.↓You don't know the↓Honinbo?
+0x74C5CC	That's no good.↓Learn a little about↓the Go world, would↓you.
+0x74C61C	Hee hee hee.
+0x74C73C	Hikaru!　Hikaru!↓Look, look!
+0x74C880	You only learned that↓one yourself recently.
+0x74C8A0	And that was my line!
+0x74CC60	!
+0x74CC78	①...!
+0x74CC98	H-hey. The pro exam...↓you're doing well,↓aren't you...
+0x74CCB8	Ha ha ha.↓I'll be... waiting for↓you to pass...
+0x74CCD8	See you...
+0x74CD08	. . . . . . . .
+0x74CD1C	Come to think of it,↓every year a new one↓comes along after me.
+0x74CD2C	...dammit...
+0x74CD3C	I don't win all that↓much as it is...
+0x74CD4C	Is there no one coming↓along that even I can↓beat...
+0x74CD60	. . . . . . . .
+0x74CE64	Oh!
+0x74CEBC	It's ①!
+0x74CEDC	The pro exam is going↓really well for you,↓isn't it.
+0x74CEF4	Ha ha ha.↓So that easy-going↓spirit is the secret of↓your record?
+0x74CF0C	Ku ku ku ku.↓Well, see you.
+0x74D5D8	Oh my, ①-kun.
+0x74D5F8	Have you come to↓study? Good for you.
+0x74D618	If you ask me, I can↓set you individual↓homework on weekdays.
+0x74D630	Today I'm the one with↓business, so not today↓- but a word beforehand↓is all it takes.
+0x74D650	No need to be shy.↓Well then, goodbye.
+0x74D704	Hello there, ①-kun.
+0x74D71C	The pro exam is a vital↓time now. Shall we↓talk about it?
+0x74D768	①-kun: after ⑥ days,↓④ wins, ⑤ losses - ③.
+0x74D7AC	It has only just begun.↓Keep at it.
+0x74D81C	You're keeping good↓pace. Keep at it.
+0x74D83C	It's rather tough.↓But you mustn't give↓up yet.
+0x74D864	Hmm, passing may be↓out of reach now.
+0x74D884	But the games that are↓left are experience,↓too. Keep at it.
+0x74D8A4	Would you like the↓other insei's records?
+0x74D8F0	Shindou-kun↓④ wins, ⑤ losses - ③.
+0x74D920	Waya-kun↓④ wins, ⑤ losses - ③.
+0x74D950	Sumikoro-kun↓④ wins, ⑤ losses - ③.
+0x74D980	Ochi-kun↓④ wins, ⑤ losses - ③.
+0x74D9B0	Fukui-kun↓④ wins, ⑤ losses - ③.
+0x74D9E0	Nase-kun↓④ wins, ⑤ losses - ③.
+0x74DA24	It's still early.↓Everyone has a↓chance.
+0x74DA44	Little by little the↓records are splitting.
+0x74DA5C	For some, passing is↓already out of reach.
+0x74DA84	The pass list has↓narrowed. A hard fight↓goes on.
+0x74DABC	Well then, goodbye.↓Take care on the way↓home.
+0x74DD90	Huh?　①②.
+0x74DDB0	The study group meets↓upstairs. Wrong floor?↓Ha ha ha.
+0x74DDD0	So the study group -↓do you feel any↓progress from it?
+0x74DDF0	Oh, it's about time.
+0x74DE10	I'll go on ahead.↓If you're late,↓Morishita-sensei gets↓scary.
+0x74E0B4	Oh!
+0x74E0D8	①②!
+0x74E0FC	What are you doing↓here of all places?
+0x74E11C	Hee hee hee.↓I only dropped by↓by chance myself.
+0x74E13C	Amazing, though, ①②.↓You only became an↓insei recently, and↓you're in group 1.
+0x74E15C	I have to work hard so↓you don't leave me↓behind!
+0x74E180	Bye-bye, ①②!
+0x74E960	Oh my, ①-kun.
+0x74E980	This isn't a practice↓day - whatever brings↓you?
+0x74E9A0	I know.↓If you're willing, I'd↓like to watch a game.
+0x74E9C0	How much have you grown↓since the insei exam?↓Let's see your strength↓firsthand.
+0x74E9D8	Well, shall we play?
+0x74EA1C	All right, then let's↓begin.
+0x74EA58	I see.↓You have something↓else to do.
+0x74EA70	Then let's make it↓another time.↓Well then, goodbye.
+0x74EB14	Good.↓You're working hard↓even after the exam.
+0x74EB34	From here on, keep↓adding to your↓strength.
+0x74EB54	Well then, good work.
+0x74EC08	Hmm.↓That wasn't very↓good.
+0x74EC20	Is your strength↓less than it was at↓the exam?
+0x74EC40	Becoming an insei is no↓reason to relax.
+0x74EC60	Staying an insei is a↓very hard thing itself.
+0x74EC78	From now on, turn over↓a new leaf and work↓hard.
+0x74EC98	Well then, good work.
+0x74ED1C	. . . . . . . .
+0x74ED30	They're late!
+0x74ED44	What are those two↓doing!
+0x74ED54	Still, to keep their↓teacher waiting - what↓pupils...
+0x74ED64	Hm?↓Did they come?
+0x74EDBC	Hey! You're late...
+0x74EDDC	...oh, my mistake.
+0x74EDF8	Sorry about that, you↓there.
+0x74EE1C	We're using this room↓for a study group, so↓sorry, could you leave?
+0x74EE40	Hm?↓Wasn't there a sign↓on the door?
+0x74EE60	!!
+0x74EE84	Oh no!↓I'd booked the room↓next door for today!
+0x74EEA8	I'm truly sorry about↓that.
+0x74EED4	Sensei～, what were you↓doing～.
+0x74EEF0	Oh～, sorry, sorry.↓I got the rooms↓mixed up...
+0x74F28C	Oh, isn't that ①?↓What are you doing↓here?
+0x74F2AC	Oh, by chance?
+0x74F2CC	From now this room's↓for the Morishita↓school's study group.
+0x74F2EC	So no one outside the↓school is allowed in!
+0x74F30C	So, sorry about that.↓Bye-bye now.
+0x74F9E0	Mornin', ①.↓Good of you to come!
+0x74FA0C	While you're here,↓why not play a game?
+0x74FA38	Alright!↓Let's play a game!
+0x74FA84	That's the way!
+0x74FAA4	Then let's start.
+0x74FAE8	Oh, right.↓Didn't you come to↓play?
+0x74FB08	So, what'll it be?
+0x74FB2C	Hmm.
+0x74FB8C	I know!↓How about a video↓game?
+0x74FBAC	Only, I don't have↓many games myself...
+0x74FBE4	Then watch a video?
+0x74FC04	Oh, sorry.↓My video player's↓been broken for ages...↓Ha ha ha.
+0x74FC3C	For now,↓shall we have some↓juice?
+0x74FC5C	Oh, the fridge?
+0x74FC7C	Sorry.↓There's nothing in it↓but manga.
+0x74FC9C	Mooooom.↓Bring some juice!
+0x74FCD4	Oh, that's it!
+0x74FCF4	Want to see my T-shirt↓collection?
+0x74FD14	There's quite a lot!
+0x74FD34	Huh? No?
+0x74FD54	Too bad...
+0x74FE2C	Aah, I lost.
+0x74FE4C	Playing like this now↓and then is fun!
+0x74FE6C	Well, see you around.
+0x74FEFC	Nyeh nyeh, I won!
+0x74FF1C	Playing like this now↓and then is fun!
+0x74FF3C	Well, see you around.
+0x74FFDC	Aah, I lost.
+0x74FFFC	Hey, come over to my↓place next week too!↓Let's play!
+0x75001C	I won't lose the next↓one!
+0x7500AC	Nyeh nyeh, I won!
+0x7500CC	Hey, come over to my↓place next week too!↓Let's play!
+0x7500EC	But the next one's my↓win too, of course.↓Hee hee.
+0x750480	There you are, ①.
+0x7504A0	Alright!↓Let's get started!
+0x750540	Aah, I lost.
+0x750560	Hey, come over to my↓place next week too!↓Let's play!
+0x750580	I won't lose the next↓one!
+0x750610	Nyeh nyeh, I won!
+0x750630	Hey, come over to my↓place next week too!↓Let's play!
+0x750650	But the next one's my↓win too, of course.↓Hee hee.
+0x7506E8	There you are, ①.
+0x750708	Little by little, the↓pro exam qualifier is↓coming closer.
+0x750728	Let's both aim for the↓finals and give it our↓all!
+0x750748	Then let's start!
+0x7507E0	Mornin', ①.
+0x750800	Well, at last↓the pro exam finals↓have begun.
+0x750818	We're rivals, but the↓wish to get stronger↓must be the same!
+0x750838	Let's both aim to turn↓pro and give it our↓all!
+0x750858	Then let's start!
+0x750D3C	Mornin', ①.↓Good of you to come!
+0x750D5C	Huh?↓Do you need Sai and↓not me?
+0x750DF0	Hello, ①.
+0x750E10	If you need me, you've↓come to go over the↓basics, I take it.
+0x750E34	Well then, let's begin↓right away.
+0x750F98	Well then, ①.
+0x750FB0	Come any time you want↓to review!
+0x75102C	Well then, ①,↓do your best.
+0x7510CC	Mornin', ①.↓You're here to review↓the basics!
+0x751138	Well then, let's begin↓right away.
+0x7515DC	Mornin', ①.↓Good of you to come!
+0x7515F4	What'll we do today?↓Play a game?
+0x751614	Hikaruuu.
+0x751624	Akari-chan's here!
+0x751650	Huh!　Akari?
+0x7516A8	Aah, drop it!
+0x7516C8	What did you even come↓for?
+0x751700	Huh!? A birthday!?↓Oh, mine!
+0x751720	Heh heh.↓The pro exam fills my↓head - I'd forgotten↓completely!
+0x751740	Thanks, Akari.
+0x751788	Heh heh.↓Forgetting my own↓birthday - that's↓something, me.
+0x7517B0	Oh!
+0x7517C8	①, did you know it was↓my birthday and come↓to my place?
+0x751818	Seriously!↓Tell me sooner next↓time!
+0x751838	Then, thank you!
+0x75185C	. . . . . .
+0x751878	Huh?
+0x751898	Oh, so there's no↓present!?
+0x7518B8	Figure.
+0x7518EC	Figures.↓It's not the time for↓that, is it, for us.
+0x75190C	Let's do our best the↓day after tomorrow too!↓The pro exam!
+0x751974	Hello, Hikaru.
+0x7519A4	Oh!　①-kun.
+0x7519BC	Sorry, were you↓studying Go?
+0x7519E4	Oh!　①-san!
+0x751A04	So you were here...
+0x751A44	What for? To give you a↓present, of course.
+0x751A64	Here.↓Happy birthday, Hikaru!
+0x751A94	Well, I'm off home.
+0x751AB4	You two, do your best↓at the pro exam.
+0x752064	Oh!　①②!↓You're here!
+0x752084	Huh, my father?
+0x7520A4	He's not home now.↓He comes back late, too.
+0x7520C4	Bye-bye now.
+0x75210C	Don't forget your↓promiseВ
+0x752140	Oh!　①②!
+0x752160	Huh?↓Father went to the↓Ki-in. Today's the↓study group day.
+0x752178	Huh?　↓Don't ①② have to go↓to the study group too?
+0x752198	Did you get the day↓wrong?
+0x7521B0	Ah ha ha ha.↓Father will chew you↓out! Ah ha ha ha.
+0x7521D0	Bye-bye now.
+0x752290	There you are, ①.↓Good of you to come.
+0x7522B8	You're at ④ wins,↓⑤ losses just now...
+0x752328	Well, the exam has only↓just begun. No use↓nagging about it.
+0x7523C0	That's it!
+0x7523E4	If this goes on, you'll↓pass!
+0x7523FC	Listen! You will pass,↓you hear me!
+0x75241C	...you play Waya soon.↓The 15th, was it.
+0x752438	Right, come to my place↓on the 14th.↓I'll coach you two↓myself!
+0x752460	Hmm... that's tough.
+0x752484	But don't↓give up! There are↓still chances coming!
+0x75249C	Fight without giving up↓to the end!
+0x7524C4	It's gotten↓tighter now.
+0x7524E8	But, ①.↓The pro exam isn't↓over yet!
+0x752500	Don't let your guard↓down to the end!
+0x752528	Well, that's about it.
+0x752578	Then have a meal with↓us before you go.
+0x752598	Give my house a call,↓all right.
+0x7525B8	Then↓I'll have you driven↓home.
+0x7525D8	Hey, Kazuo～.↓Bring the car around↓for ①～.
+0x752624	Now then, Shigeko!↓Off with you!
+0x752654	You're the noisy one!↓It's none of your↓business!
+0x752694	Huh?↓What are you two↓on about...
+0x75273C	Oh!　①②!↓You're here!
+0x752774	So?　①②.↓Feeling like passing?
+0x7527A4	That's not true, is it,↓①②.
+0x7527BC	See you, thenВ
+0x752AA8	Hello, ①.
+0x752AC0	It turns out today is↓my lesson day with a↓pro, and it's just↓under way.
+0x752AE0	So, even though you↓came all this way,↓sorry, but I can't play↓today.
+0x752B00	I'm sorry.↓Please come on another↓day.
+0x752B18	Well then.
+0x752F7C	Oh, it's ①.
+0x752FAC	Well, eat with us then?↓Sure, why not.
+0x752FDC	I'll go grab a table↓first, then.
+0x75305C	What's the matter?
+0x753084	...wait, you came to↓eat, right. Hamburgers.
+0x7530BC	Three of us eating is↓more fun than two.
+0x753174	Oh, ①.↓Ha, you've already↓picked the place!
+0x7531AC	I'm having an↓adult talk with↓Sumikoro-san today, so↓don't interrupt!
+0x7531E4	I'm kidding. Kidding!
+0x753204	Hey, hurry and buy it.↓We'll eat without you!
+0x753284	Hello.
+0x7532BC	...you haven't, have you.
+0x7535F8	...Three hamburgers,↓then... thank you...
+0x753660	Ah......!
+0x753678	H-hese are for three↓people!
+0x753690	My brother, my little↓brother, and my mother↓and father...
+0x7536B0	Hm, not enough...
+0x7536D0	What!
+0x7536E8	I also want two or↓three hamburgers now↓and then, you know!
+0x753754	Three hamburgers and...↓fries, large...↓thank you...
+0x7537BC	Aah! Not again!!
+0x7537E8	...but it's fine, really.
+0x753808	Don't be scared - come↓here.
+0x753820	I'll treat you to↓whatever you like.
+0x753838	So...
+0x753858	Be quiet now...
+0x753988	Hey.
+0x753998	. . . . . . . .
+0x7539B4	What are you looking↓at.
+0x7539D0	Nothing's going to come↓out of it.
+0x7539E0	. . . . . . . .
+0x7539FC	I'm not buying you↓anything either.
+0x753D18	It's ①. What a↓coincidence. Hamburgers↓too?
+0x753D30	Huh?　Just you alone↓today?
+0x753D4C	. . . . . .
+0x753D70	Alright!　Then today↓I'm treating you.
+0x753D90	Order whatever you↓like.
+0x753DE0	Waya!
+0x753E10	How long have you been↓here!
+0x753E48	Well then...↓choose whatever you↓like...
+0x753EF4	Thanks, Sumikoro-san!↓Which one to pick～
+0x753F2C	Nyeh nyeh.
+0x753F64	He just got here.
+0x753F84	What a coincidence.
+0x753FA4	Come on, let's order!
+0x753FE0	Heh heh.↓Coming here was a↓great idea!
+0x753FF8	Thank you!　①.↓That's thanks to you!
+0x75419C	Oh, ①.↓Were you here already.
+0x7541BC	Come over here.↓Let's eat together.
+0x754398	Huh?　①!
+0x7543B0	Seriously.↓If you're coming for↓hamburgers, invite me!
+0x7543D0	...wait, that's me, the↓one who got here first.↓Hee hee.
+0x7543F0	Let's go for ramen↓sometime.
+0x687418	Honda Toshinori
+0x68741C	Saeki Koji
+0x687420	Iijima Ryo
+0x687424	Makishiba Mitsuru
+0x687998	Gamble
+0x68799C	Join
+0x6879A0	Seize
+0x6879A4	Best
+0x6879A8	Genbu
+0x6879AC	Seiryu
+0x6879B0	Suzaku
+0x6879B4	Byakko
+0x6879B8	Kirin
+0x687A98	　Fire
+0x687A9C	 Blast
+0x687AA0	 Blaze
+0x687AA4	Inferno
+0x687AA8	Crystal
+0x687AAC	Amber
+0x687AB0	Jade
+0x687AB4	Bamboo
+0x687AB8	  Plum
+0x687ABC	  Pine
+0x687AC0	 Genbu
+0x687AC4	Star
+0x687AC8	Heart
+0x687ACC	Rainbow
+0x687AD0	Drop
+0x687AD4	 Rain
+0x687AD8	 Naruto
+0x687ADC	 Tide
+0x687AE0	Warbler
+0x687AE4	Sound
+0x687AE8	Echo
+0x687AEC	 Seiryu
+0x687AF0	 Boar
+0x687AF4	 Deer
+0x687AF8	Flutter
+0x687AFC	 Cutter
+0x687B00	Yabusame
+0x687B04	 Lancer
+0x687B08	Storm
+0x687B0C	Thunder
+0x687B10	 Bolt
+0x687B14	 Flash
+0x687B18	 Suzaku
+0x687B1C	Flute
+0x687B20	Lute
+0x687B24	 Drum
+0x687B28	Blossom
+0x687B2C	Camellia
+0x687B30	 Maple
+0x687B34	 Lotus
+0x687B38	 Moon
+0x687B3C	Stellar
+0x687B40	Cosmos
+0x687B44	 Byakko
+0x687B48	Hikaru
+0x687B4C	 Sai
+0x687B50	 Waya
+0x687B54	Sumikoro
+0x687B58	 Nase
+0x687B5C	 Fuku
+0x687B60	 Ochi
+0x687B64	Akira
+0x687B68	 Raijin
+0x687B6C	 Fujin
+0x687B70	Jussaku
+0x687B74	 Remove
+0x688078	EASY COURSE
+0x68807C	NORMAL COURSE
+0x688080	HARD COURSE
+0x688084	EXTRA COURSE

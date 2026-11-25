@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-25, after pass 16)
+## Resume here (2026-11-25, after pass 21)
 - **The campaign story / tutorial dialogue is extracted and repointable (pass 16)**: pass 14's
   "no slot string in the ROM at all" was a record-pass limitation, not an engine one - the blue
   bubble, the purple commentary bubble, the lesson label box and the two small pools are all
@@ -12,9 +12,9 @@
   **TSUTSUI!** in the story bubble, shot-proven (`work/inline/`, JP f4835 vs scratch f4835; typewriter
   reveal works for ASCII - `TSUTS` at f4805). Bubble budgets measured in pass 18: story bubbles 26
   half-width cells a line (the box height follows the loaded string), lesson-screen bubbles 22 with
-  mid-word engine breaks, the label box 10. 1486 of the 5,944 inline slots carry English (passes 18, 20).
-- **English text (batches 1 + 2a + 2b + 3a + 3b, passes 13-14, 18, 20)**: `text/EN/slots.tsv` holds 2968
-  English lines. Pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the
+  mid-word engine breaks, the label box 10. 2503 of the 5,944 inline slots carry English (passes 18, 20, 21).
+- **English text (batches 1 + 2a + 2b + 3a + 3b + 3c, passes 13-14, 18, 20, 21)**: `text/EN/slots.tsv` holds
+  3,909 English slot rows (3,987 lines). Pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the
   life-and-death words `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names
   `6F74C4` and the leftovers pass 12 listed; pass 14 closed `6F7320` (105 FX asset names inside
   their JP-line budgets against the 8-cell name box). **Pass 18 opened the story: 711 `inline`
@@ -27,8 +27,13 @@
   **Pass 20 added 754 more `inline` rows** - the whole of stream `7808E0`, the problem-course quiz
   narration (atari/ladder/snapback/life-and-death A-C problems); g1 reuse 0 (game-2-only strings),
   vocabulary still g1-aligned; enwidth-inline 0 flags. `702B48`/`704C7C` are fully closed.
-  Open now: 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, 3 rows the JP ROM ships in
-  English, and 4,458 inline strings left (per-file map in pass 20).
+  **Pass 21 added 1,016 more `inline` rows** - the server-mode story arcs `72EA24` (birthday / Ki-in tour /
+  pro-exam talk) and `748CB8` (the ホン・スヨン arc at the Go parlor), and the label pool `687404` closed as 73
+  translated + 35 kept-JP (digits, kanji counters, 洪秀英) by controller ruling. Staff credits romanised here
+  (ruling override of decisions.md #11 for that pool); 11 pool labels run over their unmeasured JP-column
+  budget, logged. g1 overlap 1 string, reused verbatim; enwidth-inline 0 flags over `700000`-`7DFFFF`.
+  Open now: 40 `6D7774` control-byte stubs, 35 kept-JP label-pool rows (洪秀英 + the digit/counter tokens),
+  3 rows the JP ROM ships in English, and 3,441 inline strings left (per-file map in pass 21).
   Gates green: `tools/enwidth.py`, `--inline` (0 over-budget over `700000`-`7DFFFF`),
   `pytest tests/test_enwidth.py`, `tools/g1align.py`.
 - **The campaign tutorial and the FX collection are reached cold (pass 14)**:
@@ -238,3 +243,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-18-english-batch-3a-the-campaign-story-block-speaks-english-2026-11-25.md
 - docs/passes/pass-19-menu-mode-entry-management-options-bars-the-hg05-plate-family-widens-2026-11-25.md
 - docs/passes/pass-20-english-batch-3b-the-7808e0-problem-course-stream-speaks-english-2026-11-25.md
+- docs/passes/pass-21-english-batch-3c-the-server-mode-story-arcs-and-the-label-pool-speak-english-2026-11-25.md

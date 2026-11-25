@@ -44,6 +44,10 @@ here, with the contradiction noted.
 | 椿俊郎 | Tsubaki Toshiro | - | pool 0x687404 (batch 1: Tsubaki Toshiro), schedule row 6D7B4C | "Toshirou" |
 | 森下 | Morishita | - | pro; 森下師匠 = Morishita-sensei (0x6B7464/78), 森下家 = Morishita's (0x6D7B60) | |
 | フク | Fuku | - | nickname in the schedule row 6D7B38 ("A plan with Fuku") - kept as heard | |
+| 本田敏則 | Honda Toshinori | - | game-2-only: staff credit, label pool 0x687404 (0x687418) - romanised by the batch-3c controller ruling, which overrides credits-stay-JP (decisions.md #11); the field is unmeasured, see pass 21 | no ROM furigana - unverified |
+| 冴木光二 | Saeki Koji | - | game-2-only: staff credit (0x68741C) | "Saeki Kouji" |
+| 飯島良 | Iijima Ryo | - | game-2-only: staff credit (0x687420) | "Ryou" |
+| 真柴充 | Makishiba Mitsuru | - | game-2-only: staff credit (0x687424) | 充 = "Mitsuru" unverified |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -108,6 +112,10 @@ here, with the contradiction noted.
 | サバキ | sabaki | - | 0x777BB0 - settling with light shape; no game-1 wording | |
 | 味 | aji | - | 0x777BB4 (味が残っている = bad aji remains) | "taste" |
 | 黒／白 (analysis lines) | B / W | per-line budget | game 1's tutorial notation in the problem-course and life-and-death analysis (1W, 2B, "W2 captures"); move labels B1/W2, point labels A-D | "Black"/"White" in the budget-tight analysis boxes |
+| 玄武 / 青竜 / 朱雀 / 白虎 / 麒麟 (pool) | Genbu / Seiryu / Suzaku / Byakko / Kirin | 4 JP cols, unmeasured | the same five in the label pool 0x6879A8-0x6879B8, beside the 石 versions - same romanisation as the BG effect names above | translated animal names |
+| 雷神 / 風神 / 秀策 (stone labels) | Raijin / Fujin / Jussaku | 6 JP cols, unmeasured | stone pool 0x687B68-0x687B70 - 秀策 is Ku Jussaku (Honinbo Jusa), the historical player | "Jusa", "Jusaku", "Thunder God" |
+| 石 labels (pool 0x687A98-0x687B74) | one word, 石 dropped | JP col, unmeasured | the stone pool lists each stone by effect/theme; every label carries 石 in JP, so EN is the bare word (炎石 Fire, 竹石 Bamboo, 鳴門石 Naruto); the JP's leading spaces are kept when the word still fits the JP field, trimmed when it does not | "Fire Stone", "X Stone" |
+| 勝負手 / ツギ / 石取り / 最良 (pool 0x687998-0x6879A4) | Gamble / Join / Seize / Best | 4 JP cols, unmeasured | course-mode problem labels - ツギ = tsugi (the connection), 石取り the capture mini-game; short words chosen for the unmeasured field | "Connect", "Capture", "Best move" |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
@@ -140,3 +148,9 @@ here, with the contradiction noted.
   ありがとうございます stays "Thank you for the game." (16 batch-1/2a rows already say it; g1's
   "Thank you very much." would split one phrase two ways), while お願いします takes g1's
   "Let's begin."
+- 2026-11-25 label pool (pass 21): pool 0x687404 closed as translated-or-kept-JP. The digit
+  and counter rows (０-９ and ' ０'-'１０', 〇 and 一-千) and 洪秀英 (0x687408) stay JP -
+  alignment/metrics tokens, not UI copy; the ruling is per row-group in `docs/passes/` pass 21.
+  男の子/女の子 = BOY/GIRL and くん/さん = " kun"/" san" were already shipped in batch 1, so
+  those rulings needed no new rows. Staff credits are romanised (controller override of
+  decisions.md #11 for this pool only).
