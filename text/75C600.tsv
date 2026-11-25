@@ -1,4 +1,4 @@
-# record stream 0x75C600  slots 19  hull 2371 B  pad 1293 B
+# rec stream 0x75C600  slots 19  hull 2371 B  pad 1293 B
 kind	entry	offset	hex	jp
 rec	0x75C600	0x75C410	82CD814082A2	は　い
 rec	0x75C604	0x75C417	82A282A282A6	いいえ

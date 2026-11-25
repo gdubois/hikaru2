@@ -35,6 +35,19 @@ def test_marker_scratch_repoints_and_decodes():
         assert off >= 0xFB4488, "must land in the zero tail, not over data"
     assert rom[0x6FB608:0x6FB610] != new[0x6FB608:0x6FB610]
 
+def test_inline_story_slot_repoints_too():
+    """The campaign bubble slot 0x702F78 - the `0x54` script-opcode operand that
+    feeds 「筒井さん！」 (docs/re/text.md, inline pass) - is an ordinary slot: the
+    same overlay repoints it. On-screen proof: route campaign_tutorial.txt f4835
+    on the scratch reads TSUTSUI! in the blue bubble."""
+    rom = open(ROM, "rb").read()
+    new, placed = textins.insert(rom, [(0x702F78, "TSUTSUI!")])
+    slot, off, blob = placed[0]
+    assert (slot, blob) == (0x702F78, "TSUTSUI!\x00".encode("cp932"))
+    assert off >= 0xFB4488
+    assert struct.unpack_from("<I", new, slot)[0] == 0x08000000 | off
+    assert new[off:new.index(b"\x00", off)].decode("cp932") == "TSUTSUI!"
+
 
 def test_en_accepts_file_and_dir_and_empty_fails():
     ov = textins.read_overrides(os.path.join(ROOT, "text", "EN", "slots.tsv"))

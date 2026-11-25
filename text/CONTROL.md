@@ -11,17 +11,25 @@ translatable text.
 
 | code | glyph | Unicode name | shift_jis | count |
 |---|---|---|---|---|
-| `81AB` | ↓ | DOWNWARDS ARROW | yes | 982
-| `8740` | ① | CIRCLED DIGIT ONE | **no (cp932 only)** | 32
-| `8160` | ～ | FULLWIDTH TILDE | yes | 16
-| `81A2` | △ | WHITE UP-POINTING TRIANGLE | yes | 11
+| `81AB` | ↓ | DOWNWARDS ARROW | yes | 3779
+| `8740` | ① | CIRCLED DIGIT ONE | **no (cp932 only)** | 1042
+| `8741` | ② | CIRCLED DIGIT TWO | **no (cp932 only)** | 218
+| `81A2` | △ | WHITE UP-POINTING TRIANGLE | yes | 211
+| `8160` | ～ | FULLWIDTH TILDE | yes | 138
+| `8742` | ③ | CIRCLED DIGIT THREE | **no (cp932 only)** | 40
+| `8743` | ④ | CIRCLED DIGIT FOUR | **no (cp932 only)** | 34
+| `8744` | ⑤ | CIRCLED DIGIT FIVE | **no (cp932 only)** | 34
+| `81A0` | □ | WHITE SQUARE | yes | 27
+| `8183` | ＜ | FULLWIDTH LESS-THAN SIGN | yes | 12
+| `8184` | ＞ | FULLWIDTH GREATER-THAN SIGN | yes | 12
 | `01` |  | ? | yes | 5
 | `0A` | 
  | ? | yes | 5
+| `817B` | ＋ | FULLWIDTH PLUS SIGN | yes | 4
+| `8745` | ⑥ | CIRCLED DIGIT SIX | **no (cp932 only)** | 4
+| `817E` | × | MULTIPLICATION SIGN | yes | 4
 | `11` |  | ? | yes | 3
-| `8183` | ＜ | FULLWIDTH LESS-THAN SIGN | yes | 3
-| `8184` | ＞ | FULLWIDTH GREATER-THAN SIGN | yes | 3
-| `8741` | ② | CIRCLED DIGIT TWO | **no (cp932 only)** | 2
+| `849F` | ─ | BOX DRAWINGS LIGHT HORIZONTAL | yes | 3
 | `04` |  | ? | yes | 2
 | `05` |  | ? | yes | 2
 | `10` |  | ? | yes | 2
@@ -43,4 +51,6 @@ translatable text.
 | `14` |  | ? | yes | 1
 | `15` |  | ? | yes | 1
 | `16` |  | ? | yes | 1
-| `817B` | ＋ | FULLWIDTH PLUS SIGN | yes | 1
+| `819B` | ○ | WHITE CIRCLE | yes | 1
+| `81A8` | → | RIGHTWARDS ARROW | yes | 1
+| `819F` | ◆ | BLACK DIAMOND | yes | 1

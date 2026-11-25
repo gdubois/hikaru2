@@ -17,14 +17,17 @@ Hard limit of 2 subagents at a time.
 - Base ROM: `rom/Hikaru no Go 2 (Japan).gba` (gitignored; SHA-1 `c2ba3a59…22869908`, pinned in `rom.sha1`). Runtimes `tools/mesen/`, `tools/dotnet/`, `tools/mgba-build/` are gitignored copies from `../hikaru`; `mGBA-0.10.5-win64/` is the user's Windows build, unused by the harness.
 - Shared tool package: `github.com/gdubois/gba-re-tools`, submodule at `tools/shared` (added 2026-11-25, `!tools/shared/` in `.gitignore`). **In use since the extraction pass (2026-11-25)**: `tools/shared/tools/` holds the game-agnostic tools - ROM always an argument, no game address baked - called as `tools/shared/tools/<name>.py ROM ...`, with their logic tests in `tools/shared/tools/tests/` (collected by `pytest.ini`). A repo tool reaches them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`. What stayed here by design: 17 generic-classed tools that need a repo helper (`mgba_run.py`, `mesen_qa.py`, `gbagfx.py`) or bake a repo table (`gfx_labelpaint.py` FACES), plus the gate tools (`check.py`, `check_rom.py`, `textindex.py`, `splitstatus.py`, `skill.py`) - list and one-line reasons in `tools/shared/README.md`. Seam measured with `python3 -X utf8 tools/shared/tools/coupling.py` from the repo root: **109 tools here, 17 generic** (no baked address, no ROM name), 18 tests of which 9 assert shipped addresses (those stay), 73 of 127 files juggle `sys.path` to reach `tools/`. Inventories: `tools/shared/seam-hikaru2.tsv`. `generic` is a filter, not a verdict. Game-1-coupled scripts stay here as worked examples (ruling 10), NEVER run against this ROM.
 - Text: **extracted** - `tools/textex.py extract|reassemble|coverage` over the 101 pointer tables in
-  `docs/re/text-tables.tsv` + a record pass (record-embedded string pointers) -> `text/` (one TSV per
-  table/stream + `text/CONTROL.md`); reassemble is byte-exact 114/114 streams, coverage reports 0
-  unaccounted pad bytes, both pinned in `tests/test_textex.py`. Encoding cp932 (plain `shift_jis`
-  raises on `0x8740/41`); slots are plain `0x08000000|offset` repoints; in-place headroom ~694 B,
-  English overflow goes to the `0xFB4488` tail; the record pass folded in the pool text the tables
-  miss (296 strings; the leftover pad is proven zero/binary - docs/re/text.md Phase-4 extension). Insertion:
+  `docs/re/text-tables.tsv` + a record pass + an inline script-stream pass -> `text/` (one TSV per
+  table/stream + `text/CONTROL.md`); 7,380 slots / 6,945 strings; reassemble is byte-exact on
+  **213/213 streams**, coverage reports 0 unaccounted pad bytes, both pinned in `tests/test_textex.py`.
+  Encoding cp932 (plain `shift_jis` raises on `0x8740/41`); slots are plain `0x08000000|offset`
+  repoints - 89.7 % of the inline strings have zero in-place headroom, so English goes to the
+  `0xFB4488` tail (310,136 B, ~10 % slack for the whole corpus); the record + inline passes folded
+  in the pool text the tables miss (296 `rec` + 5,557 `inline` strings; the leftover pad is proven
+  zero/binary - `docs/re/text.md` Phase-4 extension + Phase-4 remainder). Insertion:
   `tools/textins.py ROM --en text/EN/slots.tsv --out SCRATCH` (slot-address -> English overlay;
-  marker build proven on-screen 2026-11-25, YES/NO at confirm_dialog f1010).
+  marker build proven on-screen 2026-11-25, YES/NO at confirm_dialog f1010; `inline` story slots repoint
+  the same way - the campaign bubble reads TSUTSUI! at campaign_tutorial f4835 (pass 16).
   Findings: `docs/re/text.md`. Graphics: `docs/re/graphics.md` (HG03/HG04 parse unchanged; the record ->
   atlas/palette pairing rule is in it, pass 03).
 - Two-dump analysis: `docs/re/kinship-with-game1.md`. Status: `docs/status.md`. Decisions: `docs/decisions.md`. RE index: `docs/re/README.md`. Method: `docs/re/method.md`. Tool map: `tools/README.md`. Traps already paid for: `docs/skill-gotchas.md`. Fonts/licences: `docs/fonts.md`. Standards: `docs/coding-standards.md` (read at review); graphics-copy review pass: `docs/reviewer-brief.md`.

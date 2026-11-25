@@ -1,0 +1,4 @@
+# inline stream 0x6C4E70  slots 1  hull 25 B  pad 3 B
+kind	entry	offset	hex	jp
+inline	0x6C4E70	0x6C48F8	8AFB958882F095DB91B682B582DC82B782A98148	棋譜を保存しますか？
+pad		0x6C4E71	486C08	

@@ -1,0 +1,24 @@
+# inline stream 0x680F50  slots 8  hull 59 B  pad 30 B
+kind	entry	offset	hex	jp
+inline	0x680F50	0x080A4C	957A	布
+inline	0x680F54	0x080A48	90ED	戦
+inline	0x680F58	0x080A44	92E8	定
+inline	0x680F5C	0x080A40	8D55	攻
+inline	0x680F60	0x080A3C	8EE7	守
+inline	0x680F64	0x080A38	8AE1	眼
+inline	0x680F68	0x080A44	92E8	定
+inline	0x680F6C	0x080A34	8B6C	詰
+pad		0x080A37	00	
+pad		0x080A3B	00	
+pad		0x080A3F	00	
+pad		0x080A43	00	
+pad		0x080A47	00	
+pad		0x080A4B	00	
+pad		0x680F51	0A0808	
+pad		0x680F55	0A0808	
+pad		0x680F59	0A0808	
+pad		0x680F5D	0A0808	
+pad		0x680F61	0A0808	
+pad		0x680F65	0A0808	
+pad		0x680F69	0A0808	
+pad		0x680F6D	0A0808	

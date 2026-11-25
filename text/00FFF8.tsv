@@ -1,0 +1,4 @@
+# inline stream 0x00FFF8  slots 1  hull 31 B  pad 3 B
+kind	entry	offset	hex	jp
+inline	0x00FFF8	0x080A18	82A082C625738E7181AB927582AB90CE82F082A882AB82DC82B7	あと%s子↓置き石をおきます
+pad		0x00FFF9	0A0808	

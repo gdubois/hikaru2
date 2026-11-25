@@ -1,4 +1,4 @@
-# record stream 0x6DF4C0  slots 12  hull 176 B  pad 0 B
+# rec stream 0x6DF4C0  slots 12  hull 176 B  pad 0 B
 kind	entry	offset	hex	jp
 rec	0x6DF4C0	0x6DF440	8260	Ａ
 rec	0x6DF4C4	0x6DF443	8261	Ｂ

@@ -1,4 +1,4 @@
-# record stream 0x035CCC  slots 2  hull 89 B  pad 66 B
+# rec stream 0x035CCC  slots 2  hull 89 B  pad 66 B
 kind	entry	offset	hex	jp
 rec	0x035CCC	0x081BB4	82A082E882DC82B982F1	ありません
 rec	0x035D0C	0x081BC0	90568B4B8DEC90AC	新規作成

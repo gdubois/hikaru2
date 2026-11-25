@@ -1,4 +1,4 @@
-# record stream 0x6DFFC0  slots 2  hull 52 B  pad 0 B
+# rec stream 0x6DFFC0  slots 2  hull 52 B  pad 0 B
 kind	entry	offset	hex	jp
 rec	0x6DFFC0	0x6DFF94	82CD82A2	はい
 rec	0x6DFFC4	0x6DFF99	82A282A282A6	いいえ

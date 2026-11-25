@@ -1,14 +1,26 @@
 # Status
 
-## Resume here (2026-11-25, after pass 14)
+## Resume here (2026-11-25, after pass 16)
+- **The campaign story / tutorial dialogue is extracted and repointable (pass 16)**: pass 14's
+  "no slot string in the ROM at all" was a record-pass limitation, not an engine one - the blue
+  bubble, the purple commentary bubble, the lesson label box and the two small pools are all
+  pointed at by ordinary `0x08000000|offset` slots inside **script streams** (`0x700000`-`0x7DFFFF`,
+  opcode-tagged u32 records, `0x54` say-text / `0x63` label, string NUL-terminated with `0x81AB`
+  breaks and a measured-width wrap - `docs/re/text.md` "Phase-4 remainder"). 99 new `text/` streams,
+  5,944 `inline` slots / 5,557 strings / 200,781 B; `reassemble` byte-exact **213/213**, `coverage`
+  still 0 unaccounted. Insertion needs **no engine hook**: one `textins` override line put
+  **TSUTSUI!** in the story bubble, shot-proven (`work/inline/`, JP f4835 vs scratch f4835; typewriter
+  reveal works for ASCII - `TSUTS` at f4805). Bubble budget 178 px / ~26 half-width cells.
+  Next step: translate the 5,557 inline strings (they are `inline` rows in `text/`, so the existing
+  slot-keyed `text/EN/slots.tsv` overlay picks them up).
 - **English text (batches 1 + 2a + 2b, pass 14)**: `text/EN/slots.tsv` holds 1427 English lines;
   pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the life-and-death words
   `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names `6F74C4` and the
   leftovers pass 12 listed; pass 14 closed `6F7320` - all 105 FX asset-name rows, fitted inside
   their JP line budgets (2-10 cols) against the effect editor's measured 8-cell name box.
   Open now: 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, 3 rows the JP ROM
-  ships in English, and the unextracted pools pass 14 names (`0x6F1600-0x6F1640`, `0x0816xx`,
-  and the whole campaign story / tutorial dialogue stream, which has no slot string at all).
+  ships in English. Every pool pass 14 called unextracted is extracted now (pass 16); the
+  English still missing on the campaign screens is translation work, not extraction work.
   Gates green: `tools/enwidth.py` (0 over-budget), `pytest tests/test_enwidth.py`, `tools/g1align.py`.
 - **The campaign tutorial and the FX collection are reached cold (pass 14)**:
   `tools/routes/collection.txt` (マネージメント -> 碁石コレクション -> the EFFECT EDITOR,
@@ -71,6 +83,11 @@
   `title.txt` and `name_entry.txt` are proven cold (the title wants two START presses).
 
 ## Done
+- **Inline story / label streams extracted + the bubble speaks English, 2026-11-25** - entry:
+  `docs/passes/pass-16-inline-story-and-tutorial-streams-extracted-bubble-speaks-english-2026-11-25.md`.
+  `tools/textex.py` inline pass (opcode-operand / short-table / code-literal acceptance rules),
+  99 stream TSVs, 213/213 byte-exact, coverage 0 unaccounted, `tools/ramwp.py` read-watchpoint
+  proof of the stream fetch (`0x03B700`) and the glyph composer (`0x0408F0`).
 - **Coordinator: build wired for gfx stages, 2026-11-25** (no pass file; part of pass 15 landing).
   `build.py` now applies `GFX_STAGES` (drift + write-range asserts, ported from `../hikaru/build.py`);
   stage 1 = `patches/gfx_matchbars.tsv` (pass 15 bars). Build == pass-15 scratch byte-identical; battery
@@ -165,13 +182,12 @@
 3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
    BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
-4. **Text extraction, tail ends** (passes 07+09 done - tables + record pass,
-   114/114 byte-exact, coverage 0 unaccounted): still open are the
-   `0xF00000` bank (`t03`, no tables there) and code-literal-pool pointers in
-   low ROM (`t04`) - see `docs/re/text.md` "Phase-4 extension" for the audit
-   this needs; English insertion is proven (pass 08: `tools/textins.py` +
-   slot-keyed `text/EN/` overlay - `rec` slots are repointable the same way,
-   see `docs/re/text.md` "Phase-5 marker").
+4. **Text extraction, tail ends** (passes 07 + 09 + 16: tables, the record pass and the inline
+   script streams - 213/213 byte-exact, coverage 0 unaccounted, and the code-literal pointers in
+   low ROM that `t04` names have landed): still open is the `0xF00000`-`0xFB4000` bank (`t03`, no
+   tables there). The English side is now a translation queue, not an extraction problem: 5,557
+   inline strings are `inline` rows in `text/` and `tools/textins.py` repoints their slots exactly
+   like table slots (bubble / lesson / label budgets and the cave arithmetic in `docs/re/text.md`).
 
 ## Open bugs
 - The rank-records VS rows clip the English opponent names (`Shindou Hikaru`,
@@ -198,3 +214,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-13-english-batch-2b-the-tutorial-analysis-block-2026-11-25.md
 - docs/passes/pass-14-campaign-tutorial-and-fx-collection-routes-proven-2026-11-25.md
 - docs/passes/pass-15-in-match-menu-bars-the-hg05-plate-redraw-pipeline-2026-11-25.md
+- docs/passes/pass-16-inline-story-and-tutorial-streams-extracted-bubble-speaks-english-2026-11-25.md

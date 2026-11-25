@@ -1,0 +1,4 @@
+# inline stream 0x032A10  slots 1  hull 13 B  pad 3 B
+kind	entry	offset	hex	jp
+inline	0x032A10	0x0818E8	8366815B835E2573	データ%s
+pad		0x032A11	180808	

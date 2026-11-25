@@ -1,0 +1,4 @@
+# inline stream 0x6CEFA0  slots 1  hull 31 B  pad 3 B
+kind	entry	offset	hex	jp
+inline	0x6CEFA0	0x6CEE94	91CE8BC7918A8EE882F0914991F082B582C482AD82BE82B382A2	対局相手を選択してください
+pad		0x6CEFA1	EE6C08	

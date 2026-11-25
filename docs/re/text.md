@@ -176,3 +176,99 @@ pointers in low ROM (e.g. `0x00D3CC` -> `0x0809A4` 通信エラー...) and the
 them in means auditing 6,500+ slots outside the pad universe for
 coincidence-safe acceptance. Every slot the pass does accept was verified to
 name real pool text (or a control stub).
+
+## Phase-4 remainder: the inline stream pass (2026-11-25)
+
+Pass 14's "the campaign story has **no slot string in the ROM at all**" was about the
+*record pass*, not about the engine: the story text is pointed at by ordinary 4-byte
+`0x08000000|offset` slots - the record pass simply never tested holders outside the
+pad universe, because both its rules require the slot or the target to sit inside a
+table hull. The text lives in **script streams**: banks `0x700000`-`0x7DFFFF` (story,
+tutorial commentary, parlour/analysis lines) plus two label pools.
+
+**Stream grammar, proven at disasm level** (`tools/ramwp.py --type read` on the live
+addresses, `tools/disasm.py` at the reported PCs, route `campaign_tutorial.txt`):
+
+- A read of `0x08702B48` fires at `0x03B74C` (`ldr r1,[r1,#4]`), inside the record
+  fetch at `0x03B700`: `ldr r0,[r7]` loads the stream cursor from RAM (`0x02CB0C`
+  holds `0x08702B44`), `ldr r2,[r0]` reads the record word `0x54000000`, its fields
+  are split by `lsrs r1,r2,#0x14 / ands r1,#0xF` and `ands r2,#0x00FFFFFF`, and the
+  operand is the **next word**: a full `0x08000000|offset` string pointer. So a
+  stream is a sequence of little-endian u32 words whose high byte tags the opcode;
+  `0x54` (say/plot text, 5,538 words) and `0x63` (menu/label line, 328 words) take a
+  u32 string-pointer operand, `0x10`/`0x52`/`0xF5`/`0xFA` take data operands.
+  5,465 of the `0x54` words carry a pointer operand, 5,460 of those name a texty
+  string (the 73 others are data coincidences: `00000000`, `00001054`, `57575757`).
+- A read of the string itself (`0x0870241E` = 「筒井さん！」, drawing at f4788) fires
+  in the composer `0x0408F0`-`0x040B3C`: `ldr r0,[sp,#0x58]` (offset) + `add r4, sb`
+  (ROM base) + `ldrb r0,[r4]`, `cmp r0,#0` ends the string - **NUL-terminated, no
+  length prefix**; `cmp r0,#0x81` at `0x04097A` / `cmp r0,#0xAB` at `0x040980` is the
+  `0x81AB` line break; `0x040A8E`-`0x040A98` (`ldrb [r0,#1]`, `ldrb [r0]`, `lsls #8`,
+  `orrs`) builds the 2-byte SJIS code; the per-glyph advance comes from a width table
+  (`ldrsh` off `sl+0x11C`), is accumulated and compared against the box width at
+  `0x040940`-`0x040950` - **the composer wraps lines by measured width**, so an
+  over-long English line wraps on its own; tile codes go out as 4-byte map entries
+  (`strb [r6,#2]`, `strb [r6,#3]`).
+- Every story string has its own pointer: the 葉瀬中 理科室 scene pool
+  `0x702250`-`0x7029D3` holds 38 strings and all 38 are named by slots in
+  `0x702B44`-`0x703194` - nothing consumes the pool sequentially, so each string is
+  individually repointable.
+
+**Extraction** (`tools/textex.py` inline pass, rows of kind `inline`; the pass sees
+only slots/strings no table or `rec` row claims, and every accepted target must be a
+string START - the byte before it is NUL - that decodes fully as cp932 with a real
+SJIS pair, which is what keeps code/data coincidences out). Three format-derived
+acceptances: `op` the slot follows an opcode word `TAG000000`, `TAG` in `OP_TAGS`
+`{0x54, 0x63}`; `table` the slot is part of >= `TABLE_MIN` (3) consecutive such slots
+- the short-label tables txtmap's >= 4-slot SJIS-run detector misses; `lit` the slot
+is a Thumb `ldr rN,[pc,#imm]` code literal (`code_literals()` walks the code range,
+i.e. `tools/disasm.py`'s pool annotation run over `0`-`CODE_MAX`). Result: **99
+streams / 5,944 inline slots -> 5,557 distinct strings / 200,781 B** (incl. NUL), hull
+351,242 B with 144,344 B pad (inline hulls hug their records, `INLINE_GAP = 0x40`:
+the streams' interludes are script binary, not text the corpus must carry).
+`reassemble` is byte-exact on **213/213 streams** (101 tables + 13 record + 99
+inline) and `coverage` still reports 0 unaccounted with claims+pad == the pad
+universe (the inline rows add no net new pad-universe bytes: 6,276 rec+inline slots
+claim the same 5,542 B). Pinned by `tests/test_textex.py` (counts, the five named
+rows below, and a dropped-row hole test).
+
+**The pass-14 remainder is accounted for:**
+- campaign story + tutorial commentary: `0x700000`-`0x7DFFFF` streams, e.g. slot
+  `0x702F78` -> `0x70241E` 「筒井さん！」, `0x702B48` -> `0x702446`;
+- the lesson label box: the title table `0x750B50`-`0x750B9C` -> pool
+  `0x7509A5`-`0x750B00` (`1-1.囲碁とは`, `1-2.囲めば取れる`, `2-3.ウッテガエシ`...;
+  pass 14 misread the box as 「関わりどまる」), accepted by the `table` rule;
+- pool `0x6F1600`-`0x6F1668`: all 7 real strings (`碁石ブラウザへ`, `エフェクトエディタへ`,
+  `トレード画面へ`, `碁石メニュー`, `棋譜再生`, `成績管理`, `オプション`) are `0x63`
+  operands at `0x6F19C4`/`6F1AE8`/`6F1C08`/`6F1D24`/`6F1E08`/`6F1EE4`/`6F1EF4`/`6F1F04`;
+  the rest of that window is single control bytes and binary fragments;
+- pool `0x081600`-`0x0819E8` (the low-ROM engine labels): 76 of its 112 strings -
+  the short-label tables `0x687998` (石取り/ツギ/最良/玄武/青竜/朱雀/白虎/麒麟/勝負手)
+  and `0x687A98`+ (the FX stone names, 佐為石/ヒカル石/爆炎石...) plus the code
+  literals in `0x02E410`-`0x035D78` (`交換数`, `所持数`, `黒番`, `白%d目半勝ち`, the
+  result strings, `通信エラーが発生しました。` at `0x00D3CC` - text.md's old t04
+  example, now landed). The 36 left are sprintf stubs (`%s`, `%2d`, `%2s`, `No.`,
+  ` N`), the debug scene-name table (`0x0818F4`-`0x0819E8`: `Draw`, `BLose`,
+  `Tutorial`, `Campaign`, `SramTest`...) and binary fragments: pure-ASCII, never
+  shipped UI copy, and outside the acceptance rule by design.
+
+**Insertion strategy: repoint, no engine hook.** An `inline` slot is the same u32 as
+a table slot, so `tools/textins.py`'s existing overlay handles it - no opcode rewrite,
+no in-place growth, no patch to the composer. Measured rejection of in-place: 4,987 of
+5,557 inline strings (89.7 %) are packed against their neighbour (the byte after their
+NUL is not a NUL, so headroom is 0 B), the story pool has **0 gap bytes across 38
+strings**, and of the 1,427 English rows already written only 79.1 % are <= the JP
+byte length (1,025 B total overflow) - the other 20.9 % have nowhere to go. Capacity
+for the repoint plan: 200,781 B of JP -> ~241 KB of English at +20 %; the `0xFB4488`
+tail cave is 310,136 B and already carries 37,072 B of `text/EN/slots.tsv`, so the
+whole corpus fits with ~10 % slack - the per-bank zero runs and the `0x1E60` runs near
+`0xE1A000` are the overflow plan if a batch exceeds the tail.
+
+**Prototype, shot-proven**: `textins` with one override line `0x702F78 -> TSUTSUI!`
+onto `work/inline/scratch.gba`, `campaign_tutorial.txt --shot 4835`: the JP bubble
+reads 「筒井さん！」 and the scratch reads **TSUTSUI!** in the same blue bubble,
+shipped font, no glitch. The reveal is a typewriter and it works for English too: JP
+f4795 has one glyph (「筒」), f4835 the whole line; the scratch reads `TSUTS` at f4805
+(`work/inline/typewriter*/`). Bubble box budget measured off those frames: text area
+x ~= 24..205 (178 px), JP glyph advance 11 px (~16 full-width cells a line), ASCII
+advance ~6.8 px (~26 half-width cells).

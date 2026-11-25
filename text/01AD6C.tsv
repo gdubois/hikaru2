@@ -1,0 +1,4 @@
+# inline stream 0x01AD6C  slots 1  hull 14 B  pad 3 B
+kind	entry	offset	hex	jp
+inline	0x01AD6C	0x080EE0	81602532642F253264	～%2d/%2d
+pad		0x01AD6D	0E0808	

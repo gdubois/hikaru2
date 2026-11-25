@@ -1,0 +1,5 @@
+# inline stream 0x080FD0  slots 3  hull 24 B  pad 0 B
+kind	entry	offset	hex	jp
+inline	0x080FD0	0x080FC4	8250	１
+inline	0x080FD4	0x080FC8	8251	２
+inline	0x080FD8	0x080FCC	8252	３
