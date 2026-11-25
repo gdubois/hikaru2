@@ -1,0 +1,26 @@
+# champion: cold boot -> main menu -> first mode, A on the default selection.
+# NOTE: this mode is キャンペーンモード (Campaign), not チャンピオン - menu.txt's old
+# header misread the four buttons. Entry screen (proof f1700-f2950, 2026-11-25): top
+# banner キャンペーン, title キャンペーンモード, buttons ニューゲーム (NEW tag) /
+# ロード, bottom engine line 始めからプレイ. No save needed to reach it.
+# Prefix = menu.txt through the name-entry confirm (A accepts dialog at f1030;
+# menu live well before f1400), then idle to f1270 and A (campaign is pre-selected).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 a
+1600 -

@@ -1,0 +1,29 @@
+# server: cold boot -> main menu -> down*2 -> A (f1272/f1334/f1396).
+# NOTE: the third menu button is サーバイバルモード (Survival), NOT サーバ対局モード -
+# menu.txt's old header misread it. Entry screen (proof f1400 button highlighted,
+# f1700-f2950 screen): top banner サーバイバル, title サーバイバルモード, buttons
+# ニューゲーム / ロード, bottom engine line ニューゲーム. No save needed to reach it.
+# Prefix = menu.txt through the name-entry confirm (dialog accepted f1030).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 a
+1600 -

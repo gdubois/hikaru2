@@ -3,8 +3,9 @@
 # 10-start @f604 (still title), 10-start @f704 -> name-entry by f830 (see name_entry.txt).
 # At name entry: a 30-frame START press lights the OK button (blue ring), A opens the
 # engine-text confirm dialog "コナミくん に決定します よろしいですか？" (Yes/No), A accepts.
-# Main menu up by f1600: チャンピオンモード / フリー対局モード / サーバ対局モード /
-# マネージメントモード, HIKARU no GO2 logo, and a fifth JP button top-right (toggles?).
+# Main menu up by f1600: キャンペーンモード / フリー対局モード / サーバイバルモード /
+# マネージメントモード (2026-11-25 re-read: the old header's チャンピオン/サーバ対局 was a
+# misread), HIKARU no GO2 logo, and a fifth JP button top-right (toggles?).
 240 -
 2 a
 60 -
