@@ -5,13 +5,42 @@ number-pictograph characters (Unicode categories Cc/Cf/So/Sm/No), or that
 plain Shift-JIS cannot decode at all. The hex column of every TSV keeps
 them verbatim; the jp column shows their glyph. `0x81AB` is the engine's
 line break (docs/re/text.md); the others are catalogued, not semantically
-decoded - treat them as opaque when translating.
+decoded - treat them as opaque when translating. `rec`-row stub strings
+(a single control byte) are the engine's control-code arguments, not
+translatable text.
 
 | code | glyph | Unicode name | shift_jis | count |
 |---|---|---|---|---|
-| `81AB` | ↓ | DOWNWARDS ARROW | yes | 819 |
-| `8740` | ① | CIRCLED DIGIT ONE | **no (cp932 only)** | 32 |
-| `8160` | ～ | FULLWIDTH TILDE | yes | 15 |
-| `81A2` | △ | WHITE UP-POINTING TRIANGLE | yes | 9 |
-| `8741` | ② | CIRCLED DIGIT TWO | **no (cp932 only)** | 2 |
-| `81F4` | ♪ | EIGHTH NOTE | yes | 1 |
+| `81AB` | ↓ | DOWNWARDS ARROW | yes | 982
+| `8740` | ① | CIRCLED DIGIT ONE | **no (cp932 only)** | 32
+| `8160` | ～ | FULLWIDTH TILDE | yes | 16
+| `81A2` | △ | WHITE UP-POINTING TRIANGLE | yes | 11
+| `01` |  | ? | yes | 5
+| `0A` | 
+ | ? | yes | 5
+| `11` |  | ? | yes | 3
+| `8183` | ＜ | FULLWIDTH LESS-THAN SIGN | yes | 3
+| `8184` | ＞ | FULLWIDTH GREATER-THAN SIGN | yes | 3
+| `8741` | ② | CIRCLED DIGIT TWO | **no (cp932 only)** | 2
+| `04` |  | ? | yes | 2
+| `05` |  | ? | yes | 2
+| `10` |  | ? | yes | 2
+| `18` |  | ? | yes | 2
+| `81F4` | ♪ | EIGHTH NOTE | yes | 1
+| `02` |  | ? | yes | 1
+| `03` |  | ? | yes | 1
+| `06` |  | ? | yes | 1
+| `07` |  | ? | yes | 1
+| `08` |  | ? | yes | 1
+| `09` | 	 | ? | yes | 1
+| `0B` |  | ? | yes | 1
+| `0C` |  | ? | yes | 1
+| `0D` |  | ? | yes | 1
+| `0E` |  | ? | yes | 1
+| `0F` |  | ? | yes | 1
+| `12` |  | ? | yes | 1
+| `13` |  | ? | yes | 1
+| `14` |  | ? | yes | 1
+| `15` |  | ? | yes | 1
+| `16` |  | ? | yes | 1
+| `817B` | ＋ | FULLWIDTH PLUS SIGN | yes | 1

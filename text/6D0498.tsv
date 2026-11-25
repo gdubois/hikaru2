@@ -1,0 +1,5 @@
+# record stream 0x6D0498  slots 3  hull 1328 B  pad 0 B
+kind	entry	offset	hex	jp
+rec	0x6D0498	0x6CFFF4	49206E69676972692E	I nigiri.
+rec	0x6D04DC	0x6D0138	596F75276C6C2074616B6520626C61636B2E	You'll take black.
+rec	0x6D0520	0x6D02B7	49276C6C2074616B6520626C61636B2E	I'll take black.

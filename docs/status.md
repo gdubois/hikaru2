@@ -75,6 +75,13 @@
   `confirm_dialog.txt` shot at f1010 on the scratch visibly reads YES / NO; pinned by
   `tests/test_textins.py`.
 
+- **Phase 4 extension - record pass, 2026-11-25** - entry:
+  `docs/passes/pass-09-phase-4-extension-the-record-pass-2026-11-25.md`.
+  `tools/textex.py` record pass + `coverage`: the 8,898 B pad universe decomposes
+  to 5,542 B rec-claimed + 724 B zero + 3,151 B binary-record pad + **0
+  unaccounted**; 13 new `text/` streams, 332 `rec` slots / 296 strings;
+  reassemble byte-exact **114/114** streams (`tests/test_textex.py`).
+
 ## In progress
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
@@ -98,11 +105,13 @@
 3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
    BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
-4. **Text extraction, second half** (pass 07 done the 101 tables - `text/` corpus, byte-exact):
-   extract the record-embedded-pointer strings (`t02`/`t04`, pads in `text/` already mark their
-   pool bytes) and the `0xF00000` bank (`t03`, no tables there); English insertion is proven
-   (pass 08: `tools/textins.py` + slot-keyed `text/EN/` overlay - engine strings need slot keys,
-   not table offsets, see `docs/re/text.md` "Phase-5 marker").
+4. **Text extraction, tail ends** (passes 07+09 done - tables + record pass,
+   114/114 byte-exact, coverage 0 unaccounted): still open are the
+   `0xF00000` bank (`t03`, no tables there) and code-literal-pool pointers in
+   low ROM (`t04`) - see `docs/re/text.md` "Phase-4 extension" for the audit
+   this needs; English insertion is proven (pass 08: `tools/textins.py` +
+   slot-keyed `text/EN/` overlay - `rec` slots are repointable the same way,
+   see `docs/re/text.md` "Phase-5 marker").
 
 ## Open bugs
 - None.
@@ -119,3 +128,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-06-qa-tour-retargeted-to-game-2-2026-11-25.md
 - docs/passes/pass-07-phase-4-text-extraction-corpus-2026-11-25.md
 - docs/passes/pass-08-phase-5-marker-insertion-the-text-to-screen-loop-2026-11-25.md
+- docs/passes/pass-09-phase-4-extension-the-record-pass-2026-11-25.md

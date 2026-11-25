@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""textex.py - lossless extract/reassemble for the 101 conversation pointer tables.
+"""textex.py - lossless extract/reassemble/coverage for the ROM's text.
 
     python3 -X utf8 tools/textex.py extract [--rom F] [--tables F] [--text text/]
     python3 -X utf8 tools/textex.py reassemble [--rom F] [--text text/]
+    python3 -X utf8 tools/textex.py coverage [--rom F] [--tables F] [--text text/]
 
 Every pointer table in docs/re/text-tables.tsv (4-byte GBA slots -> NUL-terminated
 SJIS strings) becomes one text/<OFFSET>.tsv. Per table the claims are the slot
@@ -13,18 +14,37 @@ unreferenced pool bytes, kept verbatim - nothing inside a hull is silently
 dropped). A byte inside a hull that a NEIGHBOUR table claims belongs to that
 table's file, so across the corpus every hull byte is reconstructed exactly once.
 
+The record pass then folds in the strings that only RECORD-EMBEDDED pointers
+reach (docs/re/text.md, Phase-4 extension): 4-aligned u32 slots hidden in
+script opcode streams (operand words of `0x54/0x55/...`-tagged records),
+contiguous pointer tables txtmap's run detector missed, and a u32 label array
+sitting inside the pool. A slot is accepted when its target is an unclaimed
+texty string inside a pad run, or the slot itself sits in a pad run and its
+target is a texty string inside the record banks (RECDOM), or the slot is part
+of a contiguous run (>= 4 slots) of unclaimed pad slots targeting pad strings
+(the control-code stub tables). Accepted rows go to one text/<OFFSET>.tsv per
+holder cluster (REC_GAP) as `rec` rows: slot u32 + string bytes, same schema as
+ptr rows, so reassemble covers their hulls byte-exactly too.
+
 Columns: kind, entry, offset, hex, jp. kind=ptr rows carry the slot address
 (entry), the string address (offset), the string bytes WITHOUT the terminating
 NUL (hex, canonical) and the cp932 decode (jp, display only; [XX] escapes).
-kind=pad rows fill hull gaps. All string bytes roundtrip through cp932 (the
-NEC-enabled Shift-JIS; plain shift_jis lacks 0x8740/0x8741 - see text/CONTROL.md).
+kind=rec rows are the record-pass equivalents (entry = the embedded slot's
+address). kind=pad rows fill hull gaps. All string bytes roundtrip through
+cp932 (the NEC-enabled Shift-JIS; plain shift_jis lacks 0x8740/0x8741 - see
+text/CONTROL.md).
 
-reassemble derives the hulls from the ptr rows alone, then proves (1) every byte
-of every hull is written by exactly one row (no conflicts, no holes) and (2)
-every reconstructed byte equals the ROM. Any mismatch or hole = exit 1.
-See docs/re/text.md (Phase-4 extraction).
+reassemble derives the hulls from the ptr+rec rows alone, then proves (1) every
+byte of every hull is written by exactly one row (no conflicts, no holes) and
+(2) every reconstructed byte equals the ROM. Any mismatch or hole = exit 1.
+
+coverage proves the corpus accounts for every byte of the pad universe (the
+unreferenced bytes inside the 101 tables' hulls): each pad byte is either
+claimed by a record-pass row or remains a pad row classified as zero or
+binary-record data; unaccounted must be 0. See docs/re/text.md (Phase-4).
 """
 import argparse
+import bisect
 import collections
 import os
 import unicodedata
@@ -34,7 +54,11 @@ ROM_DEFAULT = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
 TABLES_DEFAULT = os.path.join(ROOT, "docs", "re", "text-tables.tsv")
 TEXT_DEFAULT = os.path.join(ROOT, "text")
 CLUSTER_GAP = 0x10000  # pool interludes measure <= 4290 B; table->pool jumps >= 0x4A9AC
+REC_GAP = 0x800        # holder-cluster radius inside a script stream
+RECDOM = (0x6B0000, 0x7E0000)  # record banks: where an in-pool array's targets may live
 LEAD2 = set(range(0x81, 0xA0)) | set(range(0xE0, 0xFD))  # cp932 two-byte leads
+LEADC = set(range(0x81, 0xA0)) | set(range(0xE0, 0xEC))  # the game's SJIS lead classes
+STR_MAX = 0x200        # longest NUL-terminated string a pointer may name
 HEAD = "kind\tentry\toffset\thex\tjp"
 
 
@@ -115,19 +139,136 @@ def hulls(claims, gap=CLUSTER_GAP):
     yield lo, hi
 
 
-def extract(rom_path, tables_path, out_dir):
-    """Write text/<OFF>.tsv per table + CONTROL.md; return per-table stats."""
-    rom = open(rom_path, "rb").read()
-    tbls = tables(tables_path)
-    os.makedirs(out_dir, exist_ok=True)
+def table_claims(rom, tbls):
+    """(parsed, claimed-set): slot/string bytes of every table."""
     parsed = {ts: parse_table(rom, ts, te) for ts, te in tbls}
-    # global claim map: byte -> True for every slot/string byte of every table
     claimed = set()
     for ts, _ in tbls:
         slots, strs = parsed[ts]
         claimed.update(range(ts, ts + len(slots) * 4))
         for t, raw in strs.items():
             claimed.update(range(t, t + len(raw) + 1))
+    return parsed, claimed
+
+
+def pad_runs(rom, tbls, parsed, claimed):
+    """The unreferenced pad runs inside the tables' hulls, first-table-wins
+    (extract's pad model, as a plain (start, end) list)."""
+    padded, runs = set(), []
+    for ts, te in tbls:
+        slots, strs = parsed[ts]
+        spans = [(ts, te)] + [(t, t + len(raw) + 1) for t, raw in strs.items()]
+        for lo, hi in hulls(spans):
+            run = []
+            for b in range(lo, hi):
+                if b in claimed or b in padded:
+                    if run:
+                        runs.append((run[0], b))
+                        padded.update(range(run[0], b))
+                        run = []
+                elif run:
+                    run.append(b)
+                else:
+                    run = [b]
+            if run:
+                runs.append((run[0], run[-1] + 1))
+                padded.update(range(run[0], run[-1] + 1))
+    return runs
+
+
+def rec_pass(rom, claimed, pads):
+    """Record-embedded string pointers the tables miss.
+
+    Returns sorted [(slot, str_off)] for unclaimed 4-aligned u32 slots whose
+    target is an unclaimed NUL-terminated string, accepted by:
+      texty: full cp932 decode, no C0/DEL bytes, <= STR_MAX, and it carries a
+             real SJIS pair (LEADC) or (pure ASCII >= 4 chars AND target in pad);
+      rule 1  target inside a pad run and texty          (pool strings records name);
+      rule 2  slot inside a pad run, target inside RECDOM and texty
+              (u32 pointer arrays lying inside the pool, e.g. 0x6F7320);
+      rule 3  part of a contiguous run (>= 4 slots, stride 4) of unclaimed pad
+              slots targeting unclaimed pad strings (control-code stub tables)."""
+    pads = sorted(pads)
+    starts = [s for s, _ in pads]
+
+    def inpad(x):
+        i = bisect.bisect_right(starts, x) - 1
+        return i >= 0 and pads[i][0] <= x < pads[i][1]
+
+    def cstr(t):
+        z = rom.find(b"\x00", t)
+        return z if 0 <= z - t <= STR_MAX else None
+
+    def texty(t, z):
+        raw = rom[t:z]
+        try:
+            raw.decode("cp932")
+        except UnicodeDecodeError:
+            return False
+        if any(b < 0x20 or b == 0x7F for b in raw):
+            return False
+        if any(raw[i] in LEADC and i + 1 < len(raw) for i in range(len(raw))):
+            return True
+        return raw.isascii() and len(raw) >= 4 and inpad(t)
+
+    acc, run = {}, []
+    for a in range(0, len(rom) - 3, 4):
+        v = int.from_bytes(rom[a:a + 4], "little")
+        if not 0x08000000 <= v < 0x09000000:
+            continue
+        t = v - 0x08000000
+        if a in claimed or t in claimed:
+            continue
+        z = cstr(t)
+        if z is None:
+            continue
+        a_in, t_in = inpad(a), inpad(t)
+        if not a_in and not t_in:
+            continue
+        if t_in and texty(t, z):
+            acc[a] = t
+        elif a_in and RECDOM[0] <= t < RECDOM[1] and texty(t, z):
+            acc[a] = t
+        if a_in and t_in:  # rule-3 candidate (pad slot naming a pad string);
+            if run and a == run[-1][0] + 4:  # the contiguity test breaks runs
+                run.append((a, t))           # at any gap, no reset needed
+            else:
+                if len(run) >= 4:
+                    acc.update(run)
+                run = [(a, t)]
+    if len(run) >= 4:
+        acc.update(run)
+    return sorted(acc.items())
+
+
+def cluster_recs(recs):
+    """Group accepted (slot, str_off) by holder-address proximity (REC_GAP)."""
+    out, cur = [], [recs[0]]
+    for r in recs[1:]:
+        if r[0] - cur[-1][0] <= REC_GAP:
+            cur.append(r)
+        else:
+            out.append(cur)
+            cur = [r]
+    out.append(cur)
+    return out
+
+
+def extract(rom_path, tables_path, out_dir):
+    """Write text/<OFF>.tsv per table + per record cluster + CONTROL.md."""
+    rom = open(rom_path, "rb").read()
+    tbls = tables(tables_path)
+    os.makedirs(out_dir, exist_ok=True)
+    # the TSVs are all generated output; drop stale ones before rewriting
+    for name in os.listdir(out_dir):
+        if name.endswith(".tsv"):
+            os.remove(os.path.join(out_dir, name))
+    parsed, claimed = table_claims(rom, tbls)
+    recs = rec_pass(rom, claimed, pad_runs(rom, tbls, parsed, claimed))
+    rec_claim = set()
+    for slot, t in recs:
+        rec_claim.add(slot)
+        rec_claim.update(range(t, rom.find(b"\x00", t) + 1))
     padded = set()  # first hull (table order) to cover an unclaimed byte lists it
     stats, ctl = [], collections.Counter()
     for ts, te in tbls:
@@ -138,7 +279,7 @@ def extract(rom_path, tables_path, out_dir):
             hsize += hi - lo
             run = []
             for b in range(lo, hi):
-                if b in claimed or b in padded:
+                if b in claimed or b in padded or b in rec_claim:
                     if run:
                         pads.append((run[0], rom[run[0]:b]))
                         padded.update(range(run[0], b))
@@ -161,13 +302,49 @@ def extract(rom_path, tables_path, out_dir):
         with open(os.path.join(out_dir, "%06X.tsv" % ts), "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines) + "\n")
         stats.append((ts, len(slots), len(strs), hsize, sum(len(p[1]) for p in pads)))
+    rstats = []
+    for cl in cluster_recs(recs):
+        base = cl[0][0]
+        spans = [(a, a + 4) for a, _ in cl] + \
+                [(t, rom.find(b"\x00", t) + 1) for _, t in cl]
+        pads, hsize = [], 0
+        for lo, hi in hulls(spans):
+            hsize += hi - lo
+            run = []
+            for b in range(lo, hi):
+                if b in claimed or b in padded or b in rec_claim:
+                    if run:
+                        pads.append((run[0], rom[run[0]:b]))
+                        padded.update(range(run[0], b))
+                        run = []
+                elif run:
+                    run.append(b)
+                else:
+                    run = [b]
+            if run:
+                pads.append((run[0], rom[run[0]:run[-1] + 1]))
+        lines = ["# record stream 0x%06X  slots %d  hull %d B  pad %d B" %
+                 (base, len(cl), hsize, sum(len(p[1]) for p in pads)), HEAD]
+        for a, t in cl:
+            z = rom.find(b"\x00", t)
+            jp, codes = walk(rom[t:z])
+            ctl.update(codes)
+            lines.append("rec\t0x%06X\t0x%06X\t%s\t%s" %
+                         (a, t, rom[t:z].hex().upper(), jp))
+        for off, raw in pads:
+            lines.append("pad\t\t0x%06X\t%s\t" % (off, raw.hex().upper()))
+        with open(os.path.join(out_dir, "%06X.tsv" % base), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+        rstats.append((base, len(cl), hsize, sum(len(p[1]) for p in pads)))
     md = ["# Control bytes (generated by tools/textex.py extract)", "",
           "Codes seen inside the extracted strings that decode to control, symbol or",
           "number-pictograph characters (Unicode categories Cc/Cf/So/Sm/No), or that",
           "plain Shift-JIS cannot decode at all. The hex column of every TSV keeps",
           "them verbatim; the jp column shows their glyph. `0x81AB` is the engine's",
           "line break (docs/re/text.md); the others are catalogued, not semantically",
-          "decoded - treat them as opaque when translating.", "",
+          "decoded - treat them as opaque when translating. `rec`-row stub strings",
+          "(a single control byte) are the engine's control-code arguments, not",
+          "translatable text.", "",
           "| code | glyph | Unicode name | shift_jis | count |",
           "|---|---|---|---|---|"]
     for code, n in ctl.most_common():
@@ -177,11 +354,11 @@ def extract(rom_path, tables_path, out_dir):
             sj = "yes"
         except UnicodeDecodeError:
             sj = "**no (cp932 only)**"
-        md.append("| `%s` | %s | %s | %s | %d |" %
+        md.append("| `%s` | %s | %s | %s | %d" %
                   (code.hex().upper(), g, unicodedata.name(g, "?"), sj, n))
     with open(os.path.join(out_dir, "CONTROL.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(md) + "\n")
-    return stats
+    return stats, rstats
 
 
 def read_text(text_dir):
@@ -202,13 +379,13 @@ def read_text(text_dir):
 
 
 def reassemble(rom_path, text_dir):
-    """Prove the corpus against the ROM. Returns (n_tables, problems, holes)."""
+    """Prove the corpus against the ROM. Returns (n_files, problems, holes)."""
     rom = open(rom_path, "rb").read()
     files = read_text(text_dir)
     writes, problems = {}, []
     for ts, rows in files:
         for kind, entry, off, raw in rows:
-            if kind == "ptr":
+            if kind in ("ptr", "rec"):
                 segs = [(entry, (0x08000000 + off).to_bytes(4, "little")),
                         (off, raw + b"\x00")]
             elif kind == "pad":
@@ -227,7 +404,7 @@ def reassemble(rom_path, text_dir):
             problems.append((ts, "ROM mismatch at %06X" % a, ""))
     holes = []
     for ts, rows in files:
-        ptr = [r for r in rows if r[0] == "ptr"]
+        ptr = [r for r in rows if r[0] in ("ptr", "rec")]
         entries = [r[1] for r in ptr]
         strs = {}
         for _, _, off, raw in ptr:
@@ -239,22 +416,87 @@ def reassemble(rom_path, text_dir):
     return len(files), problems, holes
 
 
+def coverage(rom_path, tables_path, text_dir):
+    """Pad-universe accounting: every unreferenced byte inside the 101 tables'
+    hulls is either claimed by a record-pass row or a pad row (zero/binary)."""
+    rom = open(rom_path, "rb").read()
+    tbls = tables(tables_path)
+    parsed, claimed = table_claims(rom, tbls)
+    pads = pad_runs(rom, tbls, parsed, claimed)
+    recs = rec_pass(rom, claimed, pads)
+    slots, strs, pad_rows = set(), {}, []
+    for ts, rows in read_text(text_dir):
+        for kind, entry, off, raw in rows:
+            if kind in ("ptr", "rec"):
+                if kind == "rec":
+                    slots.add(entry)
+                strs.setdefault(off, raw)
+            elif kind == "pad":
+                pad_rows.append((off, off + len(raw)))
+    claimed_pad = set()
+    for a in slots:
+        claimed_pad.update(b for b in range(a, a + 4) if any(s <= b < e for s, e in pads))
+    for t, raw in strs.items():
+        claimed_pad.update(b for b in range(t, t + len(raw) + 1)
+                           if any(s <= b < e for s, e in pads))
+    row_bytes = set()
+    for s, e in pad_rows:
+        row_bytes.update(range(s, e))
+    pad_total, unaccounted, cls = 0, [], collections.Counter()
+    for s, e in pads:
+        for b in range(s, e):
+            pad_total += 1
+            if b in claimed_pad or b in row_bytes:
+                continue
+            unaccounted.append(b)
+    for s, e in pad_rows:
+        for ps, pe in pads:
+            a, z = max(s, ps), min(e, pe)
+            if a >= z:
+                continue
+            b = rom[a:z]
+            if b == b"\x00" * (z - a):
+                cls["zero"] += z - a
+            elif a % 4 == 0 and (z - a) % 4 == 0 and \
+                    all(0x08000000 <= int.from_bytes(rom[x:x + 4], "little") < 0x09000000
+                        for x in range(a, z, 4)):
+                cls["u32-ptr-array"] += z - a
+            else:
+                cls["binary-record-data"] += z - a
+    n_str = len({t for t in strs})
+    print("pad universe: %d B in %d runs (inside the 101 tables' hulls)" %
+          (pad_total, len(pads)))
+    print("  record-pass claims: %d slots / %d strings -> %d pad bytes" %
+          (len(slots), n_str, len(claimed_pad)))
+    for k in ("zero", "u32-ptr-array", "binary-record-data"):
+        print("  pad rows, %s: %d B" % (k, cls.get(k, 0)))
+    print("  unaccounted: %d" % len(unaccounted))
+    if unaccounted:
+        print("    first: %s" % ["%06X" % b for b in unaccounted[:10]])
+    return len(unaccounted) == 0
+
+
 def main():
     ap = argparse.ArgumentParser(prog="textex.py")
-    ap.add_argument("cmd", choices=["extract", "reassemble"])
+    ap.add_argument("cmd", choices=["extract", "reassemble", "coverage"])
     ap.add_argument("--rom", default=ROM_DEFAULT)
     ap.add_argument("--tables", default=TABLES_DEFAULT)
     ap.add_argument("--text", default=TEXT_DEFAULT)
     a = ap.parse_args()
+    if a.cmd == "coverage":
+        raise SystemExit(0 if coverage(a.rom, a.tables, a.text) else 1)
     if a.cmd == "extract":
-        stats = extract(a.rom, a.tables, a.text)
+        stats, rstats = extract(a.rom, a.tables, a.text)
         print("extracted %d tables  %d slots  %d strings  hull %d B  pad %d B" %
               (len(stats), sum(s[1] for s in stats), sum(s[2] for s in stats),
                sum(s[3] for s in stats), sum(s[4] for s in stats)))
+        print("record pass: %d streams  %d slots  hull %d B  pad %d B" %
+              (len(rstats), sum(r[1] for r in rstats),
+               sum(r[2] for r in rstats), sum(r[3] for r in rstats)))
     n, problems, holes = reassemble(a.rom, a.text)
     n_ok = 0
     for ts, rows in read_text(a.text):
-        nbytes = sum(4 + len(r[3]) + 1 for r in rows if r[0] == "ptr") + \
+        nbytes = sum(4 + len(r[3]) + 1 for r in rows if r[0] in ("ptr", "rec")) + \
                  sum(len(r[3]) for r in rows if r[0] == "pad")
         fails = [x for x in problems if x[0] == ts] + [x for x in holes if x[0] == ts]
         if fails:
@@ -262,7 +504,7 @@ def main():
         else:
             n_ok += 1
             print("OK   %06X: %d B verified" % (ts, nbytes))
-    print("%d/%d tables byte-identical; %d write problems, %d hull holes" %
+    print("%d/%d streams byte-identical; %d write problems, %d hull holes" %
           (n_ok, n, len(problems), len(holes)))
     raise SystemExit(0 if n_ok == n and not problems and not holes else 1)
 

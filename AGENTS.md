@@ -16,11 +16,13 @@ Hard limit of 2 subagents at a time.
 ## Paths
 - Base ROM: `rom/Hikaru no Go 2 (Japan).gba` (gitignored; SHA-1 `c2ba3a59…22869908`, pinned in `rom.sha1`). Runtimes `tools/mesen/`, `tools/dotnet/`, `tools/mgba-build/` are gitignored copies from `../hikaru`; `mGBA-0.10.5-win64/` is the user's Windows build, unused by the harness.
 - Shared tool package: `github.com/gdubois/gba-re-tools`, submodule at `tools/shared` (added 2026-11-25, `!tools/shared/` in `.gitignore`). **In use since the extraction pass (2026-11-25)**: `tools/shared/tools/` holds the game-agnostic tools - ROM always an argument, no game address baked - called as `tools/shared/tools/<name>.py ROM ...`, with their logic tests in `tools/shared/tools/tests/` (collected by `pytest.ini`). A repo tool reaches them with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`. What stayed here by design: 17 generic-classed tools that need a repo helper (`mgba_run.py`, `mesen_qa.py`, `gbagfx.py`) or bake a repo table (`gfx_labelpaint.py` FACES), plus the gate tools (`check.py`, `check_rom.py`, `textindex.py`, `splitstatus.py`, `skill.py`) - list and one-line reasons in `tools/shared/README.md`. Seam measured with `python3 -X utf8 tools/shared/tools/coupling.py` from the repo root: **109 tools here, 17 generic** (no baked address, no ROM name), 18 tests of which 9 assert shipped addresses (those stay), 73 of 127 files juggle `sys.path` to reach `tools/`. Inventories: `tools/shared/seam-hikaru2.tsv`. `generic` is a filter, not a verdict. Game-1-coupled scripts stay here as worked examples (ruling 10), NEVER run against this ROM.
-- Text: **extracted** - `tools/textex.py extract|reassemble` over the 101 pointer tables in
-  `docs/re/text-tables.tsv` -> `text/` (one TSV per table + `text/CONTROL.md`); reassemble is byte-exact
-  101/101, pinned in `tests/test_textex.py`. Encoding cp932 (plain `shift_jis` raises on `0x8740/41`);
-  slots are plain `0x08000000|offset` repoints; in-place headroom ~694 B, English overflow goes to the
-  `0xFB4488` tail; 8,204 B of pool text still unreferenced (record-embedded pass running). Insertion:
+- Text: **extracted** - `tools/textex.py extract|reassemble|coverage` over the 101 pointer tables in
+  `docs/re/text-tables.tsv` + a record pass (record-embedded string pointers) -> `text/` (one TSV per
+  table/stream + `text/CONTROL.md`); reassemble is byte-exact 114/114 streams, coverage reports 0
+  unaccounted pad bytes, both pinned in `tests/test_textex.py`. Encoding cp932 (plain `shift_jis`
+  raises on `0x8740/41`); slots are plain `0x08000000|offset` repoints; in-place headroom ~694 B,
+  English overflow goes to the `0xFB4488` tail; the record pass folded in the pool text the tables
+  miss (296 strings; the leftover pad is proven zero/binary - docs/re/text.md Phase-4 extension). Insertion:
   `tools/textins.py ROM --en text/EN/slots.tsv --out SCRATCH` (slot-address -> English overlay;
   marker build proven on-screen 2026-11-25, YES/NO at confirm_dialog f1010).
   Findings: `docs/re/text.md`. Graphics: `docs/re/graphics.md` (HG03/HG04 parse unchanged; the record ->
