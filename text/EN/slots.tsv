@@ -1,0 +1,6 @@
+# EN overrides: slot-address -> English (see tools/textins.py).
+# Phase-5 marker: the confirm-dialog Yes/No buttons. These two slots are
+# record-embedded pointers, NOT one of the 101 extracted tables - grep finds
+# no text/<TABLE>.tsv owning 0x6FB608/0x6FB60C.
+0x6FB608	YES
+0x6FB60C	NO

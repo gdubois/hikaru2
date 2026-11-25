@@ -68,6 +68,13 @@
   extract|reassemble` + `text/` (101 TSVs, `CONTROL.md`): 1,104 slots / 1,092 strings, round-trip
   byte-exact on **101/101** tables, pinned by `tests/test_textex.py`.
 
+- **Phase 5 marker - the text->screen loop is closed, 2026-11-25** - entry:
+  `docs/passes/pass-08-phase-5-marker-insertion-the-text-to-screen-loop-2026-11-25.md`.
+  `tools/textins.py` + `text/EN/slots.tsv`: the confirm dialog's record-embedded slots
+  `0x6FB608`/`0x6FB60C` repoint to YES/NO cp932 strings placed in the `0xFB4488` tail; the
+  `confirm_dialog.txt` shot at f1010 on the scratch visibly reads YES / NO; pinned by
+  `tests/test_textins.py`.
+
 ## In progress
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
@@ -93,8 +100,9 @@
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
 4. **Text extraction, second half** (pass 07 done the 101 tables - `text/` corpus, byte-exact):
    extract the record-embedded-pointer strings (`t02`/`t04`, pads in `text/` already mark their
-   pool bytes) and the `0xF00000` bank (`t03`, no tables there); then English insertion appends to
-   the `0xFB4488` zero tail and repoints (every slot is `0x08000000|offset`, see `docs/re/text.md`).
+   pool bytes) and the `0xF00000` bank (`t03`, no tables there); English insertion is proven
+   (pass 08: `tools/textins.py` + slot-keyed `text/EN/` overlay - engine strings need slot keys,
+   not table offsets, see `docs/re/text.md` "Phase-5 marker").
 
 ## Open bugs
 - None.
@@ -110,3 +118,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-05-modes-routes-and-menu-warp-2026-11-25.md
 - docs/passes/pass-06-qa-tour-retargeted-to-game-2-2026-11-25.md
 - docs/passes/pass-07-phase-4-text-extraction-corpus-2026-11-25.md
+- docs/passes/pass-08-phase-5-marker-insertion-the-text-to-screen-loop-2026-11-25.md

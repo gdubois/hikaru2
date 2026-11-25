@@ -82,3 +82,31 @@ Control bytes (full census in `text/CONTROL.md`): `0x81AB` line-break x819; `0x8
 a table); `0x8160` ～ x15, `0x81A2` △ x9, `0x81F4` ♪ x1; no C1/raw control bytes anywhere, and all
 1,092 strings roundtrip through cp932 encode/decode. Insertion headroom in place is tiny (the 694 B
 of zero pad); English goes to the `0xFB4488` tail with repointed slots, as planned.
+
+## Phase-5 marker (2026-11-25)
+
+`tools/textins.py ROM --en text/EN --out SCRATCH` closes the text->screen loop: each
+`text/EN/*.tsv` line is `slot<TAB>english`; strings are cp932+NUL, placed together into the
+largest 0x00 cave (`runs_of` from `tools/freespace.py` - the `0xFB4488` tail always wins), and the
+slot u32 is rewritten to `0x08000000|new_offset`. JP bytes stay in place, so `textex reassemble`
+stays byte-exact against the base ROM.
+
+Marker pair: the engine confirm dialog (コナミくん に決定します…, reached cold by
+`tools/routes/confirm_dialog.txt`) draws its Yes/No from **record-embedded slots `0x6FB608`
+(はい @ `0x6FB5FC`) and `0x6FB60C` (いいえ @ `0x6FB601`)** - no `text/` table owns them, grep the
+101 TSVs for them and you find nothing. Finding them by table scan or disassembly failed (the
+format call at `0x36813` is sprintf, the buttons come from a stride-record near `0x6FB5xx`); a
+sweep-patch of all 8 candidate はい/いいえ pool pairs + one shot each found the pair in ~1 s per
+candidate. The question string itself is `0x081C00` (`'%s%s　に決定します↓よろしいですか？'`,
+sprintf'd from code at `0x3681C`), so question and buttons are fed from different sources.
+
+Proof: `textins` scratch at `work/qa/marker/scratch.gba`, `mgba_run.py --route
+confirm_dialog.txt --shot 1010` -> the two buttons read **YES / NO** (no glitch, cursor ♪ still
+on the highlighted button). Pinned by `tests/test_textins.py`.
+
+Batch gotchas: (1) many engine/menu strings are reached only by record-embedded pointers - a
+slot-keyed overlay (this format) is the only one that covers both tables and records; (2) at
+f1010 no button SJIS bytes exist anywhere in wram/iwram - the renderer reads ROM strings
+directly, so RAM-dump hunting cannot find these strings, patch-sweep can; (3) several dialog
+questions each ship their own はい/いいえ copy (8 pairs) - a batch must override every pair's
+slots, not one global pair.

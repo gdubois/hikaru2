@@ -1,0 +1,35 @@
+"""Phase-5 marker: tools/textins.py places the text/EN overrides into the
+0xFB4488 zero tail and repoints the confirm-dialog Yes/No slots (docs/re/text.md
+"Phase-5 marker"). On-screen proof: mgba_run.py on the scratch, route
+tools/routes/confirm_dialog.txt, shot f1010 reads YES / NO."""
+import os
+import struct
+import sys
+
+import pytest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+
+import textins  # noqa: E402
+
+ROOT = os.path.join(HERE, "..")
+ROM = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
+SLOTS = {0x6FB608: "YES", 0x6FB60C: "NO"}
+
+if not os.path.exists(ROM):
+    pytest.skip("needs the shipped ROM", allow_module_level=True)
+
+
+def test_marker_scratch_repoints_and_decodes():
+    rom = open(ROM, "rb").read()
+    overrides = textins.read_overrides(os.path.join(ROOT, "text", "EN"))
+    assert dict(overrides) == SLOTS
+    new, placed = textins.insert(rom, overrides)
+    for slot, off, blob in placed:
+        want = SLOTS[slot] + "\x00"
+        assert struct.unpack_from("<I", new, slot)[0] == 0x08000000 | off
+        assert new[off:new.index(b"\x00", off)].decode("cp932") + "\x00" == want
+        assert blob == want.encode("cp932")
+        assert off >= 0xFB4488, "must land in the zero tail, not over data"
+    assert rom[0x6FB608:0x6FB610] != new[0x6FB608:0x6FB610]
