@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the English patch for Hikaru no Go 2.
 
-The base ROM is copied, then ordered gfx stage TSVs (tile-byte swaps, old/new hex rows with
-a drift assert and a write-range gate) are applied. Text insertion (tools/textins.py) is not
-wired in yet - it lands as a stage when the overlay finalizes. The worked version of this
-file - bps text patch, more gfx stages - is ../hikaru/build.py.
+The base ROM is copied, the English text overlay (tools/textins.py over text/EN/slots.tsv:
+cp932 strings in the zero tail + slot repoints) is applied, then ordered gfx stage TSVs
+(tile-byte swaps, old/new hex rows with a drift assert and a write-range gate). The worked
+version of this file - bps text patch, more gfx stages - is ../hikaru/build.py.
 Usage: python -X utf8 build.py"""
 import hashlib, os, shutil, subprocess, sys
 
@@ -22,6 +22,10 @@ GFX_STAGES = ("patches/gfx_matchbars.tsv",)
 
 os.makedirs("build", exist_ok=True)
 shutil.copyfile(BASE, OUT)
+# English text: slot-keyed overlay (text/EN/slots.tsv) - cp932+NUL strings placed in the
+# 0xFB4488 tail, slot u32s repointed; nothing shifts, so gfx stage offsets stay base-ROM.
+subprocess.run([sys.executable, "tools/textins.py", OUT, "--en", "text/EN", "--out", OUT],
+               stdout=subprocess.DEVNULL, check=True)
 
 rom = bytearray(open(OUT, "rb").read())
 pre_gfx = bytes(rom)
