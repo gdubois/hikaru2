@@ -1,0 +1,20 @@
+# confirm_dialog: cold boot -> name entry -> the "コナミくん に決定します よろしいですか？"
+# confirm dialog (the Yes/No step menu.txt walks through between its two A presses).
+# Same prefix as menu.txt; stop after the FIRST A (opens the dialog, ends f908) and idle:
+# the dialog is up f~910-f1030 (menu.txt's second A at f1030 accepts it). Proven by the
+# qa_tour contact sheet (2026-11-25), shots f950/f1010.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+140 -

@@ -57,23 +57,32 @@
   `docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md`. `tools/hgptrscan.py`,
   `tools/hgbank.py`, `tests/test_hgbank.py`, `tools/routes/menu.txt`.
 
+- **QA tour retargeted to game 2, 2026-11-25** - entry:
+  `docs/passes/pass-06-qa-tour-retargeted-to-game-2-2026-11-25.md`. `tools/qa_tour.py` `SCREENS`
+  rewritten to 12 game-2 screens (all sheet-proven cold in `work/qa/tour_jp/`), new
+  `tools/routes/confirm_dialog.txt`, per-screen `--poke` specs (`menu_warp`) and shot-past-route
+  idling in the runner; `qa_shots.py` unpacks the 4-tuple and forwards pokes.
+
 ## In progress
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
   + `--dump palette` writing a full 1024 B with the shim resolved from cwd). Seam re-measured:
   hikaru2 109 tools / 17 generic stayed; AGENTS.md command paths already name them; the moved/stayed
   inventory is in `tools/shared/README.md`. Nothing pushed anywhere (user's say-so needed).
-- Proven cold routes now: `title.txt`, `name_entry.txt`, `menu.txt` (main menu), `mgmt.txt` (Management
-  submenu), `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen),
-  `champion.txt` (キャンペーン entry), `freeplay.txt` (フリー対局 entry), `server.txt` (サーバイバル
-  entry), `warp_menu.txt` (main menu via `--poke 800:0x0202A9A8:6`, skips the name-entry dance).
+- Proven cold routes now: `title.txt`, `name_entry.txt`, `menu.txt` (main menu),
+  `confirm_dialog.txt` (name-entry confirm dialog), `mgmt.txt` (Management submenu),
+  `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen),
+  `champion.txt` (キャンペーン entry), `freeplay.txt` (フリー対局 entry), `server.txt`
+  (サーバイバル entry), `warp_menu.txt` (main menu via `--poke 800:0x0202A9A8:6`, skips the
+  name-entry dance).
 
 ## Next
 1. **`smoke.py`'s first-flag-is-the-ROM-path bug** is still owed to game 1 (`tools/smoke.py` is a copy of
    game 1's).
-2. **Phase 2 debug tool**: routes into every mode and the name-entry skip warp are done (pass 05);
-   left: inside-mode screens (ニューゲーム flows in each mode) as routes, then rewrite
-   `tools/qa_tour.py` `SCREENS` for this game and run the `tools/qa_shots.py` battery.
+2. **Phase 2 debug tool**: routes into every mode, the name-entry skip warp (pass 05) and the
+   rewritten `tools/qa_tour.py` `SCREENS` tour (pass 06, 12 screens sheet-proven) are done;
+   left: inside-mode screens (ニューゲーム flows in each mode) as routes, then run the
+   `tools/qa_shots.py` battery (coordinator).
 3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
    BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
@@ -92,3 +101,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-03-shared-tool-extraction-landed-2026-11-25.md
 - docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md
 - docs/passes/pass-05-modes-routes-and-menu-warp-2026-11-25.md
+- docs/passes/pass-06-qa-tour-retargeted-to-game-2-2026-11-25.md
