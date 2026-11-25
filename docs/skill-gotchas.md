@@ -66,3 +66,9 @@
 - tooling: **quote catalogue notes single-quoted.** `tools/textindex.py --found ID --notes "..."` inside double quotes lets the
   shell command-substitute backticks in the note text; the row is recorded (exit 0) with the substituted
   words silently deleted, so the TSV loses the fact you were writing (pass 64 lost "dead" from a row note).
+- tooling / emulator-qa: **`sheet.py --out NAME` is a literal path.** Multi-page output writes `NAME_2`,
+  `NAME_3`... while page 1 keeps the bare `NAME` (no `.png`), so a follow-up read of `NAME.png` misses it;
+  pass `--out NAME.png` and expect `NAME.png_2` for page 2 (hikaru2 pass 04).
+- tooling: **`re.finditer(pat, rom[lo:hi])` yields slice-relative offsets.** A probe walking a ROM range must
+  use `re.compile(pat).finditer(rom, lo, hi)`; the slice form makes every later full-image index off by `lo`
+  and silently mislabels headers (cost two debug rounds in `tools/hgbank.py`).
