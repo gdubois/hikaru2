@@ -33,10 +33,13 @@ Undo the shipped stage before regenerating:
 import argparse
 import os
 import pathlib
+import sys
 import subprocess
 
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "shared" / "tools"))
 
 from gfx_font import GLYPHS
 

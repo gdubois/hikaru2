@@ -10,10 +10,13 @@ index, so a cell from patches/gfx_link_cells.txt maps straight back to a ROM off
       [--scale 3] [--pal work/gfx/p31/p7970.bin] [--palidx 256] --out work/gfx/x.png
 """
 import argparse
+import os
 import struct
+import sys
 
 from PIL import Image, ImageDraw
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from atlas_codec import dec
 
 def decode(block):

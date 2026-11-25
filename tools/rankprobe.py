@@ -12,6 +12,9 @@ machine-readable rank oracle: no OCR, no eyeballing the sheet.
 recomputed), so a hand-seeded stats block survives the loader. --frame is the shot frame
 (route defaults land on the profile panel at ~f11300); --shot writes the PNG for eyeballing.
 Prints `stars=N` plus one line per blob (`star x=a-b y=c-d`).
+
+Worked example, stays by design (ruling 10): the fixed star band and the f11300 panel frame
+are game 1's rank-banner shape, so this is method for game 2, not a shared tool.
 """
 import argparse
 import glob
@@ -24,6 +27,7 @@ for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
     sys.path.insert(0, _p)
 
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 import mgba.core  # noqa: E402
 import mgba.image  # noqa: E402

@@ -25,6 +25,7 @@ import tempfile
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 
 from mgba_run import Session  # noqa: E402
 from ss_png2raw import state_of  # noqa: E402

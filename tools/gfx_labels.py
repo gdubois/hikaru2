@@ -15,6 +15,7 @@ A label that spans two objects (the 64x32 header) is two calls sharing --stripw/
 import argparse, collections, sys
 
 sys.path.insert(0, "tools")
+sys.path.insert(0, "tools/shared/tools")
 from gbagfx import decode, encode, read_pal
 
 FONT = {

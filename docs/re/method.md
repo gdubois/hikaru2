@@ -23,7 +23,7 @@ Worked examples from game 1 - **methods, not numbers**, every address there is g
 
 ## Open Phase-1 questions
 
-1. Do the `HG` containers use game 1's byte format - do `tools/atlas_codec.py` / `tools/hgmap.py` decode a
+1. Do the `HG` containers use game 1's byte format - do `tools/shared/tools/atlas_codec.py` / `tools/hgmap.py` decode a
    record here unmodified?
 2. Is any payload compressed (LZ-delta scan)? Game 1 had none; assume nothing until scanned.
 3. Where are the text pointer tables, and do they use the 4-byte GBA-pointer form game 1 used?

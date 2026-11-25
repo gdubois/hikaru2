@@ -21,6 +21,7 @@ import sys
 
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 import hg03
 from atlas_codec import TILE, dec
 

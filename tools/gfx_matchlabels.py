@@ -69,7 +69,9 @@ import os
 import struct
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from gfx_font import FONT3, GLYPHS  # noqa: E402
 
 TILE = 0x20

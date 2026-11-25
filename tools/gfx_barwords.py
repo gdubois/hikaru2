@@ -24,7 +24,9 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from gfx_font import GLYPHS  # noqa: E402
 
 WORD0 = 0x4F5D4C               # first word block (パス); stride 0x380

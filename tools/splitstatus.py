@@ -10,6 +10,8 @@ section becomes one file, listed in a Pass log block.
 
 `--check` reads what is on disk and returns problems, empty when the list matches the files, every file
 still starts with its `## ` heading, and no log section has crept back into status.md.
+
+Gate tool: repo-shaped (this repo's docs/status.md and docs/passes/), stays by design.
 """
 import os
 import re

@@ -20,6 +20,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
     sys.path.insert(0, _p)
 
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 import mgba.core  # noqa: E402
 from mgba import ffi  # noqa: E402

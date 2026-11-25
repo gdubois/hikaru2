@@ -13,15 +13,31 @@ Byte-exact parser results, not grep inference:
 
 | family | game-1 tool | on this dump |
 |---|---|---|
-| HG03 | `tools/hg03.py` | **parses unchanged**: `hg03.py list ROM` walks the type-03 records; `tools/blobs.py <PRAM dump> ROM` finds 264 HG03 palette blobs, one of them live in the name-entry screen (`F441B4`, `160x16`, loaded at PRAM `0x340`). |
+| HG03 | `tools/shared/tools/hg03.py` | **parses unchanged**: `hg03.py list ROM` walks the type-03 records; `tools/shared/tools/blobs.py <PRAM dump> ROM` finds 264 HG03 palette blobs, one of them live in the name-entry screen (`F441B4`, `160x16`, loaded at PRAM `0x340`). |
 | HG04 | `tools/hg04.py` | **parses unchanged**: 277 records, both `bpp=4` (32 B chunky tiles) and `bpp=8` (64 B tiles). First records at `0x80E9A0` (blocks=5, bpp=4) and `0xF447D0` (blocks=740, bpp=8). |
 | HG01 | - | same 16-byte header shape as HG03 by static grep only; not parsed. |
 | HG02 | - | its 4th byte is never `0x00` (unlike HG01/03/04/05/06), so game 1's `HG\x02\xcd` constant does not apply. Re-derive before use. |
 | HG05, HG06 | - | neither HG03's zero-padded header nor game 1's HG05 length=256xchunks relation holds; HG06 was never documented in game 1 either. Untouched. |
 
-`tools/hgmap.py` is a game-1 tool: its `TABLE = 0x2CF250` (the `[map][HG04][HG03][0]` record table) has
-no equivalent found here - `hgmap.py --list` returns 0 entries. Finding this dump's pairing table is an
-open item.
+
+**Solved 2026-11-25: game 2 pairs records by ADJACENCY, no pointer table.**
+`tools/hgptrscan.py ROM` scans every aligned u32 for pointers (bus/flag/raw forms) landing on an
+`HG<1..6>` header: 4758 headers, 120 slots, **zero runs >= 3 consecutive slots** - no table analogue of
+game 1's `0x2CF250` exists. Instead the loader walks record chains in order and the pairing lives in the
+headers themselves (proved on 5/5 sampled pairs, `tests/test_hgbank.py`):
+
+- chain shape in a bank: `HG01[map w,h][entries w*h u16] -> HG04[blocks,bpp,flags,size]`, adjacent or with
+  small gaps; HG03 palettes sit near their atlas.
+- **HG04 `flags` is the byte offset where the record's tiles land in the loaded tile pool**; a map entry's
+  10-bit tile index is a pool index, so the atlas-local tile is `tile - flags//(32 if bpp==4 else 64)`
+  (HG04@F447D0: flags=0x200, base 8, map entries 8..747 for 740 blocks; HG04@EDD490: flags=0x2800, base
+  160; 4bpp HG04@EDC990: flags=0x1000, base 128). 4bpp blocks are 64 B = two 8x8 chunky tiles
+  (`t` -> `payload + (t//2)*64 + (t%2)*32`); 8bpp blocks are one 64 B tile, 1 byte/pixel.
+- The renderer is `tools/hgbank.py ROM --scan LO HI --pal PALDUMP --out DIR [--gray]` (one PNG per
+  composed map), and it decodes every title/attract/menu record correctly first try.
+
+`tools/hgmap.py` (game 1) is NOT applicable here beyond the shared map-word rules; leave it as a worked
+example.
 
 ## Compression
 
@@ -45,30 +61,51 @@ Route `tools/routes/name_entry.txt` (cold, 1,016 frames) reaches the name-entry 
   (`160x16`, the live one).
 
 So this screen's drawn Japanese (`男` / `女` toggles, `ひらがな` / `カタカナ` / `英数字` mode buttons,
-the `OK` bar, the keyboard panel art) is 8bpp tile art at `0xF447D0`+0x10, editable in place - no codec
-work needed, only the cell->tile mapping (game 1's `tools/hgmap.py` rules, once the pairing table is found).
+the `OK` bar, the keyboard panel art) is 8bpp tile art at `0xF447D0`+0x10, editable in place - the
+cell->tile mapping is the `flags`-base rule in the pairing section above.
 
-## Title card (route `title.txt`, dump at f4400)
+## Title card split (proven 2026-11-25)
 
-`--dump vramfull:0:131072 --dump palette:0:1024` at f4400, then `vramfind.py` | `vramsum.py`: **2,095 of
-2,191 non-blank VRAM blocks match verbatim in ROM** (2,050 at one address), clustered in
-`0xF441F4`-`0xF4FFE0` (1,473) and `0xF50000`-`0xF55B50` (613) - **the same bank as name entry**, so the two
-screens share one atlas bank. `hg04_sheet.py --from 0xF447E0 --to 0xF500E0 --pal <f4400 palette>` renders
-those 740 tiles as the **sky/cloud background**, so `0xF447D0` is the title *backdrop*, not the logo: the
-box logo, `PUSH START BUTTON` and the © band live elsewhere (candidates: the nine HG04 records in
-`0xEE124C`-`0xF00E18`, which fed the f600 attract frame). The ~96 blocks absent from the image are the
-runtime-composed suspects; `lzmatch.py` has not been run on this dump yet.
+- The sky/cloud backdrop and the name-entry panel bank are HG04 `0xF447D0` (adjacent HG01 map `0xF441E4`,
+  palettes `0xF44164`/`0xF441B4`) - in-place editable tile art.
+- The brush logo, `PUSH START BUTTON` and the © band on the f4400 card are **runtime-composed OBJ**, not
+  verbatim ROM tiles: sentinel-painting the HG04 `0xEF17C4` payload (whose tiles matched VRAM tile 29 by
+  8-byte stride in `tvhits.txt`) changed nothing on screen - the 8-byte matches were incidental. The OBJ
+  tile region (VRAM 0x10000+) is fed by a DMA conversion routine at `0x08007FC0`-`0x08008194`
+  (`tools/vram_trace.py` on the VRAM 0x10AC0 window: 32-byte DMA3 copies from a work buffer at
+  0x081C0000, source pool base + 0x0C8C indexed table); its sources are the **HG02+HG05 record pairs**
+  (HG02 = per-label 8-byte descriptor list with x/y, HG05 = 4bpp glyph data + 8-byte per-glyph headers),
+  e.g. `0xEF1AC4`+`0xEF1B14`, `0xEF2744`+`0xEF2794`, `0xF500E0`+`0xF50188`. 4bpp planar/chunky guesses at
+  the HG05 payloads render noise - the grammar is a **phase-5 engine-spike item**, since engine-drawn
+  strings (PUSH START, name-entry labels) live in these pairs.
+- lzmatch on the f4400 title VRAM: 482 non-flat 64 B blocks, 63 absent from the image, **0 of 63 in the
+  LZ77 corpus** - the runtime-composed pieces are not LZ'd, they are converted by the routine above.
 
-Inside the atlas span sit **HG02/HG05 pairs**, adjacent and count-matched: `0xF500E0` (`HG02 cd 13 00 00 00`)
-then `0xF50188` (`HG05 00 13 00 08 cd`); again at `0xF54AF0`/`0xF54B20` and `0xF54E90`/`0xF54EC0` (both
-count `04`), then HG03 palettes at `0xF55B70`-`0xF55D50`, an HG01 at `0xF55D80` and an HG04 at `0xF56240`.
-That adjacency is the strongest candidate so far for game 2's record -> map/palette pairing structure
-(game 1's `0x2CF250` analogue).
+## Graphics-text survey (tile-drawn Japanese, reachable screens)
 
-Harness note: `mgba_run.py --dump palette:0:1024` used to write **1023** bytes (the shim's
-`memory.<region>.u8[0:]` stops one short of `region.size`), which made `hg04_sheet.py --pal` die on a
-non-even buffer. Fixed here 2026-11-25 by slicing `u8[0:region.size]`; game 1 carries the same bug
-(port-back owed, and the shared package should own the fix).
+Composed maps of the `0xED0000`-`0xF05300` bank (`tools/hgbank.py --scan`, shots in
+`work/g2recon/banks2/`), one entry per Japanese element:
+
+| record pair (map + atlas) | content | action |
+|---|---|---|
+| `EDC908`+`EDC990`, `EDCB60`+`EDCBE8`, `EDCF38`+`EDCFC0`, `EDD190`+`EDD218` (30x2, 4bpp) | mode-menu item bars: `成績管理` etc. | redraw |
+| `EDD3E8`+`EDD490`, `EDDAE0`+`EDDB88` (19x4) | SCORE panel (EN baked, JP label area) | check for JP |
+| `EDDF98`+`EDE0E8`, `EDF8F8`+`EDFA48` (10x16) | attract Hikaru portrait | art, no text |
+| `EE11B8`+`EE124C` (22x3) | `オプションモード` bar | redraw |
+| `EE5E2C`+`EE610C`, `EE681C`+`EE6CDC` (30x12/20, 4bpp) | stat/score panel frames | mostly frame, no text |
+| `EE895C`+`EE8AD8`, `EE9568`+`EE96E4` (14x13) | result panels | redraw any JP |
+| `EEAC34`+`EEB0F4` (30x20) | attract logo screen: `ヒカルの碁` brush + `HIKARU no GO 2` + KONAMI box + top © line | keep brush (ruling 11), redraw © |
+| `EECA44`+`EECF04` (30x20) | `Konami Computer Entertainment Japan` splash | already EN |
+| `EEE594`+`EEEA54` (30x20) | © credits screen: `ほったゆみ・HMC・小畑健・ノエル / 集英社・テレビ東京・電通・スタジオぴえろ` | redraw JP lines |
+| `EF1304`+`EF17C4`, `EF18D4`+`EF1A74`, `F05250`+`F054B8` | 1-4 tile blanks | none |
+| `EF4B44`+`EF4D20` (10x23) | grid backdrop | none |
+| `EF7EB0`+`EF8280` (15x32) | attract portrait art | none |
+| `EFE950`+`EFEAC8` (18x10) | title-card manga panel art | art; check embedded JP |
+| `F00E18`+`F01080` (30x10) | more attract faces | none |
+| `F441E4`+`F447D0` (30x25) | name-entry panel: `男`/`女`, kana/kanji/EN mode buttons, keyboard | redraw |
+| HG02+HG05 label pairs (e.g. `EF1AC4`, `EF2744`, `F500E0`) | engine-drawn strings incl. `PUSH START BUTTON` | phase-5 grammar first |
+
+Not yet reachable (survey blocked on phase-2 routes): in-game dialogs, rank screens, help pages.
 
 ## Still open
 

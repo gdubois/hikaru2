@@ -20,10 +20,13 @@ glyphs have anti-aliased edges that a per-tile "background" index picks up).
 """
 import argparse
 import collections
+import os
+import sys
 
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from atlas_codec import TILE, dec, enc
 from gfx_font import GLYPHS
 

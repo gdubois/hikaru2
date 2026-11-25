@@ -1,6 +1,7 @@
 """Where the translate-retro-game skill lives. Repo scripts do `from skill import SKILL`; `python tools/skill.py` prints it.
 
 Copied into a game repo's tools/ at setup. Env TRANSLATE_SKILL overrides the default (a non-plugin install).
+Gate tool: repo-shaped (this repo's vendored skill folder), stays by design.
 """
 import os, sys
 

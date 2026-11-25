@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TOOL = os.path.join(HERE, "..", "tools", "sweep2tsv.py")
+TOOL = os.path.join(HERE, "..", "tools", "shared", "tools", "sweep2tsv.py")
 
 LOG = (
     "0x3A9C80 +0x    20    10 px  bbox (217, 8, 222, 13)\n"

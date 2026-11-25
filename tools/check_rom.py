@@ -1,6 +1,7 @@
 """check_rom.py: refuse to build from a dump that isn't the one listed in rom.sha1.
 
 A wrong revision or an already-patched copy otherwise builds fine and breaks at random offsets in game.
+Gate tool: repo-shaped (one pinned rom.sha1, one build.py), stays by design.
 Call check() at the top of build.py; run it alone to check a fresh dump. Exit 1 on a missing or wrong file."""
 import hashlib
 import sys

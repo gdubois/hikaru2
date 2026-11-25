@@ -39,7 +39,7 @@
   reads one entry short and every colour shifts: the sheet still proves shape and blanking, but its hues are
   meaningless (game 1's pass 48 paid this and blamed the cart). Fixed in both repos 2026-11-25 -
   `region_bytes` slices `u8[0:region.size]` (proven here at f4400: 1024 bytes). Do not pad palette dumps.
-- emulator-qa: mGBA >= 0.11 quick saves (`.ss0`) are **PNG files**: a screenshot plus the state zlib-compressed in a custom `gbAs` chunk (SRAM in `gbAx`). `core.load_raw_state` rejects them with "is not an mGBA state for this ROM". Inflating `gbAs` gives exactly the 397312-byte v7 raw stream mgba 0.10 writes, so unwrap and hand it to `mgba_warp.py` (`tools/ss_png2raw.py`, `tests/test_ss_png2raw.py`).
+- emulator-qa: mGBA >= 0.11 quick saves (`.ss0`) are **PNG files**: a screenshot plus the state zlib-compressed in a custom `gbAs` chunk (SRAM in `gbAx`). `core.load_raw_state` rejects them with "is not an mGBA state for this ROM". Inflating `gbAs` gives exactly the 397312-byte v7 raw stream mgba 0.10 writes, so unwrap and hand it to `mgba_warp.py` (`tools/shared/tools/ss_png2raw.py`, `tools/shared/tools/tests/test_ss_png2raw.py`).
 - emulator-qa: a **scratch** ROM carries one painter stage, so Japanese art from *another* stage
   inside that pass's shot is no evidence about the built image. Pass 49 chased "the ring centre is
   still Japanese" through two wrong hypotheses before comparing the built ROM (`build/…gba`) against
@@ -62,7 +62,7 @@
 - graphics: **a bright-pixel mask counts plate gloss as kana.** The link dialog plate carries a white
   sheen band at screen rows 48-56 (grey, R~G~B), so a luminance test (`lum > 700`) pulls a JP line's
   x-extent about 17 px left and every centred line comes out off-centre. Measure kana with `B-R > 40`
-  and painted English ink with `B > 200 and B-R > 15` - `tools/gfx_inklines.py` does both (pass 63b).
+  and painted English ink with `B > 200 and B-R > 15` - `tools/shared/tools/gfx_inklines.py` does both (pass 63b).
 - tooling: **quote catalogue notes single-quoted.** `tools/textindex.py --found ID --notes "..."` inside double quotes lets the
   shell command-substitute backticks in the note text; the row is recorded (exit 0) with the substituted
   words silently deleted, so the TSV loses the fact you were writing (pass 64 lost "dead" from a row note).

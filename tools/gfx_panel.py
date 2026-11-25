@@ -44,7 +44,9 @@ import os
 import sys
 from statistics import median
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from gfx_font import FONT4, GLYPHS        # noqa: E402
 
 X0, Y0 = 176, 72                  # canvas anchor: offset 0x3AAE00 == screen (176,72)

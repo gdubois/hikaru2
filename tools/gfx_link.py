@@ -16,10 +16,13 @@ shot by mgba_run on tools/routes/multiplayer.txt at frame 7970); tests/test_gfx_
 re-runs this module against the built ROM and asserts the shipped TSV matches.
 """
 import argparse
+import os
+import sys
 
 import numpy as np
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from atlas_codec import TILE, enc
 from gfx_atlas_text import canvas, load_map, roles, tile_for
 

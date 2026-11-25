@@ -21,6 +21,7 @@ BUILD = os.path.join(TOOLS, "mgba-build")
 for _p in glob.glob(os.path.join(BUILD, "python", "lib.*")):
     sys.path.insert(0, _p)
 
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402

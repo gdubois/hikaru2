@@ -22,6 +22,7 @@ restore) - against an already-painted build it finds nothing to change.
 import sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
+sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/shared/tools")
 from gfx_font import FONT3
 
 # ROM block base, words top/bottom (decisions.md ruling 10: full words, stacked)

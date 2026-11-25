@@ -3,10 +3,16 @@
 Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 `docs/status.md`) still cite the pre-rename names; the pre-rename list at the bottom maps them.
 
-Seeded 2026-11-25 from `../hikaru/tools/`. Most of this is game 1's **worked example**, not game-2 tooling:
-`python3 -X utf8 tools/coupling.py` prints which scripts bake game-1 addresses, offsets, tile codes or ROM
-names (87 of 128) and which are generic (41). Read the game-1 ones for method; never trust their numbers
-against this dump.
+Seeded 2026-11-25 from `../hikaru/tools/`. What is left here is mostly game 1's **worked example**, not
+game-2 tooling: `python3 -X utf8 tools/shared/tools/coupling.py` prints which scripts bake game-1
+addresses, offsets, tile codes or ROM names and which are generic. Read the game-1 ones for method; never
+trust their numbers against this dump.
+
+**25 of them moved to the shared package** in the extraction pass (2026-11-25) and are now
+`tools/shared/tools/<name>.py` - `atlas_codec atlasgrid band blobs blockcopy boardcells box bps clean
+dotfind gfx_font gfx_inklines gfxpatch glyphhunt grid hg03 hg03_sheet mgba_env ramdiff romdiff routetl
+ss_png2raw sweep2tsv tilefind vramsum`, their logic tests with them in `tools/shared/tools/tests/`. The
+bullets below still name every tool by its short name; `tools/shared/README.md` lists what stayed and why.
 
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
@@ -136,9 +142,9 @@ means new `tools/routes/` files and new lettering tables - not new probe tools.
 Measure both halves of that claim instead of trusting it: `tools/romkin.py A.gba B.gba`
 reports how kin two dumps are (header, text/pointer/`HG` shape, 4 KiB block intersection -
 game 2 vs game 1 shares **1 block of ~2000**, see `docs/re/hikaru2.md`), and
-`tools/coupling.py` classifies this tree by what actually bakes game-1 facts (**87 of 128**
-tools, **41** generic candidates, 84 files juggling `sys.path`). That split is the seam for
-the shared tool package ruled in `docs/decisions.md` 29 + 30.
+`tools/shared/tools/coupling.py` classifies this tree by what actually bakes game-1 facts (**92 of 109**
+tools, **17** generic candidates left after the extraction pass, 73 files juggling `sys.path`). That split
+is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 
 ## Text engine (already translated upstream; only for fixing text bugs)
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`

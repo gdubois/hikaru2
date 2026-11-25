@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Repo check: the pytest suite, which carries the text/graphic table lints.
-Runs from anywhere; used by tools/hooks/pre-commit."""
+Runs from anywhere; used by tools/hooks/pre-commit.
+Gate tool: repo-shaped (this repo's pytest suite and hooks), stays by design."""
 import subprocess, sys, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

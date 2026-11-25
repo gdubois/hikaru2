@@ -6,7 +6,9 @@ shipped patch stages and asserts the catalogue agrees with them, so a stale row 
 check instead of rotting. Probes record findings with --found (the write is refused if it
 breaks the contract). Usage: tools/textindex.py [--check | --md | --dump ID | --todo |
 --found ID [--<column> VALUE ...]]  - any TSV column works (--status, --ranges, --kind,
---palette, --notes, ...)"""
+--palette, --notes, ...)
+
+Gate tool: repo-shaped (one docs/text-index.tsv, one patch tree), stays by design."""
 import os
 import re
 import sys
