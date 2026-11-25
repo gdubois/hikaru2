@@ -20,7 +20,9 @@ Hard limit of 2 subagents at a time.
   `docs/re/text-tables.tsv` -> `text/` (one TSV per table + `text/CONTROL.md`); reassemble is byte-exact
   101/101, pinned in `tests/test_textex.py`. Encoding cp932 (plain `shift_jis` raises on `0x8740/41`);
   slots are plain `0x08000000|offset` repoints; in-place headroom ~694 B, English overflow goes to the
-  `0xFB4488` tail; 8,204 B of pool text still unreferenced (record-embedded pass pending).
+  `0xFB4488` tail; 8,204 B of pool text still unreferenced (record-embedded pass running). Insertion:
+  `tools/textins.py ROM --en text/EN/slots.tsv --out SCRATCH` (slot-address -> English overlay;
+  marker build proven on-screen 2026-11-25, YES/NO at confirm_dialog f1010).
   Findings: `docs/re/text.md`. Graphics: `docs/re/graphics.md` (HG03/HG04 parse unchanged; the record ->
   atlas/palette pairing rule is in it, pass 03).
 - Two-dump analysis: `docs/re/kinship-with-game1.md`. Status: `docs/status.md`. Decisions: `docs/decisions.md`. RE index: `docs/re/README.md`. Method: `docs/re/method.md`. Tool map: `tools/README.md`. Traps already paid for: `docs/skill-gotchas.md`. Fonts/licences: `docs/fonts.md`. Standards: `docs/coding-standards.md` (read at review); graphics-copy review pass: `docs/reviewer-brief.md`.
