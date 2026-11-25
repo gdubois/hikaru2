@@ -1,10 +1,11 @@
 # Status
 
-## Resume here (2026-11-25, after pass 03)
-- **No translation has started** (user ruling 2026-11-25: tools and knowledge first). Phase 0 done; Phase 1
-  (recon) partly done - text architecture, container families, LZ facts, free space, three routes; the
-  graphics-text survey is not. `docs/passes/pass-01-...-2026-11-25.md`,
-  `docs/passes/pass-02-shared-tool-package-seeded-seam-measured-2026-11-25.md`.
+## Resume here (2026-11-25, after pass 04)
+- **No translation has started** (user ruling 2026-11-25: tools and knowledge first). Phase 0 done;
+  **Phase 1 done for every reachable screen** - text architecture (pass 01), graphics-text survey with the
+  record-pairing rule cracked (pass 04, `docs/re/graphics.md`). Phase 2 in progress: `tools/routes/menu.txt`
+  reaches the **main menu and Management submenu** cold; name-entry RAM state seeded (`0x0202A9A8`/`0x0202C2CA`).
+  `docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md`.
 - **The shared tool package is in use**: submodule `tools/shared` -> `github.com/gdubois/gba-re-tools`
   holds 25 game-agnostic tools at `tools/shared/tools/<name>.py` plus their logic tests, the seam tool
   `tools/shared/tools/coupling.py` and the inventories `tools/shared/seam-*.tsv`. Repo tools reach them with
@@ -50,22 +51,23 @@
 - **Shared tool extraction (ruling 12), 2026-11-25** - entry:
   `docs/passes/pass-03-shared-tool-extraction-landed-2026-11-25.md`. 25 tools moved into
   `tools/shared/tools/`, every caller here updated, `tools/check.py` green after the cut.
+- **Phase 1 survey + pairing rule + menu route, 2026-11-25** - entry:
+  `docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md`. `tools/hgptrscan.py`,
+  `tools/hgbank.py`, `tests/test_hgbank.py`, `tools/routes/menu.txt`.
 
 ## In progress
 - Nothing running; no subagents dispatched.
 
 ## Next
 1. **`smoke.py`'s first-flag-is-the-ROM-path bug** is still owed to game 1 (`tools/smoke.py` is a copy of
-   game 1's). The extraction pass that used to sit here landed - entry
-   `docs/passes/pass-03-shared-tool-extraction-landed-2026-11-25.md`.
-2. **Finish Phase 1's graphics-text survey**: the title card (by f4100) logo/text source - nine HG04 records
-   in `0xEE124C`-`0xF00E18` are the candidates, the `0xF447D0` atlas is only the sky backdrop; the record ->
-   BG map/palette pairing table (count-matched HG02/HG05 pairs at `0xF500E0`/`0xF50188`, `0xF54AF0`/`0xF54B20`,
-   `0xF54E90`/`0xF54EC0` are the lead); routes past name entry, then `tools/qa_tour.py` `SCREENS` and
-   `tools/qa_shots.py` for the drawn-text battery.
-3. **HG02 tag constant, HG05/HG06 grammars** - only if a target turns out to live in those families.
-4. **Text extraction plan** (Phase 3-4, after the user lifts the freeze): walk the 101 tables first, then the
-   record-embedded pointers; append English to the `0xFB4488` zero tail and repoint.
+   game 1's).
+2. **Phase 2 debug tool**: extend routes from the menu into each mode; a warp that skips name entry;
+   then rewrite `tools/qa_tour.py` `SCREENS` for this game and run the `tools/qa_shots.py` battery.
+3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
+   BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
+   routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
+4. **Text extraction plan** (Phase 3-4, after the user lifts the freeze): walk the 101 tables first, then
+   the record-embedded pointers; append English to the `0xFB4488` zero tail and repoint.
 
 ## Open bugs
 - None.
@@ -77,3 +79,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-01-phase-1-recon-text-atlases-routes-2026-11-25.md
 - docs/passes/pass-02-shared-tool-package-seeded-seam-measured-2026-11-25.md
 - docs/passes/pass-03-shared-tool-extraction-landed-2026-11-25.md
+- docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md

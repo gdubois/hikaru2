@@ -88,7 +88,7 @@ def main(verbose=False):
     with tempfile.NamedTemporaryFile(suffix=".gba", delete=False) as tmp:
         v03path = tmp.name
     try:
-        subprocess.run([sys.executable, os.path.join(ROOT, "bps.py"), "apply",
+        subprocess.run([sys.executable, os.path.join(ROOT, "shared", "tools", "bps.py"), "apply",
                         BASE, TEXT_PATCH, v03path], check=True,
                        capture_output=True)
         v03 = open(v03path, "rb").read()
