@@ -1,0 +1,57 @@
+# freeplay_resign: in-match RESIGN (投了) -> the end-of-match dialogue -> the result screen.
+# Prefix = freeplay_game.txt verbatim (through the dialogue close at f5542).
+# Exact command:
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go 2 (Japan).gba" --frames 8200 \
+#     --route tools/routes/freeplay_resign.txt --poke 800:0x0202A9A8:6 \
+#     --shot 6700,7000,7400,7800 --shot-out work/g2recon/freeplay_resign
+# f6144 SELECT (menu, see freeplay_menu.txt); f6396 down -> 投了; f6648 A commits it - no
+# confirm dialog: f6700 is still the goban (the last move marked), then the match ends.
+# f7000 end dialogue: 進藤ヒカル bust + the wide yellow box (25.5 tile columns, see
+# freeplay_game.txt) "これって・・・オ"; A f7050;
+# f7400 コナミ bust + the purple commentary box (bottom-right, ~11 SJIS glyphs a line, 3 lines):
+#         負けを悔やんでも仕方がありません。心決着をつけ、明日へと踏み出しましょう。 A f7452;
+# f7800 result screen (all engine text, proof shot): header フリー対局, the two rows
+#         進藤ヒカル ●―― / コナミ ○――, then 1手完 / 黒中押し勝ち / SCORE -1080, with the
+#         capture-atlas art on the right.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+2 down
+60 -
+2 a
+500 -
+2 a
+500 -
+2 a
+300 -
+2 a
+200 -
+2 a
+500 -
+2 a
+700 -
+2 a
+900 -
+2 a
+400 -
+2 a
+400 -
+2 a
+600 -
+2 select
+250 -
+2 down
+250 -
+2 a
+400 -
+2 a
+400 -
+2 a

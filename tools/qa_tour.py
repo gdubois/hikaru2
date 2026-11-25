@@ -39,6 +39,12 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "champion": ("tools/routes/champion.txt", [2200], []),  # キャンペーンモード entry
     "freeplay": ("tools/routes/freeplay.txt", [2200], []),  # フリー対局モード entry
     "server": ("tools/routes/server.txt", [2200], []),  # サーバイバルモード entry
+    # inside フリー対局: the match itself (its setup screens, the start dialogue, the live
+    # goban), the SELECT action menu, resign (投了) and interrupt (中断) back out of a match
+    "freeplay_game": ("tools/routes/freeplay_game.txt", [1900, 2350, 2600, 2800, 3100, 4700, 5000, 5450, 6200], ["800:0x0202A9A8:6"]),
+    "freeplay_menu": ("tools/routes/freeplay_menu.txt", [6300, 6600, 6900], ["800:0x0202A9A8:6"]),
+    "freeplay_resign": ("tools/routes/freeplay_resign.txt", [6700, 7000, 7400, 7800], ["800:0x0202A9A8:6"]),
+    "freeplay_quit": ("tools/routes/freeplay_quit.txt", [7200, 7500, 8100], ["800:0x0202A9A8:6"]),
 }
 
 Sheet = tuple[str, str, list[int], list[str]]  # name, route, shot frames, poke specs

@@ -1,0 +1,62 @@
+# freeplay_quit: in-match INTERRUPT (中断) -> auto-save -> the フリー対局 ファイルセレクト
+# screen -> back out to the main menu. Proves the match is exitable from inside it.
+# Prefix = freeplay_game.txt verbatim (through the dialogue close at f5542).
+# Exact command:
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go 2 (Japan).gba" --frames 8300 \
+#     --route tools/routes/freeplay_quit.txt --poke 800:0x0202A9A8:6 \
+#     --shot 7200,7500,8100 --shot-out work/g2recon/freeplay_quit
+# f6144 SELECT (menu, see freeplay_menu.txt); f6396/f6648/f6900 down*3 -> 中断 (left column
+# 終局確認/投了/パス/中断), purple box 対局を中断します。; f7152 A commits it - no confirm
+# dialog: f7200 = goban + that box, then the game WRITES A SAVE by itself (bottom engine line
+# セーブが完了しました) and lands on ファイルセレクト (shot f7500: header フリー対局, the stored
+# record 進藤ヒカル ● 0 / コナミ ○ 0, 九路盤 / 5目半 / 互先 / 0手, slot badge 01).
+# f7454 A does nothing on that screen (still file-select at f7800); f7756 A backs out to the
+# main menu (shot f8100, フリー対局モード still highlighted).
+# SRAM: none of the route needs a save to exist; the 中断 commit is what writes one. mgba_run
+# without --sav starts (and leaves) fresh SRAM, so every cold run of this route is identical.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+2 down
+60 -
+2 a
+500 -
+2 a
+500 -
+2 a
+300 -
+2 a
+200 -
+2 a
+500 -
+2 a
+700 -
+2 a
+900 -
+2 a
+400 -
+2 a
+400 -
+2 a
+600 -
+2 select
+250 -
+2 down
+250 -
+2 down
+250 -
+2 down
+250 -
+2 a
+300 -
+2 a
+300 -
+2 a

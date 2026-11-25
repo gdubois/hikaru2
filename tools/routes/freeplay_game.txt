@@ -1,0 +1,62 @@
+# freeplay_game: cold boot -> main menu (phase poke) -> フリー対局モード -> ニューゲーム ->
+# 対局相手選択 -> 対局モード(マニュアル) -> 対局ルール設定 -> GO! -> the live 対局 (goban)
+# screen, with the start-of-match engine dialogue on the way. Exact command:
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go 2 (Japan).gba" --frames 6400 \
+#     --route tools/routes/freeplay_game.txt --poke 800:0x0202A9A8:6 \
+#     --shot 1900,2350,2600,2800,3100,4700,5000,5450,6200 \
+#     --shot-out work/g2recon/freeplay_game
+# Frame map (cumulative, proven 2026-11-25 in the work/g2recon/fp1-fp8 sheets):
+#   f1124 A enters フリー対局 (the freeplay.txt entry screen);
+#   f1626 A on ニューゲーム (pre-selected, no save needed) -> 対局相手選択: the VS board, the
+#         portrait row, engine line 対局相手を選択してください, me コナミ RANK 0 vs 進藤ヒカル
+#         RANK 7 (proof shot f1900/f2100);
+#   f2128 A on the pre-selected 進藤ヒカル -> 対局モード: マニュアル / オートハンデ / チャレンジ,
+#         engine line 自由な設定 (shot f2350);
+#   f2430 A on マニュアル -> 対局ルール設定: オプション / GO! / サポート plus the rows
+#         九路盤, 5目半, なし, なし, なし, にぎり (shot f2600; GO! pre-selected);
+#   f2632 A on GO! -> the 対局 splash card (shot f2800) -> the match screen;
+#   engine dialogue, all of it in a box (measurements from these shots, tiles = 8 px):
+#     f3100 speech bubble "よーしっ、ニぎるぞ。" - fill 138x36 px = 17.25 x 4.5 tiles, fixed
+#         for 1 or 2 lines; A f3134 advances;
+#     f3300-f3750 the にぎり (black/white) animation, the A at f3836 is a no-op inside it;
+#     f4700 bubble 2 "よしっ、オレが黒だな。" (2 lines); A f4738;
+#     f5000 wide bottom dialogue box page 1 "よし、今日も白星をつかむぞ！" (14 SJIS glyphs on
+#         one line) - fill 204x58 px = 25.5 x 7.25 tiles, bordered box x16-223 = 26 columns;
+#         A f5140;
+#     f5450 page 2 "どんな碁になるか / ワクワクしねーか？"; A f5542 closes the dialogue;
+#   f5700+ the goban is live: the hand cursor holds a white stone, the sword cursor takes over
+#         when a stone is placed; 進藤's first black stone lands ~f6600 on its own (his thinking
+#         time varies a few hundred frames run to run). f6200 = live empty goban.
+# In-match keys (same prefix, see freeplay_menu.txt): SELECT opens the action menu.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+2 down
+60 -
+2 a
+500 -
+2 a
+500 -
+2 a
+300 -
+2 a
+200 -
+2 a
+500 -
+2 a
+700 -
+2 a
+900 -
+2 a
+400 -
+2 a
+400 -
+2 a

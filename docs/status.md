@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-25, after pass 05)
+## Resume here (2026-11-25, after pass 11)
 - **No translation has started** (user ruling 2026-11-25: tools and knowledge first). Phase 0 done;
   **Phase 1 done for every reachable screen** - text architecture (pass 01), graphics-text survey with the
   record-pairing rule cracked (pass 04, `docs/re/graphics.md`). Phase 2 in progress: every main-menu screen
@@ -8,6 +8,14 @@
   `freeplay.txt` (フリー対局), `server.txt` (サーバイバル) - and name entry is skipped by the one-poke
   warp `warp_menu.txt` (`--poke 800:0x0202A9A8:6`, phase word found by `tools/ramphasehunt.py`).
   `docs/passes/pass-05-modes-routes-and-menu-warp-2026-11-25.md`.
+- **Inside フリー対局 is reached cold too** (pass 11): `freeplay_game.txt` runs ニューゲーム ->
+  opponent and rules setup -> the live goban with the start-of-match dialogue;
+  `freeplay_menu.txt` opens the SELECT action menu; `freeplay_resign.txt` (投了) reaches the result
+  screen; `freeplay_quit.txt` (中断) auto-saves and backs out to the main menu - none needs SRAM.
+  The dialogue boxes are measured: the bottom one is 26 tile columns (inner 204 px) and the engine's
+  full-width SJIS pitch is ~11.5-12 px, so **18 full-width cells a line** is the width budget for the
+  `0x6B26A0-0x6DE454` dialogue block; the ten in-match menu buttons are tile art, not text.
+  `docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md`.
 - **The shared tool package is in use**: submodule `tools/shared` -> `github.com/gdubois/gba-re-tools`
   holds 25 game-agnostic tools at `tools/shared/tools/<name>.py` plus their logic tests, the seam tool
   `tools/shared/tools/coupling.py` and the inventories `tools/shared/seam-*.tsv`. Repo tools reach them with
@@ -91,6 +99,15 @@
   game-1 alignment per controller ruling (10 shared sentences, 8 adopted verbatim,
   1 budget exception `0x6C1CD4`); scratch overlay cp932-clean, reassemble 114/114.
 
+- **In-match routes + dialogue box widths, 2026-11-25** - entry:
+  `docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md`. Four routes
+  (`freeplay_game.txt` / `freeplay_menu.txt` / `freeplay_resign.txt` / `freeplay_quit.txt`) prove the
+  フリー対局 match end to end, cold and with fresh SRAM: setup screens, the live goban, the start
+  dialogue, the SELECT action menu (ten tile-art buttons; its description box is table `0x6CF840`),
+  resign -> result screen, 中断 -> auto-save -> ファイルセレクト -> main menu. Box widths measured off
+  the shots (bottom dialogue 26 columns / 18 full-width cells a line, speech bubble 17.25 x 4.5 tiles);
+  `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
+
 ## In progress
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
@@ -102,15 +119,19 @@
   `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen),
   `champion.txt` (キャンペーン entry), `freeplay.txt` (フリー対局 entry), `server.txt`
   (サーバイバル entry), `warp_menu.txt` (main menu via `--poke 800:0x0202A9A8:6`, skips the
-  name-entry dance).
+  name-entry dance), and the in-match set `freeplay_game.txt` (setup -> live goban + start dialogue),
+  `freeplay_menu.txt` (SELECT action menu), `freeplay_resign.txt` (投了 -> result screen),
+  `freeplay_quit.txt` (中断 -> save -> ファイルセレクト -> main menu).
 
 ## Next
 1. **`smoke.py`'s first-flag-is-the-ROM-path bug** is still owed to game 1 (`tools/smoke.py` is a copy of
    game 1's).
 2. **Phase 2 debug tool**: routes into every mode, the name-entry skip warp (pass 05) and the
-   rewritten `tools/qa_tour.py` `SCREENS` tour (pass 06, 12 screens sheet-proven) are done;
-   left: inside-mode screens (ニューゲーム flows in each mode) as routes, then run the
-   `tools/qa_shots.py` battery (coordinator).
+   `tools/qa_tour.py` `SCREENS` tour (16 screens sheet-proven: pass 06 + the four pass-11 match
+   screens) are done, and フリー対局 is played through cold - setup, match, SELECT menu, resign,
+   quit. Left: the キャンペーン / サーバイバル inside-mode flows as routes (their ニューゲーム
+   entries exist: `champion.txt`, `server.txt`), then run the `tools/qa_shots.py` battery
+   (coordinator).
 3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
    BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
@@ -142,4 +163,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-08-phase-5-marker-insertion-the-text-to-screen-loop-2026-11-25.md
 - docs/passes/pass-09-phase-4-extension-the-record-pass-2026-11-25.md
 - docs/passes/pass-10-english-batch-1-slot-overlay-2026-11-25.md
+- docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md
 - docs/passes/pass-12-english-batch-2a-the-opponent-dialogue-block-2026-11-25.md
