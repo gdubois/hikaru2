@@ -1,0 +1,102 @@
+# Glossary - Hikaru no Go 2 (GBA, JP) - English translation
+
+Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
+Seeded 2026-11-25 from `../hikaru/glossary.md` (game 1's v0.3 term table): names, terms and wording are
+inherited from that patch (decisions.md #2). 31 of these strings were confirmed to decode in this dump
+(`tools/romkin.py`); the rest are unverified here. A term that game 2's own script contradicts gets changed
+here, with the contradiction noted.
+
+## Rulings (asked of the user once; options and reasons in docs/decisions.md)
+- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Japanese** (family first), as game 1's v0.3 has them (decisions.md #3, #4).
+- Romanisation source: **game 1's v0.3 English script** - this game has no patch of its own (decisions.md #2).
+- Credits / decorative kanji: **stay Japanese** for now (decisions.md #11, not yet re-confirmed for this game's art).
+- Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
+- Abbreviations: full names and terms everywhere; redraw the art wider instead of shortening (the one exception is noted in the table).
+
+## Style rules
+- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
+- <voice notes per character, or point to docs/style-reference.md>
+
+## Characters
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
+| ヒカル | Hikaru | - | title character; 進藤ヒカル = Shindou Hikaru | |
+| あかり | Akari | - | 藤崎あかり - Fujisaki Akari; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
+| アキラ | Akira | - | 塔矢アキラ - Touya Akira | |
+| 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
+| 塔矢 | Touya | - | Touya Akira; his father 塔矢行洋 is the Meijin | "Toya" |
+| 名人 | Meijin | - | title used as a name for Touya Kogyo | |
+| 加賀 | Kaga | - | Kaga of the shogi club | |
+| 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Tsutsui Kimihiro | "Tsitsui" - one speaker tag in docs/re/hikago/hikago.xml has that typo, the ROM never does |
+| 三谷 | Mitani | - | 三谷祐輝 = Mitani Yuuki | |
+| 金子 | Kaneko | - | volleyball club | |
+| 岸本 | Kishimoto | - | Touya's secretary; also the opponent name on record screens | |
+| 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
+| 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
+| イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
+
+## Places
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| クツワ | Kutsuwa | - | town Heihachi beat Inoue in (0x31c5c3, 0x31c7ca) | |
+| 海王中 | Kaio junior high | - | 海王 = Kaio; "打倒海王" = beat Kaio | "Kaiou" |
+
+## Items / skills / terms
+| JP | EN | max | notes | Avoid |
+|---|---|---|---|---|
+| 対局記録 | RECORDS | 64 px | drawn title of the archive screen (ROM 0x4FED74+0x4FEC74, two 32x16 blocks) | "KIFU" |
+| 個別データ | DETAILS | 64 px | archive button, per-opponent stats (0x4FF7B4+0x4FF6B4) | "STATS" |
+| 棋譜 | GAMES | 32 px | archive button, saved game-record list (0x4FF8CC) | "KIFU", "REPLAY" |
+| 終了 | END | 32 px | archive button, leaves the archive (0x4FF9E4) - matches v0.3 text `End` | "EXIT", "QUIT" |
+| 平仮名 | HIRA / GANA | 32 px | name-entry mode button, stacked two lines (label band y145-156) | "HIRAG.", "kana" |
+| 片仮名 | KATA / KANA | 32 px | name-entry mode button, stacked two lines | "KATAK.", "kata" |
+| 英数字 | A-Z / 0-9 | 32 px | name-entry mode button, stacked two lines - rephrased, "ALNUM" does not read at 5 px | "ALNUM", " alphanumeric" |
+| 決定 | OK | 32 px | name-entry confirm button | "ENTER", "SELECT" |
+| パス | PASS | 16 px | SELECT-bar tab (ROM 0x4F5C00) | "PS" |
+| 終局 | END / GAME | 16 px | SELECT-bar tab, stacked (0x4F5B80) - v0.3 text says `End`, the drawn tab needs the noun | "ENDG", "OVER" |
+| 投了 | GIVE / UP | 16 px | SELECT-bar tab, stacked (0x4F5B00) - v0.3 prose uses "resign", the tab reads plainer at 3 px caps | "RESIGN" (fits neither line), "QUIT" |
+| 中断 | PA / USE | 16 px | SELECT-bar tab, stacked (0x4F5A80) - matches v0.3 `Pause` | "BRK", "SAVE" |
+| 待った | UN / DO | 16 px | SELECT-bar tab, stacked (0x4F5A00) | "TAKE", "MULLIGAN" |
+| 初手 | SET / UP | 16 px | SELECT-bar tab, stacked (0x4F5980) - free render of "first move"; the cell is inverted (white plate) | "1ST", "FIRST" |
+| bar words (パス 終局 投了 中断 待った 初手) | PASS / END / RESIGN / PAUSE / UNDO / FIRST | 112 px | in-match SELECT-bar word strips, six 0x380 blocks at 0x4F5D4C+0x380k - one line, no stacking needed | "PS", "KIFU" |
+| 名前変更 | RENAME | 96 px | options-screen label (BG atlas tiles, `docs/re/graphics.md` §Options labels) | "RENAME GAME" |
+| バックアップ初期化 | ERASE DATA | 152 px | options-screen label, wipes the save - matches v0.3 text | "RESET", "DELETE SAVE" |
+| 自動 | AUTO | 32 px | match-setup toggle, top row (0x4EB1EC) | "AUTOMATIC" |
+| 設定 | SETUP | 32 px | match-setup top row (0x4EB0EC) and link-menu title half (0x4F30BC) | "SETTINGS" (41 px, fits nowhere here) |
+| 演出 | FX | 32 px | match-setup ON/OFF toggle for presentation effects (0x4EAABC) - no v0.3 wording for it; one cell, the 30 px box cannot hold "EFFECTS" (41 px) | "EFFECTS", "EF-FECT", "SOUND" |
+| 九路盤 | 9X9 / BOARD | 64 px | match-setup board size, two OBJ cells: the value 九 (0x4E6A74) then the fixed 路/盤 column (0x4E6634); v0.3 `9x9`, `board` | "9x9 BOARD" in one run |
+| 黒番 | BLACK | 32 px | match-setup label by the stone ring (0x4E729C); v0.3 `Black` | "BLACK'S TURN" |
+| 五目半 | 5.5 / KOMI | 32 px | match-setup komi - the big 五 is the digit five, so "5.5" (0x4EA474); the 16 px 目半 column takes "KOMI" in the 3 px set (0x4E9CF4); the other digits of the ring family read the same way - 3.5 / 4.5 / 6.5 / 7.5 (0x4E9FF4 / 0x4EA274 / 0x4E9DF4 / 0x4E9AF4) - and a negative komi is spelled by the 逆 cell next to it, see below; v0.3 `komi` | "5.5 KOMI" in 5x7 caps (27 px, will not fit), "POINTS" |
+| 初心者設定 | BEGINNER / SETUP | 96 px | match-setup bottom row: BEGINNER is one run across 初心+心者 (0x4E96DC +0x300), SETUP its own cell (0x4E95DC); v0.3 `beginner` | "BEGIN/NER", "NEW USER", "BEG." |
+| 置き石 | HANDICAP | 48 px | match-setup bottom row, handicap stones (0x4E9434 +0x180, one run stored right-to-left); v0.3 `handicap` | "STONE PLACEMENT" |
+| 手合割 | HANDICAP | 64 px | the handicap pad's title 手合割設定 in the ring centre: `HANDICAP` over `SETUP` in the run 0x4EB8D4+0x200, both 16x16 定 copies (0x4EB854+0x80, 0x4EBAFC+0x80) blanked - ruling 25; v0.3 `handicap` | "HANDICAP SETTING" (94 px on one line), "HCAP" |
+| 無 | NONE | 32 px | match-setup value cell, no handicap (0x4E9234); also the no-komi value cell 0x4EA694, where the pair with the コミ column reads "KOMI NONE", and the pads' no-stone tile 0x7F1820, where the kanji's stone disc is cleared away; v0.3 `None` | "NIL", "0" |
+| 逆 | - (minus) | 16 px | komi sign cell 0x4E9A74: the ring reads "-3.5" / "-6.5" / "-7.5" across sign + digit + the KOMI column | "REV", "REVERSE", "NEG" |
+| 子 (handicap tail) | STONES | 32 px | the ring's handicap tail: 置+子 painted as one run 0x4E8104+0x100 so the value reads "9 STONES"; the bottom-row word 置き石 is HANDICAP above | "STONE", "HCP" |
+| 対局 | GAME | 32 px | match-setup button, starts the match (0x7EF0A0); v0.3 `game` | "MATCH", "PLAY" |
+| 開始 | START | 64 px | match-setup button under 対局 (0x7EF1A0) | "BEGIN" |
+| 通信設定 | LINK / SETUP | 64 px | link-cable menu title, two 32 px cells (0x4F31BC, 0x4F30BC) - v0.3 has no wording for the menu | "MULTIPLAYER" (77 px), "COMM." |
+| 接続 | CONNECT | 64 px | link-cable menu button (0x4F32D4) | "LINK UP" |
+| 自宅へ戻る | RETURN HOME | 80 px | link-cable menu button (0x4F36FC +0x280, one run right-to-left) | "BACK", "HOME" |
+
+## Decisions from earlier batches
+- 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
+- 2026-11-22 name-entry mode buttons: full words, stacked over two lines at the 5x7 caps
+  (button boxes measure 32x16 px, so one line holds 5 letters); 英数字 rephrased to
+  A-Z / 0-9 rather than abbreviated.
+- 2026-11-22 in-match SELECT-bar tabs: full words stacked over two lines in 3 px caps at
+  pitch 4 (the cells are 16 px, so 4 letters per line); no abbreviations (decisions.md #10).
+- 2026-11-23 in-match SELECT-bar words: the big word under the tabs is a separate baked
+  strip per action, 112 px wide, so it takes the whole word in 5x7 capitals (no stacked
+  abbreviations); words follow v0.3 prose (`pass`, `resign`, `End`, `Pause`) and the tab
+  glossary above (`UNDO`, `FIRST`).
+- 2026-11-23 match-setup / link-menu labels (pass 23): the baked OBJ cells are 16-80 px
+  wide. A word is never broken mid-word: it takes one cell, or a contiguous run of cells
+  (九路盤 -> 9X9 + BOARD at the JP's own break, 初心者 -> BEGINNER across the 初心/心者
+  run beside SETUP), or the 3 px set at pitch 4 when the cell is only 16 px wide
+  (目半 -> KOMI, the same fit the SELECT-bar tabs use). 演出 -> FX and 通信設定 -> LINK
+  SETUP because v0.3 has no wording for them and "EFFECTS" / "MULTIPLAYER" measure past
+  the cell (see `docs/re/multiplayer.md`, "Painted (pass 23)"). No glossary row for
+  OFF/ON (Latin already) or the 「Rank」 plate letters (shared illustration tileset,
+  left unpainted).

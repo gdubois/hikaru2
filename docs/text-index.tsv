@@ -1,0 +1,6 @@
+# id	screen	kind	encoding	jp	en	palette	box	stage	ranges	status	notes
+# Seeded empty 2026-11-25: Phase 1-4 fill it as targets are found. One row per text target
+# (engine string, painted tile art, deliberate non-target). Record a probe finding with
+# `tools/textindex.py --found ID --ranges ... --status ...`; `--check` (gated by
+# tests/test_textindex.py) cross-checks the ranges against build.py's GFX_STAGES, `--todo`
+# lists what is open, `--md` regenerates docs/text-index.md.

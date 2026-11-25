@@ -1,0 +1,34 @@
+# Hikaru no Go 2 (GBA, `AKEJ`, 16 MB) English translation
+
+Skill: translate-retro-game (`$SKILL` = `python3 tools/skill.py`) - read it before ROM, text or graphics work.
+This game has **no upstream patch**: extraction, translation and graphics redraw are all in scope (phases 1-9).
+Hard limit of 2 subagents at a time.
+
+## Commands (run from repo root)
+- Build:    `python3 -X utf8 build.py`  ->  `build/Hikaru no Go 2 (English).gba` (identity build until stages exist; checks `rom.sha1` first)
+- Check:    `python3 -X utf8 tools/check.py` (pytest; `tools/hooks/pre-commit` runs it - a fresh clone needs `git config core.hooksPath tools/hooks` once). Tool tests that fixture on the game-1 dump skip here; their gate is `../hikaru`.
+- Smoke:    `python3 -X utf8 tools/smoke.py "build/Hikaru no Go 2 (English).gba" --smoke` (Mesen through `tools/mesen/mesen`; `smoke.py` sets `DOTNET_ROOT` to the vendored `tools/dotnet`, writes to `work/qa/smoke`, and takes `boot.txt` as its route)
+- Reach a screen: `tools/mgba_run.py ROM --frames N --route tools/routes/<name>.txt --shot F [--probe F --dump vram:0:98304=v.bin --dump palette:0:1024=p.bin]` (`mgba_run` preloads `tools/mgba-build/mgba-shim.so` itself). Only `boot.txt` exists here and it only gets past the KONAMI splash - every other screen needs a route re-derived for THIS game; read a route file before trusting its name.
+- Screen battery (drawn text): `tools/qa_shots.py` - its screen/route/frame table is `tools/qa_tour.py` `SCREENS`, still game 1's. Rewrite it as routes get proven, then run the battery and read every row.
+- Probe:    `tools/vramfind.py v.bin ROM`, `tools/blobs.py p.bin ROM`, `tools/mgba_sweep.py`, `tools/sentinel.py`, `tools/hgmap.py --list`, `tools/romkin.py A.gba B.gba`, `tools/coupling.py`. Sweep cost ~2 s per window at `--step 0x2000` - sweep the ranges recon names, not the 16 MB cart.
+- Release:  `python3 -X utf8 tools/bps.py make "rom/Hikaru no Go 2 (Japan).gba" "build/Hikaru no Go 2 (English).gba" dist/NAME.bps` (self-verifying; never publish without the user)
+
+## Paths
+- Base ROM: `rom/Hikaru no Go 2 (Japan).gba` (gitignored; SHA-1 `c2ba3a59…22869908`, pinned in `rom.sha1`). Runtimes `tools/mesen/`, `tools/dotnet/`, `tools/mgba-build/` are gitignored copies from `../hikaru`; `mGBA-0.10.5-win64/` is the user's Windows build, unused by the harness.
+- Tool layer: copied whole from `../hikaru` on 2026-11-25. `python3 -X utf8 tools/coupling.py` splits it: **87 of 128** bake game-1 addresses or name the game-1 ROM - worked examples, NEVER run against this ROM; **41** look generic. The shared subset becomes a submodule consumed by both repos after Phase 1 (`../hikaru/docs/decisions.md` rulings 29 + 30); until then, note tool fixes of general value in `docs/status.md` for porting back.
+- Text: there is no `text/` and no `docs/text-index.tsv` yet - they are created by Phase 1-4. `tools/hgmap.py`'s default record table (`0x2CF250`) is game 1's: pass this game's table.
+- Two-dump analysis: `docs/re/kinship-with-game1.md`. Status: `docs/status.md`. Decisions: `docs/decisions.md`. RE index: `docs/re/README.md`. Method: `docs/re/method.md`. Tool map: `tools/README.md`. Traps already paid for: `docs/skill-gotchas.md`. Fonts/licences: `docs/fonts.md`. Standards: `docs/coding-standards.md` (read at review); graphics-copy review pass: `docs/reviewer-brief.md`.
+- Glossary: `glossary.md`, seeded from game 1; 31 of its terms are confirmed present in this ROM.
+
+## Rulings
+- Edit source files only with the file-edit tool; probe scripts read/analyse, never sed/heredoc rewrites.
+- Names and terms follow the game-1 v0.3 English names in `glossary.md`; honorifics kept.
+- Graphics text is in scope, all of it redrawn to English; the title logo and decorative background kanji stay Japanese (carried from game 1 ruling 8 - re-confirm with the user before the first title pass).
+- Pre-approved run: continue through phase checkpoints and report at the end; update `docs/status.md` at every phase end.
+- Never push or publish without the user's say-so (no remote is configured yet).
+- Max 2 subagents running at once; queue further slices in `docs/status.md` and dispatch as slots free.
+- A live subagent never runs `build.py`, never writes `build/`, never runs `tools/qa_shots.py` - it proves its work on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`) and on-screen shots through `mgba_run.py`. The coordinator owns the build, the battery, smoke and the BPS.
+- Keep analysis code: anything reusable goes into `tools/` and gets committed; never delete a probe once it answered a question.
+
+## Status
+`docs/status.md` is the standing state only (Resume here / Done / In progress / Next / Open bugs, plus the Pass log list). The pass log is one file per entry in `docs/passes/`: add an entry as a new file plus its line in the list (`tools/splitstatus.py --check` is pytest-gated), and rewrite the `Resume here` block at the end of every session or phase end.

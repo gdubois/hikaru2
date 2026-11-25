@@ -1,0 +1,67 @@
+# Skill gotchas hit in this repo
+
+- platform-gba / emulator-qa: `fetch_emu.py mesen` on Linux installs a framework-dependent .NET 10 single-file AppImage — no runtime bundled. Fix: `fetch`/extract dotnet-runtime-10.0.15-linux-x64.tar.gz into `tools/dotnet/`, `--appimage-extract` the AppImage, symlink `tools/mesen/Mesen.exe -> squashfs-root/AppRun` (emu.py only globs `Mesen.exe` on any OS), and set `DOTNET_ROOT=$PWD/tools/dotnet` for every emu.py run (the apphost copies into the run dir find the runtime only via env).
+- emulator-qa: `bps.py apply` argument order is `ORIG PATCH OUT` (not PATCH ORIG OUT); passing them swapped gives a confusing "not a BPS patch" error.
+- jp_left.py exits 1 when it finds Japanese (it is the "is this an issue?" signal, not an error); don't gate on rc when feeding its output to other tools.
+- jp_left `+1` secondary pointers point mid-record: the 4-6B runs there (ペ機, ヂ喫, 麹高メ) are junk, not text — extract must skip records that fail SJIS decode, and truly-missed records like 投了しますか (0x67104, record contains SJIS-invalid bytes) get a manual TSV row.
+- SJIS score templates store sample scores as full-width digit bytes (黒の地２４目): keep the full-width digit bytes at the same byte offsets when translating, since the engine patches those bytes at runtime.
+- Upstream asset tables (hikago.xml) record offsets but **no tile codec**, and the
+  codec is per asset. Settle it by byte-exact tile search from a known render
+  (`tools/p9_codecfind.py`), not by decoding until it "looks right".
+- Tile extraction from a flat pixel list must respect the image stride: `idx[o:o+64]`
+  is only a tile when the image is 8 px wide. Slicing 64 flat px of a 64-wide render
+  silently gave 2/54 matches for a block that is 49/49.
+- platform-gba: OBJ art is DMA'd **whole cells**, so a tool that matches one 8x8 tile at a time over
+  a limited ROM range reports "no ROM match" for art that is verbatim in the ROM. Match the cell
+  (tile k at src+k*0x20) and pool the whole ROM — that is what turned "runtime text, not tile art"
+  into named offsets for a setup-menu's titles (`tools/objmap.py --runs`).
+- platform-gba: 4 bpp OBJ pixels address the palette bank's **upper half** (nibble n -> entry 16+n).
+  Rendering a canvas that uses nibbles 8-15 as if it used 1-7 colours the art wrong; colour from the
+  same frame's palette dump, and state which nibble range the family uses.
+- platform-gba / emulator-qa: when a cell's DMA is verbatim, a whole-cell ROM match against the
+  **patched** ROM in the same frame dump is the paint proof - the visible pixels are the ROM bytes;
+  a screenshot only shows layout/palette regressions (`objmap.py --runs`, `gfx_blocksheet.py --pal --bank`).
+- tooling: a catalogue tool that refuses a write while *any* row disagrees with the shipped stages
+  deadlocks mid-slice - installing stage rows for new offsets and flipping the index rows that cover
+  them have to land together (write both rows through the tool's own load/save, then check).
+- platform-gba: OBJ attr0 shape bits and attr1 size bits select a **pair** (GBATEK `sprites.md`);
+  decoding them as separate height/width logs every square cell too short - 16x16 read as 16x8 - and a
+  paint row sized that way leaves kanji ink in the cell's lower half. objmap now carries the SIZES
+  table, and `--runs` only matches when the whole WxH tile window is contiguous: that is the check.
+- platform-gba: a multi-cell OBJ run that is stored right-to-left indexes blocks by **tiles**, so a
+  4x2-tile cell takes tiles 0-7 and the next block must start at 8, not at the 2x2 pattern's 4. Two
+  blocks sharing tile indices collide in the tile->canvas map silently - the paint lands scrambled with
+  JP ink left in one cell, while whole-cell pixel extents still look plausible. The check is decoding
+  the composited OBJ VRAM and comparing tiles 1:1 with the patched strip (here: VRAM 0x11D00 ==
+  `0x4EB8D4`, 16/16 tiles by ink count).
+- platform-gba: `mgba_run.py --dump palette` writes what the game DMA'd, and Hikaru's dumps are 1023
+  bytes, not 1024. Fed to `gfx_blocksheet.py --pal`, a 4bpp sheet then reads one entry short and every
+  colour is shifted - the sheet still proves shape and blanking, but its hues are meaningless on OBJ
+  canvases. Pad the dump to 1024 or read colour off the screenshot.
+- emulator-qa: mGBA >= 0.11 quick saves (`.ss0`) are **PNG files**: a screenshot plus the state zlib-compressed in a custom `gbAs` chunk (SRAM in `gbAx`). `core.load_raw_state` rejects them with "is not an mGBA state for this ROM". Inflating `gbAs` gives exactly the 397312-byte v7 raw stream mgba 0.10 writes, so unwrap and hand it to `mgba_warp.py` (`tools/ss_png2raw.py`, `tests/test_ss_png2raw.py`).
+- emulator-qa: a **scratch** ROM carries one painter stage, so Japanese art from *another* stage
+  inside that pass's shot is no evidence about the built image. Pass 49 chased "the ring centre is
+  still Japanese" through two wrong hypotheses before comparing the built ROM (`build/…gba`) against
+  a JP run of the **same route at the same frame numbers** - `objmap.py --runs` then named the live
+  runs in one line, and both hypotheses died.
+- tooling: a "the painter touched only its own bytes" check must compare changed runs against the
+  **merged** union of declared stage spans: two records of one family can sit adjacent in the ROM
+  (`0x4EB854+0x80` then `0x4EB8D4+0x200`), so a single changed run (`0x4EB8C8+0x12`) legitimately
+  straddles their seam and a per-row containment test reports a false positive
+  (`tools/gfx_stagescan.py diff`).
+- emulator-qa: **a savestate warp cannot prove where ROM art comes from.** Loading a state restores
+  VRAM/OAM/SRAM as they were - the DMA already ran. `0xff`-filling the two candidate source windows for the
+  free-play side panel and warping the panel's state moved **0 pixels** (`work/qa/p52sent/`), while
+  `ss_obj.py` happily listed ROM runs for the same tiles: it matches the state's tile bytes against the ROM
+  you pass, which is a byte match, not causality. Prove a ROM source with a cold boot plus
+  `mgba_sweep.py` zero-window bbox diffs; use states only as lookers for what is on screen.
+- emulator-qa: mGBA watchpoint ranges are **24-bit**, so IWRAM `0x03007C2C` must be watched as
+  `007C2C` - `7C2C` silently matches nothing (pass 54 lost a round of "no hits" to this before reading the
+  masked GPRs the probe prints).
+- graphics: **a bright-pixel mask counts plate gloss as kana.** The link dialog plate carries a white
+  sheen band at screen rows 48-56 (grey, R~G~B), so a luminance test (`lum > 700`) pulls a JP line's
+  x-extent about 17 px left and every centred line comes out off-centre. Measure kana with `B-R > 40`
+  and painted English ink with `B > 200 and B-R > 15` - `tools/gfx_inklines.py` does both (pass 63b).
+- tooling: **quote catalogue notes single-quoted.** `tools/textindex.py --found ID --notes "..."` inside double quotes lets the
+  shell command-substitute backticks in the note text; the row is recorded (exit 0) with the substituted
+  words silently deleted, so the TSV loses the fact you were writing (pass 64 lost "dead" from a row note).

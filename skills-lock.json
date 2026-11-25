@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "translate-retro-game": {
+      "source": "minhnhattonthat/translate-retro-game",
+      "commit": "529be264764ef661afcbb886ae14abf8b9a23231",
+      "sourceType": "github",
+      "skillPath": "skills/translate-retro-game/SKILL.md",
+      "computedHash": "4db820cf1c433dc9e26eb4b0f7a232144749f01cf3b501ee3e6e0d57cfaa8d79"
+    }
+  }
+}

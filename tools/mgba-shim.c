@@ -1,0 +1,46 @@
+/* Stubs for eReader card-scanning symbols that libmgba compiles out when
+ * PNG support is disabled (this repo's RE tracing never loads eReader cards).
+ * LD_PRELOAD this when importing the mGBA Python bindings.
+ * Generated from the undefined-symbol set of _pylib.abi3.so; never called here. */
+void* EReaderAnchorListAppend(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListClear(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListCopy(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListDeinit(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListEnsureCapacity(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListGetConstPointer(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListGetPointer(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListIndex(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListInit(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListResize(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListShift(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListSize(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderAnchorListUnshift(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListAppend(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListClear(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListCopy(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListDeinit(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListEnsureCapacity(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListGetConstPointer(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListGetPointer(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListIndex(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListInit(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListResize(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListShift(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListSize(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderBlockListUnshift(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanCard(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanConnectAnchors(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanCreate(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanCreateBlocks(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanDestroy(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanDetectAnchors(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanDetectBlockThreshold(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanDetectParams(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanFilterAnchors(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanLoadImage(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanLoadImage8(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanLoadImageA(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanOutputBitmap(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanRecalibrateBlock(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanSaveRaw(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
+void* EReaderScanScanBlock(void) { return (void*)0; }  /* stub: PNG-gated in libmgba */
