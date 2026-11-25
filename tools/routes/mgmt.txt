@@ -1,3 +1,4 @@
+# mgmt: cold boot -> main menu -> Management submenu (マネージメントモード highlighted, list of 碁石コレクション/成績管理/棋譜管理/オプション). Proven 2026-11-25 (shot f2100); needs a fresh SRAM (no save) for the default layout.
 240 -
 2 a
 60 -

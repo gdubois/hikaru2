@@ -1,0 +1,34 @@
+# rankrec: cold boot -> main menu -> Management submenu -> 成績管理 (rank records).
+# Proven 2026-11-25 (shot f2450+): VS rows for 4 opponents (name portraits baked tile art),
+# 0勝/0敗/0分 rows, right panel 通算成績 / チャンピオン達成度 / 問題達成度 (engine text),
+# bottom HIKARU no GO2 band. Menu: down*3 enters マネージメントモード, then from the
+# 碁石コレクション default, down*1 to 成績管理, A.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 down
+120 -
+2 a
+120 -
+2 down
+60 -
+2 a
+900 -
