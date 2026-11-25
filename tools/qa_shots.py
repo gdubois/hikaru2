@@ -23,8 +23,8 @@ from qa_tour import tour  # noqa: E402
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
-JP = os.path.join(ROOT, "rom", "Hikaru no Go (Japan).gba")
-EN = os.path.join(ROOT, "build", "Hikaru no Go (English).gba")
+JP = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
+EN = os.path.join(ROOT, "build", "Hikaru no Go 2 (English).gba")
 OUT = os.path.join(ROOT, "work", "qa", "shots")
 
 
