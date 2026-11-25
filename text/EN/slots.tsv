@@ -83,8 +83,8 @@
 # decisions.md 11; 洪秀英 left Japanese - no confirmed romanisation in ROM)
 0x68740C	Fujiwara no Sai
 0x687404	Tsubaki Toshiro
-0x687414	Girl
-0x687410	Boy
+0x687414	GIRL
+0x687410	BOY
 
 # mode names (table 6875F8)
 0x6875F8	PRACTICE GAME
