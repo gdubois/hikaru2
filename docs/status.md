@@ -1,14 +1,25 @@
 # Status
 
-## Resume here (2026-11-25, after pass 11)
-- **English text (batches 1 + 2a + 2b, pass 13)**: `text/EN/slots.tsv` holds 1322 English lines;
-  batch 2b added 557 - the tutorial/analysis block `75C600`-`77FDE0`, the life-and-death words
+## Resume here (2026-11-25, after pass 14)
+- **English text (batches 1 + 2a + 2b, pass 14)**: `text/EN/slots.tsv` holds 1427 English lines;
+  pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the life-and-death words
   `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names `6F74C4` and the
-  leftovers pass 12 listed. Open now: `6F7320`'s 105 FX-picker name rows (field widths never
-  measured), 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, and 3 rows the JP ROM
-  already ships in English. Gates green: `tools/enwidth.py` (0 over-budget), `pytest
-  tests/test_enwidth.py`, `tools/g1align.py` (12 shared strings, 2 sanctioned name diffs);
-  on-screen proof waits on the tutorial routes.
+  leftovers pass 12 listed; pass 14 closed `6F7320` - all 105 FX asset-name rows, fitted inside
+  their JP line budgets (2-10 cols) against the effect editor's measured 8-cell name box.
+  Open now: 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, 3 rows the JP ROM
+  ships in English, and the unextracted pools pass 14 names (`0x6F1600-0x6F1640`, `0x0816xx`,
+  and the whole campaign story / tutorial dialogue stream, which has no slot string at all).
+  Gates green: `tools/enwidth.py` (0 over-budget), `pytest tests/test_enwidth.py`, `tools/g1align.py`.
+- **The campaign tutorial and the FX collection are reached cold (pass 14)**:
+  `tools/routes/collection.txt` (マネージメント -> 碁石コレクション -> the EFFECT EDITOR,
+  f2400 / f3450 / f5700) and `tools/routes/campaign_tutorial.txt` (キャンペーン -> ニューゲーム
+  -> the story rooms, the practice goban, the lesson label box, f4720-f22320); both carry frame
+  maps and both have `tools/qa_tour.py` rows (`collection`, `campaign_tutorial`). Every screen
+  there is baked tile art or unextracted text, so no English renders on them - and the effect
+  editor's 8-cell FX list is empty because a fresh SRAM has collected no FX, which is why the
+  105 new name rows are gated but not yet shot-rendered. `tools/scenewalk.py` (new) cuts a long
+  route to one shot per distinct screen.
+  `docs/passes/pass-14-campaign-tutorial-and-fx-collection-routes-proven-2026-11-25.md`.
 - The old ruling "no translation until tools/knowledge are done" is spent; Phase 0 done;
   **Phase 1 done for every reachable screen** - text architecture (pass 01), graphics-text survey with the
   record-pairing rule cracked (pass 04, `docs/re/graphics.md`). Phase 2 in progress: every main-menu screen
@@ -185,4 +196,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md
 - docs/passes/pass-12-english-batch-2a-the-opponent-dialogue-block-2026-11-25.md
 - docs/passes/pass-13-english-batch-2b-the-tutorial-analysis-block-2026-11-25.md
+- docs/passes/pass-14-campaign-tutorial-and-fx-collection-routes-proven-2026-11-25.md
 - docs/passes/pass-15-in-match-menu-bars-the-hg05-plate-redraw-pipeline-2026-11-25.md

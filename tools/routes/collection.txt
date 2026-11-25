@@ -1,0 +1,47 @@
+# collection: cold boot -> main menu -> Management submenu -> 碁石コレクション submenu ->
+# the stone-collection screens (STONE BROWSER / EFFECT EDITOR / トレード). No save, no poke.
+# Prefix = mgmt.txt (Management submenu open at f1294). Proven 2026-11-25 (work/tut/w5,
+# EN scratch): every screen is baked tile art - NO slot string renders here, and the one
+# engine line at the bottom (碁石ブラウザへ 0x6F1604 / エフェクトエディタへ 0x6F1613) lives
+# in the UNEXTRACTED pool 0x6F1600-0x6F1640, so it stays Japanese (pass-14 "Extraction gap").
+# Frame map (cumulative):
+#   f2150 main menu (キャンペーン / フリー対局 / サバイバル / マネージメント);
+#   f2400-f2550 Management submenu: 碁石コレクション / 成績管理 / 棋譜管理 / オプション;
+#   f3450 collection submenu, コレクション selected, engine line 碁石ブラウザへ;
+#   f3600 same submenu, エラ itt (EFFECT EDITOR) selected, engine line エフェクトエディタへ;
+#   f5700-f5850 the EFFECT EDITOR: 対局用/勝負手 slot panels, 装備中, the 玄武の碁石
+#         stone row and the empty blue FX list box (~66 px = 8 cells wide - the field that
+#         draws the 6F7320 asset names); it is EMPTY because a fresh SRAM has collected
+#         nothing, and no key puts a name there (L/R, B+L/R, A+L/R, START, the D-pad all
+#         probed - work/tut/p17-p20). The name rows only draw for collected FX.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 down
+120 -
+2 a
+800 -
+2 a
+900 -
+2 down
+400 -
+2 a
+2000 -

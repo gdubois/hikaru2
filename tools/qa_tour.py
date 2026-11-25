@@ -45,6 +45,12 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "freeplay_menu": ("tools/routes/freeplay_menu.txt", [6300, 6600, 6900], ["800:0x0202A9A8:6"]),
     "freeplay_resign": ("tools/routes/freeplay_resign.txt", [6700, 7000, 7400, 7800], ["800:0x0202A9A8:6"]),
     "freeplay_quit": ("tools/routes/freeplay_quit.txt", [7200, 7500, 8100], ["800:0x0202A9A8:6"]),
+    # the stone-collection screens behind マネージメント -> 碁石コレクション (all baked art;
+    # the EFFECT EDITOR's 8-cell FX name list is empty on a fresh save - pass-14)
+    "collection": ("tools/routes/collection.txt", [2400, 3450, 3600, 5700], []),
+    # the campaign story and its tutorial (blue-bubble dialogue, the practice goban, the
+    # lesson label box, the purple commentary bubble) - all unextracted, stays JP (pass-14)
+    "campaign_tutorial": ("tools/routes/campaign_tutorial.txt", [4760, 12040, 14640, 17760, 22280], []),
 }
 
 Sheet = tuple[str, str, list[int], list[str]]  # name, route, shot frames, poke specs

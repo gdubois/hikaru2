@@ -64,12 +64,13 @@ def test_dialogue_block_within_budget():
 # The tutorial / analysis block of english batch 2b (pass 13): the
 # problem-course choice lists, the 46 problem-course result and analysis
 # tables, the life-and-death tutorial commentary stream, the life-and-death
-# status words and the BG effect-line names.
+# status words, the BG effect-line names and the FX asset names of pass 14
+# (6F7320 - name fields measure 8 cells on the effect-editor list box).
 TUTORIAL_TABLES = """75C600 75C618 75C640 75D120 75D8A0 75DFF0 75E460 75F3A0 760770 760E20 762000
 763640 764040 764A00 764E00 765490 7661E0 768D10 769C60 76B400 76C0D0 76CFE0 76DB40
 76E970 76F070 76FE40 770740 771600 771CC0 772EA0 7736F0 774460 774D20 775990 7760D0
 7769B0 777180 777BB0 7781A0 778930 779600 77A230 77AEE0 77BB10 77C730 77D450 77E2A0
-77F0B0 77FDE0 7BEC10 7BECC4 6F74C4""".split()
+77F0B0 77FDE0 7BEC10 7BECC4 6F74C4 6F7320""".split()
 
 
 def test_tutorial_block_within_budget():

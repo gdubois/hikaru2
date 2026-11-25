@@ -116,18 +116,20 @@
 0x6C6AD4	2P is setting up
 0x6C6AD8	A link error occurred.
 
-# in-match SELECT-bar menu descriptions (table 6CF840)
-0x6CF840	Asks your opponent to agree to END the game.
-0x6CF844	Takes back your last move and plays it again.
+# in-match SELECT-bar menu descriptions (table 6CF840); the purple box under the
+# player panel is 18 EN cells a line and shows 2 lines (pass 14 shots) - the engine
+# hard-cuts mid-word past 18 and drops the rest, so each line is broken by hand.
+0x6CF840	Ask the rival to↓agree to END GAME.
+0x6CF844	Take back a move↓and play it again.
 0x6CF848	Resigns the game.
-0x6CF84C	Enters REVIEW MODE.
-0x6CF850	Passes for one turn.
-0x6CF854	Runs the territory analysis.
+0x6CF84C	Enters REVIEW MODE
+0x6CF850	Passes one turn.
+0x6CF854	Runs the territory↓ANALYSIS.
 0x6CF858	Pauses the game.
-0x6CF85C	Shows the recommended move.
-0x6CF860	Changes the match option settings.
-0x6CF864	Changes the match support settings.
-0x6CF868	This menu is not available now.
+0x6CF85C	Shows the best↓move.
+0x6CF860	Changes the match↓OPTIONS.
+0x6CF864	Changes the match↓SUPPORT.
+0x6CF868	This menu is not↓available now.
 
 # problem-course menus (tables 6D1C30, 6DF4F0, 6DFFC8, 6F01F0)
 0x6D1C30	BEGINNER COURSE
@@ -1367,8 +1369,8 @@
 0x7C14A4	That was splendid.
 0x7C14CC	Now go and play life and death properly in your games.
 0x7C151C	Now go and play life and death properly in your games.
-# the FX-pick screen control hints (stream 6F7320; its asset-name rows are
-# still open - the 2-8 column name fields need the screen on camera)
+# the FX-pick screen control hints (stream 6F7320; the name fields measure 8 cells
+# on the EFFECT EDITOR list box - every row stays inside its own JP line budget)
 0x6F761C	Controls↓   ＋:Move↓   Ａ:OK↓  L,R:Set FX↓B+L,R:Set BG↓A+L,R:Board↓START:End
 # problem-course answer choices (record stream 6DF4C0, next to batch 1's
 # 6DF4F0 menus), the last はい/いいえ pair and Hikaru's breath at 6B1D9C
@@ -1386,3 +1388,116 @@
 0x6DF4E8	W
 0x6DF4EC	Tie (draw)
 0x6DFFC0	Yes
+# the FX asset names the collection / EFFECT EDITOR / トレード screens draw for
+# collected effects (stream 6F7320, 105 rows). Field measured 8 cells on the effect
+# editor list box; budgets are the JP lines' own column counts (2-10).
+# Actions: ツギ Lnk (connect) / 最良 Best / 石取 Take / 任意 Any. Series: 炎 Fire
+# 水系 Wtr 雷系 Bolt 花系 Flwr 聖獣系 Beast 花札系 Cards 可愛い Cute 擬音系 Sfx
+# 武器系 Arms 平安系 Heian 宝石系 Gems 松竹梅 Pine 宇宙系 Space. 合成 Mix; the
+# one-kanji mix names (雨炎光像裂円) only carry a 2-cell budget, so they are
+# two-letter codes. 雷神/風神 = Raijin/Fuujin, 秀策 = Jaku (Hon'inbo Jaku).
+0x6F7320	No.01↓FireLnk
+0x6F7324	No.02↓FireBest
+0x6F7328	No.03↓FireTake
+0x6F732C	No.04↓FireAny
+0x6F7330	No.05↓WtrLnk
+0x6F7334	No.06↓WtrBest
+0x6F7338	No.07↓WtrTake
+0x6F733C	No.08↓WtrAny
+0x6F7340	No.09↓BoltLnk
+0x6F7344	No.10↓BoltBest
+0x6F7348	No.11↓BoltTake
+0x6F734C	No.12↓BoltAny
+0x6F7350	No.13↓FlwrLnk
+0x6F7354	No.14↓FlwrBest
+0x6F7358	No.15↓FlwrTake
+0x6F735C	No.16↓FlwrAny
+0x6F7360	No.17↓BeastLnk
+0x6F7364	No.18↓BeastBest
+0x6F7368	No.19↓BeastTake
+0x6F736C	No.20↓BeastAny
+0x6F7370	No.21↓CardsLnk
+0x6F7374	No.22↓CardsBest
+0x6F7378	No.23↓CardsTake
+0x6F737C	No.24↓CuteLnk
+0x6F7380	No.25↓CuteBest
+0x6F7384	No.26↓CuteTake
+0x6F7388	No.27↓SfxLnk
+0x6F738C	No.28↓SfxBest
+0x6F7390	No.29↓SfxTake
+0x6F7394	No.30↓ArmsLnk
+0x6F7398	No.31↓ArmsBest
+0x6F739C	No.32↓ArmsTake
+0x6F73A0	No.33↓HeianLnk
+0x6F73A4	No.34↓HeianBest
+0x6F73A8	No.35↓HeianTake
+0x6F73AC	No.36↓GemsLnk
+0x6F73B0	No.37↓GemsBest
+0x6F73B4	No.38↓GemsTake
+0x6F73B8	No.39↓PineLnk
+0x6F73BC	No.40↓PineBest
+0x6F73C0	No.41↓PineTake
+0x6F73C4	No.42↓SpaceLnk
+0x6F73C8	No.43↓SpaceBest
+0x6F73CC	No.44↓SpaceTake
+0x6F73D0	No.45↓Hikaru
+0x6F73D4	No.46↓Sai
+0x6F73D8	No.47↓Waya
+0x6F73DC	No.48↓Sumi
+0x6F73E0	No.49↓Fuku
+0x6F73E4	No.50↓Ochi
+0x6F73E8	No.51↓Nase
+0x6F73EC	No.52↓Akira
+0x6F73F0	No.53↓RaijinLn
+0x6F73F4	No.54↓FuujinTk
+0x6F73F8	No.55↓JakuAny
+0x6F73FC	No.201↓NormLnk
+0x6F7400	No.202↓NormBest
+0x6F7404	No.203↓NormTake
+0x6F7408	No.204↓NormAny
+0x6F740C	No.205↓RivlBest
+0x6F7410	No.206↓Combo
+0x6F7414	No.101↓Mix↓Wind
+0x6F7418	No.102↓Mix↓Bolt
+0x6F741C	No.103↓Mix↓PaperRed
+0x6F7420	No.104↓Mix↓PaperWht
+0x6F7424	No.105↓Mix↓Rn
+0x6F7428	No.106↓Mix↓Fr
+0x6F742C	No.107↓Mix↓Halo
+0x6F7430	No.108↓Mix↓Lt
+0x6F7434	No.109↓Mix↓Myst
+0x6F7438	No.110↓Mix↓Im
+0x6F743C	No.111↓Mix↓Okina
+0x6F7440	No.112↓Mix↓Ko-omote
+0x6F7444	No.113↓Mix↓Hannya
+0x6F7448	No.114↓Mix↓Tr
+0x6F744C	No.115↓Mix↓Gobn
+0x6F7450	No.116↓Mix↓Cr
+0x6F7454	No.117↓Mix↓Stripe
+0x6F7458	No.118↓Mix↓Sryu
+0x6F745C	No.119↓Mix↓Byak
+0x6F7460	No.120↓Mix↓Suz
+0x6F7464	No.121↓Mix↓Genb
+0x6F7468	No.122↓Mix↓Mete
+0x6F746C	No.123↓Mix↓Fudo
+0x6F7470	No.101b↓Mix↓WindB
+0x6F7474	No.102b↓Mix↓BoltB
+0x6F7478	No.105b↓Mix↓RnB
+0x6F747C	No.106b↓Mix↓FrB
+0x6F7480	No.114b↓Mix↓TrB
+0x6F7484	No.114c↓Mix↓TrC
+0x6F7488	No.116b↓Mix↓CrB
+0x6F748C	No.117b↓Mix↓StripeB
+0x6F7490	No.118b↓Mix↓SryuB
+0x6F7494	No.119b↓Mix↓ByakB
+0x6F7498	No.120b↓Mix↓SuzB
+0x6F749C	No.121b↓Mix↓GenbB
+0x6F74A0	No.304↓Rare↓FireAnyBlu
+0x6F74A4	No.316↓Rare↓FlwrAnyBlu
+0x6F74A8	No.344↓Rare↓SpaceTakeR
+0x6F74AC	No.1001↓BG↓Seiryu FX
+0x6F74B0	No.1002↓BG↓Byakko FX
+0x6F74B4	No.1003↓BG↓Suzaku FX
+0x6F74B8	No.1004↓BG↓Genbu FX
+0x6F74BC	No.1005↓BG↓Kirin FX
+0x6F74C0	No BG
