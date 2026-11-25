@@ -1,0 +1,13 @@
+# title: cold boot up to the title screen (game 2). Taps are 2-frame spans.
+# Proven 2026-11-25 cold: A at f240 and f302 -> KONAMI logo to the Japanese rules/copyright page
+# (f300-460), START at f364 -> title screen: ヒカルの碁 2 logo art, "PUSH START BUTTON", the
+# © ぽったゆみ・HMC・小畑健・ノエル / © 集英社・テレビ東京・電通・スタジオぴえろ /
+# © 2002 KONAMI & Konami Computer Entertainment Japan lines. Still title at f700 and f760.
+# The title ignores a first START (see name_entry.txt: it takes two).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+300 -

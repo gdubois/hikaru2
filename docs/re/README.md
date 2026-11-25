@@ -8,6 +8,9 @@ Everything here describes **this** dump: `rom/Hikaru no Go 2 (Japan).gba`, SHA-1
 - `upstream.md` - what already exists out there, and what it is worth.
 - `kinship-with-game1.md` - measured comparison with `../hikaru` (game 1): what the two dumps share, what
   they do not, and which tool scripts can be reused as-is.
+- `text.md` - text architecture: SJIS, NUL-separated pools, the `0x81AB` line break, where the banks live, what the pointers look like, free space.
+- `text-tables.tsv` - the 101 pointer tables of >= 4 slots (from `tools/txtmap.py`), one row each: table range, slot count, target span, first string.
+- `graphics.md` - container families (HG03/HG04 parse unchanged here, HG02/HG05/HG06 do not), LZ77 facts, and the first DMA-to-VRAM proof (name-entry atlas at `0xF447D0`).
 
 Game 1's own RE notes live in `../hikaru/docs/re/` - `graphics.md` there is the method we follow (atlas
 records, DMA-to-VRAM proof, sweep cost), but **every address in it is game 1's**. Read it for technique, not

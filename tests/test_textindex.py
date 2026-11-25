@@ -24,6 +24,8 @@ def test_probes_can_record_findings(tmp_path):
     head, seeded = textindex.load()
     if not seeded:
         pytest.skip("the catalogue is empty until Phase 1 records targets (docs/text-index.tsv)")
+    if not any(r["id"] == "gfx.hud.tsumoji" for r in seeded):
+        pytest.skip("the probe fixture uses game 1's stage ids; its gate is ../hikaru")
     src = tmp_path / "index.tsv"
     with open(textindex.TSV, encoding="utf-8") as f:
         original = f.read()

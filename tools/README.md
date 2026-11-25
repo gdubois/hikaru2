@@ -65,6 +65,10 @@ against this dump.
 - `bmfind.py` - find an uncompressed bitmap of a screenshot box in ROM
 - `tilefind.py` - byte-search tile patterns in ROM/LZ blocks
 - `codecfind.py` / `vramcodec.py` - which tile codec a block uses / which ROM form reaches VRAM
+- `vramsum.py` - summarize `vramfind.py` output: how many VRAM blocks have exactly one ROM address (a verbatim copy) and which ROM ranges they cluster in.
+- `lzmatch.py` - the VRAM blocks absent from the ROM image, looked for in the `gbagfx.py lz` corpus: answers "stored compressed" vs "composed at run time".
+- `txtmap.py` - text architecture of a dump: SJIS run banks, delimiting (gap histogram, NUL before/after), 4-byte pointer slots at run starts, and the inventory of tables of >= 4 slots (`--tsv`).
+- `freespace.py` - the longest filler-byte caves, per-bank free totals and the tail, before writing new strings anywhere.
 - `hg03.py`, `hg03_sheet.py`, `hg03_dma.py`, `hg03_trace.py`, `hg04.py`, `hg04_sheet.py`, `blobs.py` - the `HG` container family: list, render, DMA-trace, palette banks
 - `gbagfx.py` - LZ scan, tile info, byte search, BG/tile rendering (gba/snes/chunky/1bpp)
 - `tiles_png.py` / `rgb555.py` - any byte range as a tile grid / 16bpp sheet

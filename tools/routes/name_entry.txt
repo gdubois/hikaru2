@@ -1,0 +1,19 @@
+# name_entry: cold boot -> title -> the new-game name-entry screen (game 2). 2-frame taps.
+# Proven 2026-11-25 cold (frame 1015, byte-identical size to the reference shot of this screen):
+# A f240, A f302 (logos -> Japanese rules/copyright page), START f364 (-> title screen).
+# The title needs TWO START presses: one at f606 (10-frame hold) does nothing visible - the screen
+# is still the title at f700/f760 - and a second at ~f700 loads the name-entry screen by f830:
+# male/female toggle, portrait, name box (default コナミ), the hiragana grid, the ひらがな /
+# カタカナ / 英数字 mode buttons and OK. An A press between the two STARTs is not needed
+# (route variant B, no A, reaches the same screen; variant C, one START only, stays on the title).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -

@@ -1,8 +1,10 @@
 # Status
 
-## Resume here (2026-11-25, repo seeded from `../hikaru`)
-- **Phase 0 is done; Phase 1 (recon) has not started.** Nothing is patched: `build.py` makes an identity
-  build, `patches/` is empty, `build.py`'s `GFX_STAGES` is `()`, and `docs/text-index.tsv` has 0 rows.
+## Resume here (2026-11-25, mid Phase 1)
+- **Phase 0 done; Phase 1 (recon) partly done** - text architecture, container families, LZ facts, free
+  space and two routes are settled; the graphics-text survey is not. Entry:
+  `docs/passes/pass-01-phase-1-recon-text-atlases-routes-2026-11-25.md`. Nothing is patched yet: `build.py` is
+  still an identity build, `patches/` is empty, `GFX_STAGES` is `()`, `docs/text-index.tsv` has 7 open rows.
 - Proven at seeding, don't re-prove it:
   - `python3 -X utf8 build.py` accepts the pinned dump (`tools/check_rom.py`) and writes
     `build/Hikaru no Go 2 (English).gba` whose sha1 equals the base ROM's `c2ba3a59…22869908` (identity),
@@ -22,6 +24,13 @@
   `0x2050-0xfb3b6f`; 103184 aligned u32 pointers, 11935 of them landing on SJIS lead bytes; `HG` container
   families `HG01` 276, `HG02` 1333, `HG03` 590, `HG04` 285, `HG05` 1333, `HG06` 941; 310136 B of `0x00`
   free at the tail (14 % of the cart is `0x00`/`0xFF`).
+- Settled in pass 01, don't re-derive it: SJIS + NUL pools, `0x81AB` = line break; text banks `0x700000`-`0x7D0000`
+  (bulk), `0x6B0000`-`0x6DA000`, `0xF00000`-`0xFB4000`; 6882 pointers at run starts, 101 contiguous tables with
+  1104 slots (`docs/re/text-tables.tsv`), the rest in code literal pools and stride-8..0x58 records; free space =
+  310,136 B zero tail at `0xFB4488` + small `0x1E60` runs near `0xE1A000`, no 0xFF cave >= 2 KiB; HG03/HG04 parse
+  unchanged, HG02/05/06 do not, `hgmap.py`'s table has no twin; LZ77 present (2136 blocks, 63,273 B); the
+  name-entry atlas is HG04 `0xF447D0` (740 bpp=8 tiles) with HG03 palettes `0xF44164`/`0xF441B4`; routes
+  `title.txt` and `name_entry.txt` are proven cold (the title wants two START presses).
 
 ## Done
 - **Phase 0 (scaffold), 2026-11-25** - entry: `docs/passes/pass-00-seeded-from-game-1-2026-11-25.md`.
@@ -31,19 +40,23 @@
   documents what lands there.
 
 ## In progress
-- Nothing.
+- Nothing running. Phase 1 continues with the items under Next.
 
 ## Next
-1. **Phase 1 recon.** Open questions are in `docs/re/method.md`: does the `HG` container decode with
-   `tools/atlas_codec.py` / `tools/hgmap.py` unmodified, is any payload compressed, where are the text
-   pointer tables, does the text-table column shape match game 1's - then the graphics-text survey. Record
-   findings with `tools/textindex.py --found` and in `docs/re/`.
-2. **Routes.** Only `boot.txt` exists, and it is game 1's keys. Until `tools/routes/` and `tools/qa_tour.py`
-   `SCREENS` are re-derived for this game, no screen is reachable and no drawn-text battery can run.
-3. **Port-back discipline** until the shared tool package is extracted (ruling 9): list any generally useful
-   tool fix made here so `../hikaru` can take it. Owed there: `tools/smoke.py` treated its first flag as the
-   ROM path, so `smoke.py --smoke` died in `emu.py` argument parsing - fixed here by picking the first
-   non-flag argument; game 1 has the same bug.
+1. **Title-screen tile source** (`mgba_run.py --route tools/routes/title.txt --dump vramfull:0:131072 --shot 540`,
+   then `vramfind.py` | `vramsum.py`): settles whether the `PUSH START BUTTON` / copyright band is baked art or a
+   blitted font, and locates the title atlas (g02). This is the glyph-cell question in `docs/re/graphics.md`.
+2. **Find the record -> BG map/palette pairing table** for this dump (game 1's `hgmap.py` `0x2CF250` equivalent),
+   then map name-entry cells to tiles in HG04 `0xF447D0` and draw the first g01 replacement.
+3. **Routes past name entry** (OK from the keyboard -> what?): more screens, then rewrite `tools/qa_tour.py`
+   `SCREENS` and run `tools/qa_shots.py` for the drawn-text survey that finishes Phase 1.
+4. **HG02 tag constant, HG05/HG06 grammars** - only needed if a target turns out to live in those families.
+5. **Text extraction plan** (Phase 3-4): walk the 101 tables first, then the record-embedded pointers; append
+   English to the `0xFB4488` tail and repoint.
+6. **Port-back discipline** until the shared tool package is extracted (ruling 9): list any generally useful tool
+   fix made here so `../hikaru` can take it. Owed there: `tools/smoke.py` treated its first flag as the ROM path,
+   so `smoke.py --smoke` died in `emu.py` argument parsing - fixed here by picking the first non-flag argument;
+   game 1 has the same bug.
 
 ## Open bugs
 - None.
@@ -54,3 +67,4 @@ file (heading slugged, lowercase) plus its line here - `python3 tools/splitstatu
 that is missing from the list or missing from disk.
 
 - docs/passes/pass-00-seeded-from-game-1-2026-11-25.md
+- docs/passes/pass-01-phase-1-recon-text-atlases-routes-2026-11-25.md
