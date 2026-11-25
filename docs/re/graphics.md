@@ -140,6 +140,47 @@ tiles, OBJ attrs flipped) and the 64-128-tile runs of `0xF500E0` render as 8px-t
 and larger label art. The tile *format* is settled; which cell the engine picks per character, and
 the OAM x/y it assigns, is the composition item under "Still open".
 
+
+## Redraw pipeline: the in-match menu bars (pass 15, 2026-11-25, `tools/gfx_hg05plate.py`)
+
+The ten SELECT-menu action bars (終局確認 / 投了 / パス / 中断 / オプション | 待った / 検討 /
+ヒント / 地合分析 / サポート) are **NOT** the 4bpp HG04 bar family the survey guessed for the
+title/menu screens, and pass-11's "tile art" is imprecise: on the live match menu
+(`routes/freeplay_menu.txt`, proof shots f6300/f6600/f6900) the pill *shapes* are BG/OBJ but
+the *labels* are **HG02+HG05 OBJ label art** — the engine composes them as OBJ, exactly the
+`0x08007FC0` DMA mechanism above. Attribution (vramfind + `objmap.py --runs` on the f6300
+VRAM/OAM/palette dumps): all ten labels come from **one** label pair,
+`HG02 0xB736CC + HG05 0xB7376C` (tile bytes `0xB7380C-0xB7456C`, `0xC80` = 3424 B), as **18
+OBJ sprites** (some bars split across 2-3 sprites). The 18 items, their OBJ tile index, and the
+10-bar grouping in on-screen left-to-right order live in the `SPEC` table of `tools/gfx_hg05plate.py`.
+
+Two facts that make the swap safe, both pinned on the shipped dump:
+- the label OBJ tile bytes are copied **verbatim ROM→VRAM** (`0xB73F4C` → OBJ tile `0x28a` etc),
+  and are **byte-identical in the highlighted and normal states** (OBJ tile `0x27c`/`0x28a` in
+  the f6300 highlight frame == the f6600 normal frame). The highlight recolours only the pill
+  behind the text, so one edited tile repaints **both** states; no per-state tile duplicates exist.
+- therefore an **in-place same-size** swap that reuses the JP glyph's own palette indices cannot
+  shift any colour (highlight included).
+
+Pipeline (`gfx_hg05plate.py`, sibling of game 1's `gfx_plate.py`; reusable for every HG02+HG05 plate — the name/rank bars next):
+
+    python3 tools/gfx_hg05plate.py ROM --pair 0xB736CC --out SCRATCH.GBA --tsv STAGE.tsv
+    python3 tools/shared/tools/gfxpatch.py patch ROM STAGE.tsv SCRATCH.GBA   # byte-identical
+
+Per bar it reads the HG05 run, decodes each item's 4bpp tiles (`atlas_codec`), blanks the glyph
+box to OBJ-transparent index 0, typesets the English word centred in the bar canvas with the
+house caps (`gfx_font`, GLYPHS→FONT4→FONT3 shrunk to fit), and re-encodes with that bar's **modal
+JP ink index**. Item size = tile count (this family is height-16 two-row sprites, single tile =
+8x8); left-to-right order is declared in `SPEC` because HG02's own x/y are group-relative and do
+not match the composed OBJ boxes. Item geometry and the `0xB7376C` tile window are the only
+game-2 facts; the algorithm is generic.
+
+Final labels (glossary v0.3 + pass-11 naming; nothing shortened — every word fits its bar):
+**END GAME / RESIGN / PASS / PAUSE / OPTIONS / UNDO / REVIEW / HINT / SCORE / SUPPORT**.
+Shot proof: `work/gfx/p11/en/scratch_gba_f006{3,6,9}00.png` — 10/10 English, both highlight
+states colour-correct, no artifacts. Test: `tests/test_gfx_hg05plate.py` (in-place, palette-safe,
+stage round-trips through `gfxpatch`).
+
 ## Still open
 
 - the HG02+HG05 **composition** rule: the tile format and VRAM placement are decoded (section above),

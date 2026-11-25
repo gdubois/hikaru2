@@ -181,3 +181,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md
 - docs/passes/pass-12-english-batch-2a-the-opponent-dialogue-block-2026-11-25.md
 - docs/passes/pass-13-english-batch-2b-the-tutorial-analysis-block-2026-11-25.md
+- docs/passes/pass-15-in-match-menu-bars-the-hg05-plate-redraw-pipeline-2026-11-25.md
