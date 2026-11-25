@@ -16,8 +16,8 @@ Byte-exact parser results, not grep inference:
 | HG03 | `tools/shared/tools/hg03.py` | **parses unchanged**: `hg03.py list ROM` walks the type-03 records; `tools/shared/tools/blobs.py <PRAM dump> ROM` finds 264 HG03 palette blobs, one of them live in the name-entry screen (`F441B4`, `160x16`, loaded at PRAM `0x340`). |
 | HG04 | `tools/hg04.py` | **parses unchanged**: 277 records, both `bpp=4` (32 B chunky tiles) and `bpp=8` (64 B tiles). First records at `0x80E9A0` (blocks=5, bpp=4) and `0xF447D0` (blocks=740, bpp=8). |
 | HG01 | - | same 16-byte header shape as HG03 by static grep only; not parsed. |
-| HG02 | - | its 4th byte is never `0x00` (unlike HG01/03/04/05/06), so game 1's `HG\x02\xcd` constant does not apply. Re-derive before use. |
-| HG05, HG06 | - | neither HG03's zero-padded header nor game 1's HG05 length=256xchunks relation holds; HG06 was never documented in game 1 either. Untouched. |
+| HG02 | - | magic `HG\x02\xCD` (4th byte `CD`, hence game 1's constant mismatch). Grammar in "HG02+HG05 label pairs" below; parsed by `tools/hg05.py`. |
+| HG05 | - | **parsed** (`tools/hg05.py`): label-pair glyph/art runs, verbatim 4bpp planar tiles - see section below. HG06: still untouched. |
 
 
 **Solved 2026-11-25: game 2 pairs records by ADJACENCY, no pointer table.**
@@ -75,9 +75,9 @@ cell->tile mapping is the `flags`-base rule in the pairing section above.
   (`tools/vram_trace.py` on the VRAM 0x10AC0 window: 32-byte DMA3 copies from a work buffer at
   0x081C0000, source pool base + 0x0C8C indexed table); its sources are the **HG02+HG05 record pairs**
   (HG02 = per-label 8-byte descriptor list with x/y, HG05 = 4bpp glyph data + 8-byte per-glyph headers),
-  e.g. `0xEF1AC4`+`0xEF1B14`, `0xEF2744`+`0xEF2794`, `0xF500E0`+`0xF50188`. 4bpp planar/chunky guesses at
-  the HG05 payloads render noise - the grammar is a **phase-5 engine-spike item**, since engine-drawn
-  strings (PUSH START, name-entry labels) live in these pairs.
+  e.g. `0xEF1AC4`+`0xEF1B14`, `0xEF2744`+`0xEF2794`, `0xF500E0`+`0xF50188`. The payloads are **verbatim
+  hardware tiles** - the "conversion" is placement only, decoded under "HG02+HG05 label pairs" below;
+  which run spells which on-screen string is still a phase-5 engine-spike item.
 - lzmatch on the f4400 title VRAM: 482 non-flat 64 B blocks, 63 absent from the image, **0 of 63 in the
   LZ77 corpus** - the runtime-composed pieces are not LZ'd, they are converted by the routine above.
 
@@ -103,7 +103,7 @@ Composed maps of the `0xED0000`-`0xF05300` bank (`tools/hgbank.py --scan`, shots
 | `EFE950`+`EFEAC8` (18x10) | title-card manga panel art | art; check embedded JP |
 | `F00E18`+`F01080` (30x10) | more attract faces | none |
 | `F441E4`+`F447D0` (30x25) | name-entry panel: `男`/`女`, kana/kanji/EN mode buttons, keyboard | redraw |
-| HG02+HG05 label pairs (e.g. `EF1AC4`, `EF2744`, `F500E0`) | engine-drawn strings incl. `PUSH START BUTTON` | phase-5 grammar first |
+| HG02+HG05 label pairs (e.g. `EF1AC4`, `EF2744`, `F500E0`, `F54AF0`, `F54E90`) | engine-composed OBJ labels/art | tile format decoded; per-string composition open |
 
 Reachable now (`rankrec.txt`, `options.txt`, pass 04 follow-up): the 成績管理 rank screen (opponent names
 `進藤ヒカル / 和谷義高 / 伊角慎一郎 / 福井雄太` and portraits are baked 8bpp tile art - redraw targets; the
@@ -111,13 +111,39 @@ VS/0勝0敗0分 rows are HG04 too) and the オプション screen (`名前変更
 same 4bpp bar family). Menu entries reached (pass 05): キャンペーン / フリー対局 / サーバイバル mode entry
 screens (NEW GAME / LOAD bars, 4bpp family). Still unreached: mode internals, in-game dialogs.
 
+## HG02+HG05 label pairs: format decoded (2026-11-25, `tools/hg05.py`)
+
+**There is no bit transform.** HG05 runs are already hardware tiles; the engine copies them
+verbatim, which is why the `0x08007FC0` trace is 32-byte DMA3 units. All that is left is placement.
+
+- HG02 @`off`: `48 47 02 CD`, u16 count, u16 first-tile, u16, u16, u16 0, `CD CD`, then **count
+  8-byte items `[u16 attr1][u16 attr0][u16 OBJ attrs][u16 0]`** - the OBJ attribute words the
+  composer writes into OAM (`attr1` = x/shape/size, `attr0` = y/mosaic/flip) and the OBJ tile index
+  in the third word (`& 0x3FF`, with the palette-bank/flip bits above it).
+- HG05 immediately after (at `off + 16 + 8*count`): `48 47 05 00`, u16 count, u16 `CD 04`, u16 ?,
+  **u16 total run bytes**, u16 count, `CD CD`, then **count `[u32 data offset][u32 length]`** items,
+  then the runs. Item *i* of HG05 belongs to item *i* of HG02.
+- A run of `length` bytes is `length/32` consecutive 4bpp planar 8x8 tiles, landing at OBJ VRAM
+  `0x10000 + (tile index + k)*32`. Item ranges pack with no gaps (tile indices are allocated
+  back-to-back: `0xF54AF0` = 2+8+8+8 tiles at `0x250,0x252,0x25A,0x262`).
+
+Byte-exact against the committed f4400 VRAM dump `work/g2recon/tv.bin` (pinned in
+`tests/test_hg05.py`, reproducible with `hg05.py ROM decode OFF --vram work/g2recon/tv.bin`):
+pair `0xEF1AC4` regenerates VRAM `0x10000-0x103C0` (30 tiles) and pair `0xEF2744` regenerates
+`0x10AC0-0x10FA0` (39 tiles) - every tile matches. In a live f4400 replay the 26 tiles of pair
+`0xF54AF0` sit at OBJ tiles `0x250-0x269` = VRAM `0x14A00-0x14D40` block-for-block, and painting
+those blocks changes the on-screen band, which proves the objects read them.
+
+What the runs hold (renders: `work/g2recon/hg05*_f54e90*.png`, `hg05big_*.png`): `0xEF1AC4` = the
+©-page rules dashes; `0xF54AF0` = the dithered band panel, not glyphs; `0xF54E90` (4/32/32/32
+tiles, OBJ attrs flipped) and the 64-128-tile runs of `0xF500E0` render as 8px-tall glyph strings
+and larger label art. The tile *format* is settled; which cell the engine picks per character, and
+the OAM x/y it assigns, is the composition item under "Still open".
+
 ## Still open
 
-- the HG05 label glyph grammar. Known: an HG05 is `[u16 count][u16 w][0xCD tag]...`, then **count 8-byte
-  `(data_offset, length)` items** relative to a data area, then the runs (HG05@`0xEF1B14`: 8 items,
-  lengths 64/128...). The runs render as noise under 4bpp planar/chunky 8x8/8x16 guesses - the composer at
-  `0x08007FC0` transforms them (source address = table base + 0x0C8C + 8*idx + 0x1000*n, 32-byte DMA3
-  copies, per-item lengths vary). The `PUSH START BUTTON` band is built this way, not baked. Decoding the
-  transform is the phase-5 engine spike.
+- the HG02+HG05 **composition** rule: the tile format and VRAM placement are decoded (section above),
+  but the per-frame choice of which 8x8 glyph cell stands for which character, and the OAM x/y the
+  composer assigns, is still to be read out of the routine at `0x08007FC0`-`0x08008194`.
 - whether the 2,136 LZ blocks hold any UI art at all.
 - the survey of screens behind name entry (blocked on phase-2 routes).
