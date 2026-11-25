@@ -24,8 +24,9 @@ if not os.path.exists(ROM):
 def test_marker_scratch_repoints_and_decodes():
     rom = open(ROM, "rb").read()
     overrides = textins.read_overrides(os.path.join(ROOT, "text", "EN"))
-    assert dict(overrides) == SLOTS
-    new, placed = textins.insert(rom, overrides)
+    marker = [(slot, text) for slot, text in overrides if slot in SLOTS]
+    assert dict(marker) == SLOTS, "the two marker slots stay in the overlay"
+    new, placed = textins.insert(rom, marker)
     for slot, off, blob in placed:
         want = SLOTS[slot] + "\x00"
         assert struct.unpack_from("<I", new, slot)[0] == 0x08000000 | off
