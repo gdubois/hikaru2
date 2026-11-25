@@ -1,0 +1,37 @@
+# warp_menu: cold boot -> main menu WITHOUT the name-entry dance, via one u32 poke.
+# Exact command:
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go 2 (Japan).gba" --frames 2500 \
+#     --route tools/routes/warp_menu.txt --poke 800:0x0202A9A8:6 \
+#     --shot 1100,2400 --shot-out work/g2recon/warp_menu
+# Mechanism (proven 2026-11-25): 0x0202A9A8 (u16) is a global screen-phase number:
+# 0=title, 1=OK-lighting hold, 2=name-entry live, 3-5=confirm-dialog steps, 6=main menu.
+# Writing 6 makes the scene manager run the menu phase immediately - name stays at the
+# default コナミ and no dialog is shown. The name-entry scene's init ZEROES this field at
+# f776 (ramwatch 0x0202A9A4: FFFF0000 appears exactly there), so a poke before f777 is
+# wiped: pokes at f400/f600/f700/f740 all keep the full name-entry flow, pokes at
+# f780/f800/f820/f840/f850/f900 all warp. The requested "poke at ~f360" is therefore not
+# possible without a code patch (scene-load reset); the cheapest warp is ONE poke at
+# f800 - still needs the boot's two title START taps, but skips the 30-frame START hold
+# + both A presses + dialog: menu live by f~1060, name at default コナミ (proof shot
+# f1100: menu already interactive - the down tap at f1062 moved the highlight).
+# The menu is live, not cosmetic: down*2+A after the warp reaches サーバイバルモード
+# entry (proof shot f2400). SRAM does not gate name entry - a cold boot with a save
+# holding a saved name (--sav) still shows name entry (work/g2recon/savedboot f900).
+# Route: menu.txt prefix through the two title START taps only (name entry loads f776).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+2 down
+60 -
+2 down
+60 -
+2 a
+1300 -
