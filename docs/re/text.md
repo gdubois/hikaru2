@@ -49,3 +49,36 @@ a family of identical `0x1E60` (7,776 B) runs from `0xE1A42C` onward, and per-ba
 40-47 K in `0xC10000`-`0xC40000`, 37-38 K in `0xB80000`/`0xBA0000`/`0xCA0000`/`0xD50000`.
 So: append English strings to the tail and repoint, exactly as in game 1; in-place expansion inside a
 bank is limited to those small zero runs.
+
+## Phase-4 extraction (2026-11-25)
+
+`python3 -X utf8 tools/textex.py extract` turns every row of `docs/re/text-tables.tsv` into
+`text/<OFFSET>.tsv`: `kind entry offset hex jp` - one `ptr` row per pointer slot (slot address,
+string address, string bytes WITHOUT the NUL in hex = canonical, cp932 decode for reading only),
+plus `pad` rows: every unclaimed byte inside a table's hull (slot span + string spans, clusters
+split at gaps > 0x10000). Nothing inside a hull is dropped. `text/CONTROL.md` is generated with
+the control-byte census. `tools/textex.py reassemble` derives the hulls from the ptr rows alone
+and proves byte-exactness against the ROM: **101/101 tables, every hull byte written exactly
+once, 0 mismatches** - pinned by `tests/test_textex.py`.
+
+Corpus: 1,104 slots / 1,092 distinct strings / 37,629 claimed B (4,416 slot + 33,213 string incl.
+NUL) + 8,898 B pad (128 runs: 694 B all-zero alignment slack, 8,204 B unreferenced pool bytes -
+mostly strings that only record-embedded pointers reach, e.g. 4,290 B at `0x7BDB2E` and 2,007 B at
+`0x6D7351`). 46,527 B reconstructed byte-identical. Per-table hull sizes sum to 51,304 B with
+multiplicity: 5 pool clusters host neighbouring tables whose hulls overlap (e.g.
+`0x6D0470`/`0x6D049C`/`0x6D04E0`/`0x6D0524` interleave in one pool); each byte belongs to exactly
+one file (first table wins).
+
+Pointer facts learned: every slot is exactly `0x08000000 | string_offset` (no bank bits) - a
+repoint is just a new offset; 12 slots re-point an earlier string of the same table (no cross-table
+sharing); `0x6B1440` etc. sit 15-2,007 B before their pool, but the 4 label tables `0x035D6C`,
+`0x682B28`, `0x6873E4`, `0x6875F8` point across the ROM into one low-ROM label pool
+(`0x080EEC`-`0x081BED`), so their TSVs hold two clusters. None of the 101 tables is in the
+`0xF00000`-`0xFB4000` cluster - that bank's text is reachable only through record-embedded/code
+pointers (rows `t02`/`t03`/`t04` of the text index stay open).
+
+Control bytes (full census in `text/CONTROL.md`): `0x81AB` line-break x819; `0x8740` ① x32 and
+`0x8741` ② x2 decode ONLY under cp932 (plain `shift_jis` raises - a re-encoder must use cp932 or
+a table); `0x8160` ～ x15, `0x81A2` △ x9, `0x81F4` ♪ x1; no C1/raw control bytes anywhere, and all
+1,092 strings roundtrip through cp932 encode/decode. Insertion headroom in place is tiny (the 694 B
+of zero pad); English goes to the `0xFB4488` tail with repointed slots, as planned.

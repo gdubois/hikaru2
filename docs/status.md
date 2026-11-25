@@ -63,6 +63,11 @@
   `tools/routes/confirm_dialog.txt`, per-screen `--poke` specs (`menu_warp`) and shot-past-route
   idling in the runner; `qa_shots.py` unpacks the 4-tuple and forwards pokes.
 
+- **Phase 4 text corpus (101 conversation tables), 2026-11-25** - entry:
+  `docs/passes/pass-07-phase-4-text-extraction-corpus-2026-11-25.md`. `tools/textex.py
+  extract|reassemble` + `text/` (101 TSVs, `CONTROL.md`): 1,104 slots / 1,092 strings, round-trip
+  byte-exact on **101/101** tables, pinned by `tests/test_textex.py`.
+
 ## In progress
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
@@ -86,8 +91,10 @@
 3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
    BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
-4. **Text extraction plan** (Phase 3-4, after the user lifts the freeze): walk the 101 tables first, then
-   the record-embedded pointers; append English to the `0xFB4488` zero tail and repoint.
+4. **Text extraction, second half** (pass 07 done the 101 tables - `text/` corpus, byte-exact):
+   extract the record-embedded-pointer strings (`t02`/`t04`, pads in `text/` already mark their
+   pool bytes) and the `0xF00000` bank (`t03`, no tables there); then English insertion appends to
+   the `0xFB4488` zero tail and repoints (every slot is `0x08000000|offset`, see `docs/re/text.md`).
 
 ## Open bugs
 - None.
@@ -102,3 +109,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md
 - docs/passes/pass-05-modes-routes-and-menu-warp-2026-11-25.md
 - docs/passes/pass-06-qa-tour-retargeted-to-game-2-2026-11-25.md
+- docs/passes/pass-07-phase-4-text-extraction-corpus-2026-11-25.md
