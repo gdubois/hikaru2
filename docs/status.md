@@ -1,11 +1,13 @@
 # Status
 
-## Resume here (2026-11-25, after pass 04)
+## Resume here (2026-11-25, after pass 05)
 - **No translation has started** (user ruling 2026-11-25: tools and knowledge first). Phase 0 done;
   **Phase 1 done for every reachable screen** - text architecture (pass 01), graphics-text survey with the
-  record-pairing rule cracked (pass 04, `docs/re/graphics.md`). Phase 2 in progress: `tools/routes/menu.txt`
-  reaches the **main menu and Management submenu** cold; name-entry RAM state seeded (`0x0202A9A8`/`0x0202C2CA`).
-  `docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md`.
+  record-pairing rule cracked (pass 04, `docs/re/graphics.md`). Phase 2 in progress: every main-menu screen
+  is reached cold - menu/Management/options/records plus the mode entries `champion.txt` (キャンペーン),
+  `freeplay.txt` (フリー対局), `server.txt` (サーバイバル) - and name entry is skipped by the one-poke
+  warp `warp_menu.txt` (`--poke 800:0x0202A9A8:6`, phase word found by `tools/ramphasehunt.py`).
+  `docs/passes/pass-05-modes-routes-and-menu-warp-2026-11-25.md`.
 - **The shared tool package is in use**: submodule `tools/shared` -> `github.com/gdubois/gba-re-tools`
   holds 25 game-agnostic tools at `tools/shared/tools/<name>.py` plus their logic tests, the seam tool
   `tools/shared/tools/coupling.py` and the inventories `tools/shared/seam-*.tsv`. Repo tools reach them with
@@ -62,13 +64,16 @@
   hikaru2 109 tools / 17 generic stayed; AGENTS.md command paths already name them; the moved/stayed
   inventory is in `tools/shared/README.md`. Nothing pushed anywhere (user's say-so needed).
 - Proven cold routes now: `title.txt`, `name_entry.txt`, `menu.txt` (main menu), `mgmt.txt` (Management
-  submenu), `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen).
+  submenu), `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen),
+  `champion.txt` (キャンペーン entry), `freeplay.txt` (フリー対局 entry), `server.txt` (サーバイバル
+  entry), `warp_menu.txt` (main menu via `--poke 800:0x0202A9A8:6`, skips the name-entry dance).
 
 ## Next
 1. **`smoke.py`'s first-flag-is-the-ROM-path bug** is still owed to game 1 (`tools/smoke.py` is a copy of
    game 1's).
-2. **Phase 2 debug tool**: extend routes from the menu into each mode; a warp that skips name entry;
-   then rewrite `tools/qa_tour.py` `SCREENS` for this game and run the `tools/qa_shots.py` battery.
+2. **Phase 2 debug tool**: routes into every mode and the name-entry skip warp are done (pass 05);
+   left: inside-mode screens (ニューゲーム flows in each mode) as routes, then rewrite
+   `tools/qa_tour.py` `SCREENS` for this game and run the `tools/qa_shots.py` battery.
 3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
    BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
    routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
@@ -86,3 +91,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-02-shared-tool-package-seeded-seam-measured-2026-11-25.md
 - docs/passes/pass-03-shared-tool-extraction-landed-2026-11-25.md
 - docs/passes/pass-04-pairing-rule-graphics-survey-menu-route-2026-11-25.md
+- docs/passes/pass-05-modes-routes-and-menu-warp-2026-11-25.md
