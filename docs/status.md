@@ -56,7 +56,11 @@
   `tools/hgbank.py`, `tests/test_hgbank.py`, `tools/routes/menu.txt`.
 
 ## In progress
-- Nothing running; no subagents dispatched.
+- **`ExtractionPass` subagent still running** (pass 03 landing: caller updates in both game repos beyond
+  its first commit `a43e603`; `docs/status.md` pass log already lists its entry). While it runs, expect
+  uncommitted `tools/*.py` diffs and keep the repo's tools callable (`sys.path` bootstrap in each file).
+- Proven cold routes now: `title.txt`, `name_entry.txt`, `menu.txt` (main menu), `mgmt.txt` (Management
+  submenu), `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen).
 
 ## Next
 1. **`smoke.py`'s first-flag-is-the-ROM-path bug** is still owed to game 1 (`tools/smoke.py` is a copy of
