@@ -26,9 +26,10 @@ HG04-baked art is directly editable today.
 **Phase-2 routes extended:** `tools/routes/menu.txt` (proven cold): title -> name entry, then
 **30-frame START press lights OK, A commits** -> engine-text confirm dialog `コナミくん に決定します
 よろしいですか？` (Yes/No - the first SJIS-pool dialog seen on-screen), A accepts -> **main menu** by f1600
-(`チャンピオンモード / フリー対局モード / サーバ対局モード / マネージメントモード`); down*3+A opens the
-Management submenu (`碁石コレクション / 成績管理 / 棋譜管理 / オプション`). Plain 2-frame START taps on the
-name-entry screen do nothing - the long press is required; D-pad right/left move the name-slot cursor,
+(`キャンペーンモード / フリー対局モード / サーバイバルモード / マネージメントモード`; pass 05 fixed these
+names, first misread here); down*3+A opens the Management submenu (`碁石コレクション / 成績管理 / 棋譜管理 / オプション`).
+A plain 2-frame START tap on the name-entry screen does nothing - the long press is required; D-pad
+right/left move the name-slot cursor,
 up/down the kana grid, A writes the grid char into the name. EWRAM cursor state sits around
 `0x0202A9A8`/`0x0202C2CA` (found by ramdiff of step dumps - starting point for the debug tool).
 

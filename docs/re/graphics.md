@@ -108,7 +108,8 @@ Composed maps of the `0xED0000`-`0xF05300` bank (`tools/hgbank.py --scan`, shots
 Reachable now (`rankrec.txt`, `options.txt`, pass 04 follow-up): the 成績管理 rank screen (opponent names
 `進藤ヒカル / 和谷義高 / 伊角慎一郎 / 福井雄太` and portraits are baked 8bpp tile art - redraw targets; the
 VS/0勝0敗0分 rows are HG04 too) and the オプション screen (`名前変更 / バックアップ初期化 / キー配置` bars,
-same 4bpp bar family). Still unreached: チャンピオン/フリー対局/サーバ対局 internals, in-game dialogs.
+same 4bpp bar family). Menu entries reached (pass 05): キャンペーン / フリー対局 / サーバイバル mode entry
+screens (NEW GAME / LOAD bars, 4bpp family). Still unreached: mode internals, in-game dialogs.
 
 ## Still open
 
