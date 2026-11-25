@@ -1,0 +1,24 @@
+# menu: cold boot -> main menu (game 2). Proven 2026-11-25.
+# 240,A,240,A (KONAMI logo -> JP rules/copyright page -> START at f364 -> attract),
+# 10-start @f604 (still title), 10-start @f704 -> name-entry by f830 (see name_entry.txt).
+# At name entry: a 30-frame START press lights the OK button (blue ring), A opens the
+# engine-text confirm dialog "コナミくん に決定します よろしいですか？" (Yes/No), A accepts.
+# Main menu up by f1600: チャンピオンモード / フリー対局モード / サーバ対局モード /
+# マネージメントモード, HIKARU no GO2 logo, and a fifth JP button top-right (toggles?).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+1200 -

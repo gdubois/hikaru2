@@ -109,9 +109,8 @@ Not yet reachable (survey blocked on phase-2 routes): in-game dialogs, rank scre
 
 ## Still open
 
-- the glyph cell for engine-drawn text (8 px grid vs a narrow advance): the title-screen `PUSH START
-  BUTTON` and the two copyright lines measure ~5 px per ASCII char with ~10 px full-width, read off the
-  240x160 shot at +-1 px, but whether that band is baked art or a blitted font is **not proven** - the
-  f4400 tile lookup names the backdrop atlas, not the text tiles.
-- which record pairs with which BG map / palette on this dump (game 1's `0x2CF250` table has no twin yet).
-- HG02's tag constant, HG05/HG06 grammars, and whether the 2,136 LZ blocks hold any UI art at all.
+- the HG05 label glyph grammar (per-glyph 8-byte header form, 4bpp encoding, advance/Kerning): the
+  `PUSH START BUTTON` band is a blitted label built by the `0x08007FC0` DMA routine from HG02+HG05
+  pairs, not baked art (see Title card split) - decoding it is the phase-5 engine spike.
+- whether the 2,136 LZ blocks hold any UI art at all.
+- the survey of screens behind name entry (blocked on phase-2 routes).
