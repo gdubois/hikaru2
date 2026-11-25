@@ -9,14 +9,19 @@ ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATU
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 g04 | in-match SELECT menu: the ten command bars | OBJ tile art | HG02 0xB736CC + HG05 0xB7376C label pair | 終局確認 投了 パス 中断 オプション 待った 検討 ヒント 地合分析 サポート | END GAME / RESIGN / PASS / PAUSE / OPTIONS / UNDO / REVIEW / HINT / SCORE / SUPPORT | modal ink index kept - label tiles are byte-identical in both highlight states (the pill behind recolours) | 18 OBJ sprites for 10 bars | patches/gfx_matchbars.tsv | 0xB7380C+0xD60 | painted
 
-## open (7)
+## shipped (2)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+t02 | script bank B - record-embedded pointers | script | sjis | - | - | - | - | - | 0x700000+0xD0000 | shipped
+t04 | pointers outside the 101 tables | script | sjis | - | - | - | - | - | 0x00D3CC+0x4,0x081600+0x3E9 | shipped
+
+## open (5)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 t01 | script conversations | script | sjis | - | - | - | - | - | 0x6B1440+0x60,0x6B37F0+0x60,0x6D7B28+0x70 | open
-t02 | script bank B - record-embedded pointers | script | sjis | - | - | - | - | - | 0x700000+0xD0000 | open
 t03 | bank C strings | script | sjis | - | - | - | - | - | 0xF00000+0xB4000 | open
-t04 | pointers outside the 101 tables | script | sjis | - | - | - | - | - | 0x00D3CC+0x4 | open
 g01 | name entry: male/female toggle, portrait frame, name box, keyboard panel, the kana/katakana/latin buttons, OK bar | painted | - | - | - | HG03 0xF441B4 (live), 0xF44164 | 240x160 | - | 0xF447D0+0xB910 | open
 g02 | title screen: ヒカルの碁 2 logo, GO! burst, PUSH START BUTTON, both copyright lines | painted | - | - | - | - | - | - | 0xEE124C+0x1F90,0xEE8AD8+0xA80,0xEE96E4+0xA80,0xEEB0F4+0x1940,0xEECF04+0x1680,0xEEEA54+0x2800,0xEF17C4+0x100,0xEF4D20+0x3180,0xEF8280+0x5E80,0xEFEAC8+0x2340 | open
 g03 | pre-title rules/copyright page (Japanese block on white) | script | - | - | - | - | - | - | 0x002050+0x1 | open
