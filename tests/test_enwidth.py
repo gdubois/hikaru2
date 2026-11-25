@@ -36,6 +36,18 @@ def test_no_duplicate_slots():
     assert len(slots) == len(set(slots)), "duplicate slot in slots.tsv"
 
 
+def test_inline_stream_surfaces_fit_their_boxes():
+    """pass-18 story/commentary bubble = 26 cells a line, lesson label box = 10
+    cells; slots outside the script-stream range keep the JP-line proxy."""
+    assert enwidth.surface(0x702E48) == (26, None)   # story bubble
+    assert enwidth.surface(0x7A774C) == (10, None)   # in-stream lesson title
+    assert enwidth.surface(0x750B50) == (10, 3)      # label-table row
+    assert enwidth.surface(0x1BAD0) == (None, None)  # low-ROM code literal
+    bad = [r for r in enwidth.audit(os.path.join(ROOT, "text"),
+                                    os.path.join(ROOT, "text", "EN", "slots.tsv"),
+                                    0x700000, 0x7DFFFF, inline=True) if r[3]]
+    assert not bad, "\n".join(f"0x{s:06X} {p}" for s, _, _, p in bad)
+
 # The opponent-dialogue block, exactly as pass-10 names it, plus the record
 # streams whose strings live inside it. Batch-1 tables that also fall in the
 # numeric range are NOT included: their lines predate this gate and several

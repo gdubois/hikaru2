@@ -10,18 +10,24 @@
   5,944 `inline` slots / 5,557 strings / 200,781 B; `reassemble` byte-exact **213/213**, `coverage`
   still 0 unaccounted. Insertion needs **no engine hook**: one `textins` override line put
   **TSUTSUI!** in the story bubble, shot-proven (`work/inline/`, JP f4835 vs scratch f4835; typewriter
-  reveal works for ASCII - `TSUTS` at f4805). Bubble budget 178 px / ~26 half-width cells.
-  Next step: translate the 5,557 inline strings (they are `inline` rows in `text/`, so the existing
-  slot-keyed `text/EN/slots.tsv` overlay picks them up).
-- **English text (batches 1 + 2a + 2b, pass 14)**: `text/EN/slots.tsv` holds 1427 English lines;
-  pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the life-and-death words
-  `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names `6F74C4` and the
-  leftovers pass 12 listed; pass 14 closed `6F7320` - all 105 FX asset-name rows, fitted inside
-  their JP line budgets (2-10 cols) against the effect editor's measured 8-cell name box.
-  Open now: 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, 3 rows the JP ROM
-  ships in English. Every pool pass 14 called unextracted is extracted now (pass 16); the
-  English still missing on the campaign screens is translation work, not extraction work.
-  Gates green: `tools/enwidth.py` (0 over-budget), `pytest tests/test_enwidth.py`, `tools/g1align.py`.
+  reveal works for ASCII - `TSUTS` at f4805). Bubble budgets measured in pass 18: story bubbles 26
+  half-width cells a line (the box height follows the loaded string), lesson-screen bubbles 22 with
+  mid-word engine breaks, the label box 10. 732 of the 5,944 inline slots carry English (pass 18).
+- **English text (batches 1 + 2a + 2b + 3a, passes 13-14, 18)**: `text/EN/slots.tsv` holds 2214
+  English lines. Pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the
+  life-and-death words `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names
+  `6F74C4` and the leftovers pass 12 listed; pass 14 closed `6F7320` (105 FX asset names inside
+  their JP-line budgets against the 8-cell name box). **Pass 18 opened the story: 711 `inline`
+  rows** - the 理科室 / Hikaru-room / Sai dialogue (`702B48`, `704C7C`, `706490`), the insei-league
+  and pro-exam arcs (`707D70`, `709974`, `70A5F4`, `70CCE0`, `70FF2C`, `710F50`), the tutorial
+  lessons (`7A5844`, `7A6AB4`, `7A8AA4`) and the problem-course briefing (`6DF5CC`) - shot-proven in
+  English on `campaign_tutorial` (blue bubble over three rows, `1-1 / What is Go`, `1-2 / Surround`).
+  g1 reuse across that corpus is only 3.4% - the campaign story is game-2-specific; 12 rows adopt
+  g1 wording and 11 keep the repo's `Thank you for the game.` (deviation logged in pass 18).
+  Open now: 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, 3 rows the JP ROM ships in
+  English, and 5,212 inline strings left (per-file map in pass 18).
+  Gates green: `tools/enwidth.py`, `--inline` (0 over-budget over `700000`-`7DFFFF`),
+  `pytest tests/test_enwidth.py`, `tools/g1align.py`.
 - **The campaign tutorial and the FX collection are reached cold (pass 14)**:
   `tools/routes/collection.txt` (マネージメント -> 碁石コレクション -> the EFFECT EDITOR,
   f2400 / f3450 / f5700) and `tools/routes/campaign_tutorial.txt` (キャンペーン -> ニューゲーム
@@ -226,3 +232,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-15-in-match-menu-bars-the-hg05-plate-redraw-pipeline-2026-11-25.md
 - docs/passes/pass-16-inline-story-and-tutorial-streams-extracted-bubble-speaks-english-2026-11-25.md
 - docs/passes/pass-17-rank-records-opponent-names-the-cap-was-a-record-layout-not-a-cell-count-2026-11-25.md
+- docs/passes/pass-18-english-batch-3a-the-campaign-story-block-speaks-english-2026-11-25.md
+- docs/passes/pass-19-menu-mode-entry-management-options-bars-the-hg05-plate-family-widens-2026-11-25.md

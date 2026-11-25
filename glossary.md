@@ -129,3 +129,14 @@ here, with the contradiction noted.
   the cell (see `docs/re/multiplayer.md`, "Painted (pass 23)"). No glossary row for
   OFF/ON (Latin already) or the 「Rank」 plate letters (shared illustration tileset,
   left unpainted).
+- 2026-11-25 story block (pass 18): campaign wording fixed as used - 院生試験 insei exam, 院生練習
+  insei practice, １組/２組 group 1 / group 2, 予選 qualifier, 本戦 finals, 三冠 triple crown,
+  学生名人 student Meijin, 学生本因坊 student Honinbo, 学生十傑 student Top Ten, アゲハマ prisoners,
+  呼吸点 liberties (a stone's 交点 = intersections), 石のタテとヨコ a stone's sides, 着手禁止点
+  illegal play (game-1's term), 小目 komoku, 上手 uwate (the stronger player, who takes white),
+  石を打つ to play a stone. Lesson labels (10 cells a line, so titles not sentences): 囲碁とは What
+  is Go (1-1), 囲めば取れる Surround (1-2), 石のタテとヨコ The sides of a stone (1-3). ①②
+  (`0x8740`/`0x8741`) are name tokens drawn as the player's name - keep them byte-identical.
+  ありがとうございます stays "Thank you for the game." (16 batch-1/2a rows already say it; g1's
+  "Thank you very much." would split one phrase two ways), while お願いします takes g1's
+  "Let's begin."
