@@ -105,12 +105,18 @@ Composed maps of the `0xED0000`-`0xF05300` bank (`tools/hgbank.py --scan`, shots
 | `F441E4`+`F447D0` (30x25) | name-entry panel: `男`/`女`, kana/kanji/EN mode buttons, keyboard | redraw |
 | HG02+HG05 label pairs (e.g. `EF1AC4`, `EF2744`, `F500E0`) | engine-drawn strings incl. `PUSH START BUTTON` | phase-5 grammar first |
 
-Not yet reachable (survey blocked on phase-2 routes): in-game dialogs, rank screens, help pages.
+Reachable now (`rankrec.txt`, `options.txt`, pass 04 follow-up): the 成績管理 rank screen (opponent names
+`進藤ヒカル / 和谷義高 / 伊角慎一郎 / 福井雄太` and portraits are baked 8bpp tile art - redraw targets; the
+VS/0勝0敗0分 rows are HG04 too) and the オプション screen (`名前変更 / バックアップ初期化 / キー配置` bars,
+same 4bpp bar family). Still unreached: チャンピオン/フリー対局/サーバ対局 internals, in-game dialogs.
 
 ## Still open
 
-- the HG05 label glyph grammar (per-glyph 8-byte header form, 4bpp encoding, advance/Kerning): the
-  `PUSH START BUTTON` band is a blitted label built by the `0x08007FC0` DMA routine from HG02+HG05
-  pairs, not baked art (see Title card split) - decoding it is the phase-5 engine spike.
+- the HG05 label glyph grammar. Known: an HG05 is `[u16 count][u16 w][0xCD tag]...`, then **count 8-byte
+  `(data_offset, length)` items** relative to a data area, then the runs (HG05@`0xEF1B14`: 8 items,
+  lengths 64/128...). The runs render as noise under 4bpp planar/chunky 8x8/8x16 guesses - the composer at
+  `0x08007FC0` transforms them (source address = table base + 0x0C8C + 8*idx + 0x1000*n, 32-byte DMA3
+  copies, per-item lengths vary). The `PUSH START BUTTON` band is built this way, not baked. Decoding the
+  transform is the phase-5 engine spike.
 - whether the 2,136 LZ blocks hold any UI art at all.
 - the survey of screens behind name entry (blocked on phase-2 routes).
