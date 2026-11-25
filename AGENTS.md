@@ -35,7 +35,10 @@ Hard limit of 2 subagents at a time.
 - Names and terms follow the game-1 v0.3 English names in `glossary.md`; honorifics kept.
 - Graphics text is in scope, all of it redrawn to English; the title logo and decorative background kanji stay Japanese (carried from game 1 ruling 8 - re-confirm with the user before the first title pass).
 - Pre-approved run: continue through phase checkpoints and report at the end; update `docs/status.md` at every phase end.
-- Never push or publish without the user's say-so (no remote is configured yet).
+- Never push the patch release or this repo without the user's say-so. EXCEPTION (user's standing
+  order 2026-11-25): any fix/change in the shared tool repo `tools/shared/` must be tested
+  (`tools/shared/tools/tests/` green, coding standards followed), committed in the submodule AND pushed
+  to `origin/main` so the game-1 translation benefits; then bump the submodule pointer here.
 - Max 2 subagents running at once; queue further slices in `docs/status.md` and dispatch as slots free.
 - A live subagent never runs `build.py`, never writes `build/`, never runs `tools/qa_shots.py` - it proves its work on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`) and on-screen shots through `mgba_run.py`. The coordinator owns the build, the battery, smoke and the BPS.
 - Keep analysis code: anything reusable goes into `tools/` and gets committed; never delete a probe once it answered a question.
