@@ -48,6 +48,7 @@ here, with the contradiction noted.
 | 冴木光二 | Saeki Koji | - | game-2-only: staff credit (0x68741C) | "Saeki Kouji" |
 | 飯島良 | Iijima Ryo | - | game-2-only: staff credit (0x687420) | "Ryou" |
 | 真柴充 | Makishiba Mitsuru | - | game-2-only: staff credit (0x687424) | 充 = "Mitsuru" unverified |
+| 本田さん | Honda-san | - | game-2-only: a pro-exam finals candidate in the story streams (0x757CA4/0x757CBC) - no furigana, reading unverified; distinct from the staff credit 本田敏則 above | "Honda" as a first name |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -60,6 +61,8 @@ here, with the contradiction noted.
 | ロビー | the lobby | - | table 75C618 | |
 | 指導碁コーナー | the Go class | - | table 75C640; 指導碁 = a teaching game (v0.3 "teach at this classroom") | |
 | 囲碁講座コーナー | the Go lectures | - | table 75C640 | |
+| 葉瀬中 | Haze junior high | - | Hikaru's and ①'s school, named in the Ochi match intro (0x73FF60); game 1's v0.3 spells it "Haze" (Haze go club) | "Haze Junior High" capitalised mid-sentence |
+| 囲碁フェスティバル | the Go Festival | - | the three-day event stream 73C808/754EC4 walks (day one is the 23rd); stalls = corner labels, 指導碁コーナー = the Go class | "Go Fest" |
 
 ## Items / skills / terms
 | JP | EN | max | notes | Avoid |
@@ -116,6 +119,8 @@ here, with the contradiction noted.
 | 雷神 / 風神 / 秀策 (stone labels) | Raijin / Fujin / Jussaku | 6 JP cols, unmeasured | stone pool 0x687B68-0x687B70 - 秀策 is Ku Jussaku (Honinbo Jusa), the historical player | "Jusa", "Jusaku", "Thunder God" |
 | 石 labels (pool 0x687A98-0x687B74) | one word, 石 dropped | JP col, unmeasured | the stone pool lists each stone by effect/theme; every label carries 石 in JP, so EN is the bare word (炎石 Fire, 竹石 Bamboo, 鳴門石 Naruto); the JP's leading spaces are kept when the word still fits the JP field, trimmed when it does not | "Fire Stone", "X Stone" |
 | 勝負手 / ツギ / 石取り / 最良 (pool 0x687998-0x6879A4) | Gamble / Join / Seize / Best | 4 JP cols, unmeasured | course-mode problem labels - ツギ = tsugi (the connection), 石取り the capture mini-game; short words chosen for the unmeasured field | "Connect", "Capture", "Best move" |
+| 指導碁 | teaching game | 26-cell bubble | the story-word form of the 指導碁コーナー glossary row above ("Go class" is the place label only); 指導してくれる棋士 = the pro teaching here | "instruction game", "coaching game" |
+| 調整手合い | tune-up game | 26-cell bubble | a game played to keep form during the pro-exam finals (0x7560A8); 武者修行 in the same block = training trip | "practice game" (that is the mode label 研修手合い) |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
@@ -154,3 +159,10 @@ here, with the contradiction noted.
   男の子/女の子 = BOY/GIRL and くん/さん = " kun"/" san" were already shipped in batch 1, so
   those rulings needed no new rows. Staff credits are romanised (controller override of
   decisions.md #11 for this pool only).
+- 2026-11-25 batch 3d (pass 22): streams 73C808 / 754EC4 / 71C678 - the Nase birthday +
+  Makishiba teaching-game block, the Ki-in / shopping outing block and the pro-exam finals
+  calendar. Wording fixed as used: 本戦 = the finals, 予選 = the qualifier (pass 18),
+  総当りのリーグ戦 = round-robin league, １３路盤 = 13x13 board, 手番 = colour, 全勝 =
+  unbeaten / win them all, 合格点 = pass mark (problem-course tutor), 半目 = half a moku
+  (glossary 目 = moku). 「５」/「碁」 wordplay kept as a gloss ("Aren't you punning on
+  'Go' and 'five'?") - it is the only pun in the three streams.
