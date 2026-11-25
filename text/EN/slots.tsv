@@ -2212,3 +2212,757 @@
 0x7A97D4	cannot take one of↓your stones.
 0x7A97FC	But when it captures,↓you may play it.
 0x7A9824	Such points are called↓illegal plays.
+0x7808E0	Black and white stones
+0x7808E4	Rook and bishop
+0x7808E8	Dice
+0x78095C	Which tool is used to↓play Go?
+0x7809C0	Go uses stones and a↓goban.
+0x780A80	Point sticks
+0x780A84	Black and white stones
+0x780A88	Playing cards
+0x780AFC	Which tool is used to↓play Go?
+0x780B60	Go uses stones and a↓goban.
+0x780C20	Diamond
+0x780C24	Tire
+0x780C28	Black and white stones
+0x780C9C	Which tool is used to↓play Go?
+0x780D00	Go uses stones and a↓goban.
+0x780E10	The crossing of lines
+0x780E14	Inside a square
+0x780E18	Anywhere on a line
+0x780E8C	When playing Go, the↓stones go on the goban.
+0x780EB4	So which of these is the↓right place for a stone?
+0x780F2C	Stones go where two lines↓cross (the intersections).
+0x781050	Black's turn again
+0x781054	Now it is White's turn
+0x781058	Impossible to say
+0x7810D8	Black has just played B1.
+0x78110C	Whose turn is next?
+0x781180	In Go, Black and White↓play alternately.
+0x7812A0	Atari
+0x7812A4	Miss
+0x7812A8	Reach
+0x781330	What do you call a group↓that one more move would↓capture?
+0x7813AC	A W group like this is↓said to be in atari.
+0x781540	Which of A-C takes the W↓stone in atari?
+0x7815C8	Now the W stones can be↓taken.
+0x781620	A is still open, so this↓W△ cannot be taken.
+0x781830	Which of A-C takes the W↓stones?
+0x7818B8	Now the W stones can be↓taken.
+0x781910	A is still open, so this↓W△ cannot be taken.
+0x781B60	Which of A-C takes the W↓stones?
+0x781BE8	Now the W stones can be↓taken.
+0x781C40	A is still open, so this↓W△ cannot be taken.
+0x781E90	Which of A-C defends the↓B stone in atari?
+0x781F18	Now B is not taken at↓once.
+0x781F70	When W plays W2, the B↓stones are captured.
+0x782180	Which of A-C defends the↓B stone in atari?
+0x782208	Now B is not taken at↓once.
+0x782260	When W plays W2, the B↓stones are captured.
+0x782480	Which of A-C defends the↓B stone in atari?
+0x782508	Now B is not taken at↓once.
+0x782560	When W plays W2, the B↓stones are captured.
+0x7827C0	Which of A-C defends the↓B stone in atari?
+0x782848	Now B is defended.
+0x7828A0	When W plays W2, the B↓stones are captured.
+0x7828F0	And moves like W2 even↓threaten this B stone.
+0x782948	When W plays W2, the B↓stones are captured.
+0x782BB0	Which of A-C takes the W↓stone in atari?
+0x782C38	Now the W stones can be↓taken.
+0x782C90	When W defends with W2,↓it cannot be taken.
+0x782EC0	Which of A-C takes the W↓stone in atari?
+0x782F48	Now the W stones can be↓taken.
+0x782FA0	When W defends with W2,↓it cannot be taken.
+0x783220	Where may B not play↓(an illegal point):↓A, B or C?
+0x7832B4	W△ surrounds it on every↓side and edge, so
+0x7832DC	B may not play here.
+0x783334	A is still open here, so↓B may play.
+0x783610	Where may B not play↓(an illegal point):↓A, B or C?
+0x7836A4	W△ surrounds it on every↓side and edge, so
+0x7836CC	B may not play here.
+0x783724	A is still open here, so↓B may play.
+0x783770	Diagonal W stones do not↓count.
+0x783A00	Where may B not play↓(an illegal point):↓A, B or C?
+0x783A94	W△ surrounds it on every↓side and edge, so
+0x783ABC	B may not play here.
+0x783B14	A is still open here, so↓B may play.
+0x783DC0	Where may B not play↓(an illegal point):↓A, B or C?
+0x783E54	W△ surrounds it on every↓side and edge, so
+0x783E7C	B may not play here.
+0x783ED4	A is still open here, so↓B may play.
+0x784160	Where may B not play↓(an illegal point):↓A, B or C?
+0x7841F4	Even a whole group may↓not play on if it ends↓fully surrounded.
+0x78424C	A is still open here, so↓B may play.
+0x784510	Where may B not play↓(an illegal point):↓A, B or C?
+0x7845A4	Even a whole group may↓not play on if it ends↓fully surrounded.
+0x7845FC	A is still open here, so↓B may play.
+0x784950	Where may B not play↓(an illegal point):↓A, B or C?
+0x7849E4	W△ surrounds it on every↓side and edge, so
+0x784A0C	B may not play here.
+0x784A58	Even when W stones fill↓every side and edge,
+0x784A80	you may play in when the↓play captures W stones.
+0x784AD8	A is still open here, so↓B may play.
+0x784DF0	Where may B not play↓(an illegal point):↓A, B or C?
+0x784E84	A is still open, so W△↓cannot be taken.
+0x784EAC	So B may not play here.
+0x784EF8	A play here captures the↓W stones, so
+0x784F20	B may play here.
+0x785200	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x78527C	This becomes B territory.
+0x7852D0	25 moku in total.
+0x7852FC	This becomes W territory.
+0x785350	16 moku in total.
+0x785384	B wins by 9 moku.
+0x785690	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x78570C	This becomes B territory.
+0x785760	26 moku in total.
+0x78578C	This becomes W territory.
+0x7857E0	31 moku in total.
+0x785814	W wins by 5 moku.
+0x785B20	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x785B9C	This becomes B territory.
+0x785BF0	34 moku in total.
+0x785C1C	This becomes W territory.
+0x785C70	17 moku in total.
+0x785CA4	B wins by 17 moku.
+0x785FB0	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x78602C	This becomes B territory.
+0x786080	12 moku in total.
+0x7860AC	This becomes W territory.
+0x786100	23 moku in total.
+0x786134	W wins by 11 moku.
+0x786440	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x7864BC	This becomes B territory.
+0x786510	23 moku in total.
+0x78653C	This becomes W territory.
+0x786590	26 moku in total.
+0x7865C4	W wins by 3 moku.
+0x7868D0	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x78694C	This becomes B territory.
+0x7869A0	19 moku in total.
+0x7869CC	This becomes W territory.
+0x786A20	19 moku in total.
+0x786A54	The result is a draw.
+0x786D60	The game is over. Which↓side is winning?↓(no prisoners, no komi)
+0x786DDC	This becomes B territory.
+0x786E30	25 moku in total.
+0x786E5C	This becomes W territory.
+0x786EB0	13 moku in total.
+0x786EE4	B wins by 12 moku.
+0x7871D0	B's turn. Where to play↓to take the W stones↓alive they never are?
+0x787264	Now W has only one eye,↓the one at A.
+0x7872BC	W2 plays, and the W group↓gets its 2 eyes.
+0x787510	B's turn. Where to play↓to take the W stones↓alive they never are?
+0x787598	Now W cannot make 2↓eyes.
+0x7875F0	W2 plays, and the W group↓gets its 2 eyes.
+0x787840	B's turn. Where to play↓to take the W stones↓alive they never are?
+0x7878C8	Now W cannot make 2↓eyes.
+0x787920	W2 plays, and the W group↓gets its 2 eyes.
+0x787B50	B's turn. Where to play↓to take the W stones↓alive they never are?
+0x787BE4	Now W has only one eye,↓the one at A.
+0x787C3C	W2 plays, and the W group↓gets its 2 eyes.
+0x787EE0	B's turn. Where can B↓play to live?
+0x787F74	A and B are 2 eyes, so↓this B lives.
+0x787FC0	After B1, 2 eyes cannot↓be made.
+0x787FE8	Someday it will be↓surrounded and captured.
+0x788240	B's turn. Where can B↓play to live?
+0x7882D4	A and B are 2 eyes, so↓this B lives.
+0x788320	After B1, 2 eyes cannot↓be made.
+0x788348	Someday it will be↓surrounded and captured.
+0x7885F0	B's turn. Where can B↓play to live?
+0x78869C	Against W2, B3 guards the↓eye at A.
+0x7886C4	There is an eye in the↓corner too: B lives.
+0x78871C	B1 lets W2 play, so 2↓eyes cannot be made.
+0x788744	Someday it will be↓surrounded and captured.
+0x788A00	B's turn. Where can B↓play to live?
+0x788A94	W may play neither A nor↓B.
+0x788ABC	This is an eye too: B has↓2 eyes and lives.
+0x788B14	B1 lets W2 play, so 2↓eyes cannot be made.
+0x788B3C	Someday it will be↓surrounded and captured.
+0x788E18	B's turn. W1 has just↓taken a B stone.
+0x788E60	Where may B play: A, B↓or C?
+0x788EE8	B2 is a legal play.
+0x788F34	This is a kou: retaking↓it at once is forbidden.
+0x788F80	This is an illegal point↓- do not play here.
+0x789228	B's turn. W1 has just↓taken a B stone.
+0x789270	Where may B play: A, B↓or C?
+0x7892F8	B2 may play, since it↓takes a W stone.
+0x789344	This is a kou: retaking↓it at once is forbidden.
+0x789390	This is an illegal point↓- do not play here.
+0x789678	B's turn. W1 has just↓taken a B stone.
+0x7896C0	Where may B play: A, B↓or C?
+0x789748	B2 may play, since it↓takes a W stone.
+0x789794	This is a kou: retaking↓it at once is forbidden.
+0x7897E0	This is an illegal point↓- do not play here.
+0x789AC8	B's turn. W1 has just↓taken a B stone.
+0x789B10	Where may B play: A, B↓or C?
+0x789B98	B2 may play, since it↓takes a W stone.
+0x789BE4	This is a kou: retaking↓it at once is forbidden.
+0x789C30	This is an illegal point↓- do not play here.
+0x789F08	B's turn. W1 has just↓taken a B stone.
+0x789F50	Where may B play: A, B↓or C?
+0x789FE4	B may play neither A nor↓B.
+0x78A030	This is a kou: retaking↓it at once is forbidden.
+0x78A07C	This is an illegal point↓- do not play here.
+0x78A340	B△ and W□ are fighting.↓Where does B play?
+0x78A3C8	The top is a seki: neither↓B nor W should play.
+0x78A414	If B1 attacks the W↓stones, B itself falls↓into atari, and
+0x78A448	W2 captures it.
+0x78A770	Attack the top W stones.↓Where does B play?
+0x78A7F8	The top is a seki, so the↓W stones live.
+0x78A820	B had better not play↓here.
+0x78A86C	If B1 attacks the W↓stones, B itself falls↓into atari, and
+0x78A8A0	W2 captures it.
+0x78A8D0	In this shape the W↓stones live.
+0x78AB90	The top B stones are↓attacked. Where does B↓play?
+0x78AC18	The top is a seki, so the↓B stones live.
+0x78AC40	B must not add needless↓moves.
+0x78AC8C	If B1 attacks the W↓stones,
+0x78ACC0	the shape ends up taking↓the three W△ stones, and↓B cannot live.
+0x78AFB0	B△ and W□ are fighting.↓Where does B play?
+0x78B038	The top is a seki: neither↓B nor W should play.
+0x78B084	If B1 attacks the W↓stones, B itself falls↓into atari, and
+0x78B0B8	W2 captures it.
+0x78B104	This move only weakens↓your own stones.
+0x78B12C	No W play is even needed:↓this B group is already↓dead.
+0x78B580	Attack the top W stones.↓Where does B play?
+0x78B608	The top is a seki, so the↓W stones live.
+0x78B630	B had better not play↓here.
+0x78B67C	This move only weakens↓your own stones.
+0x78B6A4	No W play is even needed:↓the B stones are already↓taken, so
+0x78B6CC	W too has lived in a big↓way.
+0x78B718	If B1 attacks the W↓stones, B itself falls↓into atari, and
+0x78B74C	W2 captures it.
+0x78B77C	In this shape the W↓stones live.
+0x78BAA0	B's turn. Put W△ in↓atari neatly, and
+0x78BAC8	which one captures: A-C?
+0x78BB5C	B1 ataris first; even↓when W2 runs,
+0x78BBA8	Atari like this drives it↓to the edge and takes↓it.
+0x78BBF4	B1 starts with atari, then
+0x78BC28	W2 plays and W△↓escapes.
+0x78BC74	B1 does not put W△↓in atari.
+0x78BCA8	W2 plays and defends↓W△.
+0x78C050	B's turn. Put W△ in↓atari neatly, and
+0x78C078	which one captures: A-C?
+0x78C10C	B1 ataris first; even↓when W2 runs,
+0x78C158	Atari like this drives it↓to the edge and takes↓it.
+0x78C1A4	B1 starts with atari, then
+0x78C1D8	W2 plays and W△↓escapes.
+0x78C224	B1 does not put W△↓in atari.
+0x78C258	W2 plays and defends↓W△.
+0x78C590	B's turn. Put W△ in↓atari neatly, and
+0x78C5B8	which one captures: A-C?
+0x78C64C	B1 ataris first; even↓when W2 runs,
+0x78C680	It is still in atari, so↓B3 captures.
+0x78C6CC	B1 starts with atari, then
+0x78C700	W2 plays and W△↓escapes.
+0x78C74C	B1 does not put W△↓in atari.
+0x78C780	W2 plays and defends↓W△.
+0x78CAB0	B's turn. Put W△ in↓atari neatly, and
+0x78CAD8	which one captures: A-C?
+0x78CB6C	B1 ataris first; even↓when W2 runs,
+0x78CBA0	It is still in atari, so↓B3 captures.
+0x78CBEC	B1 starts with atari, then
+0x78CC20	W2 plays and W△↓escapes.
+0x78CC6C	B1 does not put W△↓in atari.
+0x78CCA0	W2 plays and defends↓W△.
+0x78CFB0	B's turn. Put W△ in↓atari neatly, and
+0x78CFD8	which one captures: A-C?
+0x78D06C	B1 ataris first; even↓when W2 runs,
+0x78D0A0	It is still in atari, so↓B3 captures.
+0x78D0EC	B1 does not put W△↓in atari.
+0x78D120	W2 plays and W△↓escapes.
+0x78D16C	B1 starts with atari, then
+0x78D1A0	W2 plays and defends↓W△.
+0x78D4F0	B's turn. Put W△ in↓atari neatly, and
+0x78D518	which one captures: A-C?
+0x78D5AC	B1 ataris first; even↓when W2 runs,
+0x78D5E0	It is still in atari, so↓B3 captures.
+0x78D62C	B1 starts with atari, then
+0x78D660	W2 plays and W△↓escapes.
+0x78D6AC	B1 does not put W△↓in atari.
+0x78D6E0	W2 plays and defends↓W△.
+0x78DA40	B's turn. Put W△ in↓atari neatly, and
+0x78DA68	which one captures: A-C?
+0x78DAFC	B1 ataris first; even↓when W2 runs,
+0x78DB30	It is still in atari, so↓B3 captures.
+0x78DB7C	B1 does not put W△↓in atari.
+0x78DBC8	W2 and W4 run W△ out to↓the right.
+0x78DC14	B1 starts with atari, then
+0x78DC48	W2 plays and W△↓escapes.
+0x78DC90	B3 gives chase, but W4↓ataris B□.
+0x78E000	B's turn. Put W△ in↓atari neatly, and
+0x78E028	which one captures: A-C?
+0x78E0BC	B1 ataris first; even↓when W2 runs,
+0x78E0F0	It is still in atari, so↓B3 captures.
+0x78E13C	B1 starts with atari, then
+0x78E170	W2 plays and W△↓escapes.
+0x78E1BC	B1 does not put W△↓in atari.
+0x78E1F0	W2 plays and defends↓W△.
+0x78E530	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78E5C4	If B1 ataris W△, even↓when W2 runs,
+0x78E610	A ladder like this chases↓it to the edge and takes↓it.
+0x78E65C	B1 starts with atari, then
+0x78E6A4	After W2 and W4 run, B□↓falls into atari.
+0x78E6F0	B1 does not put W△↓in atari.
+0x78E724	W2 plays and escapes.
+0x78EAD0	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78EB64	If B1 ataris W△, even↓when W2 runs,
+0x78EBB0	A ladder like this chases↓it to the edge and takes↓it.
+0x78EBFC	B1 starts with atari, then
+0x78EC30	W2 runs and the chase↓ends there.
+0x78EC7C	B1 does not put W△↓in atari.
+0x78ECB0	W2 plays and escapes.
+0x78F040	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78F0D4	If B1 ataris W△, even↓when W2 runs,
+0x78F120	A ladder like this chases↓it to the edge and takes↓it.
+0x78F16C	B1 starts with atari, then
+0x78F1A0	W2 runs and the chase↓ends there.
+0x78F1EC	B1 does not put W△↓in atari.
+0x78F220	W2 plays and escapes.
+0x78F5B0	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78F644	If B1 ataris W△, even↓when W2 runs,
+0x78F690	A ladder like this chases↓it to the edge and takes↓it.
+0x78F6DC	B1 does not put W△↓in atari.
+0x78F728	W2 and W4 play, and the↓W stones escape.
+0x78F774	B1 starts with atari, then
+0x78F7BC	After W2 runs, B□ falls↓into atari.
+0x78FB80	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78FC14	If B1 ataris W△, even↓when W2 runs,
+0x78FC60	A ladder like this chases↓it to the edge and takes↓it.
+0x78FCAC	B1 starts with atari, then
+0x78FCE0	W2 runs and the chase↓ends there.
+0x78FD2C	B1 does not put W△↓in atari.
+0x78FD60	W2 plays and escapes.
+0x790140	B's turn. Which of A-C↓takes W△ with a ladder?
+0x7901D4	If B1 ataris W△, even↓when W2 runs,
+0x790220	A ladder like this chases↓it to the edge and takes↓it.
+0x79026C	B1 starts with atari, then
+0x7902B4	When W2 and W4 run, you↓crash into W□.
+0x790300	B1 does not put W△↓in atari.
+0x790334	W2 plays and escapes.
+0x7906F0	B's turn. Which of A-C↓takes W△ with a ladder?
+0x790784	If B1 ataris W△, even↓when W2 runs,
+0x7907D0	A ladder like this chases↓it to the edge and takes↓it.
+0x79081C	B1 starts with atari, then
+0x790864	When W2 and W4 run, you↓crash into W□.
+0x7908B0	B1 does not put W△↓in atari.
+0x7908E4	W2 plays and escapes.
+0x790C70	B's turn. Which of A-C↓takes W△ with snapback?
+0x790D04	B1 plays; even when W2↓takes one B stone,
+0x790D38	B3 captures a large group.
+0x790D84	The W stone can be put↓in atari, but
+0x790DB8	W2 defends, and there is↓no more play left.
+0x790E10	W2 defends, and there is↓no more play left.
+0x7910E0	B's turn. Which of A-C↓takes W△ with snapback?
+0x791174	B1 plays; even when W2↓takes one B stone,
+0x7911A8	B3 captures a large group.
+0x7911F4	The W stone can be put↓in atari, but
+0x791228	W2 defends, and there is↓no more play left.
+0x791280	W2 defends, and there is↓no more play left.
+0x791560	B's turn. Which of A-C↓takes W△ with snapback?
+0x7915F4	B1 plays; even when W2↓takes one B stone,
+0x791628	B3 captures a large group.
+0x791674	The W stone can be put↓in atari, but
+0x7916A8	W2 defends, and there is↓no more play left.
+0x791700	W2 defends, and there is↓no more play left.
+0x791A10	B's turn. Which of A-C↓takes W△ with snapback?
+0x791AA4	B1 plays; even when W2↓takes one B stone,
+0x791AD8	B3 captures a large group.
+0x791B30	W2 defends, and there is↓no more play left.
+0x791B7C	The W stone can be put↓in atari, but
+0x791BB0	W2 defends, and there is↓no more play left.
+0x791E90	B's turn. Which of A-C↓takes W△ with snapback?
+0x791F24	B1 plays; even when W2↓takes one B stone,
+0x791F58	B3 captures a large group.
+0x791FB0	W2 defends, and there is↓no more play left.
+0x791FFC	The W stone can be put↓in atari, but
+0x792030	W2 defends, and there is↓no more play left.
+0x792340	B's turn. Which of A-C↓takes W△ by oiotoshi?
+0x7923D4	B1 is captured, but
+0x792408	B3 puts four W stones↓in atari.
+0x79243C	Even if W4 defends the↓atari,
+0x792470	The whole group is still↓in atari, so B5 takes it.
+0x7924C8	W2 defends, and there is↓no more play left.
+0x792810	B's turn. Which of A-C↓takes W△ by oiotoshi?
+0x7928A4	B1 is captured, but
+0x7928D8	B3 puts two W stones in↓atari.
+0x79290C	Even if W4 defends the↓atari,
+0x792940	The whole group is still↓in atari, so B5 takes it.
+0x79298C	The W stone can be put↓in atari, but
+0x7929C0	W2 defends, and there is↓no more play left.
+0x792A18	W2 defends, and there is↓no more play left.
+0x792D30	B's turn. Which of A-C↓takes W△ by oiotoshi?
+0x792DC4	B1 is captured, but
+0x792DF8	B3 puts four W stones↓in atari.
+0x792E2C	Even if W4 defends the↓atari,
+0x792E60	The whole group is still↓in atari, so B5 takes it.
+0x792EAC	The W stone can be put↓in atari, but
+0x792EE0	W2 defends, and there is↓no more play left.
+0x792F38	W2 defends, and there is↓no more play left.
+0x793290	B's turn. Which of A-C↓takes W△ by oiotoshi?
+0x793324	B1 is captured, but
+0x793358	B3 puts four W stones↓in atari.
+0x79338C	Even if W4 defends the↓atari,
+0x7933C0	The whole group is still↓in atari, so B5 takes it.
+0x793418	W2 defends, and there is↓no more play left.
+0x793770	B's turn. Which of A-C↓takes W△ by oiotoshi?
+0x793804	B1 is captured, but
+0x793838	B3 puts four W stones↓in atari.
+0x79386C	Even if W4 defends the↓atari,
+0x7938A0	The whole group is still↓in atari, so B5 takes it.
+0x7938F8	W2 defends, and there is↓no more play left.
+0x793944	The W stone can be put↓in atari, but
+0x793978	W2 defends, and there is↓no more play left.
+0x793C90	B's turn. Which of A-C↓takes W△?
+0x793D3C	Against W2, B3, and
+0x793D88	Against W4, B5 blocks and↓captures the W stones.
+0x793DE0	If W2 runs, the W stones↓cannot be taken.
+0x7940E0	B's turn. Which of A-C↓takes W△?
+0x79418C	Against W2, B3, and
+0x7941D8	Against W4, B5 blocks and↓captures the W stones.
+0x794224	The W stone can be put↓in atari, but
+0x794270	W2, W4 and W6 run, and↓the W stones escape.
+0x794620	B's turn. Which of A-C↓takes W△?
+0x7946CC	Against W2, B3, and
+0x794718	Against W4, B5 blocks and↓captures the W stones.
+0x794770	If W2 runs, the W stones↓cannot be taken.
+0x7947BC	The W stone can be put↓in atari, but
+0x794808	W2, W4 and W6 run, and↓the W stones escape.
+0x794B50	B's turn. Which of A-C↓takes W△?
+0x794BFC	Against W2, B3, and
+0x794C48	Against W4, B5 blocks and↓captures the W stones.
+0x794C94	The W stone can be put↓in atari, but
+0x794CE0	W2 and W4 run away, and↓the W stones escape.
+0x794D38	If W2 runs, the W stones↓cannot be taken.
+0x7950A0	B's turn. Which of A-C↓takes W△?
+0x79514C	Against W2, B3, and
+0x795198	Against W4, B5 blocks and↓captures the W stones.
+0x7951F0	If W2 runs, the W stones↓cannot be taken.
+0x79523C	The W stone can be put↓in atari, but
+0x795288	W2 and W4 run away, and↓the W stones escape.
+0x7955D0	B's turn. Which of A-C↓takes W△?
+0x79567C	Against W2, B3, and
+0x7956C8	Against W4, B5 blocks and↓captures the W stones.
+0x795720	If W2 runs, the W stones↓cannot be taken.
+0x795790	W2 and W4 run away, and↓the W stones escape.
+0x795AC0	B's turn. Which of A-C↓takes W△?
+0x795B6C	Against W2, B3, and
+0x795BB8	Against W4, B5 blocks and↓captures the W stones.
+0x795C04	The W stone can be put↓in atari, but
+0x795C50	W2 and W4 run away, and↓the W stones escape.
+0x796020	B's turn. Which of A-C↓saves the top B stones?
+0x7960B4	B1 ataris W△, and
+0x7960E8	if W2 plays to defend,
+0x79611C	B3 makes A and B into↓eyes.
+0x79614C	B lives with 2 eyes.
+0x796190	Even if W ignores it, B↓has no room for 2 eyes.
+0x7961E8	One eye can be made at↓A, but
+0x79621C	If W2 plays, no second↓eye can be made.
+0x796268	B3 meets W4, and B can↓not even break out.
+0x7965D0	B's turn. Which of A-C↓saves the top B stones?
+0x796664	W2 plays to keep A from↓becoming an eye, but
+0x796698	B3 makes eyes of B and C,↓and lives.
+0x7966F0	W2 crowds the space↓down.
+0x796724	Even if B3 widens the↓space,
+0x796758	After W4's 3-moku nakade↓there is only one eye.
+0x7967B0	The space is wide, but↓W2's 5-moku nakade leaves↓only one eye.
+0x796BB0	B's turn. Which of A-C↓saves the top B stones?
+0x796C44	Secure the eye at A like↓this; even if W2 escapes↓through the center,
+0x796C78	B3 captures them all.
+0x796CAC	Even if W4 retakes,
+0x796CE0	B5 makes the 2 eyes.
+0x796D38	If W2 plays, B△ is in↓atari and A becomes a↓fake eye, so
+0x796D60	2 eyes cannot be made.
+0x796DB8	B1 takes W stones and A↓becomes an eye, but
+0x796DEC	W2 uses the uchi-oki↓tesuji.
+0x796E38	W4 is not really needed,↓but
+0x796E60	If W4 plays, B△ is in↓atari: that eye is fake.
+0x797210	B's turn. Which of A-C↓saves the top B stones?
+0x7972A4	B1 secures the eye at A,↓and
+0x7972D8	even if W2 plays to stop↓the eye at B,
+0x79730C	B3 makes the eye at C.
+0x797364	Even B1's widening fails:↓W2 ends all 2-eye hopes.
+0x7976A0	B's turn. Which of A-C↓saves the top B stones?
+0x797734	B1 widens: now W can only↓attack with W2.
+0x797768	But B retakes with B3,↓and
+0x7977B4	after W4 and B5, A and B↓become eyes: B lives.
+0x79780C	One eye can be made at↓A, but
+0x797840	If W2 plays, no second↓eye can be made.
+0x79788C	Even if W ignores it, B↓has no room for 2 eyes.
+0x797BB0	B's turn. Which of A-C↓saves the top B stones?
+0x797C38	B1 attacks one W stone,↓making that spot an eye.
+0x797C84	Up to B3, A and B become↓eyes: B has 2 eyes.
+0x797CDC	W2 defends; B has no clue↓for a second eye.
+0x797F90	B's turn. Which of A-C↓takes the W stones?
+0x798024	Now W has only the one↓eye at A.
+0x79804C	The W stones are captured↓and cannot live.
+0x7980A4	If W2 plays, A and B are↓2 eyes: this W lives.
+0x798350	B's turn. Which of A-C↓takes the W stones?
+0x7983E4	Now W has only the one↓eye at A.
+0x79840C	The W stones are captured↓and cannot live.
+0x798464	W2 plays and takes one B↓stone, and
+0x798498	A and B are 2 eyes: this↓W lives.
+0x7987B0	B's turn. Which of A-C↓takes the W stones?
+0x798844	playing B1 means that when↓B3 fills the dame later,
+0x79886C	the three W△ stones fall↓into atari.
+0x7988A0	B can play in A, so A is↓a fake eye.
+0x7988D0	So W has only one eye.
+0x798920	If W2 plays, A and B are↓2 eyes: this W lives.
+0x798C80	B's turn. Which of A-C↓takes the W stones?
+0x798D08	B1 is the technique↓called uchi-oki.
+0x798D3C	Even if W2 captures,
+0x798D70	B3 puts W△ in atari, and
+0x798DA4	B can play in A, so A is↓a fake eye.
+0x798DD4	In a real game B may skip↓B3;
+0x798DFC	as it stands this W group↓is not alive.
+0x798E4C	If W2 plays, A and B are↓2 eyes: this W lives.
+0x799140	B's turn. Which of A-C↓takes the W stones?
+0x7991C8	A play here keeps W from↓making 2 eyes.
+0x7991F0	The W stones are captured↓and cannot live.
+0x799248	If W2 plays, B1 is taken,↓and
+0x79927C	A and B are 2 eyes: this↓W lives.
+0x799550	B's turn. Which of A-C↓takes the W stones?
+0x7995D8	A play here keeps W from↓making 2 eyes.
+0x799600	The W stones are captured↓and cannot live.
+0x799658	once W2 takes B1, W has 3↓eyes!
+0x7996B0	if W2 plays here, W gets↓3 eyes!
+0x799930	B's turn. Which of A-C↓takes the W stones?
+0x7999B8	A play here keeps W from↓making 2 eyes.
+0x7999E0	The W stones are captured↓and cannot live.
+0x799A38	If W2 plays, A and B are↓2 eyes: this W lives.
+0x799D00	B's turn. The next↓move: which of A-C?
+0x799D88	Taking the open corner↓first is the biggest↓point on the board.
+0x799DD4	A big move that makes the↓top into territory, but
+0x799DFC	The corner is still open;↓playing there first is↓the bigger move.
+0x799E48	It stops the left side↓from turning into W↓territory, but
+0x799E70	The corner is still open;↓playing there first is↓the bigger move.
+0x79A0B0	B's turn. The next↓move: which of A-C?
+0x79A138	The big shimari that↓encloses the upper-right↓corner.
+0x79A184	The center is still hard↓to make territory in; this↓play is a touch early.
+0x79A1D0	It invades the upper-left↓corner, but a 2nd-line↓stone is still early.
+0x79A3F0	B's turn. The next↓move: which of A-C?
+0x79A478	The corners are filled, so↓play heads for the sides.
+0x79A4C4	It guards the lower-right↓corner, but it is too↓stiff and falls behind.
+0x79A700	B's turn. The next↓move: which of A-C?
+0x79A788	The corners are filled, so↓play heads for the sides.
+0x79A7D4	This play grows the B↓territory little.
+0x79AA10	B's turn. The next↓move: which of A-C?
+0x79AA98	The whole right side falls↓into B's sphere.
+0x79AAE4	It guards the upper-right↓corner, but it is too↓stiff and falls behind.
+0x79AB30	It guards the lower-right↓corner, but it is too↓stiff and falls behind.
+0x79ADD0	B's turn. The next↓move: which of A-C?
+0x79AE7C	B1 and B3 extend firmly,↓and
+0x79AEA4	B connects to the right,↓trapping the top W stones.
+0x79AEF0	B1 heads for the center,↓but
+0x79AF3C	a ladder like this↓captures it.
+0x79AFAC	W2's atari leaves B no↓escape.
+0x79B310	B's turn. The next↓move: which of A-C?
+0x79B3BC	B's stones are connected,↓and they cut the top and↓left W stones apart.
+0x79B414	W2 cuts them.
+0x79B460	After W4, two B stones↓look isolated on the left.
+0x79B4B8	W2 gets played.
+0x79B504	After W6, three B stones↓look isolated on the left.
+0x79B830	B's turn. Which next move↓escapes the left B↓stones: A, B or C?
+0x79B8B8	B1's one-space jump lets↓the left B group escape.
+0x79B904	B's link is solid but↓slow, and
+0x79B938	W2 plays and shuts the↓left B group in.
+0x79B984	B's stones are too far↓apart to connect, so
+0x79B9B8	W2 plays and shuts the↓left B group in.
+0x79BC60	B's turn. The next↓move: which of A-C?
+0x79BD0C	B territory on the right↓half grows and the W↓territory shrinks.
+0x79BD34	B is ahead.
+0x79BDA4	Not a bad move, but W2 and↓W4 answer, and the game↓stays unclear.
+0x79BDF0	There is no need to play↓this stiffly.
+0x79BE3C	W2 and W4 widen their↓frame; W is now ahead.
+0x79C170	B's turn. Which of A-C↓keeps the upper-right W↓stones from running to↓the bottom?
+0x79C21C	B1 and B3 drive the fight↓toward the right B group,↓so
+0x79C244	the W stones can be sealed↓in.
+0x79C29C	B moves too slowly; W2↓runs away easily.
+0x79C2E8	Not a bad move, but W's↓escape road stays open,↓so
+0x79C31C	W2 escapes.
+0x79C600	B's turn. Which next move↓escapes the bottom B↓stones: A, B or C?
+0x79C688	B1 connects while heading↓for the center.
+0x79C6D4	Against W2, B3 pushes into↓the center.
+0x79C72C	B1 crashes into W△.
+0x79C778	Up to W4, B is sealed into↓the bottom.
+0x79C7E8	It presses a bit too far:↓the link breaks and W4↓cuts.
+0x79CB60	B's turn. Which next move↓escapes the upper-right↓B stones: A, B or C?
+0x79CBE8	B1 connects while heading↓for the center.
+0x79CC34	Against W2, B3 connects,↓and
+0x79CC80	Against W4, B5 pushes into↓the center.
+0x79CCD8	It presses a bit too far:↓the link breaks and W2↓cuts.
+0x79CD30	B1 crashes into W△.
+0x79CD7C	Up to W4, B is sealed into↓the upper-right corner.
+0x79D0E0	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79D18C	Against W2, B3 blocks and↓the top becomes B↓territory.
+0x79D1D8	It has clung to a W↓stone.
+0x79D224	W2's hane, then W4 and↓W6 follow, and
+0x79D24C	The top turns into W↓territory instead.
+0x79D2A4	A sound extension, but W2↓plays and
+0x79D2CC	W territory grows too.
+0x79D5E0	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79D674	With B△ there, keep a↓firm link to it and
+0x79D69C	keep W out of the top.
+0x79D70C	Without B△ it would be↓correct; B territory can↓still widen more.
+0x79D758	B1 does not guard the top↓B territory.
+0x79D78C	B territory shrinks a lot.
+0x79DA50	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79DAE4	B1 blocks, and W cannot↓enter the top B territory.
+0x79DB3C	W2 slips in, and
+0x79DB88	after W4 even B1 is taken.
+0x79DBF8	After B1, W2 breaks in.
+0x79DF20	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79DFCC	Against W2, B3 blocks and↓the top becomes B↓territory.
+0x79E018	It has clung to a W↓stone.
+0x79E064	W2's hane, then W4 and↓W6 follow, and
+0x79E08C	The top turns into W↓territory instead.
+0x79E0D8	B1 does not guard the top↓B territory.
+0x79E10C	B territory shrinks a lot.
+0x79E410	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79E4BC	Against W2, B3 blocks and↓the top becomes B↓territory.
+0x79E508	The play leaves a gap.
+0x79E554	W2 starts at B's weakness,↓and the top B territory↓is ravaged.
+0x79E5C4	A sound play, but the B↓territory could widen↓more.
+0x79E890	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79E918	This makes the top into B↓territory.
+0x79E970	If W2 breaks out, the top↓B territory is broken.
+0x79EBA0	B's turn. Which next move↓makes the upper-right↓corner B territory?
+0x79EC28	This makes the upper-right↓corner into B territory.
+0x79EC80	If W2 breaks out, the↓upper-right B territory↓is broken.
+0x79EEB0	B's turn. Which next move↓makes the upper-left↓corner B territory?
+0x79EF38	B1 blocks and guards the B↓territory.
+0x79EF84	Against W2, B3 blocks.
+0x79EFDC	Then W2 breaks deep into↓the B territory.
+0x79F250	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79F2E4	It swallows W△ and makes↓the top largely B↓territory.
+0x79F33C	If W2 plays and links W△,↓the B territory breaks.
+0x79F5D0	B's turn. Which move of↓A-C invades the top W↓territory?
+0x79F67C	Play B1 through B3, and
+0x79F6A4	the W stones split in two↓left from right, and the W↓territory is broken.
+0x79F6FC	W2 defends and the top W↓territory solidifies.
+0x79F990	B's turn. Which move of↓A-C breaks the↓upper-right W territory?
+0x79FA24	Enter with a firm link to↓B△, and
+0x79FA4C	the W territory can be↓broken.
+0x79FAA4	W2 blocks; B1 cannot live,↓and
+0x79FACC	the upper-right corner↓becomes W territory.
+0x79FDA0	B's turn. Which move of↓A-C shrinks the top W↓territory?
+0x79FE4C	Enter with a firm link to↓B△ and W has no play.
+0x79FEBC	W2 cuts the invader from↓home, and the B stones↓entering die.
+0x79FF08	This move does not shrink↓the W territory.
+0x79FF3C	If W2 plays, the top↓becomes full W territory.
+0x7A0280	B's turn. Which move of↓A-C invades the top W↓territory?
+0x7A0314	Play B1 and the W△ stones↓are taken.
+0x7A0360	Take this stone: the top W↓territory breaks.
+0x7A03B8	W2 plays and takes B△ and↓B1, so
+0x7A03E0	the W territory can no↓longer be broken.
+0x7A0438	Once W2 guards here, the W↓territory can no longer be↓broken.
+0x7A0780	B's turn.
+0x7A07A8	Which move of A-C settles↓the border between the top↓B and W territories?
+0x7A0854	B1 hanes and B3 connects:↓the hane-connect tesuji↓of the endgame.
+0x7A08AC	If W2 plays, B1 is↓swallowed up.
+0x7A08D4	B1 advanced too far.
+0x7A092C	This move is not bad, but↓W2 defends the W↓territory.
+0x7A0954	It could shrink the W↓territory more.
+0x7A0C10	B's turn. Where is the↓next move?
+0x7A0C98	Guard here and the B↓territory is complete.
+0x7A0CF0	If W2 cuts, B△ cannot↓escape.
+0x7A0D3C	The top B territory drops↓sharply now.
+0x7A0D94	If W1 cuts, B△ cannot↓escape.
+0x7A0DE0	The top B territory drops↓sharply now.
+0x7A1110	B's turn. The next↓move: which of A-C?
+0x7A11BC	B1 hanes and B3 connects:↓the hane-connect tesuji↓of the endgame.
+0x7A1214	If W2 plays, B1 is↓swallowed up.
+0x7A123C	B1 advanced too far.
+0x7A1294	This move is not bad, but↓W2 defends the W↓territory.
+0x7A12BC	It could shrink the W↓territory more.
+0x7A1560	B's turn. Where is the↓next move?
+0x7A15E8	B need not guard here.
+0x7A1634	If W1 comes in, B2 plays↓and takes W1.
+0x7A1680	And if W3 comes in, B4↓plays and takes W3.
+0x7A16D8	B need not guard here,↓and
+0x7A1724	If W1 comes in, B2 plays↓and takes W1.
+0x7A177C	B need not guard here,↓and
+0x7A17C8	If W1 comes in, B2 plays↓and takes W1.
+0x7A1B48	B's turn. W1 has just↓played.
+0x7A1B7C	Which of A-C is the next↓move?
+0x7A1C10	Playing B2, even when W3↓cuts,
+0x7A1C44	B4's atari takes W1. W1↓had advanced too far.
+0x7A1C9C	It takes no W stone and↓does not guard the top B↓territory either.
+0x7A1CF4	The top B territory is↓guarded.
+0x7A1D1C	But the chance to attack W↓hard was missed.
+0x7A2078	B's turn. W1 has just↓played.
+0x7A20AC	Which of A-C is the next↓move?
+0x7A2134	B2 guards the top B↓territory.
+0x7A2180	Next comes W3's↓hane-connect up to B6.
+0x7A21D8	W3 plays and takes B2.
+0x7A2200	W3 need not even play:↓B2 is unsavable, so B2↓advanced too far.
+0x7A224C	B2 does not guard the top↓B territory.
+0x7A2280	W3 breaks deep into the↓top.
+0x7A2590	B's turn. Where is the↓next move?
+0x7A2618	Guard here and the B↓territory is complete.
+0x7A2670	If W2 cuts, B△ cannot↓escape.
+0x7A26BC	The top B territory drops↓sharply now.
+0x7A2714	If W1 cuts, B△ cannot↓escape.
+0x7A2760	The top B territory drops↓sharply now.
+0x7A2AA0	B's turn. Where is the↓next move?
+0x7A2B34	B1 is a double atari: W△↓and W□ are both in↓atari at once.
+0x7A2B80	Against W2, B3 captures,↓breaking the W territory.
+0x7A2BD8	After B1, W2 connects.
+0x7A2C24	After W4 nothing can be↓done; the chance is gone.
+0x7A2C7C	W1 defends, and the chance↓is gone.
+0x7A3030	B's turn. The game is↓about to end.
+0x7A3058	Which of A-C is the next↓move?
+0x7A30E0	This is the last 1-moku↓move.
+0x7A3110	Nothing is left to play:↓the game ends here.
+0x7A3154	This place is a "dame".
+0x7A31A0	W2 plays; B3 must answer,↓and
+0x7A31C8	B territory lost 1 moku.
+0x7A3214	B1's defense is not↓needed.
+0x7A3260	W2 plays, and B territory↓loses 1 moku.
+0x7A32AC	Without B1's defense, B2↓still takes W1.
+0x7A36C0	B's turn. The game is↓about to end.
+0x7A36E8	Which of A-C is the next↓move?
+0x7A377C	Play B1 and W△ is in↓atari.
+0x7A37B0	W2 defends, but its↓territory drops 1 moku.
+0x7A37E0	Now the game ends.
+0x7A3824	This place is a "dame".
+0x7A3858	This was the 1-moku move.
+0x7A3888	Now the game ends.
+0x7A3BA0	2 points
+0x7A3BA4	3 points
+0x7A3BA8	4 points
+0x7A3C30	The game is over. How↓many dame points are in↓this position?
+0x7A3CDC	The dame are the 3 ×↓spots.
+0x7A3F30	2 points
+0x7A3F34	3 points
+0x7A3F38	4 points
+0x7A3FC0	The game is over. How↓many dame points are in↓this position?
+0x7A406C	The dame are the 2 ×↓spots.
+0x7A4310	1 B, 1 W
+0x7A4314	2 B, 2 W
+0x7A4318	3 B, 3 W
+0x7A43A0	The game is over. How↓many dead stones of each↓color are on the board?
+0x7A444C	The dead stones: the two↓B△ and the two W△.
+0x7A4780	1 B, 1 W
+0x7A4784	1 B, 6 W
+0x7A4788	10 B, 6 W
+0x7A4810	The game is over. How↓many dead stones of each↓color are on the board?
+0x7A48A8	B△ and W△ are each dead↓stones.
+0x7A4920	W△ is not alive: its eye↓at A is a fake eye.
+0x7A4948	The lower-left corner is a↓big B territory.
+0x7A49A0	B△ has an eye at A and an↓eye at B or C, so
+0x7A49C8	it has 2 eyes and lives.
+0x7A4E40	Play A to defend
+0x7A4E44	Play B to defend
+0x7A4E48	End the game now
+0x7A4ED0	B's turn. A position like↓a finished game.
+0x7A4EF8	May B just end the game↓here?
+0x7A4F80	This shape needs a↓defense.
+0x7A4FB0	Now the game ends.
+0x7A4FF4	B1's defense is not↓needed.
+0x7A5028	If W2 plays here, a double↓atari takes either B△ or↓B□, and
+0x7A5050	The left B territory is↓broken into.
+0x7A50A0	Without B1's defense, B2↓still takes W1.
+0x7A50F8	If W1 plays here, a double↓atari takes either B△ or↓B□, and
+0x7A5120	The left B territory is↓broken into.

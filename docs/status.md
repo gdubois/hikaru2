@@ -12,8 +12,8 @@
   **TSUTSUI!** in the story bubble, shot-proven (`work/inline/`, JP f4835 vs scratch f4835; typewriter
   reveal works for ASCII - `TSUTS` at f4805). Bubble budgets measured in pass 18: story bubbles 26
   half-width cells a line (the box height follows the loaded string), lesson-screen bubbles 22 with
-  mid-word engine breaks, the label box 10. 732 of the 5,944 inline slots carry English (pass 18).
-- **English text (batches 1 + 2a + 2b + 3a, passes 13-14, 18)**: `text/EN/slots.tsv` holds 2214
+  mid-word engine breaks, the label box 10. 1486 of the 5,944 inline slots carry English (passes 18, 20).
+- **English text (batches 1 + 2a + 2b + 3a + 3b, passes 13-14, 18, 20)**: `text/EN/slots.tsv` holds 2968
   English lines. Pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the
   life-and-death words `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names
   `6F74C4` and the leftovers pass 12 listed; pass 14 closed `6F7320` (105 FX asset names inside
@@ -24,8 +24,11 @@
   English on `campaign_tutorial` (blue bubble over three rows, `1-1 / What is Go`, `1-2 / Surround`).
   g1 reuse across that corpus is only 3.4% - the campaign story is game-2-specific; 12 rows adopt
   g1 wording and 11 keep the repo's `Thank you for the game.` (deviation logged in pass 18).
+  **Pass 20 added 754 more `inline` rows** - the whole of stream `7808E0`, the problem-course quiz
+  narration (atari/ladder/snapback/life-and-death A-C problems); g1 reuse 0 (game-2-only strings),
+  vocabulary still g1-aligned; enwidth-inline 0 flags. `702B48`/`704C7C` are fully closed.
   Open now: 40 `6D7774` control-byte stubs, 1 JP-kept 洪秀英 schedule row, 3 rows the JP ROM ships in
-  English, and 5,212 inline strings left (per-file map in pass 18).
+  English, and 4,458 inline strings left (per-file map in pass 20).
   Gates green: `tools/enwidth.py`, `--inline` (0 over-budget over `700000`-`7DFFFF`),
   `pytest tests/test_enwidth.py`, `tools/g1align.py`.
 - **The campaign tutorial and the FX collection are reached cold (pass 14)**:
@@ -234,3 +237,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-17-rank-records-opponent-names-the-cap-was-a-record-layout-not-a-cell-count-2026-11-25.md
 - docs/passes/pass-18-english-batch-3a-the-campaign-story-block-speaks-english-2026-11-25.md
 - docs/passes/pass-19-menu-mode-entry-management-options-bars-the-hg05-plate-family-widens-2026-11-25.md
+- docs/passes/pass-20-english-batch-3b-the-7808e0-problem-course-stream-speaks-english-2026-11-25.md
