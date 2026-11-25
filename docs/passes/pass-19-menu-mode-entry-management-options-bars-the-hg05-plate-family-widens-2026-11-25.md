@@ -44,15 +44,18 @@ that is where the painted label family lives.
 stage round-trips through `gfxpatch`) and a new `test_shipped_stages_still_match_the_spec` fails if a
 shipped `patches/gfx_*.tsv` no longer equals what `SPEC` paints - so the stages cannot rot.
 
-**Proof on the build** (`build/Hikaru no Go 2 (English).gba`, sha1 `13e6371f…`): shots in
-`work/gfx/p19/en_{menu,champion,freeplay,server,mgmt,options}_*` - CAMPAIGN/FREE GAME/SURVIVAL/
+**Proof on the build** (`build/Hikaru no Go 2 (English).gba`, sha1 `53a6121e…`, i.e. pass 18's text
+included; the same rows measured on the pre-pass-18 build `13e6371f…` give the identical px counts):
+shots in `work/gfx/p19/en_{menu,champion,freeplay,server,mgmt,options}_*` - CAMPAIGN/FREE GAME/SURVIVAL/
 MANAGEMENT, NEW GAME/LOAD(/LINK GAME), MANAGEMENT+COLLECTION/RECORDS/GAMES/OPTIONS,
 RENAME/ERASE DATA/KEY SETUP; highlight states read in `work/qa/shots/freeplay_quit_en.png` (menu with
 FREE GAME lit) and `work/qa/shots/mgmt_en.png` (COLLECTION lit), colour correct.
 Battery `python3 -X utf8 tools/qa_shots.py` (18 rows): `menu`, `menu_warp`, `mgmt`, `options`,
-`champion`, `freeplay`, `server`, `freeplay_quit` flip SAME -> DIFF (2908/2908/3157/1717/711/1391/711/2908 px
-- `freeplay_quit` because it lands back on the main menu); `rankrec` stays DIFF (4097 -> 3981 px, the
-`0xF71140` title bar it shares); `boot`/`title`/`name_entry`/`collection` stay SAME; no other row moved.
+`champion`, `freeplay`, `server`, `freeplay_quit` flip SAME -> DIFF (2908/2908/3157/1717/711/1391/711/2908
+px - `freeplay_quit` because it lands back on the main menu); `boot`/`title`/`name_entry`/`collection`
+stay SAME; the already-DIFF rows keep their status (`rankrec` 3981 px, `freeplay_menu` 4982,
+`freeplay_game` 394, `freeplay_resign` 779, `confirm_dialog` 1776, `campaign_tutorial` 2469 - the last
+two move with the text passes, not with these stages).
 
 **Not graphics** (settled the optional item): 成績管理's right-panel words (RANK / 通算成績 / 本因坊 /
 キャンペーン成績 / 問題達成度) are **not** label art - the only rankrec-exclusive pairs are `0x810DD0`,
