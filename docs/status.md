@@ -60,6 +60,10 @@
   `title.txt` and `name_entry.txt` are proven cold (the title wants two START presses).
 
 ## Done
+- **Coordinator: build wired for gfx stages, 2026-11-25** (no pass file; part of pass 15 landing).
+  `build.py` now applies `GFX_STAGES` (drift + write-range asserts, ported from `../hikaru/build.py`);
+  stage 1 = `patches/gfx_matchbars.tsv` (pass 15 bars). Build == pass-15 scratch byte-identical; battery
+  16 rows: only `freeplay_menu` DIFF (3594 px, the bars), rest SAME; smoke `ok: final frame has content`.
 - **Phase 0 (scaffold), 2026-11-25** - entry: `docs/passes/pass-00-seeded-from-game-1-2026-11-25.md`.
   Dump pinned in `rom.sha1`; identity `build.py`; pytest gate `tools/check.py` wired to
   `tools/hooks/pre-commit`; skill vendored under `.agents/skills/`; tool layer, process docs and glossary

@@ -3,6 +3,12 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
+## painted (1)
+
+ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+g04 | in-match SELECT menu: the ten command bars | OBJ tile art | HG02 0xB736CC + HG05 0xB7376C label pair | 終局確認 投了 パス 中断 オプション 待った 検討 ヒント 地合分析 サポート | END GAME / RESIGN / PASS / PAUSE / OPTIONS / UNDO / REVIEW / HINT / SCORE / SUPPORT | modal ink index kept - label tiles are byte-identical in both highlight states (the pill behind recolours) | 18 OBJ sprites for 10 bars | patches/gfx_matchbars.tsv | 0xB7380C+0xD60 | painted
+
 ## open (7)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS

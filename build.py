@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Build the English patch for Hikaru no Go 2.
 
-Phase 0/1: an identity build - the pinned base ROM copied to build/, so every QA shot,
-smoke run and (later) BPS names an artifact that build.py produced, and a hand-poked ROM
-shows up as an identity mismatch. Nothing is applied yet: this game has no upstream text
-patch, so the text stages and graphics stages land here as they get written. The worked
-version of this file - bps text patch, ordered gfx TSV stages, the write-range gate - is
-../hikaru/build.py.
+The base ROM is copied, then ordered gfx stage TSVs (tile-byte swaps, old/new hex rows with
+a drift assert and a write-range gate) are applied. Text insertion (tools/textins.py) is not
+wired in yet - it lands as a stage when the overlay finalizes. The worked version of this
+file - bps text patch, more gfx stages - is ../hikaru/build.py.
 Usage: python -X utf8 build.py"""
 import hashlib, os, shutil, subprocess, sys
 
@@ -17,17 +15,40 @@ OUT = "build/Hikaru no Go 2 (English).gba"
 
 subprocess.run([sys.executable, "tools/check_rom.py"], check=True)
 
-# Drawn-label stages (tile-byte swaps in the base ROM), applied in order once they exist.
+# Drawn-label stages (tile-byte swaps in the base ROM), applied in order.
 # `tools/audit.py` and `tests/test_stage_shape.py` read this tuple out of this file, so a new
-# pass adds one line here and nowhere else; nothing is painted yet (Phase 1 has not run).
-GFX_STAGES = ()
+# pass adds one line here and nowhere else.
+GFX_STAGES = ("patches/gfx_matchbars.tsv",)
 
 os.makedirs("build", exist_ok=True)
 shutil.copyfile(BASE, OUT)
 
-rom = open(OUT, "rb").read()
-sha = hashlib.sha1(rom).hexdigest()
-# The image's identity, so QA runs can prove which build they shot and reject an image that
-# build.py never produced (a hand-poked or half-rebuilt one).
+rom = bytearray(open(OUT, "rb").read())
+pre_gfx = bytes(rom)
+allowed = bytearray(len(rom))
+
+
+def apply_tsv(path):
+    for row in open(path, encoding="utf-8"):
+        if not row.strip() or row.startswith("#"):
+            continue
+        off, old, new = row.rstrip("\n").split("\t")
+        off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
+        assert len(new) == len(old), f"gfx row would change ROM size at {off:#x}"
+        assert rom[off:off + len(old)] == old, f"gfx label drift at {off:#x}"
+        rom[off:off + len(new)] = new
+        allowed[off:off + len(new)] = b"\1" * len(new)
+
+
+for stage in GFX_STAGES:
+    apply_tsv(stage)
+# Every byte the gfx stages changed must sit inside a declared run: this catches a
+# row whose offset is wrong but whose old bytes happen to match somewhere else.
+for off, (a, b) in enumerate(zip(pre_gfx, rom)):
+    assert a == b or allowed[off], "gfx write outside declared runs at 0x%X" % off
+open(OUT, "wb").write(rom)
+
+sha = hashlib.sha1(open(OUT, "rb").read()).hexdigest()
+# The image's identity, so QA runs can prove which QA run shot which build.
 open(OUT + ".sha1", "w").write(sha + "\n")
-print(f"{OUT}  sha1 {sha}  identity: base ROM copied, no stages applied yet")
+print(f"{OUT}  sha1 {sha}  stages: {len(GFX_STAGES)} gfx")
