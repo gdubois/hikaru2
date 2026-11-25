@@ -1,0 +1,65 @@
+# Style guide - English text (batch 1 onward)
+
+Binding additions to `glossary.md`'s rulings for **engine-drawn text** placed through
+`tools/textins.py`. Only what the glossary does not already say lives here.
+
+## Control tokens
+
+`textins.py` re-encodes each line as cp932, so a control byte is written as **the glyph that
+cp932 maps to it**, never as an escape or a made-up token:
+
+| token | bytes | meaning in the output |
+|---|---|---|
+| `↓` | `81AB` | the engine's line break - keep it where the JP line ends |
+| `①` `②` | `8740` `8741` | engine marker glyphs (player tag in the nigiri lines) - copy verbatim |
+| `～` `△` `♪` | `8160` `81A2` `81F4` | prosody/decoration - keep |
+| `Д` `Е` `Ё` `З` `И` | `84xx` | key-icon pictographs; keep each in front of the word it labels |
+
+Round-trip check: every one of those characters `str.encode("cp932")` back to the byte in
+`text/CONTROL.md`, so the patch never invents or drops a control code.
+
+## sprintf and numbers
+
+Never touch a format token (`%s`, `%2d`, `%3d`, `%-8s`, `%14s`...). Keep the argument order
+(translate around the tokens, do not reorder them unless the string has exactly one token).
+
+## Field width: match the JP string's columns
+
+The engine drops an over-long string completely - it does not wrap or scroll. Measured on the
+rank-records screen: the JP row `%3d勝 %3d敗 %3d分` (14 display columns, kanji = 2) rendered as
+nothing at all when replaced with `%3d WINS %3d LOSSES %3d DRAWS` (29), and rendered fine as
+`W%2d L%2d D%2d` (8). So the budget for engine text is **the JP string's own column count**, not
+the pixel width of the box. Where full words cannot fit, use the short form and say so here.
+
+- `0x2DC8C` family: **`W%2d L%2d D%2d` / `W%2d L%2d` / `D%2d`** - the no-abbreviation ruling
+  cannot be met in a 14-column engine field. A wider field is a layout pass, not a copy fix;
+  logged as an open item.
+
+## Terms this batch added (proposals for `glossary.md`; the controller owns that file)
+
+| JP | EN | notes |
+|---|---|---|
+| 院生 | INSEI | the Go-institute apprentice rank (stage names, campaign) |
+| プロ試験 | PRO EXAM | 本選 FINAL / 予選 QUALIFIER |
+| 研修手合い | PRACTICE GAME | mode name, no v0.3 wording exists |
+| フリー対局 | FREE GAME | follows the glossary 対局 = GAME |
+| 通信対局 / 通信エラー | LINK GAME / a link error occurred | follows 通信設定 = LINK SETUP |
+| 神の一手 | the Move of the Gods | v0.3 prose term for 神の一手 |
+| 持碁 | draw (a draw) | result word, matches the result strings |
+| 先番 | the first move / Black | nigiri lines |
+| あたり / はずれ | a hit / a miss | the nigiri coin-guess |
+| 待ったの設定 etc. | UNDO SETUP ... | 設定 = SETUP per the glossary, applied to the whole option list |
+
+Name romanisations used (family first, per rulings; the ROM's own half-width kana tags
+`ﾜﾔ ﾅｾ ｵﾁ ﾂﾊﾞｷ ｶﾄﾞﾜｷ` confirm the surnames): Waya Yoshitaka, Sumikoro Shinichiro,
+Fukui Yuta, Nase Asami, Ochi Kosuke, Kadowaki Tatsuhiko, Tsubaki Toshiro, Fujiwara no Sai.
+
+## Left Japanese on purpose
+
+- Staff credits (真柴充 / 飯島良 / 冴木光二 / 本田敏則) - credits stay Japanese (decisions.md 11).
+- 洪秀英 - no confirmed romanisation in the ROM (the half-width tag `ｽﾖﾝ` hints at a Korean
+  reading); Japanese until the controller rules.
+- The name-entry default name `コナミ` and the copyright/rules page (baked art, no slot strings).
+- The wide result-line formats `　　　%-8s　RANK%s↓　　　%4d勝%4d敗%4d分` (slot `0x122E0`) and the
+  per-screen result strings (`黒中押し勝ち` family, `0x0815A4`+) - unmeasured fields; they go
+  in the batch that reaches a match-result screen cold.

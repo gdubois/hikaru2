@@ -4,3 +4,282 @@
 # no text/<TABLE>.tsv owning 0x6FB608/0x6FB60C.
 0x6FB608	YES
 0x6FB60C	NO
+
+# ---- batch 1 (pass 10). Convention: control codes are written as the cp932
+# glyph textins re-encodes to the original bytes - the line break is the ↓
+# glyph (0x81AB), ①② are 0x8740/0x8741, ～ 0x8160, △ 0x81A2, ♪ 0x81F4, and the
+# key-icon pictographs (Д Е Ё З И, 0x84xx) stay verbatim. sprintf tokens
+# (%s, %3d ...) are never touched. Slots below the label tables are code /
+# record literal-pool pointers (not one of the 101 tables) - see pass-10 log.
+
+# confirm dialog (name entry): question string + the honorific it sprintfs in
+0x3681C	Name: %s%s.↓Is that OK?
+0x6880AC	 kun
+0x6880B0	 san
+0x687428	 kun
+0x68742C	 san
+
+# はい / いいえ button copies - every pair the engine ships (docs/re/text.md
+# "Batch gotchas": each dialog carries its own copy, so every pair gets one)
+0x6C4550	YES
+0x6C4554	NO
+0x6C7444	YES
+0x6C7448	NO
+0x6D3250	YES
+0x6D3254	NO
+0x6FE064	YES
+0x6FE060	NO
+0x6F8A34	YES
+0x6F8A30	NO
+0x75C604	NO
+0x6DFFC4	NO
+
+# agree-to-end-game dialog (key-icon pictographs kept in place)
+0x11D1C	Agree to END the game?↓Д:YES↓Е:NO
+0x11D20	Agree to END the game?↓Ё:YES↓ЗИ:NO
+
+# rank records (成績管理): the VS rows and the career line
+0x2DC8C	W%2d L%2d D%2d
+0x2E014	W%2d L%2d
+0x2E018	D%2d
+0x1BA74	　　　　　　　　　RANK %2d
+0x1BA9C	　　　　　　　W%2d L%2d
+0x1BAD0	　　　　　W%2d L%2d RANK %2d
+0x1CC38	RANK %2d
+0x1CC60	W%2d L%2d
+0x1CC94	W%2d L%2d RANK %2d
+
+# file-list messages (table 035D6C + its pool partners)
+0x35D6C	Save data
+0x35D70	is full,
+0x35D74	A new file
+0x35D78	can't be created.
+0x35CC8	Save data
+0x35CCC	was not found.
+0x35D0C	New file
+
+# campaign stage names (table 682B28)
+0x682B28	PROLOGUE
+0x682B2C	INSEI EXAM PREPARATION
+0x682B30	INSEI EXAM
+0x682B34	INSEI GROUP 2
+0x682B38	INSEI GROUP 1
+0x682B3C	PRO EXAM QUALIFIER
+0x682B40	PRO EXAM FINAL
+0x682B44	ENDING
+0x682B48	EPILOGUE
+
+# player names (table 6873E4) - family first, per the glossary ruling
+0x6873E4	Shindou Hikaru
+0x6873E8	Waya Yoshitaka
+0x6873EC	Sumikoro Shinichiro
+0x6873F0	Fukui Yuta
+0x6873F4	Nase Asami
+0x6873F8	Ochi Kosuke
+0x6873FC	Touya Akira
+0x687400	Kadowaki Tatsuhiko
+
+# same pool, the slots outside the table (staff credits stay Japanese,
+# decisions.md 11; 洪秀英 left Japanese - no confirmed romanisation in ROM)
+0x68740C	Fujiwara no Sai
+0x687404	Tsubaki Toshiro
+0x687414	Girl
+0x687410	Boy
+
+# mode names (table 6875F8)
+0x6875F8	PRACTICE GAME
+0x6875FC	PRO EXAM QUALIFIER
+0x687600	PRO EXAM FINAL
+0x687604	TOURNAMENT
+0x687608	SURVIVAL
+0x68760C	FREE GAME
+0x687614	LINK GAME
+
+# match-setup option names (table 6C6A90)
+0x6C6A90	BOARD SETUP
+0x6C6A94	TURN SETUP
+0x6C6A98	KOMI SETUP
+0x6C6A9C	HANDICAP SETUP
+0x6C6AA0	TIME SETUP
+0x6C6AA4	FAST-GAME SETUP
+0x6C6AA8	WARNING SETUP
+0x6C6AAC	SCORE DISPLAY SETUP
+0x6C6AB0	UNDO SETUP
+0x6C6AB4	HINT SETUP
+0x6C6AB8	REVIEW MODE SETUP
+0x6C6ABC	MID-GAME CHANGES SETUP
+0x6C6AC0	BGM SETUP
+0x6C6AC4	EFFECT SETUP
+0x6C6AC8	SOUND SETUP
+0x6C6ACC	STONE SETUP
+0x6C6AD0	1P is setting up
+0x6C6AD4	2P is setting up
+0x6C6AD8	A link error occurred.
+
+# in-match SELECT-bar menu descriptions (table 6CF840)
+0x6CF840	Asks your opponent to agree to END the game.
+0x6CF844	Takes back your last move and plays it again.
+0x6CF848	Resigns the game.
+0x6CF84C	Enters REVIEW MODE.
+0x6CF850	Passes for one turn.
+0x6CF854	Runs the territory analysis.
+0x6CF858	Pauses the game.
+0x6CF85C	Shows the recommended move.
+0x6CF860	Changes the match option settings.
+0x6CF864	Changes the match support settings.
+0x6CF868	This menu is not available now.
+
+# problem-course menus (tables 6D1C30, 6DF4F0, 6DFFC8, 6F01F0)
+0x6D1C30	BEGINNER COURSE
+0x6D1C34	INTERMEDIATE COURSE
+0x6D1C38	ADVANCED COURSE
+0x6D1C3C	SPECIAL COURSE
+0x6D1C40	GO TO THE NEXT STAGE
+0x6D1C44	END AND EARN A STONE
+0x6DF4F0	CONTINUE
+0x6DF4F4	READ THE EXPLANATION
+0x6DF4F8	SOLVE THE PROBLEM AGAIN
+0x6DF4FC	READ THE EXPLANATION AGAIN
+0x6DFFC8	Try again
+0x6DFFCC	Next problem
+0x6DFFD0	End
+0x6DFFD4	Next problem
+0x6DFFD8	End
+0x6DFFDC	Try again
+0x6DFFE0	End
+0x6F01F0	LEVEL 1
+0x6F01F4	LEVEL 2
+0x6F01F8	LEVEL 3
+0x6F01FC	LEVEL 4
+0x6F0200	LEVEL 5
+0x6F0204	LEVEL 6
+0x6F0208	LEVEL 7
+0x6F020C	LEVEL 8
+0x6F0210	LEVEL 9
+0x6F0214	LEVEL 10
+
+# Hikaru's own match lines (table 6B1440)
+0x6B1440	All right! A win again today!
+0x6B1444	All right, let's do this!
+0x6B1448	I want the strength to believe in myself!↓I want to get stronger!
+0x6B144C	All right! I'll keep this winning streak going.
+0x6B1450	I won! But I'm not satisfied.↓I'm going higher than this↓...
+0x6B1454	...I want to play more...
+0x6B1458	A game like today's...
+0x6B145C	I can get stronger. I will...
+0x6B1460	You've got to keep your head cool. Cool.
+0x6B1464	How was that, Sai! Good game, wasn't it?
+0x6B1468	I'm getting stronger...
+0x6B146C	I can still get stronger,↓I know it...
+0x6B1470	Did I... did I win this?
+0x6B1474	I lost...
+0x6B1478	But it was fun! Really.
+0x6B147C	I lost...
+0x6B1480	But Go really is something.↓Let's play again!
+0x6B1484	I'm coming straight at you!↓Wait for me!↓I'll catch up for sure!!
+0x6B1488	A plain move is not so plain, huh.
+0x6B148C	...The mind is a hard thing.
+0x6B1490	I lost today, but...
+0x6B1494	Next time I'll be the stronger one,↓count on it.
+0x6B1498	...I couldn't beat you.↓But I will catch up,↓I will, for sure.
+0x6B149C	Tch, a draw...
+
+# match lines, casual opponent (tables 6B1D80, 6B1DA0)
+0x6B1D80	All right, let's get fired up!
+0x6B1D84	Hey, let's get on with it!
+0x6B1D88	Hmph...
+0x6B1D8C	...I'm not losing today!
+0x6B1D90	That was a good game,
+0x6B1D94	the opening was fun.
+0x6B1D98	Thank you very much!
+0x6B1DA0	I scraped out a win...
+0x6B1DA4	Losing your focus is fatal.↓Not one of the guys here↓is easy to beat.
+0x6B1DA8	All right! I'm in perfect form!
+0x6B1DAC	Master! I can make it!↓Into the world of the pros!
+0x6B1DB0	What was that? You have to be kidding.
+0x6B1DB4	You're serious!?↓I... I lost...
+0x6B1DB8	Tch, thank you for the game.
+0x6B1DBC	I couldn't win...↓But I felt I had my own game.↓The pro world is not... far away!
+0x6B1DC0	Ah, that move there↓was my mistake...
+0x6B1DC4	You might get strong,↓someday, like Sai...
+0x6B1DC8	Our levels are too far apart!
+0x6B1DCC	A draw...↓Hey, let's play one more!
+
+# rank-up / record voice, polite speaker (table 6C4518, plus its YES/NO rows above)
+0x6C4518	Well done.↓That was a fine game all through.
+0x6C451C	That was a very good game.↓Keep this up and take the next win too.
+0x6C4520	I lost this one, but↓let's use this loss as springboard and try again.
+0x6C4524	What a pity... but every game teaches something.↓This one must have left you something too.
+0x6C4528	Amazing, amazing!↓I can see the road to the Move of the Gods.
+0x6C452C	Your will came through in every move - a game of real strength.
+0x6C4530	Regretting a loss gets you nowhere.↓Settle it in your heart and step into tomorrow.
+0x6C4534	A loss is never wasted. Every game you play grows you.
+0x6C4538	It's a draw.↓Neither side gave an inch - a burning game.
+0x6C453C	That was a very good game. You grow with every game you play.↓Let's be sure to keep this one in the record.
+0x6C4540	It looks like you have climbed a step.↓At this rate you will reach the Move of the Gods.
+0x6C4544	Congratulations!↓At last you have climbed this far up the steps.
+0x6C4548	But these steps are only part of↓the long road to the Move of the Gods.
+0x6C454C	Keep aiming at the Move of the Gods,↓and keep at your daily practice.
+
+# nigiri (who plays Black) - all four tables; ① is the engine's marker glyph
+0x6D0470	All right, I'll take Black.
+0x6D0474	I'll be the one with Black.
+0x6D0478	Shall I take Black...
+0x6D047C	All right, I'll take Black.
+0x6D0480	I'll take Black.
+0x6D0484	I'll take Black.
+0x6D0488	I'll↓take Black.
+0x6D048C	Come, let's begin.
+0x6D0490	All right,↓I'll take Black.
+0x6D0494	I'LL TAKE THE BLACK STONES
+0x6D049C	I'll take Black.
+0x6D04A0	I'll take Black, then.
+0x6D04A4	All right,↓I'll take Black.
+0x6D04A8	Good.↓I'll take Black.
+0x6D04AC	I'll take Black.
+0x6D04B0	I'm the one who takes Black, right?
+0x6D04B4	A hit! ① plays↓Black!
+0x6D04B8	You're first, then.
+0x6D04BC	① has the first move.
+0x6D04C0	Oops, a hit!
+0x6D04C4	A hit! ① plays↓Black.
+0x6D04C8	A hit. ① plays↓Black.
+0x6D04CC	You have the first move.
+0x6D04D0	You're first, please.
+0x6D04D4	Oh.↓You're Black, then.
+0x6D04D8	A HIT,↓AND YOU ARE BLACK
+0x6D04E0	① has the first move.
+0x6D04E4	① has the first move.
+0x6D04E8	① has the first move.
+0x6D04EC	① plays Black.
+0x6D04F0	You're first.
+0x6D04F4	A strong player should↓be the one with White.
+0x6D04F8	All right,↓I'll be Black.
+0x6D04FC	All right, let me↓be the one to start.
+0x6D0500	I'm first, then.
+0x6D0504	Yay!↓I get to go first.
+0x6D0508	A miss!↓I'll be Black, then.
+0x6D050C	A miss.↓I'll be Black.
+0x6D0510	A miss. I'll↓take the black stones.
+0x6D0514	After you, then...
+0x6D0518	Yes!↓I'll be Black.
+0x6D051C	A MISS,↓AND I AM BLACK
+0x6D0524	A miss. It's my move.
+0x6D0528	I'll be Black, then.
+0x6D052C	I'm first, then.
+0x6D0530	Too bad. It's my move.
+0x6D0534	A miss. I'm Black.
+0x6D0538	A miss! I'm Black.
+0x6D053C	2P is choosing
+0x6D0540	Choose odd or even
+0x6D0544	A miss. ①↓has the first move.
+0x6D0548	A hit.↓Your opponent has the first move.
+0x6D054C	A hit. ①↓has the first move.
+0x6D0550	A miss.↓Your opponent has the first move.
+0x6D0554	Please wait a moment.
+0x6D0558	A link error occurred.
+
+# shared pool strings reached only from code literal pools
+0xD3CC	A link error occurred.
+0xDD80	A link error occurred.
+0xDBC4	Please wait a moment.

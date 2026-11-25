@@ -114,7 +114,10 @@
    see `docs/re/text.md` "Phase-5 marker").
 
 ## Open bugs
-- None.
+- The rank-records VS rows clip the English opponent names (`Shindou Hikaru`,
+  `Sumikoro Shinichiro`) - the row field is built for a 5-kanji name. Needs a wider engine field or a
+  controller ruling on a short form; the copy itself is glossary-correct. Pass 10, shot
+  `work/g2recon/batch1/scratch_gba_f002650.png`.
 
 ## Pass log
 One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by number. A new entry is a new file (heading slugged, lowercase) plus its line here - `python3 tools/splitstatus.py --check` fails on a file that is missing from the list or missing from disk.
@@ -129,3 +132,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-07-phase-4-text-extraction-corpus-2026-11-25.md
 - docs/passes/pass-08-phase-5-marker-insertion-the-text-to-screen-loop-2026-11-25.md
 - docs/passes/pass-09-phase-4-extension-the-record-pass-2026-11-25.md
+- docs/passes/pass-10-english-batch-1-slot-overlay-2026-11-25.md
