@@ -19,7 +19,7 @@ word is stored right-to-left in ROM (rightmost word first), exactly as in the ri
 
 Each canvas holds nothing but its word, so the *whole* canvas is cleared to 0 (not just the
 JP ink box: these strips have no other art inside the cell, and pass 42's half-cell leftovers
-came from clearing less than the canvas) and the English is drawn with tools/gfx_font.py
+came from clearing less than the canvas) and the English is drawn with tools/shared/tools/gfx_font.py
 capitals at the largest whole-number scale the cell takes, centred, body index 7 and a 1 px
 outline at index 1 - the JP's own ink indices off every canvas here (7 is the body, 1 the
 darkest entry; the on-screen colours come from OBJ palette bank 2 unchanged).

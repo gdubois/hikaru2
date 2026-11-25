@@ -34,7 +34,7 @@ the surrounding plate values) and redraws English in the kana's own index 0x3f:
     python3 -X utf8 tools/gfx_panel.py work/gfx/p58/scratch.gba --scratch
     python3 -X utf8 tools/gfx_panel.py --selftest
 ROM must be the post-text, pre-gfx image, so `old` matches build.py's drift assert:
-    python3 -X utf8 tools/bps.py apply "rom/Hikaru no Go (Japan).gba" \\
+    python3 -X utf8 tools/shared/tools/bps.py apply "rom/Hikaru no Go (Japan).gba" \\
         patches/hikago_v0.3_text.bps work/gfx/p58/pre_gfx.gba
     python3 -X utf8 tools/text2.py insert work/gfx/p58/pre_gfx.gba text/untranslated.tsv work/gfx/p58/pre_gfx.gba
     python3 -X utf8 tools/text2.py insert work/gfx/p58/pre_gfx.gba text/script.tsv work/gfx/p58/pre_gfx.gba

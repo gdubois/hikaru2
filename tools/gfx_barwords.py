@@ -14,7 +14,7 @@ row-major:
     cell D  x64  w32  -> tiles 20..27    (ROM +0x180)
 
 so the visible canvas is x64-176 (112 px) x y61-77 (16 px). Ink is 5x7 capitals
-(tools/gfx_font.py), index 0 transparent, index 7 = brightest stroke. Words follow
+(tools/shared/tools/gfx_font.py), index 0 transparent, index 7 = brightest stroke. Words follow
 v0.3 prose (pass / resign / end / Pause) and glossary.md.
 
     python3 tools/gfx_barwords.py ROM --tsv patches/gfx_barwords.tsv

@@ -5,7 +5,7 @@
         --route tools/routes/freeplay.txt --grab 14000,14600 --out work/qa/g1
 
 Writes OUT/f<N>_wram.bin, _iwram.bin and f<N>.png per grabbed frame; diff the bins with
-tools/ramdiff.py to find the cell behind a value that changed on screen.
+tools/shared/tools/ramdiff.py to find the cell behind a value that changed on screen.
 """
 import argparse
 import os

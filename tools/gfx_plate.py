@@ -19,7 +19,7 @@ Because there is no colour model to fit, the repaint only copies byte *values*:
   - every other byte is left alone.
 
 Words follow glossary.md / v0.3: 対局 -> GAME, drawn with the house 5x7 capitals
-(tools/gfx_font.py) at 1x with 1 px gaps = 23 px. The strip is only 14 px tall and its
+(tools/shared/tools/gfx_font.py) at 1x with 1 px gaps = 23 px. The strip is only 14 px tall and its
 light panel ends at x212 (the plate bevel shades dark to the right of that), so 2x text
 (43 px) does not fit; --box is the JP ink box plus a margin, the only zone where ink and
 panel separate cleanly.

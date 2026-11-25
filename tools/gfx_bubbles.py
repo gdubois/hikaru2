@@ -40,7 +40,7 @@ row, low nibble = left pixel. Here the bubble interior is index 15 (white), the
 Japanese stroke is index 1, indices 2-8 are the baked antialiasing and 0 is
 transparent (kept transparent, so the strips stay out of the bubble outline).
 Inside the measured text box each strip is cleared to 15 and the English is drawn
-with 5x7 capitals (tools/gfx_font.py) at pitch 6, left-aligned at the same margin as
+with 5x7 capitals (tools/shared/tools/gfx_font.py) at pitch 6, left-aligned at the same margin as
 the Japanese. Words follow glossary.md (PASS / PAUSE / RESIGN, "Beginner settings")
 and keep Sai's plain polite register; nothing is abbreviated.
 

@@ -5,7 +5,7 @@ The link dialogs are not row-major text: each record is a **glyph set** and the 
 line comes from an `HG\\x01\\x00` 24x8 BG map that pairs with it in the 16-byte table at
 `0x2CF250`: `[map ptr][HG-04 tile record][HG-03 palette][0]` (all bus addresses).
 Map entry = `0xF000 | tile`, tile index `t` -> 32-byte chunky 4bpp tile at
-`payload + 32*t` (`tools/atlas_codec.dec`), cell (col, row) -> screen (24+8*col,
+`payload + 32*t` (`tools/shared/tools/atlas_codec.dec`), cell (col, row) -> screen (24+8*col,
 40+8*row). Those three rules are pinned by tests/test_hgmap.py against the shipped
 dialog's measured cells in `patches/gfx_link_cells.txt`.
 

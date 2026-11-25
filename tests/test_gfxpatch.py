@@ -1,4 +1,4 @@
-"""The stage applier (tools/gfxpatch.py): every shipped graphics stage goes through it, so
+"""The stage applier (tools/shared/tools/gfxpatch.py): every shipped graphics stage goes through it, so
 the `old`-column drift check and the same-length rule are the real gates - ignore them and
 a patch is applied against the wrong bytes while the build still looks fine."""
 import glob

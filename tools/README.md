@@ -3,16 +3,16 @@
 Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 `docs/status.md`) still cite the pre-rename names; the pre-rename list at the bottom maps them.
 
-Seeded 2026-11-25 from `../hikaru/tools/`. What is left here is mostly game 1's **worked example**, not
-game-2 tooling: `python3 -X utf8 tools/shared/tools/coupling.py` prints which scripts bake game-1
-addresses, offsets, tile codes or ROM names and which are generic. Read the game-1 ones for method; never
-trust their numbers against this dump.
-
-**25 of them moved to the shared package** in the extraction pass (2026-11-25) and are now
+Seeded 2026-11-25 from `../hikaru/tools/`; the extraction pass (same day) moved the game-agnostic half into
+the submodule: **25 tools now live in `tools/shared/tools/`** and are called as
 `tools/shared/tools/<name>.py` - `atlas_codec atlasgrid band blobs blockcopy boardcells box bps clean
 dotfind gfx_font gfx_inklines gfxpatch glyphhunt grid hg03 hg03_sheet mgba_env ramdiff romdiff routetl
-ss_png2raw sweep2tsv tilefind vramsum`, their logic tests with them in `tools/shared/tools/tests/`. The
-bullets below still name every tool by its short name; `tools/shared/README.md` lists what stayed and why.
+ss_png2raw sweep2tsv tilefind vramsum`, their logic tests with them in `tools/shared/tools/tests/`. What is
+left here is game 2's own tooling plus game 1's **worked example**, not game-2 tooling:
+`python3 -X utf8 tools/shared/tools/coupling.py` prints which scripts bake game-1 addresses, offsets, tile
+codes or ROM names and which are generic. Read the game-1 ones for method; never trust their numbers against
+this dump. The bullets below still name every tool by its short name; `tools/shared/README.md` lists what
+stayed and why.
 
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
