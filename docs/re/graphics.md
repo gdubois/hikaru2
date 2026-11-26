@@ -72,8 +72,8 @@ raw blob, `0x812000`-`0x81C000`: 64-byte tiles, one byte per pixel, indices 0-15
 `1`/`4` glyph anti-alias). `tools/gfx_blobpaint.py 0x812000 0x81C000 0x40`
 (one boot per tile) gives the tile -> screen-cell map, kept in `tools/nameentry_tiles.txt`: the mode
 buttons sit at `0x814240`-`0x814980`, the kana grid at `0x815000`-`0x81B800`, the portrait at
-`0x812600`-`0x8127FF`, the selection ring at `0x813580`/`0x8135C0`; the `男`/`女` glyphs are the one
-exception, HG02+HG05 pairs `0x822FF0` + `0x8230F0` (items `0x823030`/`0x823070`,
+`0x812600`-`0x8127FF`, the selection ring at `0x813580`/`0x8135C0`; the *selected* `男`/`女` pill
+is the one exception, HG02+HG05 pairs `0x822FF0` + `0x8230F0` (items `0x823030`/`0x823070`,
 `0x823130`/`0x823190`) - redrawn by pass 31, §Redraw pipeline pass 31. Repaint tool:
 `tools/gfx_nameblob.py` (box -> blank to the face index, inside each capsule row's face span only -
 the capsule chrome outside that span stays byte-identical; pass 26 blanked flat to 5, the panel
@@ -343,8 +343,21 @@ the same tokens on its own toggle buttons, kerned). 5x7 house caps: BOY 12 px, G
 containment, and shipped-stage agreement). Battery expectation: `name_entry` keeps the pass-26
 459 px diff at f900/f1015 but its bbox grows from x[121,220] y[116,123] to x[41,220] y[30,123]
 (+52 px of BOY band), the female-state shot gains 60 px at x[58,71] y[30,37], and every other
-row is untouched. (After the pass-50 pill fix the `name_entry` row drops to 349 px x[41,219]
-y[30,123] and `name_entry_female` to 357 px - the stage shed 185 chrome rows and gained 23.)
+row is untouched. (After pass 50 - capsule-span blanking plus the ruling-13 blanking of the HIRAGANA/KATAKANA
+pill labels - the pill stage is 259 B and the `name_entry` row is 311 px x[41,219] y[30,123],
+`name_entry_female` 319 px.)
+
+**Bug-4 follow-up (pass 50): the *unselected* gender pill is blob art, and stays JP.** pass 31's
+"no verbatim carrier" holds only for HG05 pairs - its sweep booted the kana-state panel, but the
+e05 keyboard (ruling 13) blits different panel tiles. In the gender row dark pills the face is `5`
+and the ink is `6` (not the mode pills' 6/7), the outline shares the rim value `7`. Female `女` is
+tile-local (`0x815740`/`0x815780` x58-71 y32-38, `0x815340`/`0x815380` y29-31); male `男`'s top +
+right are tile-local (`0x8152C0`/`0x815300` y24-31 x40-53, `0x8157C0` x48-53 y32-38) but its
+left stroke (x~38-47 y32-38) lives in shared panel tile `0x8156C0`, whose 0x40 bytes re-blit
+~17 times over the panel (blanking its 15 bright bytes moves 254 px, x32-230 y32-118) - no
+tile-local repaint exists. The whole gender row is a state swap: e05 male f1015 vs female f1060
+differs at 967 px, x[37,110] y[20,41]. Painting BOY/GIRL there is a code-patch proposal (draw the
+unselected pill through the same OBJ path as the selected one), not a gfx stage.
 
 ## Redraw pipeline pass 33: the corner tags, the survival banners, the 平均ポイント bar (2026-11-26)
 

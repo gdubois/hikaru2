@@ -34,9 +34,13 @@ pure chrome pixels - every one of them a visible darkening of the pill ends and 
 now match the JP capsules. `eyes_pills_f1015_oldvsnew.png` - fixed (left) vs the currently shipped
 pass-26 stage (right): the shipped pill faces are visibly the darker grey block.
 ### Battery expectation (coordinator re-run; `tools/qa_baseline.tsv` rows will move)
-- `name_entry` f1015: 511 -> 349 px, bbox x[41,220] y[30,123] -> x[41,219] y[30,123] (pill diff pixels
-  459 -> 297, pill bbox x[121,220] y[116,123] -> x[122,219] y[116,123]).
-- `name_entry_female` f1060: 519 -> 357 px, x1 220 -> 219; the BOY/GIRL bands unchanged.
-### Ruling 13 note
-The keyboard-panel ruling makes the HIRAGANA/KATAKANA pill labels dead affordances; this repaint keeps
-the labels (blanking them is a separate decision parked with the coordinator).
+- `name_entry` f1015: 511 -> 311 px, bbox x[41,220] y[30,123] -> x[41,219] y[30,123] (pill diff pixels
+  459 -> 259 after the label blanking below, pill bbox x[121,220] y[116,123] -> x[122,219] y[116,123]).
+- `name_entry_female` f1060: 519 -> 319 px, x1 220 -> 219; the BOY/GIRL bands unchanged.
+### Ruling 13 follow-up: the kana pill labels blanked (same stage)
+The coordinator ruled in: the HIRAGANA/KATAKANA pills are dead affordances under the single A-Z
+panel, so their JP labels are erased to the face inside the capsule span (SPEC word `""` = blank the
+label, set no ink); the A-Z 0-9 label stays. Stage 297 -> 259 B (233 erases to 6, 26 inks to 7);
+capsule chrome still byte-identical. Proofs `work/gfx/p48/eyes_pills_v2_f1015.png` /
+`eyes_pills_v2_f1060.png` (blank pills + A-Z 0-9 vs JP pills);
+`tests/test_gfx_nameblob.py::test_kana_pill_labels_blanked` pins no ink left of x188.

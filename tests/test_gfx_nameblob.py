@@ -40,6 +40,22 @@ def test_stage_round_trips_through_the_core(tmp_path):
         gfxpatch.rows(os.path.join(ROOT, "patches", "gfx_nameentry_pills.tsv")))
 
 
+def test_kana_pill_labels_blanked():
+    """Ruling 13: the HIRAGANA/KATAKANA pills are dead affordances - the stage blanks
+    their JP labels to the face and sets no ink there; only A-Z 0-9 keeps glyphs."""
+    rom = bytearray(BASE)
+    tiles = nb.load_map(MAP)
+    nb.repaint(rom, tiles, "pills")
+    px2rom = {(x + dx, y + dy): off + dy * 8 + dx
+              for off, (x, y) in tiles.items() for dx in range(8) for dy in range(8)}
+    inks = [(x, y) for (x, y), off in px2rom.items() if rom[off] == 7 and BASE[off] != 7]
+    assert inks, "fixture: A-Z 0-9 ink should be set"
+    assert all(x >= 188 for x, _ in inks), "ink outside the A-Z 0-9 pill (x188-223)"
+    for x, y in [(121, 117), (157, 117)]:   # declared label boxes: no ink pixels at all
+        assert not [1 for px in range(x, x + 30) for py in range(y, y + 8)
+                    if (px, py) in px2rom and rom[px2rom[(px, py)]] == 7 and BASE[px2rom[(px, py)]] != 7]
+
+
 def test_unknown_stage_paints_nothing():
     rom = bytearray(BASE)
     nb.repaint(rom, nb.load_map(MAP), "no-such-stage")
