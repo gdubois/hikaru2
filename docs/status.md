@@ -30,6 +30,14 @@
   (pass-50 smear). Safe redraw = tile-pool-aware parse + block-clone + cell-repoint (a `plate_core` feature,
   not a SPEC row); not landed this pass. Width not the limit. Carrier pinned; queue's card words share this
   prerequisite. `docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md`.
+- **Campaign card mechanism cracked - per-card free atlas, repoint is local not all-34 (pass 56)**: the strip's
+  OWN adjacent `HG04` (`bpp=8`) is its glyph set read as 4bpp (an 8bpp block = 2 4bpp tiles; `blocks*2 ==
+  distinct cells` for all three strips), DMA-loaded at VRAM tile 960/992 which ZERO maps reference. Safe repaint
+  = overwrite that free per-strip atlas + repoint the strip's cells `448+k -> 992+k` (the shared pool at 448 stays
+  for the other maps). The plate_core feature = tile-pool-aware parse (8bpp-read-as-4bpp when `tile-base<0`) +
+  cell-repoint + `check_shared_blocks`; pass-23 `repaint`/`grid_fit` reuse once cells point at the own atlas.
+  Still to pin: card->map identity at f2920/f3000/f13050 + typeset ink/palette. Mechanism proven (`work/banners/
+  atlg_0x*.png`), no stage shipped. `docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md`.
 - **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
   装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
   stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
@@ -399,3 +407,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md
 - docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md
 - docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md
+- docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md
