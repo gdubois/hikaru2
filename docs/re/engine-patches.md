@@ -231,6 +231,41 @@ campaign_story f4720 `106 px` bbox `(126,130)-(192,154)` (bubble line 2-3: `both
 `ab25831c…` (`build.py`, 16 stages) reads the per-byte records at f4950; `tools/smoke.py --smoke` ok.
 Artifacts in `work/honorific/`. Full decode: pass 36.
 
+## e05 (pass 47) - `patches/code_kbddefault.tsv`: name entry boots on the A-Z panel
+**Symptom** (playtest bug 3): the new-game name-entry screen opens on the hiragana grid, so
+the A key inserts kana from the first frame; reaching the alphanumeric panel needs a cursor
+walk and even then the engine keeps inserting kana (its own desync, see below).
+**Two defaults, one pair of bytes.** What a grid A press inserts: the grid-press composer
+`0x08036F7E` reads the scene block u16 `+0x22` (EWRAM `0x0202A9A8`) as the char-table
+selector - `0x086880B4` kana / `0x08688178` katakana / `0x0868823C` alnum, two SJIS codes
+packed per cell. What the screen paints: the name-entry art object (object table
+`0x086FB610`, spawned by the screen init's `bl 0x39954`) starts `F5060000 F5080000
+F5090000 F5060000` and falls into the F9 switch at `0x086FB6E4` (`F9 0005 03`: setup field
+5 @ `0x0202C2C6`, setter/getter `0x0803C054`/`0x0803C068`, three per-panel bodies
+`0x08086FB6F8/718/738` whose subscripts `0x086FB480/4A8/4D0` spawn the mode-pill pair
+objects, dark for the selected panel). The name-entry init zeroes both: `0x080366A4`
+`movs r2,#0` feeds the stores at `+0x1e/+0x1f` (cursor col/row) and `+0x22` (table), and
+`0x080366EC` `movs r1,#0; bl set(field 5)`. The scene wipes the setup fields AFTER the
+init, so the field-5 default cannot live in the init - it rides the art object's own
+stream, which runs post-wipe: its 4th op is a duplicate `set(6,0)`, spent on `set(5,2)`.
+**The patch.** `0x080366A4 movs r2,#0 -> #2`; the two cursor stores keep 0 (`strb r2 -> strb r1`);
+`0x080366B6 strh r1,[r4,#0x22] -> strh r2` = alphanumeric table; `0x086FB6AC F5060000 ->
+F5050002` = the art object sets field 5 = 2 before its F9, so the alphanumeric body paints
+and its pill is dark. Engine behavior kept: the A-press pill handlers (`0x08036EAC/EB8/EC4`,
+reachable only with the cursor zone `+0x20` armed) still write field 5 + `+0x22`; the
+d-pad pill-row walk keeps its label repaint; SELECT is a dead input on this screen (a
+10-frame press changes nothing on the base ROM either, dumps `work/kbddefault/*_sc2_*.bin`).
+The base ROM's own quirk - a pill-row walk repaints the panel glyphs while the typing table
+stays kana (JP shows katakana art and inserts kana; dumps at `0x0202C2C6`/`0x0202A9CA`) - is
+unchanged; the patch boots art and typing consistent on alphanumeric and they never desync.
+**Proof.** Cold `tools/routes/name_entry.txt` on the shipped image: f1015 reads the A-Z grid
+with the alphanumeric pill dark; `work/kbddefault/route_confirm2.txt` types two grid cells
+(f1084/f1100), the name box reads `CC` and RAM `0x0202A9AE` holds full-width `0x8267/0x826C`,
+and the confirm chain (START hold, A at f1252) opens `Name: CCΞ-kun. Is that OK?` at f1400;
+`name_entry_female.txt` f1060 shows the same A-Z grid in the girl state. Artifacts
+`work/kbddefault/` (scratch ROMs, dumps, shots). Battery: the name_entry/confirm_dialog
+rows change bbox (the f1015 panel flips kana -> A-Z) and need re-baselining.
+
 ## `patches/code_storypaging.tsv` - e06: the story bubble turns a page instead of dropping the tail (pass 49)
 **Symptom** (`work/trunc/findings.txt`): every EN say record over 64 glyph records loses its tail - the
 user's line stops at "your" (slot `0x703BF4`, 73 records, `self too.` gone); 306 inline rows, 2,400

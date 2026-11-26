@@ -1,0 +1,26 @@
+# e05 (pass 47): the name-entry screen boots with the A-Z (alphanumeric) panel instead of
+# hiragana. Bug 3: the D-pad + A keyboard defaults to hiragana, so the latin grid art and
+# the latin typing were two separate states and both needed the same default.
+# Two variables decide the screen, both zeroed by the name-entry init:
+#   [0x0202A9A8+0x22] (u16) - the grid-press char-table selector (composer 0x08036F7E ->
+#     tables 0x086880B4 kana / 0x08688178 katakana / 0x0868823C alnum): WHICH CHARACTERS A
+#     inserts.
+#   setup field 5 @ 0x0202C2C6 - read by the F9 switch of the name-entry art object
+#     (script 0x08086FB6A0, F9 at 0x08086FB6E4, per-panel bodies 0x08086FB6F8/718/738):
+#     which mode-pill is dark + which panel the art object repaints on entry.
+# The art object runs AFTER the init (spawned by the screen init's bl 0x39954), and the
+# scene wipes the setup fields between init and script, so the field-5 default goes into
+# the art object's own stream (its 4th op is a duplicate set(6,0) - spend it), and the
+# table default goes into the init's init-block store.
+# Sites (file offsets decimal):
+222884	0022	0222
+# 0x080366A4 movs r2,#0 -> movs r2,#2: r2 carries the mode into the three stores below
+222898	a277	a177
+# 0x080366B2 strb r2,[r4,#0x1e] -> strb r1,[r4,#0x1e]: the cursor column keeps its 0
+222900	e277	e177
+# 0x080366B4 strb r2,[r4,#0x1f] -> strb r1,[r4,#0x1f]: same for the cursor row
+222902	6184	6284
+# 0x080366B6 strh r1,[r4,#0x22] -> strh r2,[r4,#0x22]: grid-press table = alphanumeric
+7321260	000006F5	020005F5
+# 0x086FB6AC the art object's duplicate set(6,0) -> set(5,2): its F9 switch (3 targets)
+# picks the alphanumeric body, so the mode-pill row and the panel paint as alphanumeric
