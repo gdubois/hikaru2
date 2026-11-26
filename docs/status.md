@@ -1,6 +1,20 @@
 # Status
 
 ## Resume here (2026-11-26, after passes 25, 27 and 28)
+
+- **The campaign story is proven on screen end-to-end (pass 34)**: the cold open
+  (science room, f4720 of `campaign_tutorial.txt`) needs no poke - the shipped English
+  renders in the blue story bubble and the layout buffer `0x0202FA78` names the live
+  line (`0x702EF0`, `0x7039EC`...; marker `M<slot>` for the rest of the opening). The
+  story printer's script cursors `0x0202CBB8`/`0x0202CBD8` (`docs/re/ramwp.md`) let one
+  poke per run render any say record of the story streams - 20 lines proven over 7
+  streams, including the pro-exam block (`712190`/`714128`/`715E10`), Sai's farewell
+  (`7246A8`) and the **first-ever renders of the arcs `72EA24`/`748CB8`** (pass 30's
+  "unrendered" is retired). Route `tools/routes/campaign_story.txt` + harness
+  `work/campaign/layrun.py`; clip/overflow flag list empty (bubble inner ~195 px, ASCII
+  advance 5.9 px, min right margin 27 px). Natural progression past the tutorial board
+  still needs lesson/match play (pass 14) - untouched here.
+  `docs/passes/pass-34-campaign-story-proof-the-cold-open-speaks-english-and-the-two-arcs-render-for-the-first-time-2026-11-26.md`.
 - **The campaign story / tutorial dialogue is extracted and repointable (pass 16)**: pass 14's
   "no slot string in the ROM at all" was a record-pass limitation, not an engine one - the blue
   bubble, the purple commentary bubble, the lesson label box and the two small pools are all
@@ -301,3 +315,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-30-survival-ladder-cold-route-the-dialogue-band-confirmed-the-arcs-unrendered-2026-11-26.md
 - docs/passes/pass-31-name-entry-gender-toggle-boy-girl-the-selected-pill-is-the-live-obj-2026-11-26.md
 - docs/passes/pass-32-result-panel-names-fixed-at-hops-2-and-3-the-hop-1-list-record-is-a-save-format-2026-11-26.md
+- docs/passes/pass-34-campaign-story-proof-the-cold-open-speaks-english-and-the-two-arcs-render-for-the-first-time-2026-11-26.md

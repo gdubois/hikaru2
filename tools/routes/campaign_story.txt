@@ -1,0 +1,91 @@
+# campaign_story: campaign_tutorial cut at f5836 - cold boot -> menu -> Campaign ->
+# New Game -> the science-room opening dialogue, parked mid-scene. The story-printer
+# script cursors are then poked to say records of any story stream to render that line
+# in the live blue bubble (pass 34). One line per run (the cursors are re-read only at
+# the opening outer stall; a poke lands for the next A press, f5084 on this route).
+# Exact command (proven 2026-11-26, shipped EN build sha1 c2b613b3, one run per slot):
+#   python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" --frames 5750 \
+#     --route tools/routes/campaign_story.txt \
+#     --poke 5050:0x0202CBB8:<0x08000000+slot-4> --poke 5050:0x0202CBD8:<same> \
+#     --shot 5150,5250,5450 --shot-out work/campaign/<dir> --ramdump 5250:wram=...
+# (work/campaign/layrun.py loops the whole slot list; work/campaign/mark.gba +
+#  work/campaign/mark_slots.tsv print M<slot> for slots 0x700000-0x760000.)
+# Frame map (no poke: identical to campaign_tutorial.txt up to f5836):
+#   f2920 Campaign entry; f4720-f5100 science room, blue bubble (0x702EF0 etc.);
+#   the A press every 150 f from f3146 drives the printer; the f5084 press consumes
+#   a poke made at f5050.
+# Proven poked lines (layout buffer 0x0202FA78 + marker M<slot>, pass 34):
+#   712190: 0x712190 f5150 shot, 0x7122E4, 0x7129B0      (qualifier day 1)
+#   714128: 0x7143CC, 0x714C5C                            (day 2)
+#   715E10: 0x716FD4, 0x716F0C                            (day 3)
+#   7246A8: 0x724A68, 0x724A88, 0x7246B8, 0x7246C8        (Sai's farewell)
+#   72EA24: 0x73AB4C, 0x732BF4                            (arc, first render ever)
+#   748CB8: 0x74AC44, 0x74AC64, 0x753808, 0x753820        (arc, first render ever)
+# COLD no-poke lines need the full campaign_tutorial.txt route (the room stretch at
+# f14900: 0x7039EC; opening 0x702EF0 f4835, 0x702FAC/0x702B48 marker).
+# NOT natural progression: the A-mash alone still stops at the tutorial board f25140
+# (pass 14); these beats are rendered by the cursor warp above, in the science-room
+# scene context. The story bubble has no speaker plate - speaker = bubble color +
+# scene sprites (0x0202FFB8 stays empty through the campaign dialogue).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 a
+1600 -
+2 a
+200 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a

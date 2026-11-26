@@ -12,7 +12,9 @@ IWRAM `0x03000000+`). The pass reference says where each was proven.
 | `0x02020BE0` +16 B | staged STAGE-panel opponent name, cp932 + NUL padding: `Fukui Yuta` (index 0), `Nase Asami` (indices 1 and 2) | pass 30 (two-dump diff) |
 | `0x02020C10` +16 B | the same block's second staged string - the course/handicap words (`no komi` at index 1/2); the 平均ポイント figure stages around `0x02020C13` (`'  86'` EASY, `135` NORMAL, `202` HARD) | pass 30 |
 | `0x0202CB40` (2 x u32) | per-course ROM data block pointer pair: `0x08811460`/`0x08811478` (EASY) vs `0x08811690`/`0x088116A8` (NORMAL) - the table the course index selects. Unexamined lead for the ladder/opponent table | pass 30 (two-dump diff) |
-| `0x0202FA78` | **the dialogue/menu printer's layout buffer**: 4-byte records, `u16` cp932 glyph + `u16` layout word. It holds the whole string the printer is laying out - both pages of a `↓`-split line are present while only page 1 is drawn - so the line on screen can be read straight out of RAM at any frame. Verified on the shipped build at ladder f5450 / f6250 / f8000 / f8150 / f8650 / f9250 / f10000 and `survival_normal.txt` f5750 | pass 30 (probe `work/surv/laytext.py` - promote it to `tools/` and it is the QA text reader: no OCR, no marker build) |
+| `0x0202CBB8` / `0x0202CBD8` u32 | **the campaign story printer's script cursors**: ping-ponging ROM pointers into the current script stream; the say-record grammar is opcode word `0x54000000` at `slot-4` then the string slot, so poking both to `0x08000000+slot-4` arms that record and the next A press prints it. Only re-read at script-call stalls: during the opening outer stall (`f4950-5100` of `tools/routes/campaign_story.txt`, consumed by the `f5084` A press) a poke lands; mid-chain pokes are ignored, and a poke every ~25 frames destroys the stall entirely (never "improve" to a per-frame poke). Proven for streams `702B48/712190/714128/715E10/7246A8/72EA24/748CB8` on the EN and marker builds | pass 34 (`work/campaign/layrun.py`) |
+| (not a field) | the campaign **story bubble has no speaker plate**: `0x0202FFB8` stays empty through the science-room and Hikaru-room dialogue (f4950, f14900 dumps) - speaker = bubble color + scene sprites; the name pool `0x6873F0` feeds the survival STAGE panel only (pass 30) | pass 34 |
+| `0x0202FA78` | **the dialogue/menu printer's layout buffer**: 4-byte records, `u16` cp932 glyph + `u16` layout word. It holds the whole string the printer is laying out - both pages of a `↓`-split line are present while only page 1 is drawn - so the line on screen can be read straight out of RAM at any frame. Verified on the shipped build at ladder f5450 / f6250 / f8000 / f8150 / f8650 / f9250 / f10000 and `survival_normal.txt` f5750; the **campaign story bubble goes through the same buffer** (science-room f4835/f4950, Hikaru-room f14900, and every poked story line - pass 34) | pass 30 (probe `work/surv/laytext.py` - promote it to `tools/` and it is the QA text reader: no OCR, no marker build); pass 34 |
 | `0x0202FFB8` | a second layout buffer of the same record shape, holding the STAGE-panel words (`Fukui Yuta` and the panel pieces) | pass 30 |
 
 ## Negative results worth not repeating
@@ -28,3 +30,10 @@ IWRAM `0x03000000+`). The pass reference says where each was proven.
   overlay's tail is `0xFB4488`-`0xFF1900`, so the tool names only the first ~30 KB of inserted
   strings - widen the constant instead of re-implementing the walker (`work/surv/livelog.py` is the
   full-window copy pass 30 used).
+- The lesson-screen Q&A engine (after the campaign's lesson intro, ~f9050 in a poked
+  run) runs its script through cursors other than `0x0202CBB8/CBD8` - story-cursor pokes
+  there are silent no-ops. Pass 34.
+- The story script is a call tree: word `FA000108` = subroutine call, `52000000` closes
+  the bubble, `43000001/44000000` are segment ends. The printer reads ahead through a
+  whole called segment without touching the cursor slots, which is why poke timing is
+  everything. Pass 34 (`tools/disasm.py` + watchpoints after pass 16).
