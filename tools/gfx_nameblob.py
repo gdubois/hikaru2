@@ -32,15 +32,23 @@ import gfx_font
 import plate_core
 
 # (stage, English word, box x0 y0 x1 y1 in screen px, face index, ink index, font).
-# face index is the pill face (byte 5 -> 148 grey); byte 6 is the face highlight, byte 7 the
-# JP ink (41). The box is the measured Japanese ink band inside the button face - the pill trim and the
-# selection ring sit outside it, so blanking cannot reach them. ひらがな / カタカナ are 6 px
-# tall, 英数字 8 px (kanji); 3 px wide caps are the widest style the 27-30 px faces take.
+# The button face is byte 6 (198); byte 5 (148) is the panel grey AROUND the pill, byte 7
+# the JP ink (41), and 1/2/3/4 the pill's cap/bevel shading plus the glyph AA. The box is
+# the measured Japanese ink band inside the button face.
 SPEC = [
-    ("pills", "HIRAGANA", 121, 117, 150, 123, 5, 7, gfx_font.FONT3),   # x112-151 pill
-    ("pills", "KATAKANA", 157, 117, 186, 123, 5, 7, gfx_font.FONT3),   # x152-191 pill
-    ("pills", "A-Z 0-9", 194, 116, 221, 124, 5, 7, gfx_font.FONT3),    # x192-223 pill
+    ("pills", "HIRAGANA", 121, 117, 150, 123, 6, 7, gfx_font.FONT3),   # pill x116-151
+    ("pills", "KATAKANA", 157, 117, 186, 123, 6, 7, gfx_font.FONT3),   # pill x152-187
+    ("pills", "A-Z 0-9", 194, 116, 221, 124, 6, 7, gfx_font.FONT3),    # pill x188-223
 ]
+# The three mode buttons are 36-px capsules sharing a 2-px bevel bar, at these screen x
+# origins. Each capsule's two ends are CAP CHROME: on every row the values run
+# bevel/cap-curve (7/3/1/2/4/5) up to the first face pixel, so a flat blank-to-face over
+# the box erases that shading and darkens the pill (playtest bug 2: pass 26 blanked to 5,
+# the panel grey, when the face is 6). Blanking therefore walks inward from the capsule
+# ends to that row's own face span and clears only inside it - every chrome pixel outside
+# the span, and every chrome row above and below it, stays byte-identical.
+PILL_X = (116, 152, 188)
+PILL_W = 36
 
 CELL = re.compile(r"^([0-9A-Fa-f]{6}) \+0x40\s+(\d+) px x\[(\d+),(\d+)\] y\[(\d+),(\d+)\]")
 
@@ -61,6 +69,15 @@ def load_map(path: str) -> dict[int, tuple[int, int]]:
     return tiles
 
 
+def face_span(rom, px2rom, ox: int, y: int, face: int):
+    """The row's face run inside the capsule at `ox`: walk inward from both capsule ends to
+    the first face pixel. None on a chrome rim row (no face pixel at all)."""
+    row = [rom[px2rom[(ox + r, y)]] for r in range(PILL_W)]
+    if face not in row:
+        return None
+    return ox + row.index(face), ox + PILL_W - 1 - row[::-1].index(face)
+
+
 def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> None:
     """Paint `stage`'s words into `rom` in place."""
     px2rom: dict[tuple[int, int], int] = {}
@@ -76,10 +93,14 @@ def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> No
         if not any(rom[px2rom[(x, y)]] == face for y in range(y0, y1) for x in range(x0, x1)):
             raise SystemExit(f"{word!r}: face index {face} is not in the box declared for it - "
                              f"the blob moved, re-measure")
-        for y in range(y0, y1):
-            for x in range(x0, x1):
+        ox = min(PILL_X, key=lambda o: abs(x0 - o))
+        spans = {y: face_span(rom, px2rom, ox, y, face) for y in range(y0, y1)}
+        for y, span in spans.items():
+            if span is None:
+                continue                                    # chrome rim row: nothing to clear
+            for x in range(span[0], span[1] + 1):
                 if rom[px2rom[(x, y)]] != face:
-                    rom[px2rom[(x, y)]] = face     # blank the Japanese word to the face
+                    rom[px2rom[(x, y)]] = face   # clear the JP glyph, inside the face span only
         gw, gh = len(font["A"][0]), len(font["A"])
         if gw * len(word) > x1 - x0 or gh > y1 - y0:
             raise SystemExit(f"{word!r}: {gw * len(word)}x{gh} px does not fit the "
@@ -89,8 +110,17 @@ def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> No
         for li, letter in enumerate(word):
             for ry, row in enumerate(font[letter]):
                 for rx, v in enumerate(row):
-                    if v == "#":
-                        rom[px2rom[(gx + li * gw + rx, gy + ry)]] = ink
+                    if v != "#":
+                        continue
+                    px, py = gx + li * gw + rx, gy + ry
+                    span = spans[py]
+                    if span is None:
+                        raise SystemExit(f"{word!r}: no face pixel on ink row y{py} - re-measure")
+                    lo, hi = span
+                    if not lo <= px <= hi:
+                        raise SystemExit(f"{word!r}: ink at ({px},{py}) falls on the capsule "
+                                         f"chrome (face span {lo}-{hi}) - re-measure the box")
+                    rom[px2rom[px, py]] = ink
         print(f"{word:<9} box {x1 - x0}x{y1 - y0} at ({x0},{y0}) -> "
               f"{gw * len(word)}x{gh} px at ({gx},{gy})", flush=True)
 

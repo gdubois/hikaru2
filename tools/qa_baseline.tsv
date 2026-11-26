@@ -17,7 +17,7 @@ freeplay	2200	3178	2	176	23	156
 server	2200	2314	8	172	4	119
 freeplay_game	6200	341	168	217	69	78
 freeplay_menu	6900	4929	4	217	11	142
-freeplay_resign	7800	1936	9	104	8	118
+freeplay_resign	7800	22691	0	239	3	159
 freeplay_quit	8100	2908	123	212	39	123
 collection	5700	1929	1	216	3	76
-campaign_tutorial	22280	2469	170	219	8	150
+campaign_tutorial	22280	10046	0	219	8	159

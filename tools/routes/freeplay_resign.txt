@@ -1,4 +1,8 @@
 # freeplay_resign: in-match RESIGN (投了) -> the end-of-match dialogue -> the result screen.
+# e06: the EN post-match line (text/EN/slots.tsv row 217, 0x6C4530, 83 records) pages, so the EN side
+# needs one more A than JP in this SHARED route; the tail is 4 x (250 - , 2 a). Deterministic outcome at
+# f7800: EN = comment page 2 pending (arrow), JP = result panel - the row's baseline px is high by
+# design since pass 49; read the shot, not the number, if this row moves.
 # Prefix = freeplay_game.txt verbatim (through the dialogue close at f5542).
 # Exact command:
 #   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go 2 (Japan).gba" --frames 8200 \
@@ -51,7 +55,11 @@
 2 down
 250 -
 2 a
-400 -
+250 -
 2 a
-400 -
+250 -
+2 a
+250 -
+2 a
+250 -
 2 a
