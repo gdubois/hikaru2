@@ -85,3 +85,10 @@
   do not, so a record that clearly changes between frame dumps yields 0 write hits and reads
   like hardware DMA. Confirm by scanning `bl` targets for the copier routines instead of
   chasing DMA registers (hikaru2 pass 29).
+- platform-gba: `vramtilewatch.py --poke-each` used to mask offsets (`& 0x1FFFF`) instead of subtracting
+  the segment base, so any EWRAM poke at `>= 0x02020000` (the warp's `0x0202A9A8` included) wrote the
+  wrong byte - EWRAM is 0x40000, not 0x20000. Fixed by the pass-40 poke seam (`mgba_boot.poke`).
+- platform-gba: this vendored libmgba SIGABRTs **silently** (no stderr even unsilenced, faulthandler
+  included) the moment `dbg.platform.setBreakpoint` runs on a bare `DEBUGGER_CUSTOM` debugger:
+  `tools/mgba_bp.py` aborts on game-2 ROMs (identical on the pre-pass-40 file); `ramwp.py` watchpoints
+  are unaffected (pass 40 probe runs).

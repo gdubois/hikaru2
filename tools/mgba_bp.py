@@ -15,23 +15,19 @@ address executes, i.e. r0/r1 are the call arguments of a routine entered at --bp
 """
 import argparse
 import collections
-import glob
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
-    sys.path.insert(0, _p)
+import mgba_boot
+from mgba_boot import parse_pokes, poke
 
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 from mgba._pylib import ffi, lib  # noqa: E402
 
 _log.silence()
-sys.path.insert(0, TOOLS)
 from mgba_run import KEYS, plan_of  # noqa: E402
 
 NAMES = "r0 r1 r2 r3".split()
@@ -102,17 +98,7 @@ def main():
     lib.mDebuggerAttach(dbg, core._core)
     dbg.entered = cb
 
-    def poke(addr, val, width):
-        if 0x03000000 <= addr < 0x03008000:
-            seg, off = core.memory.iwram, addr - 0x03000000
-        else:
-            seg, off = core.memory.wram, addr - 0x02000000
-        getattr(seg, "u%d" % (width * 8))[off // width] = val
-
-    pokes = []
-    for s in a.poke:
-        p = [int(x, 0) for x in s.split(":")]
-        pokes.append(p if len(p) == 4 else p + [4])
+    pokes = parse_pokes(a.poke)
 
     keep = []
     for ad in a.bp:
@@ -141,7 +127,7 @@ def main():
             core.run_frame()
             for f0, ad, val, w in pokes:
                 if f0 == frame:
-                    poke(ad, val, w)
+                    poke(core, ad, val, w)
             frame += 1
         core.set_keys(raw=0)
     print("ran %d frames, %d hits" % (frame, hits[0]))

@@ -39,6 +39,7 @@ def sha1(path):
 
 
 def shot(rom, route, f, out, pokes=()):
+    # one subprocess per row on purpose: a crashing mGBA boot costs one row, not the whole battery
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
     cmd = [sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
            "--route", route, "--frames", str(f + 1), "--shot", str(f),

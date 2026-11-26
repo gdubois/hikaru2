@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from skill import SKILL  # noqa: E402
 from mgba_run import Session, plan_of  # noqa: E402
+from mgba_boot import parse_pokes  # noqa: E402
 
 # screen -> (route file, [shot frames], [--poke specs])
 SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
@@ -59,16 +60,6 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
 }
 
 Sheet = tuple[str, str, list[int], list[str]]  # name, route, shot frames, poke specs
-
-
-def poke32(core, addr: int, val: int) -> None:
-    """Little-endian u32 write into EWRAM/IWRAM, as mgba_run.py --poke applies it."""
-    if 0x03000000 <= addr < 0x03008000:
-        mem, off = core.memory.iwram, addr - 0x03000000
-    else:
-        mem, off = core.memory.wram, addr - 0x02000000
-    for b in range(4):
-        mem.u8[off + b] = val >> (8 * b) & 0xFF
 
 
 def tour(only: list[str] | None = None) -> list[Sheet]:
@@ -113,9 +104,8 @@ def main() -> int:
         os.makedirs(out, exist_ok=True)
         plan = plan_of(source)
         poked: dict[int, list[tuple[int, int]]] = {}
-        for spec in pokes:  # "frame:addr:value", the mgba_run --poke form
-            frame, addr, val = (int(x, 0) for x in spec.split(":"))
-            poked.setdefault(frame, []).append((addr, val & 0xFFFFFFFF))
+        for fr, addr, val, _w in parse_pokes(pokes):  # the mgba_run --poke form
+            poked.setdefault(fr, []).append((addr, val))
         want = sorted(set(shots) | set(poked))
         idle = want[-1] - sum(span for span, _ in plan)
         if idle > 0:
@@ -123,7 +113,7 @@ def main() -> int:
         run = Session(args.rom, plan)
         for fr in run.run(want):
             for addr, val in poked.get(fr.number, ()):
-                poke32(run.core, addr, val)
+                run.poke32(addr, val)
             if fr.number in shots:
                 fr.image.save(os.path.join(out, f"f{fr.number:06d}.png"))
         done = sheet(out)

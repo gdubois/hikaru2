@@ -8,24 +8,20 @@ whole route in ~2 s and lets Python read RAM/ROM directly.
         --probe 2000,4700,4900 --dump wram=work/ram.bin --dump vram=work/vram.bin
 
 --route lines are "<frames> <keys>", keys = "-" (none) or "a|b|start|right|...".
-`import mgba_env` above the bindings preloads tools/mgba-build/mgba-shim.so (stubs for the
-eReader symbols libmgba drops when it is built without PNG); the import re-execs the script once.
+`ensure_env()` above the bindings preloads tools/mgba-build/mgba-shim.so (stubs for the
+eReader symbols libmgba drops when it is built without PNG); it re-execs the script once.
 """
 from __future__ import annotations
 import argparse
-import glob
 import os
 import sys
 from collections.abc import Iterator, Sequence
 from typing import NamedTuple
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(TOOLS, "mgba-build")
-for _p in glob.glob(os.path.join(BUILD, "python", "lib.*")):
-    sys.path.insert(0, _p)
+import mgba_boot
+from mgba_boot import parse_pokes, poke
 
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 
@@ -153,6 +149,10 @@ class Session:
                 mask |= 1 << getattr(self.core, KEYS[key])  # KEY_* are bit indices
         return mask
 
+    def poke32(self, addr: int, val: int) -> None:
+        """Little-endian u32 write into EWRAM/IWRAM at the CPU address ADDR."""
+        poke(self.core, addr, val)
+
 
 def region_bytes(core, name: str) -> bytes:
     """Whole region buffer. `vramfull` is mGBA's 0x20000-byte VRAM image: the GBA's BG
@@ -218,17 +218,10 @@ def main():
         core.reset()  # the software renderer is bound to the core at reset
         os.makedirs(a.shot_out, exist_ok=True)
 
-    def ram_region(addr):
-        """(memory region, offset) for an EWRAM/IWRAM address, else None."""
-        for base, name, size in ((0x02000000, "wram", 0x40000), (0x03000000, "iwram", 0x8000)):
-            if base <= addr < base + size:
-                return getattr(core.memory, name), addr - base
-        return None
 
     pokes, finds = {}, {}
-    for spec in a.poke:
-        fr, addr, val = (int(x, 0) for x in spec.split(":"))
-        pokes.setdefault(fr, []).append((addr, val & 0xFFFFFFFF))
+    for fr, addr, val, w in parse_pokes(a.poke):
+        pokes.setdefault(fr, []).append((addr, val, w))
     for spec in a.findram:
         fr, val = (int(x, 0) for x in spec.split(":"))
         finds.setdefault(fr, []).append(val & 0xFFFFFFFF)
@@ -247,12 +240,8 @@ def main():
         core.run_frame()
         frame += 1
         if frame in pokes:
-            for addr, val in pokes[frame]:
-                region = ram_region(addr)
-                if region:
-                    mem, off = region
-                    for b in range(4):
-                        mem.u8[off + b] = val >> (8 * b) & 0xFF
+            for addr, val, w in pokes[frame]:
+                poke(core, addr, val, w)
         if frame in finds:
             for val in finds[frame]:
                 for base, name in ((0x02000000, "wram"), (0x03000000, "iwram")):

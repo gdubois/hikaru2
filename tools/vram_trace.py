@@ -11,23 +11,17 @@ PCs just before it, the registers, and the DMA registers. tools/hg03_trace.py
 indexes its watch by u16 unit; here the address is a byte address.
 """
 import argparse
-import glob
 import os
 import sys
 from capstone import CS_ARCH_ARM, CS_MODE_THUMB, Cs
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(TOOLS, "mgba-build")
-for _p in glob.glob(os.path.join(BUILD, "python", "lib.*")):
-    sys.path.insert(0, _p)
+import mgba_boot
 
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 
 _log.silence()
-sys.path.insert(0, TOOLS)
 from hg03_trace import dump_dma  # noqa: E402
 from mgba_run import KEYS, plan_of  # noqa: E402
 

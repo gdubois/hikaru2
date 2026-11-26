@@ -16,23 +16,19 @@ usually the instruction just before the reported PC (the ARM PC is prefetched).
 """
 import argparse
 import collections
-import glob
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
-    sys.path.insert(0, _p)
+import mgba_boot
+from mgba_boot import parse_pokes, poke
 
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 from mgba._pylib import ffi, lib  # noqa: E402
 
 _log.silence()
-sys.path.insert(0, TOOLS)
 from mgba_run import KEYS, plan_of  # noqa: E402
 
 NAMES = "r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 sl fp ip".split()
@@ -80,22 +76,14 @@ def main():
                 return s, addr - base
         raise SystemExit(f"no mGBA segment for {addr:08X}")
 
-    def poke(addr, val, width):
-        seg, off = seg_of(addr)
-        getattr(seg, "u%d" % (width * 8))[off // width] = val
-
     def dump(addr, n):
         seg, off = seg_of(addr)
         for base in range(0, n, 16):
             print("  %08X %s" % (addr + base, " ".join(
                 "%02X" % seg.u8[off + base + i] for i in range(min(16, n - base)))), flush=True)
 
-    def parse_poke(s):
-        p = [int(x, 0) for x in s.split(":")]
-        return p if len(p) == 4 else p + [4]
-
-    pokes = [parse_poke(s) for s in a.poke]
-    poke_each = [parse_poke(s) for s in a.poke_each]
+    pokes = parse_pokes(a.poke)
+    poke_each = parse_pokes(a.poke_each)
     dumps = [tuple(int(x, 0) for x in s.split(":")) for s in a.dump]
 
     hits = [0]
@@ -167,11 +155,11 @@ def main():
             core.run_frame()
             for f0, ad, val, w in pokes:
                 if f0 == frame:
-                    poke(ad, val, w)
+                    poke(core, ad, val, w)
                     print("poke %08X = %0*X at f=%d" % (ad, w * 2, val, frame), flush=True)
             for f0, ad, val, w in poke_each:
                 if f0 <= frame:
-                    poke(ad, val, w)
+                    poke(core, ad, val, w)
             for f0, ad, n in dumps:
                 if f0 == frame:
                     print("dump f=%d" % frame, flush=True)

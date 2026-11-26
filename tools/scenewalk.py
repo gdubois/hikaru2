@@ -26,18 +26,9 @@ import numpy as np
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 import mgba_run as R  # noqa: E402
+from mgba_boot import parse_pokes  # noqa: E402
 
 TAIL_LO, TAIL_HI = 0x08FB0000, 0x08FC0000  # the English overlay tail (textins.py)
-
-
-def poke32(core, addr: int, val: int) -> None:
-    """Little-endian u32 write into EWRAM/IWRAM, as mgba_run.py --poke applies it."""
-    if 0x03000000 <= addr < 0x03008000:
-        mem, off = core.memory.iwram, addr - 0x03000000
-    else:
-        mem, off = core.memory.wram, addr - 0x02000000
-    for b in range(4):
-        mem.u8[off + b] = val >> (8 * b) & 0xFF
 
 
 def map_of(log: str) -> dict[int, str]:
@@ -84,9 +75,8 @@ def main() -> int:
     if a.frames:
         total = min(total, a.frames) if total else a.frames
     poked: dict[int, list[tuple[int, int]]] = {}
-    for spec in a.poke:
-        frame, addr, val = (int(v, 0) for v in spec.split(":"))
-        poked.setdefault(frame, []).append((addr, val & 0xFFFFFFFF))
+    for fr, addr, val, _w in parse_pokes(a.poke):
+        poked.setdefault(fr, []).append((addr, val))
     shots = list(range(0, total + 1, a.step)) + sorted(poked)
     os.makedirs(a.out, exist_ok=True)
 
@@ -95,7 +85,7 @@ def main() -> int:
     kept = 0
     for fr in run.run(shots, regions):
         for addr, val in poked.get(fr.number, ()):
-            poke32(run.core, addr, val)
+            run.poke32(addr, val)
         band = np.asarray(fr.image.crop((x, y, x + w, y + h)).convert("L"))
         text = live_pointers(fr.memory, tail) if tail else set()
         changed = last_band is None or float((band != last_band).mean()) > a.thresh

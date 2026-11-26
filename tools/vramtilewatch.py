@@ -12,20 +12,16 @@ that an asset was loaded, e.g. the rank-up banner at 0x4FFF04 / 0x4FFB04.
       --shot 12345 --shot-out work/gfx/p39/watch
 """
 import argparse
-import glob
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
-    sys.path.insert(0, _p)
+import mgba_boot
+from mgba_boot import parse_pokes, poke
 
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 import mgba.core  # noqa: E402
 from mgba import ffi  # noqa: E402
 
-sys.path.insert(0, TOOLS)
 from gbagfx import decode, encode  # noqa: E402
 from mgba_run import KEYS, plan_of  # noqa: E402
 
@@ -80,17 +76,7 @@ def main():
         fb.to_pil().convert("RGB").save(p)
         print(f"shot f={frame} -> {p}", flush=True)
 
-    pokes = []
-    for s in a.poke_each:
-        pf, ad, v, *w = [int(x, 0) for x in s.split(":")]
-        pokes.append((pf, ad, v, w[0] if w else 4))
-
-    def poke(ad, v, w):
-        mem = core.memory
-        seg, off = ((mem.iwram, ad & 0xFFFF) if (ad >> 24) & 0xFF == 3
-                    else (mem.wram, ad & 0x1FFFF))
-        getattr(seg, "u%d" % (w * 8))[off // w] = v
-
+    pokes = parse_pokes(a.poke_each)
     frame = 0
     hits = []
     for span, keys in plan_of(a.route):
@@ -106,7 +92,7 @@ def main():
             frame += 1
             for pf, ad, v, w in pokes:
                 if frame >= pf:
-                    poke(ad, v, w)
+                    poke(core, ad, v, w)
             buf = vram[:]
             for rom_off, sig in sigs:
                 if sig in buf:

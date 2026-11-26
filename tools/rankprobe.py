@@ -17,18 +17,13 @@ Worked example, stays by design (ruling 10): the fixed star band and the f11300 
 are game 1's rank-banner shape, so this is method for game 2, not a shared tool.
 """
 import argparse
-import glob
 import hashlib
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-for _p in glob.glob(os.path.join(TOOLS, "mgba-build", "python", "lib.*")):
-    sys.path.insert(0, _p)
+import mgba_boot
 
-sys.path.insert(0, TOOLS)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
-import mgba_env  # noqa: F401,E402  (re-execs with mgba-shim.so preloaded; must precede the bindings)
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 import mgba.core  # noqa: E402
 import mgba.image  # noqa: E402
 from mgba import log as _log  # noqa: E402

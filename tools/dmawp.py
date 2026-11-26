@@ -8,22 +8,18 @@ EWRAM/IWRAM (hexdumped) and the DMA registers (0x40000B0..BA, 0x40000C4..CE).
   python3 -X utf8 tools/dmawp.py ROM --route R --step-from 7100 --addr 0x02020798 --len 8
 """
 import argparse
-import glob
 import os
 import sys
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-BUILD = os.path.join(TOOLS, "mgba-build")
-for _p in glob.glob(os.path.join(BUILD, "python", "lib.*")):
-    sys.path.insert(0, _p)
-sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
+import mgba_boot
+from mgba_boot import parse_pokes, poke
+
+mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
-import mgba_env  # noqa: E402
 from mgba import log as _log  # noqa: E402
 import mgba.core  # noqa: E402
 
 _log.silence()
-sys.path.insert(0, TOOLS)
 from mgba_run import KEYS, plan_of  # noqa: E402
 
 NAMES = "r0 r1 r2 r3 r4 r5 r6 r7 r8 r9 sl fp ip sp lr pc".split()
@@ -58,7 +54,7 @@ def run_to(route, rom_path, to_frame=None, pokes=()):
             n += 1
             for pf, pa, pv in pokes:
                 if pf == n:
-                    core.memory.wram.u32[(pa - 0x02000000) // 4] = pv
+                    poke(core, pa, pv)
         core.set_keys(raw=0)
     return core, n
 
@@ -77,8 +73,7 @@ def main():
                     help="FRAME:ADDR:VAL (EWRAM)")
     a = ap.parse_args()
     rom = open(a.rom, "rb").read()
-    pokes = [(int(s.split(":")[0], 0), int(s.split(":")[1], 0), int(s.split(":")[2], 0))
-             for s in a.poke]
+    pokes = [(fr, ad, val) for fr, ad, val, _w in parse_pokes(a.poke)]
     core, frame = run_to(a.route, a.rom, to_frame=a.step_from, pokes=pokes)
     print("ran %s frames, stepping from %s" % (frame, core.frame_counter), flush=True)
     if 0x02000000 <= a.addr < 0x02040000:
