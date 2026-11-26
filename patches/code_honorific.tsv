@@ -12,5 +12,6 @@
 # (JP くん/さん and the JP default name コナミ) produce byte-identical records.
 # shortcut: an EMPTY ①/② expansion now ends the line instead of emitting one garbage record - the
 # behaviour ③④⑤ already ship; no name or honorific this game can produce is empty.
+# Sites (file offsets are decimal): 264660 = 0x080409D4 (①'s branch) and 264686 = 0x080409EE (②'s).
 264660	5be0	a8e0
 264686	4ee0	9be0
