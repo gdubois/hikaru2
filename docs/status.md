@@ -364,3 +364,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-44-the-shared-package-doc-pass-every-tool-docstring-becomes-its-interface-2026-11-26.md
 - docs/passes/pass-45-one-hg-header-predicate-measured-on-both-dumps-the-untested-tools-get-package-tests-2026-11-26.md
 - docs/passes/pass-46-the-seam-inventories-and-stay-verdicts-move-to-the-repo-they-measure-2026-11-26.md
+- docs/passes/pass-49-the-story-printer-pages-its-bubble-instead-of-eating-the-tail-engine-patch-e06-2026-11-26.md
