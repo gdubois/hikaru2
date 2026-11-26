@@ -422,6 +422,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-51-campaign-transition-cards-survey-every-banner-glyph-is-script-text-not-drawn-art-2026-11-26.md
 - docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md
 - docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md
+- docs/passes/pass-54-the-remaining-jp-sweep-every-setup-screen-word-is-drawn-plate-art-not-slot-text-2026-11-26.md
 - docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md
 - docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md
 - docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md
