@@ -80,6 +80,20 @@ SPEC = {
     0xEE219C: {"Rename":     [1, 0]},       # 名前変更 (glossary: RENAME)
     0xEE235C: {"Erase data": [2, 1, 0]},    # バックアップ初期化 (glossary: ERASE DATA)
     0xEE26AC: {"Key setup":  [2, 1, 0]},    # キー配置
+    # pass 59 - the free-play setup chain's three match-mode buttons (mode screen f2350): measured
+    # and paint-verified on a scratch build, parked commented because a new patches/*.tsv must be
+    # wired into build.py GFX_STAGES (text-index g-rows + battery re-baseline) together with the
+    # plate bars and the still-open tab words in gfx_hg04plate's pass-59 note. Un-comment with
+    # them:
+    #   0x868320: {"Manual": [1, 0]},             # マニュアル
+    #   0x868560: {"Auto handicap": [2, 1, 0]},   # オートハンデ (item 0 = the trailing 8x16 slice)
+    #   0x8687F0: {"Challenge": [2, 1, 0]},       # チャレンジ
+    # The rules / support tab words are measured and fit, but they are NOT in the stage yet: the
+    # tab row's own strip pair (0x829D20 rules screen f2600, 0x82AB80 support screen f3500 - box
+    # (7,49,224,32)) carries the same katakana baked in, and the standalone word sprites are
+    # transparent, so painting only ルール / サポート / オプション left the strip's JP showing
+    # through (work/gfx/p59/e/scratch_gba_f002600.png). Ship them with a strip BANDS pass:
+    #   0x8294F0: {"Rules": [1, 0]}      0x829670: {"Support": [1, 0]}   0x8299B0: {"Options": [2, 1, 0]}
 }
 # Box-limited gender-toggle repaints (pass 31): the pair feeds the SELECTED-state
 # pill at name entry; only the glyph band inside the pill is rewritten, so the
@@ -117,6 +131,14 @@ BANDS = {
     0xECC868: {"Suzaku set": [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
     0xECCAA8: {"Byakko set": [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
     0xECCCE8: {"Kirin set":  [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
+    # the free-play file-select bar (f7500): one pair, its two 64x32 items are the bar itself -
+    # the katakana is baked into them, so only the word slice is rewritten (the left cap disc,
+    # the bar border and the right orb stay byte-identical).
+    # FILE SELECT is measured but NOT in the stage yet: the katakana runs to screen x178, i.e.
+    # past the right orb - item 3's slice x46-64 and item 2's x0-16 both carry word ink that sits
+    # on the orb art (f7500: "FILE SELEC" + leftover ト/ク with the boxes below commented). Needs
+    # a box that repaints the orb slice with the word, or the last two glyphs move left.
+    #   0xEDAFC8: {"File select": [(4, 36, 4, 64, 20), (3, 0, 4, 46, 20), (2, 0, 0, 16, 16)]},
 }
 # the pill face index (band interior) and modal glyph ink of the JP art
 TOG_FACE, TOG_INK = 6, 15

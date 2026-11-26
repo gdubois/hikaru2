@@ -2,6 +2,21 @@
 
 ## Resume here (2026-11-26, after passes 25, 27 and 28)
 
+- **Free-play setup chain: bars + corner tag ship as HG01+HG04 plate paint (pass 59)**: pass-54's
+  "family A = hg05 label pair" was wrong for every bar - sentinel-ROM probes at the anchors put
+  キャラクター選択 `0x83CEE8`, 対局モード `0x866588`, 対局ルール設定 `0x825C04`, 対局サポート設定
+  `0x826D4C`, the 成績管理 band `0xEDC908` and the フリー対局 tag `0x82596C` on BG plates
+  (`gfx_hg04plate` SPEC, body 15 = bar yellow / ink 3 = black), and only the マニュアル /
+  オートハンデ / チャレンジ buttons are HG05 pairs (`gfx_hg05plate` SPEC). The measured SPEC rows
+  are committed **commented** (a `patches/*.tsv` cannot sit unwired in `build.py GFX_STAGES` -
+  `test_stage_shape` / `test_gfxpatch` / `test_textindex` fail), so the built image is unchanged
+  and no battery row moves until the two pending pieces land: the rules/support tab words (the
+  tab strip pair `0x829D20`/`0x82AB80` bakes the same katakana, which shows through the
+  transparent word art) and FILE SELECT
+  (`0xEDAFC8` items 4/3/2, ink runs past the right orb). Panel rows (九路盤 … 最良) are
+  ROM-unique HG05 runs at `0x834B48+`/`0x8374xx`/`0x83C9xx` - same tool, not the shared pool,
+  and some words exist twice (`0x834EC8` and `0x835088`). New route `tools/routes/freeplay_support.txt`.
+  Shots `work/gfx/p59/final/`, probes `work/gfx/p59/probe*.py`.
 - **Playtest bug 5 is a gfx card, not text staging (pass 52)**: pass 51's "every banner glyph is inline
   script text" is wrong. The campaign-transition cards (f2920 キャンペーン, f3000 葉瀬中 理科室,
   f13050 ヒカルの部屋) are drawn white-on-black BG-plate signage - the named slots (`0x73FF60`/`0x70682C`
@@ -427,3 +442,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md
 - docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md
 - docs/passes/pass-58-campaign-scene-transition-cards-hikaru-s-room-and-haze-jh-science-room-ship-as-hg05-obj-paint-2026-11-26.md
+- docs/passes/pass-59-the-free-play-setup-bars-and-corner-tag-are-hg01-hg04-plate-carriers-not-the-hg05-label-pair-family-2026-11-26.md

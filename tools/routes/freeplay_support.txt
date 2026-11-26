@@ -1,0 +1,38 @@
+# freeplay_support: the free-play SETUP chain's support tab - cold boot -> フリー対局 ->
+# ニューゲーム -> opponent select -> 対局モード (マニュアル) -> 対局ルール設定 -> right to
+# the サポート tab -> A -> 対局サポート設定 screen (ルール / GO! / オプション tabs,
+# ノーマル / なし / 最良 rows). Prefix = tools/routes/freeplay_game.txt verbatim through the
+# マニュアル commit; then right, A. Exact command:
+#   python3 -X utf8 tools/mgba_run.py "rom/Hikaru no Go 2 (Japan).gba" --frames 3800 \
+#     --route tools/routes/freeplay_support.txt --poke 800:0x0202A9A8:6 \
+#     --shot 3100,3500 --shot-out work/gfx/p59/support
+# Frame map (cumulative, proven 2026-11-26): f1124 A enters フリー対局; f1626 ニューゲーム;
+# f2128 the pre-selected opponent; f2430 A on マニュアル -> 対局ルール設定 (GO! pre-selected,
+# same frame map as freeplay_game.txt); the rules screen is live by f2600, so right at f2832
+# moves the cursor to サポート, A at f3034 opens the 対局サポート設定 screen; f3100/f3500 =
+# settled support screen (bar + ルール / GO! / オプション tab row + rows).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+2 down
+60 -
+2 a
+500 -
+2 a
+500 -
+2 a
+300 -
+2 a
+400 -
+2 right
+200 -
+2 a
+700 -

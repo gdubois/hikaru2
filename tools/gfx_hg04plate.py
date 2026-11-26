@@ -80,8 +80,6 @@ SPEC = {
     # banners already use.
     0xE8D088: [("Courses", 40, 8, 128, 24, 15, 3, 3, (24, 0, 152, 24))],
     0xE8D82C: [("Easy", 40, 0, 136, 24, 15, 3, 3, (24, 0, 152, 24))],
-    0xE8E010: [("Normal", 40, 0, 136, 24, 15, 3, 3, (24, 0, 152, 24))],
-    0xE8E8F4: [("Hard", 40, 0, 112, 24, 15, 3, 3, (24, 0, 152, 24))],
     0xE8F098: [("Extra", 40, 0, 112, 24, 15, 3, 3, (24, 0, 152, 24))],
     # pass 35 - the collection stone browser's right panel (104x128 plate, 8bpp atlas):
     # 装備中 sits as navy ink on the panel's white tab strip (box body 1, fill 14 - the
@@ -93,6 +91,23 @@ SPEC = {
     # plate backs the effect editor's panel, where the tab is identical. 対局用 / the
     # set-title row ride over it as OBJ (gfx_hg05plate BANDS, pass 35).
     0xEC6E20: [("Equip", 8, 22, 40, 34, 1, 14, 4)],
+    # pass 59 - the free-play setup chain's title bars: the same yellow-bar plate family as the
+    # shipped 0x866C6C banner (body 15 = the bar's yellow, ink 3 = the black word), one 176x24
+    # plate per screen; body 15 = the bar's yellow, ink 3 = its black word (BG pal bank 1 at
+    # f2350 reads 0xBFD / 0x0000). Measured on a scratch build, but NOT committed as a stage:
+    # a new patches/*.tsv has to be wired into build.py GFX_STAGES with text-index g-rows and a
+    # battery re-baseline, and two pieces are still open - the rules/support tab words (the tab
+    # strip pair 0x829D20 / 0x82AB80 carries the same katakana, which shows through the
+    # transparent word art) and the panel rows (九路盤 … 最良, HG05 runs 0x834B48+/0x8374xx/
+    # 0x83C9xx - ROM-unique, not the shared pool). Un-comment with the stage. Block budget is
+    # live-probed: the bars own atlas blocks x20-156, except 0x866588 at x44-144 (wider boxes
+    # silently drop letters), and 0xEDC908 cell 0 rides a body block shared by 48 cells.
+    #   0x83CEE8: [("Character select", 20, 3, 156, 21, 15, 3, 3)],  # opponent select キャラクター選択
+    #   0x866588: [("Game mode", 44, 3, 144, 21, 15, 3, 3)],         # match mode 対局モード
+    #   0x825C04: [("Game rules", 20, 3, 156, 21, 15, 3, 3)],        # rules 対局ルール設定
+    #   0x826D4C: [("Game support", 20, 3, 156, 21, 15, 3, 3)],      # support 対局サポート設定
+    #   0x82596C: [("Free game", 0, 0, 56, 16, 12, 1, 1)],           # フリー対局 corner tag
+    #   0xEDC908: [("Records", 8, 2, 56, 14, 12, 1, 1)],             # rank records 成績管理 band
 }
 # (scale, font) tried in order; the first that fits the box wins
 STYLES = [(2, gfx_font.GLYPHS), (2, gfx_font.FONT4), (2, gfx_font.FONT3),
