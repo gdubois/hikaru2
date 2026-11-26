@@ -38,6 +38,14 @@
   cell-repoint + `check_shared_blocks`; pass-23 `repaint`/`grid_fit` reuse once cells point at the own atlas.
   Still to pin: card->map identity at f2920/f3000/f13050 + typeset ink/palette. Mechanism proven (`work/banners/
   atlg_0x*.png`), no stage shipped. `docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md`.
+- **Campaign scene-transition titles are standalone HG05 OBJ sprite art, pinned per card (pass 57)**: the big
+  bottom-strip title (葉瀬中 理科室 / ヒカルの部屋 / キャンペーン) is NOT the pass-55 BG glyph pool and NOT inline
+  text (repointing the six pass-51 dialogue slots and patching them = diffpx 0 at f2920/f3000/f13050). objmap on
+  the current-build f13050 dump pins ヒカルの部屋 = obj#37/38/39 box(136/104/72,128) 32x16 4bpp OBJ-pal2 prio0, ROM
+  runs 0x991d78/0x991e78/0x991f78 inside standalone `HG05@0x991d50` (no HG02 pair); each run is unique in ROM and
+  copies verbatim ROM->VRAM, so the title repaints in place (pass-56 clone/repoint NOT needed; shared-check clean).
+  Paint pending: drive the HG05 payload through `gfx_hg05plate` per-object tile decode + pal2 ink (a global
+  row-major canvas mis-ordered the glyphs), verify on the cold-boot frame the dumps came from. `docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md`.
 - **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
   装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
   stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
@@ -408,3 +416,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md
 - docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md
 - docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md
+- docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md
