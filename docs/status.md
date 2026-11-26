@@ -12,6 +12,16 @@
   plate pipeline (pass-23/33/35 family): `gfx_platemap.py --sweep` at f2920/f3060/~f8800, then typeset
   CAMPAIGN / Haze-junior-high+science-room / HIKARU'S ROOM (glossary: 葉瀬中 = Haze, not HAYASE).
   Forensics `work/banners/`, `docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md`.
+- **Redraw attempt: cards are self-contained HG01+HG04 strips on a high VRAM tile base (pass 53)**:
+  the campaign cards are their own `HG01[30x2]=240x16` map + adjacent `HG04` glyph atlas (katakana/kanji
+  baked per card, NOT the shared story font) - same family as pass-23 title banners. Campaign-entry label
+  strips found at `0x99f4b0`/`0x99f8c8`/`0x99fb60` (atlases `0x99f950`/`0x99fbe8`); the per-scene card
+  strips are NOT yet isolated (atlaslive at f3060/f8800 only sees the room backdrops). No stage shipped:
+  these strips load at a VRAM tile base >`0x3FF`, so the 10-bit BG map index wraps and `hgbank` blanks
+  them - the redraw needs `gfx_hg04plate` SPEC rows with high-base tile handling + plate-core
+  `check_shared_blocks`, after the scene-card carriers are pinned at the card-in frame. Width is not the
+  limit (240px strip fits `CAMPAIGN` / `HIKARU'S ROOM` / glossary `Haze junior high`+`science room` with
+  margin). Forensics `work/banners/`, `docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md`.
 - **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
   装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
   stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
@@ -379,3 +389,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-47-name-entry-boots-on-the-a-z-panel-the-typed-char-table-and-the-art-object-both-default-to-alphanumeric-engine-patch-e05-2026-11-26.md
 - docs/passes/pass-51-campaign-transition-cards-survey-every-banner-glyph-is-script-text-not-drawn-art-2026-11-26.md
 - docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md
+- docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md

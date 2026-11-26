@@ -1,5 +1,7 @@
 ## Pass 51 - campaign transition cards survey: every banner glyph is script text, not drawn art (2026-11-26)
 
+> **Superseded by pass 52.** The "script text" verdict below is wrong: the named slots are dialogue
+> bubbles and the cards are drawn BG-plate strip art. See `pass-52-…drawn-bg-plate-signage…`.
 ### Scope
 Playtest bug 5, SURVEY ONLY (no paints, no stages). Walked the opening-chapter scene chain of
 `tools/routes/campaign_tutorial.txt` on the shipped EN build (post e06 paging, sha `8278fdd3`),
