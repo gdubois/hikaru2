@@ -1,0 +1,25 @@
+# e06 (pass 49): the story printer's 64-record cap silently deletes the tail of every
+# over-cap say record; this pages the bubble instead.
+# The layout routine 0x08040744-0x08040BA0 stops at record 64 (`cmp r0,#0x3f` at 0x08040B36)
+# and its epilogue (0x08040B3C) drops the source pointer, so records 65+ are never drawn
+# (work/trunc/findings.txt: 306 EN inline rows, 2400 records lost). Hook the epilogue: record
+# in EWRAM scratch 0x0203C000 {u32 printer object, u32 resume pointer} = where the string
+# stopped - mid-name-token resumes at the token (sp+0x54 + sp+0x5c), a completed string
+# stores 0. Then hook the printer object's A-press branch (0x0804050E, the one that sets
+# object+0x144 bit 1 to tell the story stream to advance): with a page pending, call the
+# layout again on the resume pointer and put the object back in its typing state (object+0
+# = 3) instead of signalling the stream, so the bubble types page 2 (then 3...) and only
+# the press that finds no pending page advances the story. The engine's own tip arrow
+# already marks a waiting bubble, so a pending page shows it for free.
+# Cave: 0x080FFF00 (the ROM's last 4 KB, zero past the EN text tail at 0xFF1862 - a later
+# text pass that grows past it trips this row's drift assert, not the build silently).
+# Far calls are local `bl` veneers + `bx r3`: Thumb BLX-register faults on this core.
+# shortcut: the page break is the record cap only - a 64-record page can never exceed the
+# blue bubble's 4 rows (max 2 cells/record), so no row-budget break is paged; explicit
+# down-arrows over 4 rows are the pre-existing authoring limit, untouched.
+# shortcut: a string truncated mid-name-token resumes by re-rendering that token whole.
+# Sites (decimal): 265020 = 0x08040B3C (layout epilogue), 263438 = 0x0804050E (A-press
+# branch), 16773120 = 0x080FFF00 (the cave).
+265020	00205146087218aa	004b184701f0ff08
+263438	a2246400381901680222	014b184700bf39f0ff08
+16773120	000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	1998002805d1169848440178002904d004e015981799084400e00020044b51461960586000205146087218aa014b184700c00302450b0408104b5968002914d01a68ba4211d10c4600205860384600f013f8032139600a4b5a68002a03d0a24201d100205860074b1847a2246400381901680222044b1847044b184700c0030200c003028f0604081905040845070408

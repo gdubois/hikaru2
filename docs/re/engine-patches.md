@@ -230,3 +230,31 @@ campaign_story f4720 `106 px` bbox `(126,130)-(192,154)` (bubble line 2-3: `both
 `0 px`, f6250 `0 px`, rankrec f2450 `0 px`, freeplay f2200 `0 px`, menu f2100 `0 px`. Shipped image
 `ab25831c…` (`build.py`, 16 stages) reads the per-byte records at f4950; `tools/smoke.py --smoke` ok.
 Artifacts in `work/honorific/`. Full decode: pass 36.
+
+## `patches/code_storypaging.tsv` - e06: the story bubble turns a page instead of dropping the tail (pass 49)
+**Symptom** (`work/trunc/findings.txt`): every EN say record over 64 glyph records loses its tail - the
+user's line stops at "your" (slot `0x703BF4`, 73 records, `self too.` gone); 306 inline rows, 2,400
+records never drawn.
+**Where the cap lives.** Not in the text: the layout routine `0x08040744`-`0x08040BA0` stops at record 64
+(`cmp r0,#0x3f` at `0x08040B36`) and its epilogue `0x08040B3C` returns without the source pointer at
+`[sp,#0x54]` (byte offset `[sp,#0x5C]`). The bubble's A press (`0x0804050E`) only sets `object+0x144`
+bit 1, which the story stream consumes at `0x080431c4/0x08043218` to advance.
+**The patch.** Hook the epilogue: store `{object, resume pointer}` into EWRAM scratch `0x0203C000`
+(resume = `sp+0x54 + sp+0x5c` when the loop hit the cap, else 0 - a ①② name token cut by the cap resumes
+whole), then hook the A-press branch: with a page pending for that object, call the layout on the resume
+pointer and set `object+0 = 3` (typing) instead of signalling the stream. The engine's existing tip arrow
+marks the waiting bubble, so the more-affordance needs no art. Cave `0x080FFF00` (144 B, the ROM's last
+4 KB of zeros past the EN text tail); two 5-instruction hook thunks (`ldr r3,=CAVE; bx r3` - `b` cannot
+reach 16 MB).
+**Gotchas.** Far calls inside the cave must be local `bl` veneers + `bx r3`: Thumb `blx r3` takes the
+undefined-instruction exception on this core (pc 0x8, lr into the cave) and wedges the game in the BIOS
+handler. The re-arm must *not* call `0x0804071c(obj,1)` (that sets `object+0x148` bit 3 and routes the
+state machine to state 4, where nothing draws) - restore `object+0 = 3` like a fresh bubble. The A-press
+hook must check the pending object id: the story stream re-dispatches the printer at its stalls, so the
+poked-cursor diagnostic path fails the test and advances (see pass 49 residuals).
+**Battery** (cold A/B of the three windows, `tools/patchdiff.py work/paging/noe06.gba
+--patch e06=@patches/code_storypaging.tsv`): confirm_dialog f950/f1010 0 px, survival_game f5450/f6250
+0 px, freeplay f2200 0 px, menu f2100 0 px, rankrec f2450 0 px, campaign_story f4720 0 px; campaign_story
+f5250/f6000 and campaign_tutorial f17800/f20300/f25140 change because those routes' A presses now spend
+on pages - expected, the whole-string semantics are unchanged and the press count becomes
+ceil(records/64). Proof shots `work/paging/gates/m_cold_rline.png`, `m_cold_room.png`.
