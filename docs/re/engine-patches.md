@@ -73,3 +73,31 @@ after `Fukui Yuta\0` at `0x0202DA13`) - those bytes sit after the NUL and are ne
 **Proof.** Cold replay of `tools/routes/rankrec.txt` on `work/engine/rankname/scratch.gba`,
 frame 2450: `Shindou Hikaru`, `Waya Yoshitaka`, `Sumikoro Shini` (clean cut), `Fukui Yuta`;
 portrait column untouched. Before/after sheet: `work/engine/rankname/before_after14_x5.png`.
+
+## e02 (pass 29) - the result panel's two name rows: record chain, not cell count
+
+The cold result panel (`0x02020780`, composer `0x08016D48`) holds each name in a **16-byte**
+field (`+0x18` winner, `+0x28` loser) and prints it with `%14s` at `0x08017114` - minimum
+width, no maximum - so a name that is not NUL-terminated inside its own field walks into the
+next field (`Shindou Hika` + `コナ` = the winner field, `コナミ` = the loser field). The panel
+therefore *can* draw 14 characters; the names never arrive that long.
+
+The chain, each hop a fixed field followed by the next field's write:
+
+| hop | block | name field | cap | writer / reader (ROM) |
+| --- | --- | --- | --- | --- |
+| 1 freeplay list | `0x0201B708`, stride `0x14` | `+0x04`, 13 B | 13 | flag byte at `+0x11` clobbers char 14 |
+| 2 match block | base literal `0x02020884` | `+0xC4` / `+0xD0`, 12 B each | 12 | strcpy `0x0801812A`, `0x08018158`; reads `0x08017AA6`, `0x08017AB0`; setter call `0x0800E990`, `0x0800E9A8` |
+| 3 match record | `0x020280D4` (0xDC) | `+0x24` / `+0x30`, 12 B each | 12 | `0x08029044` set, `0x0802906C` get (callers `0x08016EAC`, `0x08016F00`, `0x029C74`) |
+
+Hop 3 is patchable exactly like pass 17 - move the two fields into the record's dead tail and
+let the whole-record copies (0xDC, `0x080292EC`/`0x08029304`) carry them: four `adds` immediates
+(`0x2904E 24->A0`, `0x29056 30->B0`, `0x29074 24->A0`, `0x2907A 30->B0` file offsets);
+`R+0xA0..R+0xBF` is zero in every EN and JP frame dump and referenced nowhere. Verified on
+`work/g2recon/rp/scratch.gba`: the names land at 0x02028174/0x02028184 and the panel reads
+them from there. **Not shipped as `patches/code_resname.tsv`**: with only hop 3 widened the
+screenshot is unchanged, because hop 2 has already cut the string to 12 characters, and hop 2's
+block has no room for a 30-byte name pair (`+0xC4..+0xDB` = 24; `+0xDC` and the params at
+`+0xE0` are live, and 0x02020978 onward is inside the 0xE4-halfword save copy at `0x08019002`).
+A complete fix needs hop 2 to name its pair in fresh EWRAM (or a save-block change) plus hop 1's
+stride-preserving repack; decision handed to the coordinator. Full decode: pass 29.

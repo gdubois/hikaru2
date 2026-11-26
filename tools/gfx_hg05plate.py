@@ -77,6 +77,16 @@ SPEC = {
     0xEE235C: {"Erase data": [2, 1, 0]},    # バックアップ初期化 (glossary: ERASE DATA)
     0xEE26AC: {"Key setup":  [2, 1, 0]},    # キー配置
 }
+# Box-limited gender-toggle repaints (pass 31): the pair feeds the SELECTED-state
+# pill at name entry; only the glyph band inside the pill is rewritten, so the
+# baked pill arcs survive.
+# word -> (body item, cap item, band x, band y, band w, cap cols used, letter advances)
+TOGGLES = {
+    0x822FF0: {"BOY":  (1, 0, 4, 4, 12, 0, (4, 4, 4))},    # 男 pill: body 0x823070, cap 0x823030
+    0x8230F0: {"GIRL": (1, 0, 4, 4, 14, 2, (4, 4, 3, 3))}, # 女 pill: body 0x823170, cap 0x823130
+}
+# the pill face index (band interior) and modal glyph ink of the JP art
+TOG_FACE, TOG_INK = 6, 15
 # cap fonts tried widest-first; the first that fits the bar canvas wins
 FONTS = [gfx_font.GLYPHS, gfx_font.FONT4, gfx_font.FONT3]
 
@@ -124,6 +134,8 @@ def typeset(word: str, avail_w: int):
 
 def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     """Paint SPEC's words over the pair's items in `rom` (a bytearray, in place)."""
+    if pair in TOGGLES:
+        return repaint_toggles(rom, pair)
     labels, runs, _, data_off = hg05.parse(bytes(rom), pair)
     runs = [(data_off + o, ln) for o, ln in runs]
     changed: dict[int, int] = {}
@@ -164,6 +176,54 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     return runs, changed
 
 
+def repaint_toggles(rom: bytearray, pair: int) -> tuple[list, dict]:
+    """Box-limited rewrite: blank only the glyph band, typeset into it, leave the
+    pill arcs and every other pixel of the item tiles untouched."""
+    labels, runs, _, data_off = hg05.parse(bytes(rom), pair)
+    runs = [(data_off + o, ln) for o, ln in runs]
+    changed: dict[int, int] = {}
+    for word, (bi, ci, bx, by, band_w, cap_cols, adv) in TOGGLES[pair].items():
+        grid, gw = [], 0
+        for ch, a in zip(word, adv):
+            grid.append((gw, gfx_font.FONT3[ch]))
+            gw += a
+        ox = bx + (band_w - gw) // 2
+        body_w = runs[bi][1] // 32 * 4
+        # (item, canvas-x of its column 0, columns the band may touch)
+        for item, x_off, cols in ((bi, 0, body_w), (ci, body_w, cap_cols)):
+            if cols <= 0:
+                continue
+            off, blen = runs[item]
+            n = blen // 32
+            w, h = item_dims(n)
+            cv = [[0] * w for _ in range(h)]
+            for t in range(n):
+                tx, ty = t % (w // 8), t // (w // 8)
+                dec = atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])
+                for py, row in enumerate(dec):
+                    for px, v in enumerate(row):
+                        cv[ty * 8 + py][tx * 8 + px] = v
+            for y in range(by, by + 8):
+                for x in range(max(bx, x_off), min(bx + band_w, x_off + cols)):
+                    cv[y][x - x_off] = TOG_FACE
+            for start, glyph in grid:
+                for gy in range(len(glyph)):
+                    for gxx in range(len(glyph[gy])):
+                        if glyph[gy][gxx] == "#":
+                            x = ox + start + gxx
+                            if x_off <= x < x_off + cols:
+                                cv[by + gy][x - x_off] = TOG_INK
+            for t in range(n):
+                tx, ty = t % (w // 8), t // (w // 8)
+                tile = [cv[ty * 8 + py][tx * 8:tx * 8 + 8] for py in range(8)]
+                enc = atlas_codec.enc(tile)
+                for b in range(32):
+                    changed[off + t * 32 + b] = enc[b]
+    for a, v in changed.items():
+        rom[a] = v
+    return runs, changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="gfx_hg05plate", description=__doc__.splitlines()[0])
     ap.add_argument("rom")
@@ -197,7 +257,7 @@ def main() -> int:
         with open(a.tsv, "w", encoding="ascii") as f:
             f.write("# gfx_hg05plate HG02+HG05 label bars -> English (tools/gfx_hg05plate.py)\n")
             for pair in a.pair:
-                for word, idxs in SPEC[pair].items():
+                for word, idxs in SPEC.get(pair, {}).items():
                     f.write(f"#   pair {pair:06X} items {' '.join(map(str, idxs))} -> {word}\n")
             for off, ln, ob, nb in merged:
                 f.write(f"{off}\t{ob.hex()}\t{nb.hex()}\n")
@@ -206,11 +266,11 @@ def main() -> int:
         open(a.out, "wb").write(rom)
         print("wrote", a.out)
     if a.preview:
-        img = Image.new("RGB", (300, 16 * sum(len(SPEC[p]) for p in a.pair)), (40, 40, 40))
+        img = Image.new("RGB", (300, 16 * sum(len(SPEC.get(p, {}) or TOGGLES.get(p, {})) for p in a.pair)), (40, 40, 40))
         y = 0
         for pair in a.pair:
             labels, runs, _, do = hg05.parse(bytes(rom), pair)
-            for word, idxs in SPEC[pair].items():
+            for word, idxs in SPEC.get(pair, {}).items():
                 cx = 0
                 for i in idxs:
                     off = do + runs[i][0]; n = runs[i][1] // 32

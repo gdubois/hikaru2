@@ -1,0 +1,27 @@
+# pass 32: the result-panel name chain - hop 2 (match struct 0x020200A0) + hop 3 (match record
+# 0x020280D4). Full decode: docs/passes/pass-29-*.md; write-up docs/re/engine-patches.md e03.
+# Hop 2: the pair the in-match/result chain writes lived name1 at +0x50 and name2 at +0x5C, 12 bytes
+# each, so a strcpy into either stopped one byte short of a 12-character name. name1 keeps +0x50 (the
+# chained pointer computes from it - +0x90 -> +0xE0, +0x8C -> +0xDC - stay valid) and gains room up to
+# +0x5E; name2 moves into the dead gap at +0x40 (+0x30..+0x4F is zero in every EWRAM dump of the
+# struct, and no `adds` in the module 0x0800CC00-0x0800EC40 computes a field offset inside it).
+# The three pointer computes that read name2 by chained add (+0x5C+0x0C -> +0x68, +0x5C+0x84 -> +0xE0,
+# +0x29+0x33 -> +0x5C) follow.
+59726	5c30	4030
+59738	5c30	4030
+59786	5c30	4030
+59814	5c31	4031
+52760	5c32	4032
+52780	0c32	2832
+52798	5c32	4032
+52812	8432	a032
+52872	3332	1732
+52946	5c32	4032
+# Hop 3: the record (0x020280D4, 0xDC bytes) stored winner[28] at +0x24, loser[28] at +0x30 with the
+# record module's four stage sites cutting both at 12 characters. +0xA0..+0xBF of the record is zero
+# in every EN and JP frame dump and referenced nowhere in the module, so both names move there; the
+# four `adds` immediates are the only field-level accessors (whole-record copies are layout-free).
+168014	2430	a030
+168022	3034	b034
+168052	2431	a031
+168058	3034	b034

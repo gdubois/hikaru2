@@ -1,0 +1,17 @@
+# name_entry_female: the name-entry screen in the FEMALE gender state (game 2).
+# name_entry.txt plus L then R once the screen is up: each press moves the gender selection,
+# so two presses land on the girl portrait. Proven 2026-11-26 (f1060: 女 selected, Hinoko).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+2 left
+2 right
+150 -

@@ -20,7 +20,11 @@ subprocess.run([sys.executable, "tools/check_rom.py"], check=True)
 # pass adds one line here and nowhere else.
 GFX_STAGES = ("patches/gfx_matchbars.tsv", "patches/gfx_menu_bars.tsv",
               "patches/gfx_entry_bars.tsv", "patches/gfx_mgmt_bars.tsv",
-              "patches/gfx_options_bars.tsv", "patches/code_rankname.tsv")
+              "patches/gfx_options_bars.tsv", "patches/gfx_title_banners.tsv",
+              "patches/gfx_options_banner.tsv", "patches/gfx_rankrec_panel.tsv",
+              "patches/gfx_nameentry_pills.tsv", "patches/gfx_nameentry_gender.tsv",
+              "patches/code_rankname.tsv",
+              "patches/code_namechain.tsv")
 
 os.makedirs("build", exist_ok=True)
 shutil.copyfile(BASE, OUT)

@@ -80,3 +80,8 @@
 - tooling: **scan `bl` with `(h & 0xF800) == 0xF000` for the first halfword** and
   `(h2 & 0xF800) == 0xF800` for the second; testing the halves the other way round (0xF800-0xFFFF
   first) decodes nothing and reports "no callers" (hikaru2 pass 17).
+- emulator-qa: **mGBA Python watchpoints never fire for `ldm/stm` bulk copies** - a byte-wise
+  memset/byte memcpy hits, the word `ldm/stm` memcpy, halfword copier and word-wise strcpy loops
+  do not, so a record that clearly changes between frame dumps yields 0 write hits and reads
+  like hardware DMA. Confirm by scanning `bl` targets for the copier routines instead of
+  chasing DMA registers (hikaru2 pass 29).

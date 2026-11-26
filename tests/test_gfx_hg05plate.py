@@ -33,7 +33,7 @@ def run_window(pair):
     return do, do + sum(ln for _, ln in rel)
 
 
-@pytest.mark.parametrize("pair", sorted(gp.SPEC))
+@pytest.mark.parametrize("pair", sorted(set(gp.SPEC) | set(gp.TOGGLES)))
 def test_swap_is_in_place_and_palette_safe(pair, tmp_path):
     rom = bytearray(BASE)
     runs, changed = gp.repaint(rom, pair)
@@ -70,9 +70,9 @@ def test_shipped_stages_still_match_the_spec():
             assert built[off:off + len(old)] == old, f"stage drift at {off:#x}"
             built[off:off + len(new)] = new
     painted = bytearray(BASE)
-    for pair in gp.SPEC:
+    for pair in sorted(set(gp.SPEC) | set(gp.TOGGLES)):
         gp.repaint(painted, pair)
-    for pair in gp.SPEC:
+    for pair in sorted(set(gp.SPEC) | set(gp.TOGGLES)):
         lo, hi = run_window(pair)
         assert built[lo:hi] == painted[lo:hi], (
             f"pair {pair:#x}: regenerate its patches/*.tsv from SPEC (tools/gfx_hg05plate.py)")

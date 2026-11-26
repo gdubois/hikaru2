@@ -60,9 +60,21 @@ Route `tools/routes/name_entry.txt` (cold, 1,016 frames) reaches the name-entry 
   payload=0xF447E0-0xF500E0`; its palettes are HG03 records at `0xF44164` (`128x32`) and `0xF441B4`
   (`160x16`, the live one).
 
-So this screen's drawn Japanese (`男` / `女` toggles, `ひらがな` / `カタカナ` / `英数字` mode buttons,
-the `OK` bar, the keyboard panel art) is 8bpp tile art at `0xF447D0`+0x10, editable in place - the
-cell->tile mapping is the `flags`-base rule in the pairing section above.
+**Corrected by pass 26.** That atlas reading is wrong for this screen: its PPU state at f1015 is
+`DISPCNT = 0x1740` - a byte-per-pixel world whose VRAM `0x0-0x7FFF` the engine blits art into, no
+HG04 atlas in play. (Pass 26 read the bits as "mode 2, OBJ off"; pass 31 re-read them as
+mode 0 + BG0-BG3 + OBJ on and proved OBJ live with `tools/regscan.py` - see §Redraw pipeline pass
+31. The blob model below stands either way: it came from the fill sweep, not from the mode bits.)
+Painting the entire HG04 `0xF447D0` payload
+changes 0 px of the frame, and the VRAM blocks that matched verbatim are stale copies. The art is a
+raw blob, `0x812000`-`0x81C000`: 64-byte tiles, one byte per pixel, indices 0-15 (`5` pill face, `6`
+face highlight, `7` ink, `1`/`4` glyph anti-alias). `tools/gfx_blobpaint.py 0x812000 0x81C000 0x40`
+(one boot per tile) gives the tile -> screen-cell map, kept in `tools/nameentry_tiles.txt`: the mode
+buttons sit at `0x814240`-`0x814980`, the kana grid at `0x815000`-`0x81B800`, the portrait at
+`0x812600`-`0x8127FF`, the selection ring at `0x813580`/`0x8135C0`; the `男`/`女` glyphs are the one
+exception, HG02+HG05 pairs `0x822FF0` + `0x8230F0` (items `0x823030`/`0x823070`,
+`0x823130`/`0x823190`) - redrawn by pass 31, §Redraw pipeline pass 31. Repaint tool:
+`tools/gfx_nameblob.py` (box -> blank to the face index -> typeset in the shipped ink index).
 
 ## Title card split (proven 2026-11-25)
 
@@ -102,7 +114,9 @@ Composed maps of the `0xED0000`-`0xF05300` bank (`tools/hgbank.py --scan`, shots
 | `EF7EB0`+`EF8280` (15x32) | attract portrait art | none |
 | `EFE950`+`EFEAC8` (18x10) | title-card manga panel art | art; check embedded JP |
 | `F00E18`+`F01080` (30x10) | more attract faces | none |
-| `F441E4`+`F447D0` (30x25) | name-entry panel: `男`/`女`, kana/kanji/EN mode buttons, keyboard | redraw |
+| `F441E4`+`F447D0` (30x25) | NOT the name-entry screen (mode 2, see §DMA-to-VRAM proof, pass 26); it is the title backdrop's atlas | none here |
+| blob `0x812000`-`0x81C000` (no container header) | name-entry art: mode buttons, keyboard grid, portrait, selection ring - 64-byte tiles, byte per pixel | mode buttons redrawn (pass 26); kana grid kept as the input method |
+| HG02+HG05 `0x822FF0` + `0x8230F0` | name-entry `男`/`女` toggle pills (glyph + pill arc/trim, same tiles) | redrawn pass 31 - box-limited band rewrite, §Redraw pipeline pass 31 |
 | HG02+HG05 label pairs (e.g. `EF1AC4`, `EF2744`, `F500E0`, `F54AF0`, `F54E90`) | engine-composed OBJ labels/art | tile format decoded; per-string composition open |
 
 Reachable now (`rankrec.txt`, `options.txt`, pass 04 follow-up): the 成績管理 rank screen (opponent names
@@ -215,13 +229,118 @@ Side facts from the same probes:
 - The HG04 atlas at `0xEE124C` declares `tiles=0xF40`, so it ends at `0xEE219C`; the three
   options label pairs start exactly there (the survey's old `+0x1F90` claim in `g02` covered
   them and has been trimmed).
-- 成績管理's right-panel words (RANK / 通算成績 / 本因坊 / キャンペーン成績 / 問題達成度) are **not**
-  label pairs: the only screen-exclusive pairs on rankrec f2450 are `0x810DD0`/`0x811000`/
-  `0x811230`/`0x811460`/`0x8125E0`, and those render as the four opponent portraits (16 tiles,
-  512 B each). The panel words are engine-drawn text (`text/` rows), so there is no plate there.
-- The mode-entry **title banners** (キャンペーンモード / フリー対局モード / サーバイバルモード, the
-  two 64x32 items of `0x867490`/`0x828210`/`0x9B08F4`/`0xEABDC0`) and the options banner
-  (`0xEE124C` HG04 atlas) are still Japanese - the next plate if wanted.
+- 成績管理's right-panel words are **BG atlas art, not label pairs and not engine text** (pass 23
+  proved this; the pass-19 note here said "engine-drawn text", which was wrong): the panel is one
+  HG01 map `0xEDDF98` (10x16 cells, 80x128 px, at screen x=160 y=19) with its adjacent HG04 atlas
+  `0xEDE0E8`. Its baked words are RANK (already English in the shipped art), 通算成績,
+  キャンペーン**達成度** (not 成績) and 問題達成度; the portrait OBJs (`0x810DD0` family) sit on top
+  of it, and 0勝/0敗/0分 and the name are engine text. See §Redraw pipeline pass 23.
+- The mode-entry **title banners** are BG plates too (HG01 `0x9AF9D4` / `0x866C6C` / `0xE8F8FC` with
+  their HG04 atlases), not the label pairs `0x867490`/`0x828210`/`0x9B08F4`/`0xEABDC0`: on champion
+  f2200 `tools/gfx_pairscreen.py` shows those pairs only half-live (1 item of 2, 1024 B at VRAM
+  `0x10C00`), and `tools/sentinel.py` maps the whole visible plate - trim, end orbs, glyphs - out of
+  the atlas windows. The options banner is the same family: HG01 `0xEE11B8` + HG04 `0xEE124C`.
+  Both families are painted; see §Redraw pipeline pass 23.
+
+
+## Redraw pipeline pass 23: title banners, options banner, panel words (2026-11-26, `tools/gfx_hg04plate.py`)
+
+Three families of words that are **baked into BG tile art** - a different container pair from the
+OBJ labels of passes 15/19: each is an HG01 map record (magic `HG\x01\x00`, 16-byte header: w, h,
+tile indices with the usual flip/palette bits) immediately followed by its HG04 atlas (`HG\x04\x00`,
+chunky 4bpp blocks of 32 B per tile via `atlas_codec`, or raw 8bpp bytes - 64 B per block either
+way).
+
+| family (proven frame) | HG01 map + HG04 atlas | plate | words |
+|---|---|---|---|
+| mode-entry title (champion / freeplay / server f2200) | `0x9AF9D4`+`0x9AFA94`, `0x866C6C`+`0x866D00`, `0xE8F8FC`+`0xE8F990` (4bpp) | 176x32 / 176x24 px at screen (32,21) | CAMPAIGN / FREE GAME / SURVIVAL |
+| options title (options f2550) | `0xEE11B8`+`0xEE124C` (8bpp) | 176x24 px at screen (32,20) | OPTIONS |
+| rank-records right panel (rankrec f2450) | `0xEDDF98`+`0xEDE0E8` (8bpp) | 80x128 px at screen (160,19) | TOTAL / CAMPAIGN / PROBLEM (RANK was already English) |
+
+Attribution recipe, per screen (no PPU-register guessing): `mgba_run.py --probe F --dump
+vramfull:0:0x20000` + `palette`, then `tools/gfx_atlaslive.py VRAM.BIN ROM LO HI` - the HG04
+payloads whose 64-byte blocks sit verbatim in VRAM are the records that frame shows;
+`tools/hgbank.py ROM MAP --pal PAL --out DIR` renders the plate. The screen box comes from
+`tools/sentinel.py ROM --route R --shot F --from LO --to HI --step 0x20` (0x40 for 8bpp): every
+atlas window it colours in lands on one screen box, which fixes the plate's origin exactly
+(champion atlas window `0x9AFDA4` lands at (48,29), so the plate origin is (32,21)). Live palette
+per plate: pair the composed grid with the shot at that origin and take each index's modal shot
+colour - the map words' palette bits are not what the frame uses, so the pairing is the ground
+truth (champion plate body index 11 renders (255,198,99); its glyphs are index 1 = black).
+
+Painting (`tools/gfx_hg04plate.py`, `SPEC` keyed by the map record): compose the plate from the map
+cells, blank each declared word box to the plate's own body index, typeset the house caps centred in
+the box, write the JP word's own ink/outline indices, re-encode the touched blocks in place. The
+boxes are the measured JP ink bands, kept clear of the plate's trim, its end orbs and the panel's
+border; the freeplay/server plates were diffed against each other to pin the JP bbox (x 33-144,
+rows 2-20 - identical art everywhere outside the word). A block referenced by more than one map cell
+must come out identical from every copy, so a box can never half-paint shared art: the panel's
+repeating beige block (`0xEDE3B8`, 11 uses) is why `Problem`'s box stops at x=56 and why that record
+paints at 1x house caps, which also match its own baked RANK.
+
+Copy: the mode words take the main-menu bar forms (CAMPAIGN / FREE GAME / SURVIVAL) - `CAMPAIGN MODE`
+needs 154 px in the 130 px straight run of the plate and the other two full names fit even worse, so
+the banner shows the bar word alone. 通算成績 = TOTAL is game 1's own form (`../hikaru/text/script.tsv`
+slot `0x6842c`); 達成度 has no game-1 form and its `%` value sits directly under each label, so the
+panel reads CAMPAIGN / PROBLEM. Stages `patches/gfx_title_banners.tsv` (3,968 B in 14 runs),
+`patches/gfx_options_banner.tsv` (2,560 B in 4 runs) and `patches/gfx_rankrec_panel.tsv` (3,328 B
+in 9 runs); catalogue rows `g09`-`g11`, and `g02`'s survey claim on `0xEE124C+0xF50` is dropped here,
+because that record is the options plate and not title-screen art;
+`tests/test_gfx_hg04plate.py` pins in-place + palette-safety per record and fails if a shipped stage
+no longer matches `SPEC`.
+
+Battery after this pass (18 rows, EN sha `4555f164…`): only the five screens that carry these plates
+moved - champion 711 -> 2060 px, freeplay 1391 -> 3178, server 711 -> 2026, options 1717 -> 3021,
+rankrec 3981 -> 5249. Every other row is what pass 19 measured (`boot`/`title`/`name_entry`/
+`collection` SAME; `menu`/`menu_warp` 2908, `mgmt` 3157, `freeplay_quit` 2908, `freeplay_game` 394,
+`freeplay_menu` 4982, `freeplay_resign` 779, `confirm_dialog` 1776, `campaign_tutorial` 2469).
+
+## Redraw pipeline pass 31: the name-entry gender toggle - BOY / GIRL (2026-11-26, `tools/gfx_hg05plate.py` TOGGLES)
+
+**Carrier.** The two toggle pills are HG02+HG05 OBJ pairs: `0x822FF0` (male - cap item `0x823030`
+8x16 + body item `0x823070` 16x16) and `0x8230F0` (female - `0x823130` + `0x823190`), the four
+items contiguous at `0x822FF0`-`0x823210` between the name-chain code pair (`0x822D90`) and the
+menu-bar family (`0x823210`+). Each item bakes its half of the pill - face index 0 under the
+object's OBJ attribute palette plus the arc/trim - and the `男`/`女` glyph band rides rows 4-14 of
+the body item. That is why `gfx_hg05plate`'s whole-item rewrite was forbidden here.
+
+**Attribution (settles pass 26's "mode 2, OBJ off").** `DISPCNT = 0x1740` at f1015 decodes
+mode 0 with BG0-BG3 **and OBJ on**; pass 26 read it through the `ppu_regs` bus-view the tool
+itself warns about. `tools/regscan.py ROM --route tools/routes/name_entry.txt --frames 1015
+--dispcnt-bit OBJ` moves 839 px (the two pills, the name box, the portrait ring); `tools/objmap.py
+--runs` decodes a live OAM at f900/f1015/f1060. `tools/gfx_pairscreen.py` on f1015/f1060 dumps:
+`0x822FF0` is half-live at f1015 (its body tiles at VRAM `0x13F80`/`0x14000`) and `0x8230F0`'s
+body is live at f1060 - **the selected state's pill is the live OBJ; the other is absent**.
+Painting proves it from the other side: male-pair paint moves exactly the selected pill (52 px at
+x[41,51] y[30,37], f900 and f1015; 0 px at f1060) and female-pair paint is its mirror (60 px at
+x[58,71] y[30,37], 0 px at f1015). Sentinel sweeps over the whole blob `0x812000`-`0x81C000`, the
+chain pairs and the entry-bar family move **0 px** on either pill box: the unselected pill has no
+verbatim-ROM carrier - it is composited from another source at runtime - so this stage repaints
+the selected-state pills only, which is what the screen shows. Both pairs always load together
+(boot/title/menu guard probes: 0 px at f330, f2100, f4400).
+
+**Mechanism.** `TOGGLES` in `tools/gfx_hg05plate.py` (same tuple shape as `SPEC`) triggers a
+box-limited band rewrite: only the band columns of the body item are re-encoded, every other byte
+of both items is untouched, unused glyph columns are zeroed - index 0 under the OBJ attribute
+palette *is* the pill face, the same blanking trick `gfx_nameblob` uses on the blob - and glyphs
+use the shipped ink/outline indices 7/6. GIRL's 14-px word centred in the band bleeds two columns
+into the neighbouring cap item, so the stage also clears that tile's `女` remnants (its arc is
+outside those columns). Blank-to-face runs encode as all-zero planar words, so the rewrite never
+writes the face index into OBJ-atlas bytes. `typeset` picked up a real bug fix on the way: `advs`
+includes the final letter's trailing advance, so centring sat one unit right of true centre -
+the shipped `SPEC` bars are byte-identical after the fix (the pair tests pin them).
+
+**Copy.** BOY / GIRL - game 1's shipped tokens (`0x687410` / `0x687414`; its engine also prints
+the same tokens on its own toggle buttons, kerned). 5x7 house caps: BOY 12 px, GIRL 14 px in the
+14-px band - legible 1x on `work/gfx/g21/shot_en_f1015.png` and `shot_en_f1060.png`, trim intact.
+
+**Stage, tests, battery.** `patches/gfx_nameentry_gender.tsv` (320 B in 2 runs: `0x823070+0x80`,
+`0x823130+0xC0`), catalogue row `g01` restaged. `tests/test_gfx_hg05plate.py` now covers
+`SPEC ∪ TOGGLES` (in-place, palette-safe - new values inside each pair's JP nibble set - run-window
+containment, and shipped-stage agreement). Battery expectation: `name_entry` keeps the pass-26
+459 px diff at f900/f1015 but its bbox grows from x[121,220] y[116,123] to x[41,220] y[30,123]
+(+52 px of BOY band), the female-state shot gains 60 px at x[58,71] y[30,37], and every other
+row is untouched.
 
 ## Still open
 
