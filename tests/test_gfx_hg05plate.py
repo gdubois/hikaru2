@@ -33,7 +33,7 @@ def run_window(pair):
     return do, do + sum(ln for _, ln in rel)
 
 
-@pytest.mark.parametrize("pair", sorted(set(gp.SPEC) | set(gp.TOGGLES)))
+@pytest.mark.parametrize("pair", sorted(set(gp.SPEC) | set(gp.TOGGLES) | set(gp.BANDS)))
 def test_swap_is_in_place_and_palette_safe(pair, tmp_path):
     rom = bytearray(BASE)
     runs, changed = gp.repaint(rom, pair)
@@ -70,9 +70,39 @@ def test_shipped_stages_still_match_the_spec():
             assert built[off:off + len(old)] == old, f"stage drift at {off:#x}"
             built[off:off + len(new)] = new
     painted = bytearray(BASE)
-    for pair in sorted(set(gp.SPEC) | set(gp.TOGGLES)):
+    for pair in sorted(set(gp.SPEC) | set(gp.TOGGLES) | set(gp.BANDS)):
         gp.repaint(painted, pair)
-    for pair in sorted(set(gp.SPEC) | set(gp.TOGGLES)):
+    for pair in sorted(set(gp.SPEC) | set(gp.TOGGLES) | set(gp.BANDS)):
         lo, hi = run_window(pair)
         assert built[lo:hi] == painted[lo:hi], (
             f"pair {pair:#x}: regenerate its patches/*.tsv from SPEC (tools/gfx_hg05plate.py)")
+
+
+def test_band_word_splits_across_items_and_shared_copies_agree():
+    """BANDS-per-item (pass 35): 対局用's word spans its 32x16 + 16x16 items - ink must
+    reach the right columns of the 32x16 item AND the left columns of the 16x16 one, and
+    the pair's height-8 underline-bar items must stay byte-identical. The five 玄武..麒麟
+    set-title pairs ship byte-identical copies of the 碁石 tile (obj#17 matched it at five
+    ROM offsets); each pair streams it at its own set's turn, so the JP copies must agree
+    in the BASE ROM and each painted copy must carry ink (its set's word slice)."""
+    painted = bytearray(BASE)
+    for pair in sorted(gp.BANDS):
+        gp.repaint(painted, pair)
+    labels, rel, _, do = hg05.parse(BASE, 0xECAEE8)
+    bar_a, bar_b = rel[0], rel[1]           # 16x8 + 32x8 underline items
+    for rb in (bar_a, bar_b):
+        assert painted[do + rb[0]:do + rb[0] + rb[1]] == BASE[do + rb[0]:do + rb[0] + rb[1]], \
+            "the underline bar must survive the word rewrite"
+    base32 = do + rel[3][0]
+    changed = [a for a in range(base32, base32 + rel[3][1]) if painted[a] != BASE[a]]
+    assert changed and max(changed) - base32 > rel[3][1] - 32, \
+        "FOR PLAY must bleed into the last columns of the 32x16 item (canvas split)"
+    sets = (0xECC3E8, 0xECC628, 0xECC868, 0xECCAA8, 0xECCCE8)
+    spans = [hg05.parse(BASE, p) for p in sets]
+    jp0 = tuple(BASE[spans[0][3] + spans[0][1][0][0]:
+                    spans[0][3] + spans[0][1][0][0] + spans[0][1][0][1]])
+    for p, (_, rel_p, _, do_p) in zip(sets, spans):
+        base_span = tuple(BASE[do_p + rel_p[0][0]:do_p + rel_p[0][0] + rel_p[0][1]])
+        assert base_span == jp0, f"set pair {p:#x}: the shipped 碁石 tile copy differs"
+        en = painted[do_p + rel_p[0][0]:do_p + rel_p[0][0] + rel_p[0][1]]
+        assert bytes(en) != bytes(base_span), f"set pair {p:#x}: no EN ink on its right item"

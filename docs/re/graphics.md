@@ -369,11 +369,42 @@ strip's modal ink 11), so the panel's border, rounded ends and shading survive. 
 items spell STAGE / VS / REMATCH - already Latin in the shipped art.
 
 **Stages.** `patches/gfx_collection_banners.tsv` (7 plates, 26 runs / 7,520 B) and
-`patches/gfx_survival_points.tsv` (`0xE903A0+0x400`), rows g12 / g13. Still JP on the stone
-browser: 対局用 (`0xECAEE8`) and 玄武の碁石 (`0xECC3E8`) - attributed, unpainted, because their
-items mix heights and HG02's x/y are group-relative, so the canvas-centred `repaint()` would chop
-the word; 装備中 has no carrier yet (sentinel at f5600 credits `0xECD640`-`0xECD9E0`, no pair owns
-it). See docs/passes/pass-33-*.md.
+`patches/gfx_survival_points.tsv` (`0xE903A0+0x400`), rows g12 / g13. The browser leftovers
+are closed by pass 35 below. See docs/passes/pass-33-*.md.
+
+## Redraw pipeline pass 35: the stone-browser tabs and set titles - BANDS-per-item (2026-11-26, `tools/gfx_hg05plate.py`, `tools/gfx_hg04plate.py`)
+
+**objmap at f5600 pins the live rows** (HG02 x/y are group-relative - the pass-33 blocker):
+the 対局用 word items stream at (164,24) 32x16 + (196,24) 16x16 and the pair's 16x8/32x8
+underline items at (164,40)/(196,40); the 玄武の碁石 pair streams 32x16 items at (156,64) +
+(188,64). `BANDS` grew per-item boxes for exactly this: `word -> [(item, x0, y0, x1, y1[,
+body, fill, edge])]` in on-screen order, each item's box carrying one slice of the word, so
+mixed-height pairs span items at their own vertical offset and the pair's other items stay
+byte-identical (the underline bar survives). The browser words declare body 0 (transparency):
+the JP labels are outlined glyphs on transparent items, so the box's modal pixel is the white
+FILL - the pass-31 pill trap again; fill 14 / edge 2 are the JP ink pair. The five set-title
+pairs (`0xECC3E8` 玄武, `0xECC628` 青竜, `0xECC868` 朱雀, `0xECCAA8` 白虎, `0xECCCE8` 麒麟)
+each take `"<Set> SET"` over 32x16+32x16; the base ROM ships byte-identical copies of the
+碁石 tile in all five (obj#17 matched it at five offsets), so each copy is painted with its
+own set's word - only Genbu is drawn on any recorded (empty-SRAM) route frame, the other four
+ship painted from the same spec.
+
+**装備中's carrier is a BG plate, not a pair:** the panel itself - map `0xEC6E20` + atlas
+`0xEC6FD0` (104x128, 8bpp), found by a stride-0x80 zero-sweep of HG01/HG04 headers over the
+panel region; pass 33's sentinel windows `0xECD640`-`0xECD9E0` are the stone-icon pairs that
+ride over it. Block budget (pass-33 rule) caps the tab word: the 12 glyph cells own their
+atlas blocks, cells from x40 on ride the shared body block, trim owns x0-7 - 32 usable px,
+and EQUIPPED (47 px at the 1x house caps) does not fit, so the tab reads EQUIP, matching the
+FOR PLAY tab opposite it. Ink stays plate-native: navy 14 glyphs, body 1, the strip survives
+untouched where it already is body.
+
+**Stage / tests / battery.** `patches/gfx_collection_objs.tsv` (9 runs: HG05 payloads
+`0xECB008+0x180` + five set windows + plate blocks `0xEC76A0`/`0xEC79E0`/`0xEC7D20`), row
+g14; `tests/test_gfx_hg05plate.py` gained the BANDS-per-item split assertions. Scratch-shot
+proof `work/gfx/g35` (browser f5600, effect editor f5700 - the same plate/pairs); guards
+0 px at f2400/f3450/f3600. Battery: the `collection` f5700 row gains 1,482 px at
+x[143,216] y[24,76] (FOR PLAY 623 px x[164,211] y[24,39], EQUIP 297 px x[143,174] y[42,53],
+GENBU SET 562 px x[156,216] y[64,76]); no other row moves. See docs/passes/pass-35-*.md.
 
 ## Still open
 

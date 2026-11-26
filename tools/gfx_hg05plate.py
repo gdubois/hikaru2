@@ -85,13 +85,34 @@ TOGGLES = {
     0x822FF0: {"BOY":  (1, 0, 4, 4, 12, 0, (4, 4, 4))},    # 男 pill: body 0x823070, cap 0x823030
     0x8230F0: {"GIRL": (1, 0, 4, 4, 14, 2, (4, 4, 3, 3))}, # 女 pill: body 0x823170, cap 0x823130
 }
-# Box-limited label repaints (pass 33): some labels are baked INTO a chrome sprite - the
+# Box-limited label repaints (pass 33/35): some labels are baked INTO a chrome sprite - the
 # survival course-select panel's 平均ポイント bar is one 64x32 OBJ carrying the dark panel,
 # its grey label strip and the katakana. Only the strip's glyph box is rewritten (blanked to
 # the strip's own index, the word set in the strip's modal ink), so the panel's border,
-# rounded ends and shading survive. word -> (item, box x0, y0, x1, y1 in item-local px)
+# rounded ends and shading survive. word -> [(item, box x0, y0, x1, y1[, body, fill, edge])]
+# in on-screen left-to-right order: each item's box contributes that slice of the word, so
+# a label can span items at its own size/vertical offset (the pass-35 collection browser
+# titles sit in 16x16 sprites next to a grey underline bar the box must not touch). Blank/
+# fill/edge default to the box's modal body and its two commonest inks; the browser words
+# declare body 0 (the JP labels are outlined white glyphs on transparency - the modal pixel
+# of those tiles is the white FILL, not the transparency behind it) with fill 14 / edge 2,
+# the JP ink pair whose outline outweighs the fill in raw counts on the set-title tiles.
 BANDS = {
-    0xE90300: {"Avg points": (0, 6, 16, 58, 30)},   # strip x5-57, JP katakana y18-28
+    0xE90300: {"Avg points": [(0, 6, 16, 58, 30)]},       # strip x5-57, JP katakana y18-28
+    # collection stone browser f5600 (objmap-pinned): 対局用 = 対局 (32x16) + 用 (16x16) at
+    # screen (164,24); the pair's 16x8 + 32x8 items are its grey underline bar at y40 - the
+    # box lists only the word items, the bar survives (HG02 x/y are group-relative; the
+    # live OAM rows are what pass 33 could not get from the records).
+    # (declared: body 0 = transparent, fill 14 white, edge 2 navy)
+    0xECAEE8: {"For play":   [(3, 0, 0, 32, 16, 0, 14, 2), (2, 0, 0, 16, 16, 0, 14, 2)]},
+    # (the bar items 0/1 stay untouched)
+    # the stone-row title, one pair per set (objmap f5600: item 1 at x156, item 0 at x188):
+    # 玄武/青竜/朱雀/白虎/麒麟 の碁石 -> the glossary's romanised set names + SET.
+    0xECC3E8: {"Genbu set":  [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
+    0xECC628: {"Seiryu set": [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
+    0xECC868: {"Suzaku set": [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
+    0xECCAA8: {"Byakko set": [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
+    0xECCCE8: {"Kirin set":  [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
 }
 # the pill face index (band interior) and modal glyph ink of the JP art
 TOG_FACE, TOG_INK = 6, 15
@@ -102,7 +123,7 @@ def bar_words(pair: int):
     """(word, HG05 item indices) for every entry `pair` declares, of whichever kind."""
     return (SPEC.get(pair, {}).items()
             or [(w, [b]) for w, (b, *_r) in TOGGLES.get(pair, {}).items()]
-            or [(w, [b]) for w, (b, *_r) in BANDS.get(pair, {}).items()])
+            or [(w, [b for (b, *_r) in boxes]) for w, boxes in BANDS.get(pair, {}).items()])
 
 
 
@@ -190,41 +211,69 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
 
 
 def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
-    """Rewrite a label baked inside a chrome sprite: blank the strip box to the strip's own
-    index, typeset the English word in the box's modal ink, leave every other pixel alone."""
+    """Rewrite a label's glyph box(es), leaving every other pixel alone: blank each item's
+    box to its own modal body index, typeset the English word across the boxes (each shows
+    its slice, vertically centred in its own box), and set it in the box's modal ink - or,
+    for a transparent-body label sprite, fill + a 1 px outline in the next ink the JP art
+    used, matching the JP outlined-white style."""
     labels, runs, _, data_off = hg05.parse(bytes(rom), pair)
     runs = [(data_off + o, ln) for o, ln in runs]
     changed: dict[int, int] = {}
-    for word, (item, x0, y0, x1, y1) in BANDS[pair].items():
-        off, blen = runs[item]
-        w, h = hg05.item_dims(labels[item], blen // 32)
-        cols = w // 8
-        pts = [[0] * w for _ in range(h)]
-        for t in range(blen // 32):
-            for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):
-                for px, v in enumerate(row):
-                    pts[(t // cols) * 8 + py][(t % cols) * 8 + px] = v
-        box = [pts[y][x] for y in range(y0, y1) for x in range(x0, x1)]
-        body = collections.Counter(box).most_common(1)[0][0]      # the strip itself
-        ink = collections.Counter(v for v in box if v and v != body).most_common(1)[0][0]
-        grid, gw, gh = typeset(word, x1 - x0, y1 - y0)
+    for word, boxes in BANDS[pair].items():
+        item_boxes = []
+        for spec in boxes:
+            item, x0, y0, x1, y1 = spec[:5]
+            off, blen = runs[item]
+            w, h = hg05.item_dims(labels[item], blen // 32)
+            cols = w // 8
+            pts = [[0] * w for _ in range(h)]
+            for t in range(blen // 32):
+                for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):
+                    for px, v in enumerate(row):
+                        pts[(t // cols) * 8 + py][(t % cols) * 8 + px] = v
+            box = [pts[y][x] for y in range(y0, y1) for x in range(x0, x1)]
+            body = spec[5] if len(spec) > 5 else collections.Counter(box).most_common(1)[0][0]
+            nz = collections.Counter(v for v in box if v and v != body)
+            fill = spec[6] if len(spec) > 6 else nz.most_common(1)[0][0]      # JP word ink
+            edge = spec[7] if len(spec) > 7 else (
+                nz.most_common(2)[1][0] if body == 0 and len(nz) > 1 else fill)
+            item_boxes.append((item, x0, y0, x1, y1, pts, cols, body, fill, edge))
+        avail_w = sum(b[3] - b[1] for b in item_boxes)
+        avail_h = min(b[4] - b[2] for b in item_boxes)
+        grid, gw, gh = typeset(word, avail_w, avail_h)
         if grid is None:
-            raise SystemExit(f"'{word}' does not fit {x1 - x0}x{y1 - y0} px in band {pair:#x}")
-        ox = x0 + (x1 - x0 - gw) // 2
-        oy = y0 + (y1 - y0 - gh) // 2
-        for y in range(y0, y1):
-            for x in range(x0, x1):
-                pts[y][x] = body
-        for dy, row in enumerate(grid):
-            for dx, v in enumerate(row):
-                if v:
-                    pts[oy + dy][ox + dx] = ink
-        for t in range(blen // 32):
-            tile = [pts[(t // cols) * 8 + py][(t % cols) * 8:(t % cols) * 8 + 8]
-                    for py in range(8)]
-            atlas = atlas_codec.enc(tile)
-            for b in range(32):
-                changed[off + t * 32 + b] = atlas[b]
+            raise SystemExit(f"'{word}' does not fit {avail_w}x{avail_h} px in band {pair:#x}")
+        ring = [[grid[gy][gx] == 0 and any(
+                    0 <= gy + dy < gh and 0 <= gx + dx < gw and grid[gy + dy][gx + dx]
+                    for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+                 for gx in range(gw)] for gy in range(gh)]
+        for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    pts[y][x] = body
+        woff = (avail_w - gw) // 2                # centred in the summed box canvas
+        acc = 0
+        for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
+            oy = y0 + (y1 - y0 - gh) // 2
+            for cx in range(acc, acc + x1 - x0):  # canvas column -> grid column
+                gx = cx - woff
+                if not 0 <= gx < gw:
+                    continue
+                ipx = x0 + cx - acc
+                for gy in range(gh):
+                    if grid[gy][gx]:
+                        pts[oy + gy][ipx] = fill
+                    elif edge != fill and ring[gy][gx]:
+                        pts[oy + gy][ipx] = edge
+            acc += x1 - x0
+        for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
+            off, blen = runs[item]
+            for t in range(blen // 32):
+                tile = [pts[(t // cols) * 8 + py][(t % cols) * 8:(t % cols) * 8 + 8]
+                        for py in range(8)]
+                atlas = atlas_codec.enc(tile)
+                for b in range(32):
+                    changed[off + t * 32 + b] = atlas[b]
     for a, v in changed.items():
         rom[a] = v
     return runs, changed
@@ -319,15 +368,17 @@ def main() -> int:
         open(a.out, "wb").write(rom)
         print("wrote", a.out)
     if a.preview:
-        img = Image.new("RGB", (300, 16 * sum(len(bar_words(p)) for p in a.pair)), (40, 40, 40))
+        img = Image.new("RGB", (300, 32 * sum(len(bar_words(p)) for p in a.pair)), (40, 40, 40))
         y = 0
         for pair in a.pair:
             labels, runs, _, do = hg05.parse(bytes(rom), pair)
             for word, idxs in bar_words(pair):
                 cx = 0
+                row_h = 16
                 for i in idxs:
                     off = do + runs[i][0]; n = runs[i][1] // 32
                     w, h = hg05.item_dims(labels[i], n)
+                    row_h = max(row_h, h)
                     for t in range(n):
                         tx, ty = t % (w // 8), t // (w // 8)
                         for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):
@@ -335,7 +386,7 @@ def main() -> int:
                                 if v:
                                     img.putpixel((cx + tx * 8 + px, y + ty * 8 + py), (230, 210, 40))
                     cx += w
-                y += 16
+                y += row_h
         img.save(a.preview)
         print("preview", a.preview)
     return 0

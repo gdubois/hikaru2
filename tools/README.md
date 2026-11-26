@@ -108,6 +108,8 @@ stayed and why.
 - `gfx_begpage.py` - the 初心者設定 (beginner setup) page's OBJ canvases (`patches/gfx_begpage.tsv`); `--scratch ROM` paints a copy of the JP ROM without touching `build/`, `--boxes` prints each label's Japanese ink box
 - `gfx_bubbles.py` - Sai's speech bubbles in the tutorial match
 - `gfx_barwords.py` - the match top bar's word canvas
+- `gfx_hg05plate.py` - repaint label words shipped as HG02+HG05 OBJ pairs (SPEC whole-item bars, TOGGLES pills, BANDS chrome strips incl. per-item boxes for mixed-height pairs)
+- `gfx_hg04plate.py` - repaint words baked into HG01+HG04 BG plates with block-budget boxes (shared atlas blocks stay byte-identical)
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
 - `gfx_rankup.py` - the rank-up banner (`patches/gfx_rankup.tsv`); `--dump PNG` reads a ROM's shipped banner bytes back as a grey ramp

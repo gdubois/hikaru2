@@ -80,6 +80,16 @@ SPEC = {
     0xE8E010: [("Normal", 40, 0, 136, 24, 15, 3, 3, (24, 0, 152, 24))],
     0xE8E8F4: [("Hard", 40, 0, 112, 24, 15, 3, 3, (24, 0, 152, 24))],
     0xE8F098: [("Extra", 40, 0, 112, 24, 15, 3, 3, (24, 0, 152, 24))],
+    # pass 35 - the collection stone browser's right panel (104x128 plate, 8bpp atlas):
+    # 装備中 sits as navy ink on the panel's white tab strip (box body 1, fill 14 - the
+    # word repaint keeps the strip white and just replaces the ink). Block budget
+    # (pass-33 rule): the 12 glyph cells own their atlas blocks, but every strip cell from
+    # x40 on rides the body block shared with 70 other cells, and the rounded trim owns
+    # x0-7 - so the word may only cover x8-40 (32 px, 1x house caps: EQUIPPED's 47 px
+    # never fits), and the tab noun loses its suffix like the pass-33 banners. The same
+    # plate backs the effect editor's panel, where the tab is identical. 対局用 / the
+    # set-title row ride over it as OBJ (gfx_hg05plate BANDS, pass 35).
+    0xEC6E20: [("Equip", 8, 22, 40, 34, 1, 14, 4)],
 }
 # (scale, font) tried in order; the first that fits the box wins
 STYLES = [(2, gfx_font.GLYPHS), (2, gfx_font.FONT4), (2, gfx_font.FONT3),
