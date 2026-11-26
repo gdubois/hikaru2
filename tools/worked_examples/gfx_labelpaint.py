@@ -7,7 +7,7 @@ the sweep prints the box of the pixels it killed, floored to the 8 px grid. That
 the whole link between the ROM and the screen, so the FACES table below can put any word
 at any pixel position the sweep covered - a face rect plus its lines, centred in the rect.
 
-    python3 tools/gfx_labelpaint.py <unstaged rom> tools/labelpaint_tiles.txt out.tsv
+    python3 tools/worked_examples/gfx_labelpaint.py <unstaged rom> tools/worked_examples/labelpaint_tiles.txt out.tsv
 """
 from collections import Counter
 import re

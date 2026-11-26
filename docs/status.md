@@ -355,3 +355,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-38-the-screen-battery-gets-a-machine-baseline-qa-baseline-tsv-compared-on-every-run-2026-11-26.md
 - docs/passes/pass-39-the-en-overlay-grammar-moves-into-one-module-read-slots-and-the-sanctioned-sets-2026-11-26.md
 - docs/passes/pass-40-the-emulator-boot-dance-and-the-poke-grammar-fold-into-one-seam-mgba-boot-2026-11-26.md
+- docs/passes/pass-41-dead-game-1-drawing-machinery-quarantined-to-worked-examples-2026-11-26.md

@@ -7,9 +7,10 @@ English art, so re-running the painter on build/ would bake English-on-English r
 that fail build.py's drift assert. This writes the stage's `old` bytes back over the
 built ROM, giving the pre-stage image the painter expects.
 
-    python3 tools/gfx_unstage.py "build/Hikaru no Go (English).gba" \
-        --tsv patches/gfx_bubbles.tsv --out work/gfx/pre_bubbles.gba
-    python3 tools/gfx_bubbles.py work/gfx/pre_bubbles.gba --tsv patches/gfx_bubbles.tsv
+    python3 tools/gfx_unstage.py "build/Hikaru no Go 2 (English).gba" \
+        --tsv patches/gfx_menu_bars.tsv --out work/gfx/pre_menu_bars.gba
+    python3 -X utf8 tools/gfx_hg05plate.py work/gfx/pre_menu_bars.gba \
+        --pair 0xB736CC --tsv patches/gfx_menu_bars.tsv
     python3 -X utf8 build.py
 
 Other stages' bytes are left alone: gfx runs are disjoint, so the result keeps every

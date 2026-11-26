@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
-"""gfx_rankup.py - letter the rank-up banner in English (patches/gfx_rankup.tsv).
+"""gfx_rankdown.py - letter the rank-DOWN bubble in English (patches/gfx_rankdown.tsv).
 
-The banner is two **chunky 4bpp** objects, row-major 8x8 tiles, low nibble = left
-pixel (the engine converts chunky->planar on load; docs/re/graphics.md §Rank-up
-banner): `0x4FFF04` = 64x64 left part (hikago.xml `rankup1`), `0x4FFB04` = 32x64
-right cap (`rankup2`). Read side by side they hold ONE speech bubble:
-「ランクが上がりました」 "your rank went up", two kana lines (canvas rows 7-32) and
-the tail below them (rows 43-53). Index map: bubble body 15, outline+tail gradient
-5-14, kana stroke 1-4 with an 8-14 antialias halo, 0 transparent.
+The rank-DOWN bubble is the sibling of the rank-up banner: scene object record
+`0x321E14` names art `0x500704`-`0x501324` (docs/re/graphics.md §Rank-up banner, pass 55),
+and it is the **same canvas in the same codec** - chunky 4bpp, row-major 8x8, low nibble =
+left pixel (the engine copies these blocks verbatim). The record's art pointer addresses an
+`HG` container header (magic `48 47`) at `0x500704+0x20`, byte-identical to the up-block's at
+`0x4FFAE4`, and the 96 canvas tiles follow it: `0x500724` = 32x64 right cap,
+`0x500B24` = 64x64 left part. The header is not canvas and is left untouched, as there.
 
-Paint = kana ink only, index-preserving (the banner's palette has never been seen
-on screen, so re-colouring is not an option). The outline+tail is the single
-non-transparent component that touches the canvas edge; every other component
-(11, all inside rows 7-32) is a kana stroke or fragment. Those are cleared to the
-body index and the English is drawn with 5x7 capitals at pitch 6 in index 1 - the
-kana's own stroke index, same as the in-match bubbles (tools/gfx_bubbles.py).
+Read side by side they hold ONE speech bubble: 「ランクが下がりました」 "your rank went down",
+two kana lines (canvas rows 12-38 - five rows lower than the up-bubble's 7-32, because the
+tail hangs on the other side) and the tail. Index map is the up-bubble's: bubble body 15,
+outline+tail gradient 5-14, kana stroke 1-4 with an 8-14 antialias halo, 0 transparent.
 
-Correcting the record: there is no pop-SFX/spark art at rows 43-56 - every non-outline
-component in the JP pair sits inside rows 7-32. What pass 8 *did* ship at these offsets was
-a repaint through a sheared canvas (its 64x64 and 32x64 pixel buffers concatenated, then
-re-read 96 px wide): a scrambled `RANK|UP!` inside patches/gfx_labels.tsv. Those two rows
-are deleted; this table replaces them.
+Paint = kana ink only, index-preserving. The outline+tail is the single non-transparent,
+non-body component that reaches the canvas edge; the other 12 components (all inside rows
+12-38) are kana strokes and fragments, cleared to the body index. The English is drawn with
+the repo's 5x7 capitals at pitch 6 in index 1 - the kana's own stroke index (ruling 26, pass
+51 family), same as gfx_rankup.py. Re-colouring stays off the table: pass 56's shot
+shows index 1 renders near-black on the cream body, which is what the ink wants anyway.
 
-    python3 -X utf8 tools/gfx_rankup.py ROM --tsv patches/gfx_rankup.tsv [--png PNG]
-    python3 -X utf8 tools/gfx_rankup.py "build/Hikaru no Go (English).gba" --dump PNG
+    python3 -X utf8 tools/gfx_rankdown.py ROM --tsv patches/gfx_rankdown.tsv [--png PNG]
+    python3 -X utf8 tools/gfx_rankdown.py "build/Hikaru no Go (English).gba" --dump PNG
 ROM must be the post-text, pre-gfx image, so `old` matches build.py's drift assert:
     python3 -X utf8 tools/shared/tools/bps.py apply "rom/Hikaru no Go (Japan).gba" \\
         patches/hikago_v0.3_text.bps work/qa/pre_gfx.gba
@@ -38,11 +37,11 @@ from collections import deque
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gfx_labels import block_get, block_put, blit, text_w  # noqa: E402
 
-LEFT, RIGHT = 0x4FFF04, 0x4FFB04      # 64x64 left part, 32x64 right cap
+LEFT, RIGHT = 0x500B24, 0x500724      # 64x64 left part, 32x64 right cap
 OBJS = ((LEFT, 64), (RIGHT, 32))
 W, H = 96, 64                         # the two objects as one canvas
 BODY, INK = 15, 1                     # bubble body / kana stroke index
-LINES = ("YOUR RANK", "WENT UP")      # 「ランクが上がりました」, full words, 2 lines
+LINES = ("YOUR RANK", "WENT DOWN")    # 「ランクが下がりました」, mirrors "WENT UP"
 
 
 def strip_get(rom):
@@ -82,7 +81,7 @@ def kana(img):
                         q.append(n)
     ink = [c for c in comps
            if not any(p % W in (0, W - 1) or p // W in (0, H - 1) for p in c)]
-    assert len(ink) == 11, "expected 11 kana components, got %d" % len(ink)
+    assert len(ink) == 12, "expected 12 kana components, got %d" % len(ink)
     return [p for c in ink for p in c]
 
 
@@ -90,13 +89,13 @@ def paint(img):
     """Clear the kana, letter the English, return (cleared, inked) pixel lists."""
     kp = kana(img)
     ys = sorted({p // W for p in kp})
-    bands = []                             # the JP line bands: 7-18 and 21-32
+    bands = []                             # the JP line bands: 12-23 and 26-38
     for v in ys:
         if bands and v == bands[-1][1] + 1:
             bands[-1][1] = v
         else:
             bands.append([v, v])
-    cx = (min(p % W for p in kp) + max(p % W for p in kp)) // 2   # JP centre line
+    cx = (min(p % W for p in kp) + max(p % W for p in kp)) // 2   # JP centre line = 45
     for p in kp:
         img[p] = BODY
     inked = []
@@ -130,7 +129,7 @@ def rows(rom):
 
 
 def grey(img):
-    """The banner's palette has never been seen, so render indices as a grey ramp."""
+    """The bubble's palette has never been seen, so render indices as a grey ramp."""
     from PIL import Image
     im = Image.new("L", (W, H))
     im.putdata([v * 17 for v in img])
@@ -143,7 +142,7 @@ def main():
     ap.add_argument("--tsv")
     ap.add_argument("--png")
     ap.add_argument("--dump", metavar="PNG",
-                    help="render the ROM's shipped banner bytes, no painting")
+                    help="render the ROM's shipped bubble bytes, no painting")
     a = ap.parse_args()
     rom = open(a.rom, "rb").read()
     if a.dump:
@@ -162,8 +161,8 @@ def main():
         print("preview ->", a.png)
     if a.tsv:
         with open(a.tsv, "w", encoding="utf-8") as f:
-            f.write("# rom_offset\told_hex\tnew_hex - rank-up banner (0x4FFF04 + "
-                    "0x4FFB04), chunky 4bpp, kana ink only (tools/gfx_rankup.py)\n")
+            f.write("# rom_offset\told_hex\tnew_hex - rank-DOWN bubble (0x500B24 + "
+                    "0x500724), chunky 4bpp, kana ink only (tools/gfx_rankdown.py)\n")
             f.write("\n".join("%d\t%s\t%s" % r for r in rs) + "\n")
         print("wrote %s (%d rows)" % (a.tsv, len(rs)))
 

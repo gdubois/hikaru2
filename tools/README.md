@@ -104,26 +104,31 @@ stayed and why.
 - `gfx_diff2tsv.py` - painted ROM -> gfx stage TSV (contiguous runs, old bytes from the ROM the stage applies to)
 - `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
 - `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
-- `gfx_labelpaint.py` - place lettering at pixel positions on BG-tile surfaces (`labelpaint_tiles.txt` = its sweep log)
-- `gfx_matchlabels.py` - match-setup labels: OBJ cells, white body + JP-colour outline
-- `gfx_begpage.py` - the 初心者設定 (beginner setup) page's OBJ canvases (`patches/gfx_begpage.tsv`); `--scratch ROM` paints a copy of the JP ROM without touching `build/`, `--boxes` prints each label's Japanese ink box
-- `gfx_bubbles.py` - Sai's speech bubbles in the tutorial match
-- `gfx_barwords.py` - the match top bar's word canvas
 - `gfx_hg05plate.py` - repaint label words shipped as HG02+HG05 OBJ pairs (SPEC whole-item bars, TOGGLES pills, BANDS chrome strips incl. per-item boxes for mixed-height pairs)
 - `gfx_hg04plate.py` - repaint words baked into HG01+HG04 BG plates with block-budget boxes (shared atlas blocks stay byte-identical)
 - `plate_core.py` - the shared core of the three live repainters: blank/typeset (plate, bar and pill-advance rules), modal ink, table-membership / carrier-slack / shared-block validation, and the run-merged stage-TSV writer (`tools/passes` pass 37)
 - `gfx_nameblob.py` - repaint the words baked into the name-entry mode-2 bitmap blob (`--map tools/nameentry_tiles.txt --stage pills`)
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
-- `gfx_rankup.py` - the rank-up banner (`patches/gfx_rankup.tsv`); `--dump PNG` reads a ROM's shipped banner bytes back as a grey ramp
-- `gfx_rankdown.py` - the rank-DOWN bubble twin of the banner above (`patches/gfx_rankdown.tsv`); same `--dump PNG` read-back
-- `gfx_panel.py` - the free-play in-match side panel's label rows (`patches/gfx_panel.tsv`); the pool is raw 8bpp (one byte per screen pixel), packed as one 4x8 strip per `0x20` entry in diagonal column-pair order, so there is no codec to reverse - `--dump ROM.png` renders every screen pixel the pool region feeds as a grey ramp (x0,y0 = the region's first byte), `--apply ROM` prints what is painted there now, `--scratch ROM` writes the English label rows into a copy; A/B it cold with `patchdiff.py --patch name=@patches/gfx_panel.tsv --shot FRAME` (patchdiff now takes a stage TSV, and its default shot frame is the longest press line, not the route total - pass `--shot`)
 - `gfx_locsheet.py` - the 23 mode/location banner labels straight out of a ROM
 - `gfx_strippng.py` - strip PNGs for the bubble/bar canvases
 - `gfx_unstage.py` - rebuild a stage's "unstaged" base ROM (undo one patch)
   - `gfx_stagescan.py` - `overlaps`: no two stage TSV rows claim the same ROM bytes; `diff BASE SCRATCH`: every byte the scratch changes falls inside the merged union of declared spans. Gated by `tests/test_gfx_stagescan.py`
 - `gfxpatch.py` - apply `offset old_hex new_hex` TSV stages, with selftest
 - `upstream_gfx.py` - diff our graphics stages against upstream's redrawn `docs/re/hikago/graphics/*.bmp`
+
+## Worked examples (quarantined game-1 machinery, `tools/worked_examples/`)
+Dead as of pass 41 - kept as worked examples per ruling 10, never run against this
+ROM; their gate is `../hikaru`. See `tools/worked_examples/README.md`.
+- `gfx_labelpaint.py` - place lettering at pixel positions on BG-tile surfaces (`labelpaint_tiles.txt` = its sweep log)
+- `gfx_matchlabels.py` - match-setup labels: OBJ cells, white body + JP-colour outline
+- `gfx_begpage.py` - the 初心者設定 (beginner setup) page's OBJ canvases (`patches/gfx_begpage.tsv`); `--scratch ROM` paints a copy of the JP ROM without touching `build/`, `--boxes` prints each label's Japanese ink box
+- `gfx_bubbles.py` - Sai's speech bubbles in the tutorial match
+- `gfx_barwords.py` - the match top bar's word canvas
+- `gfx_rankup.py` - the rank-up banner (`patches/gfx_rankup.tsv`); `--dump PNG` reads a ROM's shipped banner bytes back as a grey ramp
+- `gfx_rankdown.py` - the rank-DOWN bubble twin of the banner above (`patches/gfx_rankdown.tsv`); same `--dump PNG` read-back
+- `gfx_panel.py` - the free-play in-match side panel's label rows (`patches/gfx_panel.tsv`); the pool is raw 8bpp (one byte per screen pixel), packed as one 4x8 strip per `0x20` entry in diagonal column-pair order, so there is no codec to reverse - `--dump ROM.png` renders every screen pixel the pool region feeds as a grey ramp (x0,y0 = the region's first byte), `--apply ROM` prints what is painted there now, `--scratch ROM` writes the English label rows into a copy; A/B it cold with `patchdiff.py --patch name=@patches/gfx_panel.tsv --shot FRAME` (patchdiff now takes a stage TSV, and its default shot frame is the longest press line, not the route total - pass `--shot`)
+
 
 ## What changes when you port this to another GBA game
 

@@ -6,7 +6,7 @@ every readable word the same way the ring does: baked 4 bpp chunky OBJ canvases 
 32 B/tile, low nibble = left pixel, index 0 transparent = the metal-panel BG, ink ramp 1..7)
 DMA'd verbatim into OBJ VRAM slots - no LZ77, no atlas, no glyph table. Canvas bases, tile
 counts and screen boxes are pinned in docs/re/graphics.md, "Beginner setup page labels
-(pass 46)". Same family of fix as tools/gfx_matchlabels.py (which paints the ring itself).
+(pass 46)". Same family of fix as gfx_matchlabels.py (which paints the ring itself).
 
 Tile order: inside one canvas the tiles run row-major over the OBJ cell, and a multi-canvas
 word is stored right-to-left in ROM (rightmost word first), exactly as in the ring strips:
@@ -35,7 +35,7 @@ the JP drew them in its own hand and they jar against the capitals beside them. 
 JP frame pins every byte-identical copy: big ON 0x4F26EC (box (32,20)) with twin 0x4EAFEC;
 big OFF 0x4F1F8C (box (0,58), 64x32); small OFF 0x4EF7A4 (box (176,100), the WARNING value)
 with four more copies - two here (0x4F2BEC, padstone-table 0x7F0F68) and two on the ring/menu
-(0x4EAEBC, 0x4EB2EC -> tools/gfx_matchlabels.py). 有 has a byte-identical copy at 0x7F18C8
+(0x4EAEBC, 0x4EB2EC -> gfx_matchlabels.py). 有 has a byte-identical copy at 0x7F18C8
 inside the padstone table - both get the same canvas (the 置 rule; tools/objfind.py --dupes).
 
     python3 tools/gfx_begpage.py "rom/Hikaru no Go (Japan).gba" --tsv patches/gfx_begpage.tsv

@@ -13,6 +13,7 @@ tools/*/
 !tools/hooks/
 !tools/fonts/
 !tools/shared/
+!tools/worked_examples/
 *.sfc
 *.smc
 *.gba

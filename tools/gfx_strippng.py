@@ -9,7 +9,8 @@ shipped rows put in VRAM - instead of trusting the in-game frame.
     python3 tools/gfx_strippng.py "build/Hikaru no Go (English).gba" --record 0x4FC12C
     python3 tools/gfx_strippng.py ROM --record 0x4F9C5C --pal work/qa/pal.bin --zoom 4
 
-`--painter` names the module holding RECORDS (default gfx_bubbles; any painter with
+`--painter` names the module holding RECORDS (required; the game-1 painter
+gfx_bubbles.py lives in tools/worked_examples/); any painter with
 that record shape - (jp, payload, span, blocks, ...) and tile_xy/TILE). Index 0 is
 OBJ transparency (drawn black); unmapped indices are magenta unless --pal gives a
 16-entry GBA palette dump (.bin, 5-byte little-endian BGR555 entries, e.g. from
@@ -20,11 +21,12 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "worked_examples"))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("rom")
 ap.add_argument("--record", required=True, help="payload offset, hex or decimal")
-ap.add_argument("--painter", default="gfx_bubbles")
+ap.add_argument("--painter", required=True)
 ap.add_argument("--out")
 ap.add_argument("--zoom", type=int, default=4)
 ap.add_argument("--pal", help="16-entry palette dump to colour the indices")

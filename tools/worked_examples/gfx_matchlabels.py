@@ -8,7 +8,7 @@ Both screens draw every readable word with OBJ tiles: baked 4 bpp chunky strips
 (`docs/re/multiplayer.md`, pass 19: per-label bases, screen boxes and tile grids,
 all swept with tools/mgba_sweep.py --step 0x20 --set 0xFF on the two routes).
 So each label repaints at equal tile count in place, same family of fix as the
-bar words (tools/gfx_barwords.py) and the bubble sentences (tools/gfx_bubbles.py).
+bar words (gfx_barwords.py, same dir) and the bubble sentences (gfx_bubbles.py).
 
 Tile order (swept per 0x20 window, pinned to screen pixels with the OAM decode):
 inside one label the tiles run row-major over the OBJ cell, and a multi-cell run
