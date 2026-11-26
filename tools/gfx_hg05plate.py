@@ -80,14 +80,9 @@ SPEC = {
     0xEE219C: {"Rename":     [1, 0]},       # 名前変更 (glossary: RENAME)
     0xEE235C: {"Erase data": [2, 1, 0]},    # バックアップ初期化 (glossary: ERASE DATA)
     0xEE26AC: {"Key setup":  [2, 1, 0]},    # キー配置
-    # pass 59 - the free-play setup chain's three match-mode buttons (mode screen f2350): measured
-    # and paint-verified on a scratch build, parked commented because a new patches/*.tsv must be
-    # wired into build.py GFX_STAGES (text-index g-rows + battery re-baseline) together with the
-    # plate bars and the still-open tab words in gfx_hg04plate's pass-59 note. Un-comment with
-    # them:
-    #   0x868320: {"Manual": [1, 0]},             # マニュアル
-    #   0x868560: {"Auto handicap": [2, 1, 0]},   # オートハンデ (item 0 = the trailing 8x16 slice)
-    #   0x8687F0: {"Challenge": [2, 1, 0]},       # チャレンジ
+    0x868320: {"Manual": [1, 0]},             # マニュアル
+    0x868560: {"Auto handicap": [2, 1, 0]},   # オートハンデ (item 0 = the trailing 8x16 slice)
+    0x8687F0: {"Challenge": [2, 1, 0]},       # チャレンジ
     # The rules / support tab words are measured and fit, but they are NOT in the stage yet: the
     # tab row's own strip pair (0x829D20 rules screen f2600, 0x82AB80 support screen f3500 - box
     # (7,49,224,32)) carries the same katakana baked in, and the standalone word sprites are

@@ -7,16 +7,20 @@
   キャラクター選択 `0x83CEE8`, 対局モード `0x866588`, 対局ルール設定 `0x825C04`, 対局サポート設定
   `0x826D4C`, the 成績管理 band `0xEDC908` and the フリー対局 tag `0x82596C` on BG plates
   (`gfx_hg04plate` SPEC, body 15 = bar yellow / ink 3 = black), and only the マニュアル /
-  オートハンデ / チャレンジ buttons are HG05 pairs (`gfx_hg05plate` SPEC). The measured SPEC rows
-  are committed **commented** (a `patches/*.tsv` cannot sit unwired in `build.py GFX_STAGES` -
-  `test_stage_shape` / `test_gfxpatch` / `test_textindex` fail), so the built image is unchanged
-  and no battery row moves until the two pending pieces land: the rules/support tab words (the
-  tab strip pair `0x829D20`/`0x82AB80` bakes the same katakana, which shows through the
-  transparent word art) and FILE SELECT
-  (`0xEDAFC8` items 4/3/2, ink runs past the right orb). Panel rows (九路盤 … 最良) are
-  ROM-unique HG05 runs at `0x834B48+`/`0x8374xx`/`0x83C9xx` - same tool, not the shared pool,
-  and some words exist twice (`0x834EC8` and `0x835088`). New route `tools/routes/freeplay_support.txt`.
-  Shots `work/gfx/p59/final/`, probes `work/gfx/p59/probe*.py`.
+  オートハンデ / チャレンジ buttons are HG05 pairs (`gfx_hg05plate` SPEC). **Shipped**:
+  `patches/gfx_freeplay_bars.tsv` (22 runs) + `patches/gfx_freeplay_words.tsv` (3 runs) wired into
+  `GFX_STAGES`, text rows g16/g17, pins `tests/test_gfx_freeplay.py`; built image sha1
+  `7d2545f18a05707ba04f4e1669665748d4d6d3d8` (was 513173be). Regression 0 px at
+  title/menu/name_entry/freeplay_resign - and that last one says the resign panel's フリー対局 tag
+  is a different carrier, still open. Still stopped in the family: the rules/support tab words (the
+  tab strip pair `0x829D20`/`0x82AB80` bakes the same katakana and shows through the transparent
+  word art - fix shape: strip + words in ONE stage) and FILE SELECT (`0xEDAFC8` items 4/3/2, ink
+  runs past the right orb). Panel rows (九路盤 … 最良) are ROM-unique HG05 runs at
+  `0x834B48+`/`0x8374xx`/`0x83C9xx` - same tool, not the shared pool, some words twice
+  (`0x834EC8` + `0x835088`). New route `tools/routes/freeplay_support.txt`; battery rows that move:
+   freeplay_game family frames, rankrec f2450, the f7500 tag, freeplay_support (new row);
+   freeplay_resign / title / menu / name_entry unchanged. Shots `work/gfx/p59/ab/new/` (built
+   image) vs `.../ab/prev/`, probes `work/gfx/p59/probe*.py`.
 - **Playtest bug 5 is a gfx card, not text staging (pass 52)**: pass 51's "every banner glyph is inline
   script text" is wrong. The campaign-transition cards (f2920 キャンペーン, f3000 葉瀬中 理科室,
   f13050 ヒカルの部屋) are drawn white-on-black BG-plate signage - the named slots (`0x73FF60`/`0x70682C`

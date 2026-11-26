@@ -46,23 +46,35 @@ body block shared by 48 cells, so RECORDS starts at x8 (48 px).
 
 ## Stages
 
-Not committed. `test_stage_shape` / `test_gfxpatch` require every `patches/*.tsv` to be listed in
-`build.py GFX_STAGES` (and `test_textindex` then wants g-rows over every byte it writes), so a
-half-finished family cannot park a stage file in the tree. The measured SPEC rows - the six plate
-carriers in `gfx_hg04plate` and the three mode-button pairs in `gfx_hg05plate` - are committed
-**commented**, with their boxes and block budgets; uncomment them and regenerate the two TSVs
-(`gfx_freeplay_bars.tsv` 22 runs / 6.4 KB, `gfx_freeplay_words.tsv` 3 runs / 1.7 KB) in the same
-commit that lands the two open pieces (tab-strip words, FILE SELECT orb) and re-baselines the
-battery. The built image is unchanged by this pass, so no battery row moves with it.
+`patches/gfx_freeplay_bars.tsv` (22 runs / 6.4 KB - the six plate carriers) and
+`patches/gfx_freeplay_words.tsv` (3 runs / 1.7 KB - the three mode buttons), wired into
+`build.py GFX_STAGES`, with text-index rows g16/g17 (+ regenerated `docs/text-index.md`) and
+pins in `tests/test_gfx_freeplay.py` (both stages round-trip from SPEC byte-for-byte; the
+measured plate boxes are asserted so a widened box cannot silently eat the clipped GAME MODE
+run). Built image: sha1 `7d2545f18a05707ba04f4e1669665748d4d6d3d8` (was 513173be).
 
 ## Verification actually run
 
-Scratch = current build image (513173be) + the two generated stages; no write-range/drift assert
-hit. Shots read by eye: `work/gfx/p59/final/scratch_gba_f00{1900,2350,2600,3500}.png` and
-`work/gfx/p59/f002450`. f2350 reads FREE GAME / GAME MODE / MANUAL / AUTO HANDICAP / CHALLENGE
-with pills, orbs and the board chrome intact; f1900/f2600 read the bar + corner tag.
-NOT run: patchdiff regression, check.py, the battery.
-## Battery rows expected to move when the stages are wired
+Regression (`tools/patchdiff.py`, base = the previous build image, each stage applied on top):
+`title` / `menu` / `name_entry` / `freeplay_resign` all read **0 px** for both stages. Note the
+last one: the フリー対局 tag on the resign panel is *not* fed by `0x82596C`, so pass-54's row 7
+is not covered by this stage - that panel's tag copy is still open.
 
-freeplay_game (f1900/f2350/f2600 shots), freeplay family frames, rankrec (f2450 title band),
-freeplay_support (new route), and the freeplay_resign family corner tag.
+Intended movement (A/B cold boot, previous image rebuilt by reverting the stage rows from the
+built image; `work/gfx/p59/abdiff2.py`): freeplay_game f1900 1873 px bbox (1,3)-(188,42);
+f2350 2813 px bbox (1,3)-(160,130) (bar + the three buttons); f2600 1954 px; freeplay_support
+f3500 2099 px; rankrec f2450 346 px bbox (8,3)-(53,14) = the RECORDS band.
+
+Eyes on the BUILT image (shots in `work/gfx/p59/ab/new/`, previous image in `.../ab/prev/`):
+f1900 CHARACTER SELECT + FREE GAME with portrait/VS chrome intact, f2350 GAME MODE + MANUAL /
+AUTO HANDICAP / CHALLENGE, f2600 GAME RULES, f3500 GAME SUPPORT, f2450 RECORDS.
+
+Gates: `tools/check.py` green (pre-commit), `tools/splitstatus.py --check` rc 0,
+`tools/textindex.py --check` rc 0.
+
+## Battery rows expected to move
+
+freeplay_game / freeplay family frames (f1900/f2350/f2600, and any frame showing the setup bars
+or the corner tag: the f7500 file-select screen's tag moves while its FILE SELECT bar stays JP),
+rankrec (f2450 title band), and freeplay_support (a NEW route: `tools/routes/freeplay_support.txt`,
+f3500). freeplay_resign and the title/menu/name_entry rows are unchanged (0 px proven).
