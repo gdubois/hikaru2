@@ -1,0 +1,87 @@
+# survival_game: the SURVIVAL ladder played cold - EASY course, STAGE 01 vs Fukui Yuta:
+# pre-match bubble -> nigiri -> live goban -> chatter bubble -> SELECT action menu -> 投了
+# (RESIGN) -> GAME OVER -> result -> the save prompt. Prefix = survival_course.txt verbatim
+# through the course-select arrival, then A on the EASY row.
+# Exact command (proof 2026-11-26, both builds, work/surv/):
+#   python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" --frames 10700 \
+#     --route tools/routes/survival_game.txt \
+#     --shot 4600,5500,6250,8000,8150,8650,9250,9400,10000 --shot-out work/surv/en
+#   (slot proof: same route over work/surv/mark.gba - base ROM + textins of
+#    work/surv/mark_slots.tsv, where 1,577 rows of the 0x6B26A0-0x6D1FFF dialogue band AND all
+#    964 translated rows of the 72EA24/748CB8 arc streams read `M<slot>` instead of English:
+#    every string the ladder draws prints its own slot address; pass 30 has the table.)
+# Frame map (cumulative; EN build, all frames re-read from the shots):
+#   f4802 A on EASY -> STAGE 01 begins;
+#   f5450-f5600 the pre-match speech bubble (tan, tail up; 204x44 px at x18-221,y114-157):
+#         "Oo-kay! I won't lose!" = slot 0x6B2EB0 (marker M6B2EB0 at f5450);
+#   f5604 A closes it -> the nigiri animation (f5700-6000) -> the goban is live;
+#   f6100-f6600 the mid-match chatter bubble (tan, tail right to the opponent, 134x20 px at
+#         x26-159,y42-61): page 1 "Um..." only - the ↓ in 0x6BBD10 "Um...↓here we go!" pages,
+#         it is not an in-box line break (marker M6BBD10 spans f6100-6600);
+#   f6006 / f6608 / f7210 A places a stone at the hand cursor (one move each);
+#   f7812 SELECT -> the action menu (the 10 HG05 label bars, pass 15) with the purple
+#         description bubble (135x16 px at x18-152,y142-157): "Ask the rival to↓agree to END
+#         GAME." = 0x6CF840 (marker M6CF840 at f8000);
+#   f8064 down -> 投了/RESIGN highlighted: "Resigns the game." = 0x6CF848 (M6CF848 at f8150);
+#   f8316 A commits it - no confirm; f8500 the GAME OVER plate (already EN art);
+#   f8650-f8800 the opponent's loss bubble (same 204x44 surface): "Huh? What happened?" =
+#         0x6B2ED4 (M6B2ED4 at f8650/f8800);
+#   f9100-f9250 the wide purple commentary box (204 px, 3 rows, word-aware soft wrap at ~33
+#         chars/line): "A loss is never wasted. Every game you play grows you." = 0x6C4534
+#         (M6C4534 at f9100/f9250);
+#   f9400 the result screen: SURVIVAL header, Fukui Yuta ○ / コナミ ●, "Move 2", "W +Res",
+#         SCORE -253 (the header/labels are the pass-15/28 art band, not claimed as slots);
+#   f10000 the save prompt: "Record this game?" = 0x6C4E70 with the text buttons Yes =
+#         0x6C4550 / No = 0x6C4554 (markers M6C4E70 / M6C4550 / M6C4554) - this prompt's Yes/No
+#         are ENGINE strings, unlike the name-entry confirm dialog's (confirm_dialog.txt).
+#   f10300 A on Yes -> ファイルセレクト (JP banner) -> f12000 main menu with SURVIVAL still
+#         highlighted (mapped on the same prefix + two more A presses; work/surv/s6).
+# A lost stage ENDS the survival run - there is no continue - so this route can only reach
+# STAGE 01; the ladder's later stages need a win (see pass 30, "not reached").
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 a
+1600 -
+2 a
+1802 -
+2 a
+800 -
+2 a
+400 -
+2 a
+600 -
+2 a
+600 -
+2 a
+600 -
+2 select
+250 -
+2 down
+250 -
+2 a
+500 -
+2 a
+500 -
+2 a
+500 -
+2 a
+800 -

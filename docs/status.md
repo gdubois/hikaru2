@@ -289,5 +289,7 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-23-title-banners-options-banner-panel-words-the-hg01-hg04-plates-2026-11-26.md
 - docs/passes/pass-24-english-batch-3e-the-study-group-audition-and-the-lesson-screens-speak-english-2026-11-25.md
 - docs/passes/pass-25-english-batch-3f-the-lesson-band-and-the-go-lecture-block-speak-english-2026-11-26.md
+- docs/passes/pass-26-name-entry-mode-buttons-the-mode-2-bitmap-blob-2026-11-26.md
 - docs/passes/pass-27-english-batch-3g-the-pro-exam-story-block-the-last-two-lessons-and-the-menu-mid-band-speak-english-2026-11-26.md
 - docs/passes/pass-28-english-batch-4-the-match-result-screen-and-the-whole-low-band-speak-english-2026-11-26.md
+- docs/passes/pass-30-survival-ladder-cold-route-the-dialogue-band-confirmed-the-arcs-unrendered-2026-11-26.md

@@ -1,0 +1,30 @@
+# RAM notes (game 2) - poke/warp fields and the text printer's buffers
+
+Everything here is measured cold in mGBA (`tools/mgba_run.py --poke / --ramdump`,
+`tools/ramwp.py`, `tools/ramphasehunt.py`). Addresses are CPU addresses (EWRAM `0x02000000+`,
+IWRAM `0x03000000+`). The pass reference says where each was proven.
+
+| address | what | evidence |
+|---|---|---|
+| `0x0202A9A8` u16 | screen-phase counter: `0` title, `1` OK-lighting START hold, `2` name entry, `3-5` confirm-dialog steps, `6` main menu. Poke `6` after the name-entry scene init (which zeroes it at f776) and the menu runs immediately: `--poke 800:0x0202A9A8:6` | pass 05 (`tools/routes/warp_menu.txt`); the project's one warp |
+| `0x0201C23E` u16 | scheduler's current-scene id (`1` name entry, `3` menu) - a result, not a request: poking it mid-name-entry does nothing | pass 05 |
+| `0x0202C2C0` u16 | **SURVIVAL course index**: `0` EASY, `1` NORMAL, `2` HARD (a third `down` stays at 2). Follows the d-pad taps 1:1 when the taps are >= 140 frames apart; a 60-frame gap swallows the second tap | pass 30, `--ramdump` at f5600 of `tools/routes/survival_normal.txt` plus the 0/1/2/3-`down` variants |
+| `0x02020BE0` +16 B | staged STAGE-panel opponent name, cp932 + NUL padding: `Fukui Yuta` (index 0), `Nase Asami` (indices 1 and 2) | pass 30 (two-dump diff) |
+| `0x02020C10` +16 B | the same block's second staged string - the course/handicap words (`no komi` at index 1/2); the 平均ポイント figure stages around `0x02020C13` (`'  86'` EASY, `135` NORMAL, `202` HARD) | pass 30 |
+| `0x0202CB40` (2 x u32) | per-course ROM data block pointer pair: `0x08811460`/`0x08811478` (EASY) vs `0x08811690`/`0x088116A8` (NORMAL) - the table the course index selects. Unexamined lead for the ladder/opponent table | pass 30 (two-dump diff) |
+| `0x0202FA78` | **the dialogue/menu printer's layout buffer**: 4-byte records, `u16` cp932 glyph + `u16` layout word. It holds the whole string the printer is laying out - both pages of a `↓`-split line are present while only page 1 is drawn - so the line on screen can be read straight out of RAM at any frame. Verified on the shipped build at ladder f5450 / f6250 / f8000 / f8150 / f8650 / f9250 / f10000 and `survival_normal.txt` f5750 | pass 30 (probe `work/surv/laytext.py` - promote it to `tools/` and it is the QA text reader: no OCR, no marker build) |
+| `0x0202FFB8` | a second layout buffer of the same record shape, holding the STAGE-panel words (`Fukui Yuta` and the panel pieces) | pass 30 |
+
+## Negative results worth not repeating
+
+- No poke enters a course directly: `--poke 4800:0x0202C2C0:1`, `4800:0x0202C2C4:4` and
+  `4800:0x0202D004:4` all leave the ladder on EASY (the staged name at `0x02020BE0` stays
+  `Fukui Yuta`). The course is committed by the A press itself, so the d-pad press stays in the
+  route. Pass 30.
+- The dialogue strings are **not** staged as RAM pointers: `tools/scenewalk.py`'s live-pointer scan
+  names nothing during the ladder dialogue (only label/record tables). The printer reads its script
+  in ROM and lays it out into `0x0202FA78` - use that buffer, not pointer hunting. Pass 30.
+- `tools/scenewalk.py` hard-codes the tail window `0x08FB0000-0x08FC0000` (game 1's tail). This
+  overlay's tail is `0xFB4488`-`0xFF1900`, so the tool names only the first ~30 KB of inserted
+  strings - widen the constant instead of re-implementing the walker (`work/surv/livelog.py` is the
+  full-window copy pass 30 used).

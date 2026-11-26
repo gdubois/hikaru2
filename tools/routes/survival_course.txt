@@ -1,0 +1,44 @@
+# survival_course: cold boot -> main menu -> サーバイバルモード entry -> STAGE 01 course select.
+# Prefix = server.txt verbatim (its header name is a misread carry-over: the third menu button
+# IS サーバイバルモード, proven pass 05). New stretch = A on ニューゲーム (default, no save).
+# Exact command (proof on the shipped build, 2026-11-26, work/surv/):
+#   python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" --frames 4900 \
+#     --route tools/routes/survival_course.txt --shot 3000,4600,4650 --shot-out work/surv/course
+# Frame map (cumulative):
+#   f2998 A on ニューゲーム (SURVIVAL entry screen, EN banner - pass 23 plate);
+#   f4600 STAGE 01 course select: "STAGE 01" + "VS Fukui Yuta" (label pool 0x6873EC-0x6873F8),
+#         rank bar, 平均ポイント 86 (still JP), the three course rows EASY / NORMAL / HARD
+#         (label pool 0x688078+, translated pass 21) and the engine line BEGINNER COURSE
+#         (0x6D1C30). One `down` (>= 140-frame gaps between taps: a 60-frame gap swallows the
+#         second tap) sets the course index (EWRAM 0x0202C2C0 u16) to 1 = NORMAL, staging the
+#         name Nase Asami; a second `down` gives 2 = HARD - also vs Nase Asami, 平均ポイント 202,
+#         engine line ADVANCED COURSE (shot work/surv/q2s f5600). survival_normal.txt plays NORMAL.
+#   Staged at f4900: opponent name (cp932, NUL-padded) at 0x02020BE0, the panel words laid out as
+#   u16 glyph + u16 position records at 0x0202FFB8 - see docs/re/ramwp.md.
+# NOTE: no poke skips the course row - 0x0202C2C0 / 0x0202C2C4 / 0x0202D004 all diff on the
+# down-press but poking them before the A changes nothing (the field is written at the press).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 a
+1600 -
+2 a
+1900 -

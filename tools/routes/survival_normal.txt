@@ -1,0 +1,46 @@
+# survival_normal: SURVIVAL ladder, NORMAL course (STAGE 01 vs Nase Asami) - the same ladder
+# as survival_game.txt with a different opponent, so the other opponent's dialogue table fires.
+# Prefix = survival_course.txt verbatim, then one `down` on the course row + A.
+# Exact command (proof 2026-11-26, work/surv/):
+#   python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" --frames 6100 \
+#     --route tools/routes/survival_normal.txt --shot 4900,5750 --shot-out work/surv/enorm
+#   (slot proof: same route over work/surv/mark.gba -> the bubble prints M6B37F0 at f5750)
+# Frame map:
+#   f4944 down lands (the course-index word EWRAM 0x0202C2C0 = 1, read from a --ramdump at
+#         f5600): the panel becomes STAGE 01 / VS Nase Asami and 平均ポイント rises (86 on EASY,
+#         202 on HARD, both read off shots);
+#   f5086 A -> the match starts; f5750 the pre-match bubble (pink - the colour tracks the
+#         opponent's bust, not the surface): "I won't go easy on you." = 0x6B37F0.
+# A second `down` >= 140 frames after the first (a 60-frame gap eats the tap) gives index 2 =
+# HARD: also vs Nase Asami, 平均ポイント 202, bottom engine line ADVANCED COURSE (proof shot
+# work/surv/q2s f5600). EASY = Fukui Yuta, 86, BEGINNER COURSE (0x6D1C30). The three courses are
+# ranks of the same stage-01 ladder, not three different opponents.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+100 -
+30 start
+60 -
+2 a
+120 -
+2 a
+240 -
+2 down
+60 -
+2 down
+60 -
+2 a
+1600 -
+2 a
+1802 -
+2 down
+140 -
+2 a
+700 -
