@@ -22,6 +22,14 @@
   `check_shared_blocks`, after the scene-card carriers are pinned at the card-in frame. Width is not the
   limit (240px strip fits `CAMPAIGN` / `HIKARU'S ROOM` / glossary `Haze junior high`+`science room` with
   margin). Forensics `work/banners/`, `docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md`.
+- **The campaign cards share one 34-map glyph tile pool, so paint is clone-repoint not SPEC (pass 55)**: the
+  entry-label strips `0x99f4b0`/`0x99f8c8`/`0x99fb60` reference u16 cells 448-503, whose `base=flags//32`
+  (adjacency, 960/992) goes NEGATIVE - the real glyph pool is VRAM tile 448 (byte 0x3800), 8bpp blocks of
+  the SHARED atlas `0xF577D0` (adj map `0xF57310`), and 34 `HG01` maps reference tile range 448-474 (the
+  label strips + all per-scene card strips + room backdrops). In-place paint fails `check_shared_blocks`
+  (pass-50 smear). Safe redraw = tile-pool-aware parse + block-clone + cell-repoint (a `plate_core` feature,
+  not a SPEC row); not landed this pass. Width not the limit. Carrier pinned; queue's card words share this
+  prerequisite. `docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md`.
 - **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
   装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
   stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
@@ -390,3 +398,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-51-campaign-transition-cards-survey-every-banner-glyph-is-script-text-not-drawn-art-2026-11-26.md
 - docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md
 - docs/passes/pass-53-campaign-card-redraw-the-cards-are-self-contained-hg01-hg04-strip-plates-on-a-high-vram-tile-base-2026-11-26.md
+- docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md
