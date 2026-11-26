@@ -1,12 +1,12 @@
 screen	frame	diff_px	x0	x1	y0	y1
 boot	330	0	0	0	0	0
 title	4600	0	0	0	0	0
-name_entry	1015	511	41	220	30	123
-name_entry_female	1060	519	58	220	30	123
+name_entry	1015	3936	15	226	27	138
+name_entry_female	1060	3966	15	226	27	138
 survival_course	4600	4127	2	183	4	156
 survival_game	10000	1186	24	140	59	128
 campaign_story	4720	2252	24	237	98	153
-confirm_dialog	1010	1834	8	225	30	138
+confirm_dialog	1010	4169	8	226	30	138
 menu	2100	2908	123	212	39	123
 menu_warp	1100	2908	123	212	39	123
 mgmt	2100	3157	123	215	39	147
