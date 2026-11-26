@@ -29,6 +29,20 @@ import sys
 
 OBJ_BASE = 0x10000  # 4bpp OBJ tile base (DISPCNT bit 13 == 0 in every title screen seen)
 
+# OAM (shape, size) -> (w, h) px, the same table tools/objmap.py reads off live OAM.
+SIZES = {(0, 0): (8, 8), (0, 1): (16, 16), (0, 2): (32, 32), (0, 3): (64, 64),
+          (1, 0): (16, 8), (1, 1): (32, 8), (1, 2): (32, 16), (1, 3): (64, 32),
+          (2, 0): (8, 16), (2, 1): (8, 32), (2, 2): (16, 32), (2, 3): (32, 64)}
+
+
+def item_dims(label, tiles: int) -> tuple[int, int]:
+    """(w, h) px of one pair item: its OAM shape if the attrs name one, else the
+    height-16 guess (`tiles * 4` px) the bar families without shape bits need."""
+    wh = SIZES.get(((label[0] >> 14) & 3, (label[1] >> 14) & 3))
+    if wh and wh[0] * wh[1] // 64 == max(tiles, 1):
+        return wh
+    return (8, 8) if tiles <= 1 else (tiles * 4, 16)
+
 
 def parse(rom: bytes, off: int):
     """HG02 record at `off` plus its HG05 partner: (labels, runs, data_off)."""

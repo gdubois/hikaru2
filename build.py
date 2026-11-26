@@ -23,6 +23,7 @@ GFX_STAGES = ("patches/gfx_matchbars.tsv", "patches/gfx_menu_bars.tsv",
               "patches/gfx_options_bars.tsv", "patches/gfx_title_banners.tsv",
               "patches/gfx_options_banner.tsv", "patches/gfx_rankrec_panel.tsv",
               "patches/gfx_nameentry_pills.tsv", "patches/gfx_nameentry_gender.tsv",
+              "patches/gfx_collection_banners.tsv", "patches/gfx_survival_points.tsv",
               "patches/code_rankname.tsv",
               "patches/code_namechain.tsv")
 

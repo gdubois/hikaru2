@@ -59,6 +59,27 @@ SPEC = {
                ("Campaign", 3, 67, 76, 79, 84, 67, 72),     # キャンペーン達成度
                ("Problem", 3, 92, 56, 104, 84, 67, 72)],   # 問題達成度 (x1 keeps the panel's
                                                            # repeated beige block untouched)
+    # pass 33 - the two mode corner tags (240x16 strips). Each strip's map gives the JP word
+    # a run of unique atlas blocks and one shared blank block for every cell after it, so the
+    # English word must stay inside that run: 80 px here (cells 0-9), 56 px for SURVIVAL
+    # (cells 1-7 - cell 0 rides the strip's shared body block). STONE COLLECTION (95 px at
+    # 1x, 126 at 2x) never fits, so the tag reads COLLECTION like the management submenu bar
+    # (pass 19's ruling for the same 碁石コレクション phrase).
+    0xEAE528: [("Collection", 0, 0, 80, 16, 12, 1, 1)],
+    0xE8CDF0: [("Survival", 8, 2, 64, 14, 12, 1, 1)],
+    # pass 33 - the survival ladder's section banners (176x24 plates, the family whose
+    # サーバイバルモード sibling is 0xE8F8FC above): the course-select banner plus the four
+    # course banners. Each plate's atlas reuses a few blocks (trim / orb art), so a word may
+    # only cover a run of cells whose blocks are its own - measured per plate below. That is
+    # why the banners with 72 px of clear plate read just HARD and EXTRA (the JP says
+    # HARDコース / EXTRAコース) and the select banner reads COURSES over its three pills;
+    # all five land on the house 2x GLYPHS caps the shipped SURVIVAL / CAMPAIGN / FREE GAME
+    # banners already use.
+    0xE8D088: [("Courses", 40, 8, 128, 24, 15, 3, 3, (24, 0, 152, 24))],
+    0xE8D82C: [("Easy", 40, 0, 136, 24, 15, 3, 3, (24, 0, 152, 24))],
+    0xE8E010: [("Normal", 40, 0, 136, 24, 15, 3, 3, (24, 0, 152, 24))],
+    0xE8E8F4: [("Hard", 40, 0, 112, 24, 15, 3, 3, (24, 0, 152, 24))],
+    0xE8F098: [("Extra", 40, 0, 112, 24, 15, 3, 3, (24, 0, 152, 24))],
 }
 # (scale, font) tried in order; the first that fits the box wins
 STYLES = [(2, gfx_font.GLYPHS), (2, gfx_font.FONT4), (2, gfx_font.FONT3),
@@ -130,12 +151,16 @@ def repaint(rom: bytearray, map_off: int) -> dict[int, int]:
                 grid[cy + y][cx + x] = p[y][x]
 
     changed: dict[int, int] = {}
-    for word, x0, y0, x1, y1, body, fill, edge in SPEC[map_off]:
+    for word, x0, y0, x1, y1, body, fill, edge, *rest in SPEC[map_off]:
+        # an optional 9th field declares a wider BLANK box: the Japanese ink can run past the
+        # run of cells the English word is allowed to paint (atlas blocks get reused), and
+        # blanking every cell of a shared block the same way keeps the atlas consistent.
+        bx0, by0, bx1, by1 = rest[0] if rest else (x0, y0, x1, y1)
         if body not in {grid[y][x] for y in range(y0, y1) for x in range(x0, x1)}:
             raise SystemExit(f"{map_off:#x}: {body} is not in the box for {word!r} - the plate "
                              f"index moved, re-measure the box")
-        for y in range(y0, y1):
-            for x in range(x0, x1):
+        for y in range(by0, by1):
+            for x in range(bx0, bx1):
                 if grid[y][x] != body:
                     grid[y][x] = body                # blank the JP glyph to the plate itself
         for scale, font in STYLE_OF.get(map_off, STYLES):  # biggest style with a legal placement
@@ -245,7 +270,7 @@ def main() -> int:
         with open(a.tsv, "w", encoding="ascii") as f:
             f.write("# gfx_hg04plate HG01+HG04 BG plates -> English (tools/gfx_hg04plate.py)\n")
             for map_off in a.map:
-                for word, x0, y0, x1, y1, body, fill, edge in SPEC[map_off]:
+                for word, x0, y0, x1, y1, body, fill, edge, *_rest in SPEC[map_off]:
                     f.write(f"#   map {map_off:06X} box {x0},{y0}-{x1},{y1} -> {word} "
                             f"(plate {body}, ink {fill}/{edge})\n")
             for off, ln, ob, nb in runs:

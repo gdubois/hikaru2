@@ -85,17 +85,25 @@ TOGGLES = {
     0x822FF0: {"BOY":  (1, 0, 4, 4, 12, 0, (4, 4, 4))},    # 男 pill: body 0x823070, cap 0x823030
     0x8230F0: {"GIRL": (1, 0, 4, 4, 14, 2, (4, 4, 3, 3))}, # 女 pill: body 0x823170, cap 0x823130
 }
+# Box-limited label repaints (pass 33): some labels are baked INTO a chrome sprite - the
+# survival course-select panel's 平均ポイント bar is one 64x32 OBJ carrying the dark panel,
+# its grey label strip and the katakana. Only the strip's glyph box is rewritten (blanked to
+# the strip's own index, the word set in the strip's modal ink), so the panel's border,
+# rounded ends and shading survive. word -> (item, box x0, y0, x1, y1 in item-local px)
+BANDS = {
+    0xE90300: {"Avg points": (0, 6, 16, 58, 30)},   # strip x5-57, JP katakana y18-28
+}
 # the pill face index (band interior) and modal glyph ink of the JP art
 TOG_FACE, TOG_INK = 6, 15
 # cap fonts tried widest-first; the first that fits the bar canvas wins
 FONTS = [gfx_font.GLYPHS, gfx_font.FONT4, gfx_font.FONT3]
 
+def bar_words(pair: int):
+    """(word, HG05 item indices) for every entry `pair` declares, of whichever kind."""
+    return (SPEC.get(pair, {}).items()
+            or [(w, [b]) for w, (b, *_r) in TOGGLES.get(pair, {}).items()]
+            or [(w, [b]) for w, (b, *_r) in BANDS.get(pair, {}).items()])
 
-def item_dims(n_tiles: int) -> tuple[int, int]:
-    """(w, h) px for an OBJ of n_tiles 4bpp tiles in this bar family."""
-    if n_tiles <= 1:
-        return (8, 8)
-    return (n_tiles * 4, 16)
 
 
 def modal_ink(rom: bytes, runs) -> int:
@@ -110,14 +118,14 @@ def modal_ink(rom: bytes, runs) -> int:
     return c.most_common(1)[0][0]
 
 
-def typeset(word: str, avail_w: int):
-    """(grid[rows][cols], w, h, font) for the widest cap font that fits avail_w."""
+def typeset(word: str, avail_w: int, avail_h: int = 16):
+    """(grid[rows][cols], w, h, font) for the widest cap font that fits the canvas."""
     for font in FONTS:
         gh = len(font["A"])
         gw = len(font["A"][0])
         pitch = gw + 1
         need = len(word) * pitch - 1
-        if need <= avail_w:
+        if need <= avail_w and gh <= avail_h:
             cols = need
             grid = [[0] * cols for _ in range(gh)]
             x = 0
@@ -136,21 +144,26 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     """Paint SPEC's words over the pair's items in `rom` (a bytearray, in place)."""
     if pair in TOGGLES:
         return repaint_toggles(rom, pair)
+    if pair in BANDS:
+        return repaint_band(rom, pair)
     labels, runs, _, data_off = hg05.parse(bytes(rom), pair)
     runs = [(data_off + o, ln) for o, ln in runs]
     changed: dict[int, int] = {}
     for word, idxs in SPEC[pair].items():
         bar_runs = [runs[i] for i in idxs]
         ink = modal_ink(bytes(rom), bar_runs)
-        dims = [item_dims(r[1] // 32) for r in bar_runs]
-        # canvas = items in SPEC order; blank any 8x8 tail sprite to transparent
-        main = [k for k, (w, h) in enumerate(dims) if h == 16]
+        dims = [hg05.item_dims(labels[i], runs[i][1] // 32) for i in idxs]
+        # canvas = the word's sprites in SPEC order. Single-tile 8x8 sprites (the trailing
+        # kana of ヒント, a lone dot) ride the bar but carry no word pixels: blanked, not
+        # counted. Item sizes come from the HG02 attrs, so height-8 label runs work too.
+        main = [k for k in range(len(idxs)) if runs[idxs[k]][1] // 32 > 1]
         canvas_w = sum(dims[k][0] for k in main)
-        grid, gw, gh = typeset(word, canvas_w)
+        canvas_h = max(dims[k][1] for k in main)
+        grid, gw, gh = typeset(word, canvas_w, canvas_h)
         if grid is None:
-            raise SystemExit(f"'{word}' does not fit {canvas_w}px in bar {idxs}")
+            raise SystemExit(f"'{word}' does not fit {canvas_w}x{canvas_h} in bar {idxs}")
         ox = (canvas_w - gw) // 2           # centre the word in the canvas
-        oy = (16 - gh) // 2
+        oy = (canvas_h - gh) // 2
         cx = 0
         for k in range(len(idxs)):
             off, blen = runs[idxs[k]]
@@ -176,6 +189,46 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     return runs, changed
 
 
+def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
+    """Rewrite a label baked inside a chrome sprite: blank the strip box to the strip's own
+    index, typeset the English word in the box's modal ink, leave every other pixel alone."""
+    labels, runs, _, data_off = hg05.parse(bytes(rom), pair)
+    runs = [(data_off + o, ln) for o, ln in runs]
+    changed: dict[int, int] = {}
+    for word, (item, x0, y0, x1, y1) in BANDS[pair].items():
+        off, blen = runs[item]
+        w, h = hg05.item_dims(labels[item], blen // 32)
+        cols = w // 8
+        pts = [[0] * w for _ in range(h)]
+        for t in range(blen // 32):
+            for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):
+                for px, v in enumerate(row):
+                    pts[(t // cols) * 8 + py][(t % cols) * 8 + px] = v
+        box = [pts[y][x] for y in range(y0, y1) for x in range(x0, x1)]
+        body = collections.Counter(box).most_common(1)[0][0]      # the strip itself
+        ink = collections.Counter(v for v in box if v and v != body).most_common(1)[0][0]
+        grid, gw, gh = typeset(word, x1 - x0, y1 - y0)
+        if grid is None:
+            raise SystemExit(f"'{word}' does not fit {x1 - x0}x{y1 - y0} px in band {pair:#x}")
+        ox = x0 + (x1 - x0 - gw) // 2
+        oy = y0 + (y1 - y0 - gh) // 2
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                pts[y][x] = body
+        for dy, row in enumerate(grid):
+            for dx, v in enumerate(row):
+                if v:
+                    pts[oy + dy][ox + dx] = ink
+        for t in range(blen // 32):
+            tile = [pts[(t // cols) * 8 + py][(t % cols) * 8:(t % cols) * 8 + 8]
+                    for py in range(8)]
+            atlas = atlas_codec.enc(tile)
+            for b in range(32):
+                changed[off + t * 32 + b] = atlas[b]
+    for a, v in changed.items():
+        rom[a] = v
+    return runs, changed
+
 def repaint_toggles(rom: bytearray, pair: int) -> tuple[list, dict]:
     """Box-limited rewrite: blank only the glyph band, typeset into it, leave the
     pill arcs and every other pixel of the item tiles untouched."""
@@ -195,7 +248,7 @@ def repaint_toggles(rom: bytearray, pair: int) -> tuple[list, dict]:
                 continue
             off, blen = runs[item]
             n = blen // 32
-            w, h = item_dims(n)
+            w, h = hg05.item_dims(labels[item], n)
             cv = [[0] * w for _ in range(h)]
             for t in range(n):
                 tx, ty = t % (w // 8), t // (w // 8)
@@ -257,7 +310,7 @@ def main() -> int:
         with open(a.tsv, "w", encoding="ascii") as f:
             f.write("# gfx_hg05plate HG02+HG05 label bars -> English (tools/gfx_hg05plate.py)\n")
             for pair in a.pair:
-                for word, idxs in SPEC.get(pair, {}).items():
+                for word, idxs in bar_words(pair):
                     f.write(f"#   pair {pair:06X} items {' '.join(map(str, idxs))} -> {word}\n")
             for off, ln, ob, nb in merged:
                 f.write(f"{off}\t{ob.hex()}\t{nb.hex()}\n")
@@ -266,15 +319,15 @@ def main() -> int:
         open(a.out, "wb").write(rom)
         print("wrote", a.out)
     if a.preview:
-        img = Image.new("RGB", (300, 16 * sum(len(SPEC.get(p, {}) or TOGGLES.get(p, {})) for p in a.pair)), (40, 40, 40))
+        img = Image.new("RGB", (300, 16 * sum(len(bar_words(p)) for p in a.pair)), (40, 40, 40))
         y = 0
         for pair in a.pair:
             labels, runs, _, do = hg05.parse(bytes(rom), pair)
-            for word, idxs in SPEC.get(pair, {}).items():
+            for word, idxs in bar_words(pair):
                 cx = 0
                 for i in idxs:
                     off = do + runs[i][0]; n = runs[i][1] // 32
-                    w, h = item_dims(n)
+                    w, h = hg05.item_dims(labels[i], n)
                     for t in range(n):
                         tx, ty = t % (w // 8), t // (w // 8)
                         for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):

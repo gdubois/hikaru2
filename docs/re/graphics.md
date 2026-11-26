@@ -342,6 +342,39 @@ containment, and shipped-stage agreement). Battery expectation: `name_entry` kee
 (+52 px of BOY band), the female-state shot gains 60 px at x[58,71] y[30,37], and every other
 row is untouched.
 
+## Redraw pipeline pass 33: the corner tags, the survival banners, the 平均ポイント bar (2026-11-26)
+
+**A plate can only hold a word where its atlas blocks are its own.** An HG01 map reuses blocks:
+the 240x16 corner-tag strips (`0xEAE528` 碁石コレクション, `0xE8CDF0` サバイバル) give the JP word
+11 / 8 blocks and one shared blank block for every cell after it, so new glyphs are confined to
+cells 0-9 (80 px) and cells 1-7 (56 px - cell 0 rides the shared body block). That is why the
+stone-browser tag reads COLLECTION (pass 19's ruling for the same phrase) rather than STONE
+COLLECTION (95 px at 1x), and why the 176x24 survival course banners (`0xE8D82C` EASYコース,
+`0xE8E010` NORMALコース, `0xE8E8F4` HARDコース, `0xE8F098` EXTRAコース, `0xE8D088` コースセレクト)
+lose the noun COURSE: only 72-96 px of each is unshared plate. `gfx_hg04plate` now refuses a box
+that crosses shared art, and a record may carry a wider *blank* box (9th field) so the Japanese
+ink can be cleared from cells the English word may not paint - blanking every cell of a shared
+block identically keeps the atlas consistent.
+
+**Pair item sizes are OAM attrs, not tile counts.** `hg05.item_dims(label, tiles)` (SIZES keyed
+shape/size: shape bits ride label[0]>>14, size bits label[1]>>14) - the old `tiles * 4` x 16 guess
+is only right for the height-16 bar families. Mixed-height pairs (`0xECAEE8` 対局用 = 16x8 + 32x8 +
+16x16 + 32x16, `0xECC3E8` 玄武の碁石, the survival panel pair `0xE90300` = 64x32 + 64x64 bars) render
+correctly only with the attrs; `gfx_pairview` had the key half-swapped and showed them as junk.
+
+**Some labels are baked inside chrome.** `0xE90300` item 0 is one 64x32 OBJ carrying the survival
+course-select panel bar, its grey label strip and the 平均ポイント katakana; `gfx_hg05plate`'s new
+`BANDS` path rewrites only the strip box (blanked to the strip's own index 6, the word in the
+strip's modal ink 11), so the panel's border, rounded ends and shading survive. Same pair's other
+items spell STAGE / VS / REMATCH - already Latin in the shipped art.
+
+**Stages.** `patches/gfx_collection_banners.tsv` (7 plates, 26 runs / 7,520 B) and
+`patches/gfx_survival_points.tsv` (`0xE903A0+0x400`), rows g12 / g13. Still JP on the stone
+browser: 対局用 (`0xECAEE8`) and 玄武の碁石 (`0xECC3E8`) - attributed, unpainted, because their
+items mix heights and HG02's x/y are group-relative, so the canvas-centred `repaint()` would chop
+the word; 装備中 has no carrier yet (sentinel at f5600 credits `0xECD640`-`0xECD9E0`, no pair owns
+it). See docs/passes/pass-33-*.md.
+
 ## Still open
 
 - the HG02+HG05 **composition** rule: the tile format and VRAM placement are decoded (section above),

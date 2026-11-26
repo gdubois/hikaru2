@@ -315,4 +315,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-30-survival-ladder-cold-route-the-dialogue-band-confirmed-the-arcs-unrendered-2026-11-26.md
 - docs/passes/pass-31-name-entry-gender-toggle-boy-girl-the-selected-pill-is-the-live-obj-2026-11-26.md
 - docs/passes/pass-32-result-panel-names-fixed-at-hops-2-and-3-the-hop-1-list-record-is-a-save-format-2026-11-26.md
+- docs/passes/pass-33-collection-screen-and-the-survival-leftovers-the-strip-tags-are-block-budgeted-2026-11-26.md
 - docs/passes/pass-34-campaign-story-proof-the-cold-open-speaks-english-and-the-two-arcs-render-for-the-first-time-2026-11-26.md
