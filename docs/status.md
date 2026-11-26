@@ -2,6 +2,18 @@
 
 ## Resume here (2026-11-26, after passes 25, 27 and 28)
 
+- **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
+  装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
+  stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
+  live rows (HG02 x/y are group-relative - pass 33's blocker), and `gfx_hg05plate`'s BANDS
+  grew per-item boxes so a word can span mixed-height items while the pair's underline-bar
+  items stay byte-identical. 装備中's carrier: not an OBJ pair - the panel plate itself
+  (`0xEC6E20` map + `0xEC6FD0` atlas, `gfx_hg04plate` SPEC; the `0xECD640`-`0xECD9E0` windows
+  are the icon pairs riding over it); block budget leaves 32 usable px on the tab, so EQUIP,
+  not EQUIPPED (47 px at 1x caps). The same plate/pairs back the effect editor's panel - the
+  words read there too; guards 0 px at f2400/f3450/f3600. Battery: the `collection` f5700 row
+  gains 1,482 px at x[143,216] y[24,76], no other row moves.
+  `docs/passes/pass-35-stone-browser-tabs-and-set-titles-for-play-equip-genbu-set-the-bands-per-item-path-2026-11-26.md`.
 - **Engine patch e04 fixes the story printer's `①`/`②` name tokens (pass 36)**: the expander at
   `0x080409B4` forced the first TWO bytes of every `①`/`②` expansion into one CJK-shaped u16 record
   (`" kun"` -> `0x206B`, `Konami` -> `0x4B6F`; 12-px advance, no tile, whole line shifted), because
@@ -328,3 +340,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-33-collection-screen-and-the-survival-leftovers-the-strip-tags-are-block-budgeted-2026-11-26.md
 - docs/passes/pass-34-campaign-story-proof-the-cold-open-speaks-english-and-the-two-arcs-render-for-the-first-time-2026-11-26.md
 - docs/passes/pass-36-the-story-printer-name-token-expander-now-packs-half-width-pool-text-per-byte-engine-patch-e04-2026-11-26.md
+- docs/passes/pass-35-stone-browser-tabs-and-set-titles-for-play-equip-genbu-set-the-bands-per-item-path-2026-11-26.md
