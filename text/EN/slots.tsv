@@ -14,10 +14,10 @@
 
 # confirm dialog (name entry): question string + the honorific it sprintfs in
 0x3681C	Name: %s%s.↓Is that OK?
-0x6880AC	 kun
-0x6880B0	 san
-0x687428	 kun
-0x68742C	 san
+0x6880AC	-kun
+0x6880B0	-san
+0x687428	-kun
+0x68742C	-san
 
 # はい / いいえ button copies - every pair the engine ships (docs/re/text.md
 # "Batch gotchas": each dialog carries its own copy, so every pair gets one)
