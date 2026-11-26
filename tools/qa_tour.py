@@ -29,6 +29,10 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "boot": ("tools/routes/boot.txt", [120, 330], []),
     "title": ("tools/routes/title.txt", [4100, 4600], []),  # card up by f4100, holds f4650
     "name_entry": ("tools/routes/name_entry.txt", [900, 1015], []),  # f1015 proven byte-size
+    "name_entry_female": ("tools/routes/name_entry_female.txt", [1060], []),  # GIRL pill state, pass 31
+    "survival_course": ("tools/routes/survival_course.txt", [4600], []),  # COURSES select, pass 30
+    "survival_game": ("tools/routes/survival_game.txt", [5450, 6250, 10000], []),  # pre-match bubble, chatter, result
+    "campaign_story": ("tools/routes/campaign_story.txt", [4720], []),  # first cold story bubble, pass 34
     "confirm_dialog": ("tools/routes/confirm_dialog.txt", [950, 1010], []),  # コナミくん確認
     "menu": ("tools/routes/menu.txt", [1700, 2100], []),  # menu up by f1600
     # name-entry skipped by the phase poke (route header carries the exact spec)
@@ -49,7 +53,8 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     # the EFFECT EDITOR's 8-cell FX name list is empty on a fresh save - pass-14)
     "collection": ("tools/routes/collection.txt", [2400, 3450, 3600, 5700], []),
     # the campaign story and its tutorial (blue-bubble dialogue, the practice goban, the
-    # lesson label box, the purple commentary bubble) - all unextracted, stays JP (pass-14)
+    # lesson label box, the purple commentary bubble) - story text shipped EN via the
+    # overlay; dialogue proven on screen pass 34
     "campaign_tutorial": ("tools/routes/campaign_tutorial.txt", [4760, 12040, 14640, 17760, 22280], []),
 }
 
