@@ -7,8 +7,13 @@ Japanese drawn art - read the shot in that case.
 Screen/route/frames come from `qa_tour.SCREENS` (the stable frames proven by the
 contact-sheet tour), so both ROMs are always shot on the same real screen.
 
-    python3 tools/qa_shots.py                    # every tour screen
-    python3 tools/qa_shots.py options server    # a few by screen name
+Every row (diff px + the bbox of the diff) is checked against the machine baseline
+`tools/qa_baseline.tsv`: expected counts used to live only in pass-doc prose. Any
+mismatch prints the baseline->run diff per row and exits 1.
+
+    python3 tools/qa_shots.py                    # every tour screen, vs the baseline
+    python3 tools/qa_shots.py options server     # a few by screen name
+    python3 tools/qa_shots.py --update-baseline  # re-measure the full tour, rewrite the baseline
 """
 import hashlib
 import os
@@ -19,13 +24,14 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from qa_tour import tour  # noqa: E402
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 JP = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
 EN = os.path.join(ROOT, "build", "Hikaru no Go 2 (English).gba")
 OUT = os.path.join(ROOT, "work", "qa", "shots")
+BASE = os.path.join(TOOLS, "qa_baseline.tsv")
+COLS = ("screen", "frame", "diff_px", "x0", "x1", "y0", "y1")
 
 
 def sha1(path):
@@ -45,18 +51,72 @@ def shot(rom, route, f, out, pokes=()):
     os.replace(p, out)
 
 
+def diff_stats(a, b):
+    """Count the pixels where two shots differ, with the inclusive bbox around them."""
+    d = (np.asarray(Image.open(a)) != np.asarray(Image.open(b))).any(axis=2)
+    if not d.any():
+        return dict(diff_px=0, x0=0, x1=0, y0=0, y1=0)
+    ys, xs = np.nonzero(d)
+    return dict(diff_px=int(d.sum()), x0=int(xs.min()), x1=int(xs.max()),
+                y0=int(ys.min()), y1=int(ys.max()))
+
+
+def fmt(row):
+    return ("SAME" if not row["diff_px"] else
+            "DIFF %6d px x[%d,%d] y[%d,%d]" % (row["diff_px"], row["x0"], row["x1"], row["y0"], row["y1"]))
+
+
+def load_baseline(path=BASE):
+    lines = [ln.split("\t") for ln in open(path).read().splitlines() if ln]
+    assert lines and lines[0] == list(COLS), "%s: header must be %s" % (path, "\t".join(COLS))
+    rows = []
+    for ln in lines[1:]:
+        assert len(ln) == len(COLS), "%s: row has %d cols, want %d: %r" % (path, len(ln), len(COLS), ln)
+        rows.append(dict(zip(COLS, [ln[0]] + [int(v) for v in ln[1:]])))
+    return rows
+
+
+def save_baseline(rows, path=BASE):
+    with open(path, "w") as fh:
+        for cols in [[*COLS]] + [[r[c] for c in COLS] for r in rows]:
+            fh.write("\t".join(str(c) for c in cols) + "\n")
+
+
+def compare(rows, base):
+    """One line per row that differs from the baseline (baseline -> run), plus new and
+    missing screens; [] when every row matches."""
+    want = {r["screen"]: r for r in base}
+    out = []
+    for r in rows:
+        o = want.pop(r["screen"], None)
+        if o is None:
+            out.append("%-11s NEW      no baseline row; run now: %s" % (r["screen"], fmt(r)))
+        elif any(r[c] != o[c] for c in COLS[1:]):
+            out.append("%-11s BASELINE %s -> RUN %s" % (r["screen"], fmt(o), fmt(r)))
+    for name, o in want.items():
+        out.append("%-11s MISSING  baseline row %s was not shot by this run" % (name, fmt(o)))
+    return out
+
+
 def main():
+    from qa_tour import tour  # the emulator runtime; import here so `import qa_shots` stays light for tests
+    argv = sys.argv[1:]
+    update = "--update-baseline" in argv
+    only = [a for a in argv if not a.startswith("-")]
+    if update and only:
+        sys.exit("--update-baseline rewrites the whole baseline: run it over the full tour, not a subset")
     os.makedirs(OUT, exist_ok=True)
     start = {rom: sha1(rom) for rom in (JP, EN)}
     print("ROM sha1  jp %s\n          en %s" % (start[JP], start[EN]))
-    for name, route, shots, pokes in tour(sys.argv[1:] or None):
+    rows = []
+    for name, route, shots, pokes in tour(only or None):
         f = shots[-1]
         a, b = os.path.join(OUT, name + "_jp.png"), os.path.join(OUT, name + "_en.png")
         shot(JP, route, f, a, pokes)
         shot(EN, route, f, b, pokes)
-        n = int((np.asarray(Image.open(a)) != np.asarray(Image.open(b))).any(axis=2).sum())
-        print("%-11s f=%-6d %s  %s" % (name, f,
-                                       "DIFF %6d px" % n if n else "SAME      ", b))
+        row = dict(screen=name, frame=f, **diff_stats(a, b))
+        rows.append(row)
+        print("%-11s f=%-6d %s  %s" % (name, f, fmt(row), b))
     # A rebuild under a running battery mixes two images into one set of rows: the counts then
     # look plausible and nobody notices. Fail loudly instead.
     for rom, s in start.items():
@@ -67,6 +127,24 @@ def main():
     if os.path.exists(side) and open(side).read().strip() != start[EN]:
         sys.exit("%s is not the image build.py recorded in %s (%s): rebuild before reading "
                  "these rows" % (EN, side, open(side).read().strip()[:12]))
+    if update:
+        old = load_baseline() if os.path.exists(BASE) else []
+        save_baseline(rows)
+        for line in compare(rows, old):
+            print("baseline %s" % line)
+        print("baseline: %d rows written -> %s" % (len(rows), BASE))
+    else:
+        if not os.path.exists(BASE):
+            sys.exit("no baseline at %s: run --update-baseline once the battery is green" % BASE)
+        base = load_baseline()
+        if only:  # a subset run never shots the other screens - compare the subset only
+            base = [r for r in base if r["screen"] in only]
+        bad = compare(rows, base)
+        for line in bad:
+            print("BASELINE MISMATCH  %s" % line)
+        if bad:
+            sys.exit("%d baseline mismatches vs %s" % (len(bad), BASE))
+        print("baseline: %d/%d rows match %s" % (len(rows), len(rows), BASE))
 
 
 if __name__ == "__main__":
