@@ -359,3 +359,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-42-the-live-generic-tool-layer-moves-into-the-shared-package-2026-11-26.md
 - docs/passes/pass-43-the-boot-seam-and-the-poke-grammar-move-into-the-shared-package-mgba-boot-is-gone-2026-11-26.md
 - docs/passes/pass-44-the-shared-package-doc-pass-every-tool-docstring-becomes-its-interface-2026-11-26.md
+- docs/passes/pass-45-one-hg-header-predicate-measured-on-both-dumps-the-untested-tools-get-package-tests-2026-11-26.md
