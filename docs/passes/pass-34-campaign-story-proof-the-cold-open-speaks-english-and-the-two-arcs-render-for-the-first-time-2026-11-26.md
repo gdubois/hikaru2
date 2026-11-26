@@ -80,8 +80,12 @@ so the ~33-cell real capacity comfortably clears the 26-cell English budget).
 smallest measured right margin 27 px; wrapping is word-aware at the shipped `↓`
 segments (e.g. `Th-the bearded guy is / taking the pro exam / tool!? I mean, he's /
 an old geezer!` - no mid-word break); no mojibake, `!?` `?` `'` `＜＞` `...` all
-render; ①② draw the entered name (with the default New-Game name `②` renders as the
-empty-name placeholder - a content note, not a width bug).
+render. `①②` are the engine's own name tokens (present in the JP script strings
+themselves): `①` = the saved player name (correctly expanded by this pass - default
+`コナミ`, `ABC` after a name-field poke), `②` = the gender honorific pool string
+(`0x6880AC/0x6880B0/0x687428/0x68742C`); its EN `" kun"`/`" san"` renders as a broken
+tile because the story printer's `②` expander mispacks half-width bytes - mechanism
+and evidence in `docs/re/ramwp.md` (pass-34 follow-up), slot fix owned elsewhere.
 
 ### Attribution without plates (the campaign difference)
 
