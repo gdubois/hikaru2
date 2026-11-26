@@ -3,7 +3,9 @@ through tools/shared/tools/plate_core (pass 37). Pins the stage round-trip like 
 tools: repainting the base ROM's `pills` stage and writing the changed bytes through the
 core must reproduce the shipped `patches/gfx_nameentry_pills.tsv` rows byte-for-byte, and
 the validation must raise before painting: a box the sweep map does not attribute to one
-tile (carrier slack), and a declared face index the blob no longer shows."""
+tile (carrier slack), and a declared face index the blob no longer shows. The stage's write set is confined to
+each capsule row's face span, so the pill cap/bevel chrome stays byte-identical (playtest
+bug 2 fix, pass 50)."""
 import os
 import sys
 

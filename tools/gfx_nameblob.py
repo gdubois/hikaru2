@@ -5,13 +5,15 @@ The name-entry screen runs GBA video mode 2 (DISPCNT 0x1740 at f1015, no BG/OBJ 
 play): the screen is a 512x160 byte-per-pixel bitmap the engine blits its art into, which is
 why no name-entry pixel has a verbatim match in a VRAM tile dump. The art this screen shows
 lives in a raw blob, `0x812000`-`0x81C000`: 64-byte tiles, one byte per pixel, indices 0-15
-(`5` = pill face, `6` = face highlight, `7` = ink). `tools/gfx_blobpaint.py ROM BASESHOT
+(`6` = button face / 198; `5` = panel grey / 148 around the pill, `7` = ink / 41).
+`tools/gfx_blobpaint.py ROM BASESHOT
 0x812000 0x81C000 0x40` (64-byte fill sweep, one boot per tile) gives the tile -> screen-cell
 link, kept in `tools/nameentry_tiles.txt`; that map is the ROM-to-screen contract here.
 
 Same painting contract as gfx_hg05plate / gfx_hg04plate: inside each declared word box blank
-every pixel that is not the plate's own face index, typeset the English word centred in the
-box with the Japanese word's own ink index, swap in place at the same size. Nothing else in
+the Japanese glyph only inside that row's capsule face span - blanking stops at the capsule
+chrome - then typeset the English word centred in the box with the Japanese word's own ink
+index, swap in place at the same size. Nothing else in
 the tile changes, so the pill trim, the highlight ring and the keyboard grid are untouched and
 no new colour can appear.
 The centring/slack/stage-writing pieces run through the shared

@@ -67,14 +67,17 @@ mode 0 + BG0-BG3 + OBJ on and proved OBJ live with `tools/regscan.py` - see §Re
 31. The blob model below stands either way: it came from the fill sweep, not from the mode bits.)
 Painting the entire HG04 `0xF447D0` payload
 changes 0 px of the frame, and the VRAM blocks that matched verbatim are stale copies. The art is a
-raw blob, `0x812000`-`0x81C000`: 64-byte tiles, one byte per pixel, indices 0-15 (`5` pill face, `6`
-face highlight, `7` ink, `1`/`4` glyph anti-alias). `tools/gfx_blobpaint.py 0x812000 0x81C000 0x40`
+raw blob, `0x812000`-`0x81C000`: 64-byte tiles, one byte per pixel, indices 0-15 (`6` button face
+/ 198, `5` panel grey around the pill / 148 - *not* the pill face, see pass 50 - `7` ink / 41,
+`1`/`4` glyph anti-alias). `tools/gfx_blobpaint.py 0x812000 0x81C000 0x40`
 (one boot per tile) gives the tile -> screen-cell map, kept in `tools/nameentry_tiles.txt`: the mode
 buttons sit at `0x814240`-`0x814980`, the kana grid at `0x815000`-`0x81B800`, the portrait at
 `0x812600`-`0x8127FF`, the selection ring at `0x813580`/`0x8135C0`; the `男`/`女` glyphs are the one
 exception, HG02+HG05 pairs `0x822FF0` + `0x8230F0` (items `0x823030`/`0x823070`,
 `0x823130`/`0x823190`) - redrawn by pass 31, §Redraw pipeline pass 31. Repaint tool:
-`tools/gfx_nameblob.py` (box -> blank to the face index -> typeset in the shipped ink index).
+`tools/gfx_nameblob.py` (box -> blank to the face index, inside each capsule row's face span only -
+the capsule chrome outside that span stays byte-identical; pass 26 blanked flat to 5, the panel
+grey, which darkened the pills - fixed in pass 50).
 
 ## Title card split (proven 2026-11-25)
 
@@ -340,7 +343,8 @@ the same tokens on its own toggle buttons, kerned). 5x7 house caps: BOY 12 px, G
 containment, and shipped-stage agreement). Battery expectation: `name_entry` keeps the pass-26
 459 px diff at f900/f1015 but its bbox grows from x[121,220] y[116,123] to x[41,220] y[30,123]
 (+52 px of BOY band), the female-state shot gains 60 px at x[58,71] y[30,37], and every other
-row is untouched.
+row is untouched. (After the pass-50 pill fix the `name_entry` row drops to 349 px x[41,219]
+y[30,123] and `name_entry_female` to 357 px - the stage shed 185 chrome rows and gained 23.)
 
 ## Redraw pipeline pass 33: the corner tags, the survival banners, the 平均ポイント bar (2026-11-26)
 
