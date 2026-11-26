@@ -6453,3 +6453,769 @@
 0x7C0A10	2-6↓Life↓Capture
 0x7C0CB0	2-6↓Life↓Capture
 0x7C1130	2-6↓Life↓Capture
+0x680F50	Fs
+0x680F54	Bt
+0x680F58	Js
+0x680F5C	At
+0x680F60	Df
+0x680F64	Ey
+0x680F68	Js
+0x680F6C	Ts
+0x6C4E70	Record this game?
+0x6C6C50	Free Setup
+0x6C6C54	Set to Current Rank
+0x6C6C58	Set to Next Rank
+0x6C759C	Е cancels the link
+0x6C768C	Connected as Player 2.
+0x6C769C	Resume from↓pause data.
+0x6C76AC	Load data does↓not match.
+0x6C76FC	Please wait a moment.
+0x6C771C	Please wait a moment.
+0x6C7740	A link error occurred.
+0x6C77B4	Not registered↓Register?
+0x6CE244	Resume Paused Game
+0x6CE248	Link Setup
+0x6CEFA0	Choose an opponent.
+0x6D707C	Run Schedule
+0x6D7090	Show Data Screen
+0x6D70A4	Save Data
+0x6D8190	New Game
+0x6D8244	New Game
+0x6D825C	Continue
+0x6DEAA0	Shall we play?
+0x6DEAE8	Losing does not↓mean you fail.
+0x6DEB08	I only want to see↓your strength.
+0x6DEB40	Don't be so stiff,↓will you?
+0x6DEB78	Yes, that was well↓played.
+0x6DEBA0	Let's call it here.
+0x6DEBC8	Incorrect.
+0x6F07B4	　Set the rival's↓　　　rank.
+0x6F0810	　Pick your↓　 　　colour.
+0x6F08A4	 CPU thinking↓ ↓  ЗИ: Quit
+0x6F08B4	 Your turn↓ ↓  ЗИ: Quit
+0x6F0DA0	Е cancels the link
+0x6F0DC4	Е cancels the link
+0x6F0DD4	A link error occurred
+0x6F0DE4	Connect the link cable.
+0x6F0DF4	Connect the link cable properly.
+0x6F0F00	A link error occurred
+0x6F19C4	Stone Menu
+0x6F1AE8	  Replay
+0x6F1C08	  Records
+0x6F1D24	 Options
+0x6F1E08	Stone Browser
+0x6F1EE4	Stone Browser
+0x6F1EF4	Effects Editor
+0x6F1F04	Trade Screen
+0x6F5AFC	Stone Browser
+0x6F5BD8	Stone Browser
+0x6F5BE8	Effects Editor
+0x6F5BF8	Trade Screen
+0x6F6384	A link error occurred.
+0x6F6394	Trade refused.
+0x6F63A4	Trade succeeded.
+0x6F6738	CONTROLS↓A:OK↓L/R:Char↓U/D:Type↓B:Rank↓START:End
+0x6F6A64	CONTROLS↓A:OK↓L/R:Char
+0x6F6A88	U/D:Cut↓L,R:Board↓START:End
+0x6FA218	Save slots full.↓Cannot overwrite save.↓Erase one, are you sure?
+0x6FA260	Save complete.
+0x6FE8A8	Gender & Name
+0x6FE9A4	Gender & Name
+0x6FE9B4	Reset Data
+0x6FE9C4	Change Key Layout
+0x6FEA2C	Erase ALL the data.↓Are you sure?
+0x6FEA3C	Really erase↓ALL the data.↓Are you sure?
+0x712190	Well, here we go!↓We finally made it!
+0x7121C4	I know!
+0x7121DC	Anyway,↓right now I am here.↓The pro exam qualifier!
+0x7121F4	In this usual place,↓just play my usual Go.
+0x71222C	It's fine, same as always.↓Right, ①?
+0x712278	Huh?
+0x7122A8	Um... yeah.
+0x7122E4	Th-the bearded guy is↓taking the pro exam↓too!? I mean, he's↓an old geezer!
+0x71231C	Grown-ups are here.
+0x71234C	Outsiders?
+0x712384	Yeah.
+0x712470	Made it this far?↓The hard part starts now.
+0x7124A8	To play as always...↓That is no easy thing.↓Can you really do it?
+0x712534	Hm?↓You two are taking↓the pro exam too?
+0x71256C	Me too.↓Good luck to you!
+0x7125E4	Hey.↓Why are you just↓standing there?
+0x71261C	Ah, the outsiders?
+0x71264C	Candidates who are not↓insei are outsiders.↓insei are not the only↓ones who take exams.
+0x712664	Some were insei once,↓others shone in amateur↓tournaments.
+0x712684	By the way, could you↓two sleep last night?
+0x7126BC	I see.
+0x7127F8	Hikaru, you aren't↓tense, are you?
+0x712878	You two walk the same↓road as Touya, one↓year behind him.
+0x7128FC	I-I'm fine, I told you.
+0x71293C	Fuku.
+0x712974	Touya!!
+0x7129B0	That's right, he isn't↓insei either, so he↓started in the qualifier!
+0x7129E8	That's it.↓Touya is waiting at↓the end of this road!
+0x712A30	(Thump!)
+0x712B18	Morning!↓Shindou-kun, ①②!
+0x712B48	You know, last year I↓played Touya-kun on↓day one.
+0x712BC4	Is it about time?
+0x712C8C	Hey.
+0x712CAC	If we get paired up,↓good luck to you again.
+0x712E08	Good morning, everyone.↓We will now begin↓the pro exam qualifier.
+0x712E20	Over the next five↓days, one game a day.↓The first to three wins↓enter the finals.
+0x712E38	Likewise, three losses↓end your exam.↓There are no games↓after that.
+0x712E50	I wish you all↓the best of luck.
+0x712E68	Now, begin your games.
+0x712F28	Yo.
+0x712F40	So you are my opponent.↓Good luck to you!
+0x712F58	The name's Tsubaki.↓Like the flower -↓cool, right?
+0x712F78	What's this, your face↓is stiff. Fufu, everyone↓is worked up, more or↓less.
+0x712F98	Same for me.↓Calm your heart, show↓your real strength -↓that is a win.
+0x712FB8	Play all worked-up and↓that is a loss.
+0x712FD8	Seems my beard is↓frightening you there.
+0x712FF4	Just stay calm and play↓as always. Gwahahaha!
+0x7130D8	. . . . . . . .
+0x7130F0	Well, I lost.↓...You are strong.
+0x713110	The one who was↓worked-up seems to↓have been me...
+0x713130	What of it - three wins↓out of five days is all↓I need. Gwahahaha!
+0x713154	See you.
+0x7131CC	Yo, looks like you won.
+0x7131EC	Me?↓I lost...
+0x713224	Tomorrow will be fine!↓Only one loss so far!
+0x713244	See you, ①.↓See you tomorrow.
+0x7132C8	You were a little too↓tense there, Hikaru.
+0x7132FC	. . . . . .
+0x7133E4	It is my win.↓Thank you for the game!
+0x7133FC	Hey, hey!↓Don't sink over one↓loss! I know the feel,↓though.
+0x713414	Thanks to you, though,↓I feel I've got real↓momentum now!
+0x71342C	See you!
+0x7134A4	What was that!
+0x7134D4	I'm playing that↓bearded guy tomorrow!↓Hmph, I won't lose!
+0x713558	①② . . . . . .
+0x713590	Bye-bye.
+0x71360C	Yo, how was it?
+0x713630	...I see.
+0x713654	Me?↓I lost...
+0x71368C	Tomorrow will be fine!↓Only one loss so far!
+0x7136AC	See you, ①.↓See you tomorrow.
+0x713730	You were a little too↓tense there, Hikaru.
+0x713764	. . . . . .
+0x714128	Mornin', ①.
+0x7141A4	Hey!↓What are you doing!
+0x71421C	Good morning, ①.
+0x714260	. . . . . . . .
+0x714278	Hikaru, even today,↓is still stiff.
+0x714290	I hope his nerves loosen↓by game time...
+0x7142DC	Yes, yes.
+0x7142FC	Do not lose your calm↓either, ①.↓Good luck to you.
+0x714390	Yo.↓You are ①, was it?
+0x7143B0	Yesterday you got me,↓but today I will not↓be like that!
+0x7143CC	The exam has only just↓begun. Let's do our↓best today too! Gwahahaha!
+0x7144A8	Now then, please begin.
+0x714570	Yo! You won too?↓So did I!
+0x714588	Gwaha, we're both on↓fire! Let's ride this↓straight through the↓qualifier!
+0x7145A4	Mwahahahaha!
+0x71467C	Yo! What's this -↓you lost today!?↓Gwahahaha, I won!
+0x71469C	Now we both stand at↓one win, one loss!↓I've caught my spark!
+0x7146C0	You watch out for losing↓streaks too.↓See ya! Gwahahaha!
+0x7147E8	①.↓How was it today?
+0x714834	. . . . . . . .
+0x71484C	Hikaru could not shake↓his stiffness today↓either, and lost in↓the end.
+0x71486C	If only he could play↓as always tomorrow.↓Can Hikaru, at two↓losses, do even that?
+0x71488C	Well then, ①.
+0x71491C	Sorry, I'm heading home↓first. See you.
+0x714A70	①.↓How was it today?
+0x714ABC	. . . . . . . .
+0x714AD8	Hikaru could not shake↓his stiffness today↓either, and lost in↓the end.
+0x714AFC	If only he could play↓as always tomorrow.↓Can Hikaru, at two↓losses, do even that?
+0x714B24	. . . . . . . .
+0x714B48	That's right, ①.↓I have a favor to ask.
+0x714B6C	Could you come over to↓Hikaru's house after↓this, and play Hikaru↓one game?
+0x714BB4	...Thank you. I am↓truly grateful.
+0x714C04	Now, please take care of↓it.
+0x714C44	I see.↓① is in the exam↓yourself - a hard time.
+0x714C5C	That was too much to ask.↓I am sorry.↓Well then, ①.
+0x714CF4	Sorry, I'm heading home↓first. See you.
+0x714D68	Sai!!
+0x714E50	Wh-what is it?↓You have your exam↓tomorrow too! Showing↓up to beg a game...
+0x714E70	Playing a guy on a↓losing streak won't↓do you any good.
+0x714E80	. . . . . . . .
+0x714EA4	Geez, one game only.↓After that, hurry on↓home.
+0x714EC8	All right, here we go.
+0x714F94	I looost!
+0x714FB4	...but somehow that was↓fun Go for the first↓time in ages.↓Go really is fun!
+0x714FD4	If only I could play↓like this tomorrow,↓too.
+0x714FF4	Don't fuss over results↓alone - if you play↓fun Go, that's it.
+0x715014	Heh, somehow I'm↓looking forward to↓tomorrow.
+0x71502C	Thanks, ①.↓It's all because of↓you!
+0x715044	Then I'll walk you home.
+0x7150B0	(Thank you, ①)
+0x715178	Yay, I won!
+0x715198	...somehow that was fun↓Go for the first time↓in ages.
+0x7151B8	Go really is fun!
+0x7151D8	If only I could play↓like this tomorrow,↓too.
+0x7151F8	Don't fuss over results↓alone - if you play↓fun Go, that's it.
+0x715218	Heh, somehow I'm↓looking forward to↓tomorrow.
+0x715230	Thanks, ①.↓It's all because of↓you!
+0x715248	Then I'll walk you home.
+0x7152B0	(Thank you, ①)
+0x715E10	Hey! ①!
+0x715E48	My opponent today is↓Fuku. Against Fuku, if↓I play as always, I↓can't lose!
+0x715E6C	I'm doing it!↓For my first win!
+0x715F20	Good morning, ①.
+0x715F60	Today Hikaru seems to↓face the board just↓as always.
+0x715F80	It is thanks to ①.↓Thank you.
+0x715F98	You do your best too,↓①.
+0x71602C	Hey!
+0x716044	Fired up again today,↓okay! Gwahahaha!
+0x716138	Mornin', ①②.
+0x716154	Have you seen↓Shindou-kun? I play↓him today!
+0x716174	But it seems↓Shindou-kun is not↓here yet. And the↓game starts soon.
+0x71618C	I wonder if Shindou-kun↓is all right.
+0x7162C8	Now then, please begin.
+0x716390	Gwahahaha!↓Yo, you finished too?↓I'm on a winning run!↓Gwahahaha!
+0x7163D4	What! Through already!↓Grr, damn it, I will↓not lose to this!
+0x7163F4	Anyway, one more and I↓have three wins!↓Let's meet in the↓finals! Gwahahaha!
+0x71642C	...↓I see.↓You're pretty good↓yourself, huh.
+0x71644C	Anyway, one more and I↓have three wins!↓Gwahahaha! Well then,↓see ya!
+0x716484	...↓Oh, is that so!
+0x7164A4	Flukes don't keep on↓coming, not like that↓game with me!↓Gwahahaha!
+0x7164BC	Anyway, one more and I↓have three wins!↓Gwahahaha! Well then,↓see ya!
+0x7165D0	. . . . . .
+0x7165EC	Phew.
+0x71660C	Oh, ①.↓How was it?
+0x71662C	Oh my?
+0x7166A0	What happened?
+0x7166EC	Shindou played Fuku↓today. Those two↓finished their game↓by noon.
+0x71671C	Shindou won by three↓and a half, it seems.↓That was his first↓win today.
+0x716754	I'm one win, two↓losses. Fuku too.↓Iijima-kun has three↓wins.
+0x716788	I'm one win, two↓losses. Iijima-kun↓has three wins.
+0x7168DC	I've got to hold my↓ground too.
+0x7168FC	Bye then.
+0x716970	Hey there.
+0x7169EC	It's day three, so I↓came to look at the↓pairing chart.
+0x716A0C	Huh? Where's Shindou?
+0x716A4C	Geez.↓Those two are always↓so fast.
+0x716ABC	That idiot Shindou,↓what is he doing!
+0x716ADC	Anyway -↓how are you two?
+0x716B10	It's day three, so I↓came for the pairing↓chart. How's Nase?
+0x716B48	Huh.
+0x716B60	①, and you?
+0x716BC0	Three wins?!↓Wow.
+0x716C00	I'll be looking forward↓to playing you in the↓finals!
+0x716C34	Two wins, one loss!↓Not bad at all.
+0x716C74	If you figure beating↓one of them is enough,↓you'll lose both!↓Win tomorrow!
+0x716CA8	One win, two losses?!↓You too, huh.
+0x716CE8	Well, good you didn't↓lose three straight,↓but there's no rope↓left! Pull it together!
+0x716D28	Okay.↓See you, ①.
+0x716DA8	Yo, ①.
+0x716E38	So, the result?
+0x716E68	Wow.↓Kind of a surprise.
+0x716F0C	So ① enters the finals↓at last, too.
+0x716F70	One win within the↓next two days. Well,↓can't get careless.
+0x716FD4	I see. Do your best, ①.↓With the strength you↓have now, you'll do↓just fine!
+0x717014	Well then, shall we be↓off, Waya?
+0x717044	See you.
+0x717A7C	Morning, ①.
+0x717AB4	Day four. The three↓wins and three losses↓are all gone - only↓2-1 and 1-2 remain.
+0x717AEC	The pairings get settled↓from now too, so we↓don't know yet who↓we'll play.
+0x717B0C	Maybe ① and I will↓face off. Ha ha ha.
+0x717B44	Wh-what, Sai!↓It's not decided that↓we will, is it!
+0x717B80	Well, it is quite↓possible, isn't it.
+0x717BA0	If that day comes,↓no mercy either way.
+0x717C18	Good morning.
+0x717C50	I see.↓When two players at↓two losses meet, one↓of them falls...
+0x717C78	. . . . . . . .
+0x717CB0	Sorry, it just↓slipped out...
+0x717D10	Forgive me - I got a↓little serious there.
+0x717D30	If one wins, the other↓loses. That is only↓nature in the world↓of contest. And yet...
+0x717D50	. . . . . . . .
+0x717D70	Well, if it truly comes↓to that - let us think↓of it then.↓Good luck, ①.
+0x717EA0	We will now draw↓the pairings.
+0x717EB8	If your pairing is↓someone you have↓already played, please↓speak up.
+0x717ED0	Very well, then...
+0x717F08	Is everything in order?↓Now then, please begin.
+0x7180D4	Yo!
+0x7180EC	I've got three wins!↓The finals are set!
+0x718108	In the end, I lost to↓no one but you!↓And how about you!
+0x718134	. . . . . . . .
+0x71817C	You reach three wins↓today too! So winning↓day one comes to the↓same thing! Gwaha!
+0x7181A4	In the finals, last↓time won't repeat!
+0x7181C0	Gwahahaha!
+0x7181F8	You won today! Gwaha!↓Good for you! Though↓of course you can't↓lose tomorrow either!
+0x718218	Well then, I'll be↓waiting in the finals!
+0x718238	Oops - sorry for the↓pressure!
+0x71825C	Gwahahaha!
+0x718294	Lost again today!↓So your last rope is↓gone now!
+0x7182BC	Well then, I'll be↓waiting in the finals!
+0x7182DC	Oops - sorry for the↓pressure!
+0x718300	Gwahahaha!
+0x718408	Yes! I won!
+0x718440	So noisy, honestly.
+0x718460	And how was ①?
+0x718480	. . . . . . . .
+0x7184C8	You! Through to the↓finals! Way to go.
+0x718500	Of course!
+0x718520	You got a little ahead↓of me, but I need just↓one more win! I'll↓catch right up!
+0x718540	Wait for me in the↓finals! I'm coming↓for sure!
+0x718564	All right, home early↓today - it's prep for↓tomorrow! Let's go,↓Sai!
+0x7185AC	I see, so now ① is↓two wins, two losses...
+0x7185F4	Oh, you won?
+0x71862C	Yeah.
+0x718670	!
+0x7186B0	.....At last, the final↓day of the qualifier.
+0x7186CC	Tomorrow I seize another↓win!
+0x7187C0	Th-that's why!
+0x7187D8	I could have played at↓my strength from day↓one!
+0x71882C	Congratulations, ①.
+0x71884C	But this is still only↓the qualifier. The↓real congrats come↓much later, you know.
+0x71886C	And now, Hikaru simply↓cannot fail to clear↓the qualifier, can↓he.
+0x7188A4	Fufufu. Until again.
+0x7189C8	. . . . . .
+0x718A78	Phew - I won by↓resignation. Nice.
+0x718AB0	Yeah.↓You two too?
+0x718AE8	We might be paired↓tomorrow, you and I.↓The number shrinks↓again.
+0x718B20	I'll go watch the↓games that are left.↓Bye then.
+0x7193E8	Mornin', ①.
+0x719418	We came all the way to↓the final day at last.
+0x719448	Oh yeah!↓Cry or laugh, today↓is the last. Gotta↓leave no regret!
+0x719488	Morning, Fuku.
+0x7194D0	Huh?↓What's wrong, Fuku?
+0x719518	. . . . . .
+0x719538	Everyone is desperate...
+0x719548	. . . . . .
+0x719560	All right, let's head↓to the game hall!
+0x7195D8	Good morning.
+0x719608	Today's results decide↓entering the finals,↓don't they.
+0x719690	...perhaps Fuku became↓too aware of ①↓without meaning to.
+0x7196B0	① has not yet played↓Fuku. With the field↓so small today,↓depending on the draw...
+0x7196D0	The possibility of Fuku↓meeting ① still↓remains.
+0x7196F0	And so, before ①,↓he grew a little↓tense, I think.
+0x719734	Whoever the rival,↓believe in your own↓Go and do your best,↓①.
+0x7197AC	Morning! Shindou-kun!
+0x7197E4	Oh, ①②...
+0x719804	Morning...
+0x719914	Mornin', ①.
+0x719944	We came all the way to↓the final day at last.
+0x719974	Oh yeah!↓Cry or laugh, today↓is the last. Gotta↓leave no regret!
+0x71998C	All right, let's head↓to the game hall!
+0x719A04	Good morning.
+0x719A34	Today's results decide↓entering the finals,↓don't they.
+0x719A78	Whoever the rival,↓believe in your own↓Go and do your best,↓①.
+0x719BA8	We will now draw↓the pairings.
+0x719BC0	If your pairing is↓someone you have↓already played,↓please speak up.
+0x719BD8	Very well, then...
+0x719C10	Is everything in order?↓Now then, please begin.
+0x719D38	Hey. How was it?
+0x719D58	Oh, a win! Way to go!↓① is in the finals↓too!
+0x719D70	Me, uh...↓Heh heh.
+0x719D88	Free win!↓I climbed through↓without a game!↓I'm so lucky!
+0x719DC0	S-shut up!
+0x719DE0	Oh, Fuku!
+0x719E18	How was it?
+0x719E50	Oh!↓So Fuku is in the↓finals too!
+0x719E70	Come to think of it,↓Nase?
+0x719E8C	I won. Me too.
+0x719EDC	S-so is that so.
+0x719F04	Still, good for all of↓us - everyone cleared↓the qualifier!
+0x719F64	. . . . . .
+0x719F9C	Y-yeah!↓I know that without↓Nase telling me!
+0x719FFC	...Right.
+0x71A020	...That's true.
+0x71A09C	The opposite!
+0x71A0B8	He is unlucky! Hikaru↓would do better to↓play as many games↓as he can!
+0x71A0DC	A free win, of all↓things!
+0x71A160	The next fight has↓already begun,↓has it not.
+0x71A224	Shindou-kun, ①②.
+0x71A25C	I won!
+0x71A2DC	Shindou-kun...
+0x71A304	. . . . . .
+0x71A324	Bye then.↓Shindou-kun, ①②.
+0x71A3A4	You can say things like↓that because we hardly↓met in the qualifier,↓but...
+0x71A3C4	In the finals it is the↓round-robin league.↓You will meet↓everyone, for sure.
+0x71A3E0	Then it becomes a fight↓to seize stars.
+0x71A3F8	We cannot all go on↓being good friends.
+0x71A418	Well then.↓Let's meet in the↓finals.
+0x71AC60	. . . . . . . .
+0x71AC7C	I see↓you ended up at three↓losses... Don't let↓it weigh you down.
+0x71ACCC	That's right!↓It's way too early↓to give up!
+0x71ACEC	Let's give it↓another shot, okay!
+0x71AD5C	That's right, ①,↓do not lose heart.
+0x71AD88	The result is a pity,↓but your Go, ①,↓cannot possibly end↓right here.
+0x71ADAC	Let not this daunt you -↓let's keep at it↓together.
+0x71AECC	Hey.↓I forgot to say one↓thing.
+0x71AEEC	Listen. Our goal is↓to pass! You know↓that, right!
+0x71AF0C	Win three straight in↓the qualifier - that↓means nothing at all↓once the finals start!
+0x71AF2C	Heh. Until the finals,↓I'll train you myself!↓Well, see you!
+0x71AF6C	Yo, I heard.↓Congrats on clearing↓the qualifier.
+0x71AF8C	But listen -↓got one thing to say.
+0x71AFAC	Listen. Our goal is↓to pass! You know↓that, right!
+0x71AFCC	Well, I don't figure↓you'd get giddy over↓merely clearing the↓qualifier, but, you know.
+0x71AFEC	Heh. Until the finals,↓I'll train you myself!↓Well, see you!
+0x71B0E0	Yo, got a minute?
+0x71B100	Congrats on clearing the↓qualifier. I was a↓little worried at first↓- no problem at all.
+0x71B120	Well, the hard part↓starts now.
+0x71B140	Any time, I'll play↓with you. Build some↓strength before the↓finals.
+0x71B158	Well, see you around.
+0x71B198	Yo, ①.↓I heard.
+0x71B1B8	Congrats on clearing the↓qualifier. Honestly, I↓was on edge a bit.↓Ha ha ha.
+0x71B1D8	The finals will be↓much stricter.↓Let's both do our↓best.
+0x71B1F8	Any time, I'll play↓with you. Build some↓strength before the↓finals.
+0x71B210	Well, see you around.
+0x71B30C	①.
+0x71B32C	I hear you cleared the↓qualifier with three↓straight wins.↓Congrats.
+0x71B34C	Well, if you don't breeze↓through at least the↓qualifier, it's no↓thrill for me either.
+0x71B36C	Huh?
+0x71B384	Why am I at the Ki-in↓today, you ask?
+0x71B3A4	It's a coincidence!↓I had some other↓business - I just↓dropped in!
+0x71B3C4	W-well then.↓Come over again.
+0x71B404	①.
+0x71B424	I hear you cleared the↓qualifier.
+0x71B444	I thought you'd climb↓out more easily.↓You struggled, huh.
+0x71B464	Huh?
+0x71B47C	Why am I at the Ki-in↓today, you ask?
+0x71B49C	It's a coincidence!↓I had some other↓business - I just↓dropped in!
+0x71B4BC	W-well then.↓Come over again.
+0x71B8EC	Now then, please begin.
+0x71B990	Good work.
+0x71B9B8	①-kun: after ⑥ days,↓④ wins, ⑤ losses - ③.
+0x71B9FC	It has only just begun.↓Keep at it.
+0x71BA6C	You have come at a↓good pace. Do your↓best.
+0x71BA8C	It is getting tough.↓But you must not↓give up yet.
+0x71BAB4	Hmm, passing may be↓out of reach now.
+0x71BAD4	But the games that↓remain are valuable↓experience too.↓Do your best.
+0x71BAF4	Would you like the↓other insei's records?
+0x71BB40	Shindou-kun↓④ wins, ⑤ losses - ③.
+0x71BB70	Waya-kun↓④ wins, ⑤ losses - ③.
+0x71BBA0	Sumikoro-kun↓④ wins, ⑤ losses - ③.
+0x71BBD0	Ochi-kun↓④ wins, ⑤ losses - ③.
+0x71BC00	Fukui-kun↓④ wins, ⑤ losses - ③.
+0x71BC30	Nase-kun↓④ wins, ⑤ losses - ③.
+0x71BC74	It's still early.↓Everyone has a↓chance.
+0x71BC94	Little by little the↓records are splitting.
+0x71BCAC	For some, passing is↓already out of reach.
+0x71BCD4	The pass list has↓narrowed. A hard fight↓goes on.
+0x71BD0C	Well then, goodbye.↓Take care on the way↓home.
+0x7234D4	. . . . . . . . . .
+0x7234F0	Heh heh heh.↓This is kind of huge.
+0x723514	After all, we started↓out playing in the↓school science room.
+0x723534	And now, here we are,↓facing each other in↓the pro exam finals...
+0x723554	And it was us who↓taught you Go, too!
+0x72358C	Right!?↓You're amazing, you!
+0x7235C4	That's so.↓It hasn't been all↓that long since I↓started Go myself.
+0x7235E4	We've been following↓almost the same↓road, you and I.
+0x723614	Okay, got it.
+0x723650	Let's begin.
+0x7236B8	Quite so.↓Thinking of that, ①'s↓growth is amazing,↓isn't it.
+0x7236F0	From where I stand,↓Hikaru is not so↓different either.
+0x723728	And from now on, too...
+0x723748	Hikaru, ①.↓This is an important↓fight that carries↓both your futures.
+0x723768	That is why - do not↓be taken by the win↓right before you...
+0x723780	Pour everything you↓are onto the board.
+0x7237A0	Otherwise, no future↓of true worth will↓ever come into sight.
+0x7237C0	Only giving your all↓is the way to rise↓above yourself.
+0x72387C	Thank you for the game.
+0x7238A4	. . . . . . . .
+0x7238C8	My heart was pounding.
+0x7238EC	If we keep playing↓games like this, the↓Move of the Gods or↓whatever might be ours.
+0x72392C	But we're going to play↓hundreds, thousands↓of games yet!
+0x723944	We'll close in one step,↓two steps at a time!
+0x723974	What are you saying.↓You've been a ghost↓for a thousand years!
+0x723998	Well, shall we get going?
+0x723A00	Fufufu.↓The Move of the Gods↓cannot be reached↓so easily.
+0x723A20	Even I only fret at↓the emptiness at the↓end of that road.
+0x723A40	Even if I live out a↓thousand years of↓time, can I really...
+0x723A70	. . . . . . . .
+0x723A90	Quite so.↓You two have a future.
+0x723AB0	A shining future↓that I do not have...
+0x723B68	Thank you for the game.
+0x723B88	I took the result, but↓that was good Go.
+0x723BA0	See you.
+0x723C30	Congratulations, ①-kun.
+0x723C4C	Your pass is official.
+0x723C80	Your record after all↓the days is ④ wins,↓⑤ losses - ③.↓Well done.
+0x723CA8	I look forward to↓seeing what you do.
+0x723D34	Good work, ①-kun.
+0x723D58	Sadly, this time↓you fell short of↓passing.
+0x723D8C	Your record after all↓the days is ④ wins,↓⑤ losses - ③.
+0x723DB4	A fail does not mean↓your Go is over - it↓should not be over.
+0x723DCC	Build your strength↓again, and face the↓exam once more.
+0x723DEC	I look forward to↓your future effort.
+0x7246A8	Oh, ①②.↓Welcome.
+0x7246B8	Hikaru!↓①② are here!
+0x7246C8	. . . . . . . .
+0x7246D8	No answer...↓Come up to Hikaru's↓room, anyway.
+0x724844	Hello, ①.
+0x72485C	Hikaru?
+0x72487C	Hikaru is out for the↓moment. He is sure to↓be back soon.
+0x724894	That's right.↓First, I must offer↓my congratulations.
+0x7248AC	Congratulations on↓passing, ①.
+0x7248C4	At last you two set↓foot in the world of↓the pro player.
+0x7248DC	There, games against↓seasoned veterans↓await.
+0x7248FC	Not me - but you two...
+0x724918	. . . . . .
+0x724940	It is not I who am↓connected.
+0x724958	Only Hikaru and ①.
+0x724970	I can guide you two↓only up to here.
+0x724988	...One hundred forty↓years ago. Torajiro,↓who lent me his very↓body.
+0x7249A0	If Torajiro existed↓for my sake, then I↓existed for Hikaru's.
+0x7249C0	Then Hikaru, too,↓exists for someone...
+0x7249D4	. . . . . .
+0x7249F0	!
+0x724A08	I see - that is you...
+0x724A28	Hikaru exists↓for your sake...
+0x724A48	And you, too, for↓someone else...
+0x724A68	A thousand years, two↓thousand, pile up↓this way...
+0x724A88	The long road leading↓to the Move of the↓Gods.
+0x724AA0	My part is done.
+0x724AC0	Well then, ①.↓Please look after↓Hikaru.
+0x724AE0	Always, from now on...
+0x724B58	Oh, ①.↓Made you wait, huh.
+0x724B78	I was in the bathroom.↓Sorry, sorry.
+0x724B98	Well then,↓let's get right to it.↓A game!
+0x724C78	Hey there. You made it!
+0x724CB0	The pro exam was really↓a struggle, huh.
+0x724CD0	But I'm glad.↓We both passed,↓the two of us!
+0x724D08	That's true.↓From now on, we've↓got to work even↓harder!
+0x724D28	All right, a game then!
+0x724D60	You're after him.
+0x724D80	Here I go! ①!
+0x724DEC	Hello, ①.
+0x724E1C	Congratulations.↓Hikaru, ①.
+0x724E34	Now ① too walks with↓Hikaru the pro's road,↓the road to the↓Move of the Gods.
+0x724E4C	Effort beyond anything↓until now will be↓needed.
+0x724E64	Do your best.
+0x724E98	So fun! Me too, me too!
+0x724ED4	Hikaru, you cheapskate!
+0x74775C	. . . . . .
+0x747778	I believed you would↓come.
+0x7477C0	Well, let us begin.
+0x7477D8	Let me make it clear -↓the difference between↓the worlds we live in.
+0x747840	Kukuku.
+0x747858	Truly, you came.↓Who would have thought.
+0x747870	You would rather face↓a stronger rival than↓sit the pro exam.↓Ha ha ha!
+0x747890	Today I will stand as↓referee and see this↓game through to the↓end.
+0x7478B0	Both of you - fight↓without regret.
+0x7479BC	So this is you now...
+0x7479FC	. . . . . .
+0x747A1C	Since that day... I↓have feared fighting↓you again.
+0x747A3C	Perhaps I did not↓want to own my↓defeat.
+0x747A5C	But today I again↓felt the born gift↓in your Go.
+0x747A7C	And it had grown↓even greater than↓before.
+0x747A9C	Gone is any power↓to ignore it now.
+0x747AB4	I will no longer run↓from you.
+0x747ACC	Let us fight again.↓This time, in the↓world of pros!
+0x747B10	Thank you for coming↓today. Forgive me↓for disturbing your↓exam.
+0x747B30	I believe in your↓passing.↓Well then, again.
+0x747BA8	. . . . . .
+0x747BC8	A fine game - both↓sides gave their all.
+0x747BE0	The result was ①'s↓win, but as a fight,↓its content should↓satisfy both sides.
+0x747C18	The world of pros...
+0x747C38	The time when you and↓Shindou enter the↓pros' world - I am↓looking forward to it.
+0x747C58	When that time comes,↓you - Akira-kun↓included - will be a↓threat to us.
+0x747C78	Hmph. A new wave may↓be drawing near to↓the Go world.
+0x747C98	I was well entertained↓today.
+0x747CB8	It may not be so far↓off - the time when↓I myself take you on.
+0x747D60	. . . . . .
+0x747D80	Ogata-san,↓have you seen it now?
+0x747DB0	This is his strength.
+0x747DD8	This is her strength.
+0x747E00	Sadly, they go no↓further than this.
+0x747E30	I shall take my leave.
+0x747E58	I am not idle enough↓to keep company↓with him.
+0x747E78	I am not idle enough↓to keep company↓with her.
+0x747EF8	. . . . . .
+0x747F3C	What a pity.
+0x747F5C	Still, it is rare that↓anything makes↓Akira-kun this↓serious.
+0x747F7C	I will keep my rating↓of you on hold until↓the next occasion.
+0x747F9C	Though, of course,↓nothing comes of it↓until you pass the↓pro exam.
+0x747FBC	I hope today's↓forfeit loss does not↓sway your result.↓Fufufu.
+0x75CD30	No W stones captured.
+0x75CD34	Captured 1W stone.
+0x75CD38	Captured a big W group.
+0x75D064	1-01↓Take as many↓W stones as↓you can.
+0x75D498	1-02↓Take as many↓W stones as↓you can.
+0x75D530	No W stones captured.
+0x75D534	Captured 2W stones.
+0x75D538	Captured a big W group.
+0x75D7B8	1-03↓Take as many↓W stones as↓you can.
+0x75DB48	1-04↓Take as many↓W stones as↓you can.
+0x75DBE0	No W stones captured.
+0x75DBE4	Captured 1W stone.
+0x75DBE8	Captured a big W group.
+0x75DF14	1-05↓Take as many↓W stones as↓you can.
+0x75E39C	1-06↓Take as many↓W stones as↓you can.
+0x75EA58	1-07↓Take as many↓W stones as↓you can.
+0x75EAF0	No W stones captured.
+0x75EAF4	Captured 1W stone.
+0x75EAF8	Took W in double↓atari.
+0x75ED60	1-08↓Take as many↓W stones as↓you can.
+0x75EE00	No W stones captured.
+0x75EE04	W ground was cut.
+0x75EE08	Took W stones and↓badly disturbed↓W ground.
+0x75F2C4	1-09↓Take as many↓W stones as↓you can.
+0x75F930	1-10↓W plays △.↓How can B↓take the↓W stones?
+0x75F9E0	B stones cut,↓and then captured.
+0x75F9E4	Half of them connected.
+0x75F9E8	The B stones connected↓well.
+0x75FD34	1-11↓Guard the↓B △ so it↓isn't cut.
+0x75FDE0	B stones cut,↓and then captured.
+0x75FDE4	Half of them connected.
+0x75FDE8	The B stones connected↓well.
+0x7602F0	1-12↓Guard the↓B stones↓from cuts.
+0x7603A0	B stones cut,↓and then captured.
+0x7603A4	Half of them connected.
+0x7603A8	The B stones connected↓well.
+0x76067C	1-13↓Guard the↓B stones↓from cuts.
+0x760D20	1-14↓Join B △↓to the B↓stones left.
+0x7616CC	1-15↓Save the↓5 B stones↓at right.
+0x761780	B stones cut,↓and then captured.
+0x761784	Half of them connected.
+0x761788	The B stones connected↓well.
+0x761A8C	1-16↓Save as many↓B stones as↓you can.
+0x761F2C	1-17↓Save the 2↓B stones↓at the top.
+0x7625E0	1-18↓Join the↓left and↓right B.
+0x762690	B stones cut,↓and then captured.
+0x762694	Half of them connected.
+0x762698	The B stones connected↓well.
+0x762C3C	1-19↓Join the top↓B stones↓firmly↓to below.
+0x762D00	B stones cut,↓and then captured.
+0x762D04	Half of them connected.
+0x762D08	The B stones connected↓nicely.
+0x76320C	1-20↓W plays △.↓Use the↓W group's↓weak point↓to escape.
+0x7632A0	The W stones connected.
+0x7632A4	It turned into a kou.
+0x7632A8	You cut off the W.
+0x763580	1-21↓Cut the W↓left and↓right apart.
+0x763880	1-22↓Cut the top↓W off from↓below.
+0x763920	The W stones connected.
+0x763924	A failure, but a↓fair move.
+0x763928	A big W group was cut off.
+0x763F08	1-23↓Cut the W↓apart.
+0x7AD3C4	1-5↓Alive/Dead
+0x7AD3F0	This time: the life↓and death of stones.
+0x7AD418	By the way, we spoke↓before about ground.
+0x7AD46C	Even ground you think↓of as your own -
+0x7AD4A0	what should you do↓when the rival plays↓inside it like this?
+0x7AD4F0	A lone stone played↓inside like this,
+0x7AD518	surely you can just↓surround and take it?
+0x7AD568	Quite right.
+0x7AD590	As you see, a stone↓that enters inside↓the rival's ground↓is normally taken.
+0x7AD5B8	Let's try taking it.
+0x7AD5E0	Hikaru, try running↓away with White.
+0x7AD630	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
+0x7AD644	1-5↓Alive/Dead
+0x7AD680	You can't play there.
+0x7AD6C4	That side doesn't↓matter right now.
+0x7AD708	Hmm... a pass, then.
+0x7AD74C	No use. Once enclosed↓like this, a stone↓is certain to be↓taken sooner or later.
+0x7AD7A0	Will you try running↓away with White now?
+0x7AD818	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
+0x7AD82C	1-5↓Alive/Dead
+0x7AD864	You can't play there.
+0x7AD8A8	That side doesn't↓matter right now.
+0x7AD8EC	And that finishes it.
+0x7AD940	Yes. Left behind↓inside the rival's↓ground like this,
+0x7AD968	a stone is normally↓taken.
+0x7AD990	This is because the↓white stone from↓before was "dead".
+0x7AD9B8	But there are shapes↓that can never be↓taken, no matter how↓thickly surrounded.
+0x7AD9E0	Stones like these↓are called "living"↓stones.
+0x7ADA34	For example, a white↓stone in a shape↓like this is alive.
+0x7ADA5C	Shall we try enclosing↓this white stone↓in black?
+0x7ADAE0	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
+0x7ADAF4	1-5↓Alive/Dead
+0x7ADB30	You can't play there.
+0x7ADB88	That side doesn't↓matter right now.
+0x7ADBF4	That is an illegal↓play spot.
+0x7ADC4C	You see?↓You cannot press↓any further, can you?
+0x7ADCA0	To press the white↓stone further, you↓must play at A or B.
+0x7ADCC8	But those are illegal↓play spots, so
+0x7ADCF0	you may not enter them↓except when taking↓the rival's stones.
+0x7ADD18	Black cannot press↓this white stone↓any further, so this↓white is never taken.
+0x7ADD40	This white stone can↓never be taken.
+0x7ADD70	White stones like↓this are called↓living.
+0x7ADD98	Also, points A and B↓are called "eyes".
+0x7ADDC4	A stone with two↓eyes is alive.
+0x7ADE14	So with only one eye↓you cannot live,↓right.
+0x7ADE64	Quite so.
+0x7ADEB8	What becomes of a↓shape with only one↓eye, for example?
+0x7ADEE0	A is indeed an illegal↓play spot, so it↓cannot be played at↓once.
+0x7ADF2C	But with only one eye,↓the whole white↓group falls into↓atari.
+0x7ADF54	A may be entered↓when taking the↓rival's stones, so
+0x7ADF84	as here, black 1↓comes in and takes↓it.
+0x7ADFD8	With only one eye,↓the stones are taken↓like this.
+0x7AE02C	Now, straight to a↓question.
+0x7AE078	Do you think this↓shape is alive?
+0x7AE0E4	Wrong - this one is↓not alive.
+0x7AE130	Great - you saw that↓well.
+0x7AE180	In real games, shapes↓that deceive the eye↓like this appear.
+0x7AE1B0	It even looks like it↓has two eyes...
+0x7AE1E4	Look closely: the↓three W △ stones↓are in atari.
+0x7AE210	You can take the↓W △, so black 1↓may enter there.
+0x7AE25C	Now white has only↓one eye.
+0x7AE284	That is why this↓white stone is a↓dead stone.
+0x7AE2B4	A shape that looks↓like an eye but that↓the rival can really↓enter,
+0x7AE2DC	one that does not↓serve life, is a↓"fake eye".
+0x7AE304	A fake eye is the↓same as having↓nothing.
+0x7AE330	Now let's practice.
+0x7AE384	Try making this↓black stone live.
+0x7AE3B8	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
+0x7AE3CC	1-5↓Alive/Dead
+0x7AE404	You can't play there.
+0x7AE450	Now this black stone↓cannot make two↓eyes.
+0x7AE488	Would you like to try↓again?
+0x7AE4F8	Well done.
+0x7AE520	Now this black stone↓has two eyes.
+0x7AE564	Holding two eyes, a↓stone can never be↓taken.
+0x7AE58C	Now let's practice.
+0x7AE5E0	Now keep this white↓stone from living,↓and take it.
+0x7AE614	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
+0x7AE628	1-5↓Alive/Dead
+0x7AE660	You can't play there.
+0x7AE6AC	Now this white stone↓has made two eyes.
+0x7AE6E4	Would you like to try↓again?
+0x7AE754	Well done.
+0x7AE77C	Now this white stone↓cannot make two↓eyes.
+0x7AE7C0	Stones that surround↓can take theirs, if↓you keep them from↓making two eyes.
+0x7BA184	Black to play. Try↓to take the W △.
+0x7BA1CC	You can't play there.
+0x7BA218	Too bad.↓This failed to take↓the W △.
+0x7BA24C	Would you like to try↓again?
+0x7BA294	Well done.
+0x7BA2D4	Practice more?
+0x7BA30C	2-4↓Net
+0x7BA338	This time, I will↓explain the net.
+0x7BA360	No direct atari, yet↓somehow it never lets↓the rival's stones↓escape.
+0x7BA388	That is "the net".
+0x7BA3B0	It comes up a lot in↓real games.
+0x7BA3D8	First, let's try it.
+0x7BA42C	Try to take this W △.
+0x7BA460	2-4↓Net↓ ↓ ↓ ↓ДPlay
+0x7BA474	2-4↓Net
+0x7BA4D4	When taking stones,↓you want to call↓atari first. I know↓the feeling.
+0x7BA548	Now white has joined↓the big stones↓outside. No taking↓that now.
+0x7BA5A8	Wonderful.↓You can use the net↓already.
+0x7BA5F8	Well then, let me↓explain.
+0x7BA634	To go after the W △,↓you normally play↓black 1 and call↓atari.
+0x7BA690	White is in atari, so↓white runs with 2.
+0x7BA6EC	Even if black 3↓gives chase,
+0x7BA748	white 4,
+0x7BA7A4	black 5,
+0x7BA800	and after white 6↓joins the outside↓white, it can never be↓taken.
+0x7BA850	Quite right.
+0x7BA87C	Stones you cannot↓take by chasing↓with direct atari -
+0x7BA8A4	those the net can↓take.
+0x7BA904	Instead of pressing↓the W △ head-on,↓play black 1 far off,↓as if enclosing.
+0x7BA960	The W △ is not in↓atari, but to escape↓it would play white 2.
+0x7BA9BC	Then black 3 blocks.
+0x7BAA18	With no way to flee↓this way, white 4↓comes here.
+0x7BAA6C	Then black 5 plays.
+0x7BAAA0	Now the three white↓stones are taken.
+0x7BAAF4	Catching stones no↓direct atari can↓take - that is the↓net.
+0x7BAB44	This is learned by↓use, not by teaching.↓Would you like to↓practice?
+0x7BABB4	2-4↓Net↓ ↓ ↓ ↓ДPlay
+0x7BABC8	2-4↓Net
+0x7BACA0	2-4↓Net↓ ↓ ↓ ↓ДPlay
+0x7BACB4	2-4↓Net
+0x7BAD8C	2-4↓Net↓ ↓ ↓ ↓ДPlay
+0x7BADA0	2-4↓Net
+0x7BAE48	You seem to have↓mastered the net↓soundly.
+0x7BAE98	Keep at it, so you↓can use the net↓soundly in real↓games too.

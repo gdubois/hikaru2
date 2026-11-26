@@ -53,6 +53,7 @@ here, with the contradiction noted.
 | しげ子 | Shigeko | - | game-2-only: Morishita's eldest daughter (0x72BA50 "森下家の長女のしげ子", 0x72BBDC, 0x72DCC8 しげ子ちゃん) | dropping the -chan on しげ子ちゃん |
 | 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Ogata Seiji) |
 | 芦原弘幸 | Ashihara Hiroyuki | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
+| 虎次郎 | Torajiro | - | game-2-only: Sai's first host, named in the farewell block (`0x724988` "私にその身を貸し与えた虎次郎", 140 years ago); the childhood name of the historical Honinbo Shusaku, whom Sai possessed | "Gocharo", "Kojuro" | no ROM furigana - the ordinary kun reading; mark verified against the g1 patch if 虎次郎 ever surfaces there |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -129,6 +130,8 @@ here, with the contradiction noted.
 | コウダテ | kou-date | 22-cell lesson box | the ko threat (0x7B0EC8); the lesson glosses it as making the rival answer | bare "ko threat" - the lesson teaches the term |
 | 研修日 | insei practice day | 26-cell bubble | the insei's weekly practice day (0x7449A0/0x745304); not the mode label 研修手合い = practice game | "training day" |
 | 地 (technique narration) | ground | 22-cell lesson box | the lesson/problem-course boxes say B/W ground, as shipped (0x7BEEC0, 0x7C0620, 0x77E2C0); the shipped quiz feedback lines keep "territory" ("This becomes B territory.") | forcing one wording on both surfaces |
+| ゲタ (lesson 2-4) | net | 10-cell title / 22-cell lesson box | game 1's shipped lesson term (g1 "4-2.Net", "capture this stone with net") - the in-stream title `2-4↓Net` and the body rows follow it; the plan-table label `2-4. Net` (0x750B80) already shipped | "geta" in English copy (the JP katakana is the Go term for the net) |
+| 外来 | outsider | 26-cell story bubble | pro-exam wording: a candidate who is not an insei (`0x71264C` "院生以外の受験生を、外来っていうんだよ") | "foreigner" |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
