@@ -367,3 +367,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-49-the-story-printer-pages-its-bubble-instead-of-eating-the-tail-engine-patch-e06-2026-11-26.md
 - docs/passes/pass-50-the-name-entry-mode-pills-were-painted-on-the-wrong-face-index-the-face-is-6-not-5-2026-11-26.md
 - docs/passes/pass-47-name-entry-boots-on-the-a-z-panel-the-typed-char-table-and-the-art-object-both-default-to-alphanumeric-engine-patch-e05-2026-11-26.md
+- docs/passes/pass-51-campaign-transition-cards-survey-every-banner-glyph-is-script-text-not-drawn-art-2026-11-26.md

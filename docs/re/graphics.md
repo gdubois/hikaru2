@@ -349,15 +349,19 @@ pill labels - the pill stage is 259 B and the `name_entry` row is 311 px x[41,21
 
 **Bug-4 follow-up (pass 50): the *unselected* gender pill is blob art, and stays JP.** pass 31's
 "no verbatim carrier" holds only for HG05 pairs - its sweep booted the kana-state panel, but the
-e05 keyboard (ruling 13) blits different panel tiles. In the gender row dark pills the face is `5`
-and the ink is `6` (not the mode pills' 6/7), the outline shares the rim value `7`. Female `女` is
-tile-local (`0x815740`/`0x815780` x58-71 y32-38, `0x815340`/`0x815380` y29-31); male `男`'s top +
-right are tile-local (`0x8152C0`/`0x815300` y24-31 x40-53, `0x8157C0` x48-53 y32-38) but its
-left stroke (x~38-47 y32-38) lives in shared panel tile `0x8156C0`, whose 0x40 bytes re-blit
-~17 times over the panel (blanking its 15 bright bytes moves 254 px, x32-230 y32-118) - no
-tile-local repaint exists. The whole gender row is a state swap: e05 male f1015 vs female f1060
-differs at 967 px, x[37,110] y[20,41]. Painting BOY/GIRL there is a code-patch proposal (draw the
-unselected pill through the same OBJ path as the selected one), not a gfx stage.
+e05 keyboard (ruling 13) blits different panel tiles. In the gender row dark pills the visible
+strokes mix values `6` (dark) and `13`/`14`/`15` (bright) over the `5` face, and the pill rim
+shares those same values inside the pill cells. Neither pill is fully tile-local: the pieces
+above/beside the middle row sit in single-cell tiles (`0x815280`/`0x8152C0`/`0x815300`/`0x8157C0`
+male, `0x815340`/`0x815380`/`0x815740`/`0x815780` female) but each kanji's core strokes (x40-47
+y32-38 male, x58-71 y32-38 female) are drawn from shared panel tile `0x8156C0`, whose 0x40 bytes
+re-blit ~17 times over the panel (blanking its 15 bright bytes moves 254 px, x32-230 y32-118).
+The coordinator's bounded art attempt - blank the kanji inside rim-safe boxes and typeset
+BOY/GIRL from local bytes only - fails both ways: unerasable core strokes leave kanji residue and
+rim-safe boxes cannot hold, because rim pixels share stroke values (`work/gfx/p48/b4/
+gender_pair_f1015.png`, `gender_pair_f1060.png`, patched vs stock). Parked with the OBJ-path
+code-patch as the proposed option: `docs/decisions.md` 14. The whole gender row is a state swap:
+e05 male f1015 vs female f1060 differs at 967 px, x[37,110] y[20,41].
 
 ## Redraw pipeline pass 33: the corner tags, the survival banners, the 平均ポイント bar (2026-11-26)
 
