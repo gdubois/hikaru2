@@ -14,6 +14,8 @@ every pixel that is not the plate's own face index, typeset the English word cen
 box with the Japanese word's own ink index, swap in place at the same size. Nothing else in
 the tile changes, so the pill trim, the highlight ring and the keyboard grid are untouched and
 no new colour can appear.
+The centring/slack/stage-writing pieces run through the shared `tools/plate_core.py`
+(pass 37); this tool owns the blob carrier and its sweep map.
 
     python3 tools/gfx_nameblob.py ROM --map tools/nameentry_tiles.txt --stage pills \
         --out SCRATCH.GBA --tsv patches/gfx_nameentry_pills.tsv [--preview PNG]
@@ -27,6 +29,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 import gfx_font
+import plate_core
 
 # (stage, English word, box x0 y0 x1 y1 in screen px, face index, ink index, font).
 # face index is the pill face (byte 5 -> 148 grey); byte 6 is the face highlight, byte 7 the
@@ -68,9 +71,8 @@ def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> No
     for name, word, x0, y0, x1, y1, face, ink, font in SPEC:
         if name != stage:
             continue
-        if any((x, y) not in px2rom for y in range(y0, y1) for x in range(x0, x1)):
-            raise SystemExit(f"{word!r}: its box crosses art the sweep did not attribute to a "
-                             f"single tile - repaint the box or the sweep")
+        plate_core.check_slack([(word, x0, y0, x1, y1)],
+                               lambda x, y: px2rom.get((x, y)))
         if not any(rom[px2rom[(x, y)]] == face for y in range(y0, y1) for x in range(x0, x1)):
             raise SystemExit(f"{word!r}: face index {face} is not in the box declared for it - "
                              f"the blob moved, re-measure")
@@ -82,7 +84,8 @@ def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> No
         if gw * len(word) > x1 - x0 or gh > y1 - y0:
             raise SystemExit(f"{word!r}: {gw * len(word)}x{gh} px does not fit the "
                              f"{x1 - x0}x{y1 - y0} px box declared for it")
-        gx, gy = x0 + (x1 - x0 - gw * len(word)) // 2, y0 + (y1 - y0 - gh) // 2
+        gx = x0 + plate_core.centre(x1 - x0, gw * len(word))
+        gy = y0 + plate_core.centre(y1 - y0, gh)
         for li, letter in enumerate(word):
             for ry, row in enumerate(font[letter]):
                 for rx, v in enumerate(row):
@@ -106,10 +109,8 @@ def main():
     diff = [(i, base[i], rom[i]) for i in range(len(rom)) if base[i] != rom[i]]
     print(f"stage {a.stage}: {len(diff)} bytes changed")
     if a.tsv:
-        with open(a.tsv, "w") as f:
-            f.write("# rom_offset\told_hex\tnew_hex\n")
-            for off, old, new in diff:
-                f.write(f"{off}\t{old:02X}\t{new:02X}\n")
+        plate_core.write_stage(a.tsv, ["# rom_offset\told_hex\tnew_hex"],
+                               [(off, bytes([old]), bytes([new])) for off, old, new in diff])
     if a.out:
         open(a.out, "wb").write(rom)
 

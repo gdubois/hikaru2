@@ -19,6 +19,8 @@ block referenced by more than one map cell must come out identical from every on
 so shared art cannot be half-painted (the tool raises instead).
 Palette-safe by construction: the only indices written are the box's declared plate index and
 the Japanese word's own ink / outline indices, so no new colour can appear.
+The painting logic itself (typeset rules, ink selection, validation, stage writing) is the
+shared `tools/plate_core.py` (pass 37); this tool owns only the HG01+HG04 carrier and SPEC.
 
 Fonts are the house caps (`gfx_font`), tried scale 2 then scale 1, widest font first
 (GLYPHS -> FONT4 -> FONT3): the banners take GLYPHS at 2x (the JP title is ~19 px tall),
@@ -30,7 +32,6 @@ the rank-records panel takes FONT4 at 1x (a 12 px band, 72 px wide).
 from __future__ import annotations
 
 import argparse
-import collections
 import os
 import re
 import struct
@@ -39,6 +40,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 import atlas_codec
 import gfx_font
+import plate_core
 
 # One entry per word: (English word, box x0, y0, x1, y1 in plate px, body, fill, edge).
 # The box is the measured Japanese ink band, widened to the plate's straight run and kept
@@ -146,6 +148,7 @@ def cells(rom, map_off):
 
 def repaint(rom: bytearray, map_off: int) -> dict[int, int]:
     """Paint SPEC's words into `rom` (in place); return {rom offset: new byte}."""
+    plate_core.check_tables(map_off, [("SPEC", SPEC)])
     grid_cells, bpp = cells(bytes(rom), map_off)
     w, h = struct.unpack_from("<HH", rom, map_off + 4)
     W, H = w * 8, h * 8
@@ -173,82 +176,43 @@ def repaint(rom: bytearray, map_off: int) -> dict[int, int]:
             for x in range(bx0, bx1):
                 if grid[y][x] != body:
                     grid[y][x] = body                # blank the JP glyph to the plate itself
-        for scale, font in STYLE_OF.get(map_off, STYLES):  # biggest style with a legal placement
-            if not fits(word, x1 - x0, y1 - y0, scale, font):
-                continue
-            rows = typeset(word, scale, font)
-            gw, gh = len(rows[0]), len(rows)
-            mx, my = x0 + (x1 - x0 - gw) // 2, y0 + (y1 - y0 - gh) // 2
-            spots = sorted(((gx, gy) for gy in range(y0, y1 - gh + 1)
-                            for gx in range(x0, x1 - gw + 1)),
-                           key=lambda p: abs(p[0] - mx) + abs(p[1] - my))
-            for gx, gy in spots:                      # centred first, then nearest
-                for dy, row in enumerate(rows):       # the Japanese word's own ink index
-                    for dx, v in enumerate(row):
-                        if v:
-                            grid[gy + dy][gx + dx] = fill
-                if edge != fill:                      # its outline ring, where it has one
-                    for y in range(gy - 1, gy + gh + 1):
-                        for x in range(gx - 1, gx + gw + 1):
-                            if x0 <= x < x1 and y0 <= y < y1 and grid[y][x] == body and any(
-                                    grid[yy][xx] == fill
-                                    for yy in range(max(y - 1, 0), min(y + 2, H))
-                                    for xx in range(max(x - 1, 0), min(x + 2, W))):
-                                grid[y][x] = edge
-                break
-            else:
-                continue
-            break
-        else:
+        g = plate_core.grid_fit(word, STYLE_OF.get(map_off, STYLES), x1 - x0, y1 - y0)
+        if g is None:
             raise SystemExit(f"{word!r}: no font/placement fits {x1 - x0}x{y1 - y0} px inside "
                              f"the box declared for it in {map_off:#x}")
+        rows, _scale, _font = g
+        gw, gh = len(rows[0]), len(rows)
+        mx, my = x0 + (x1 - x0 - gw) // 2, y0 + (y1 - y0 - gh) // 2
+        spots = sorted(((gx, gy) for gy in range(y0, y1 - gh + 1)
+                        for gx in range(x0, x1 - gw + 1)),
+                       key=lambda p: abs(p[0] - mx) + abs(p[1] - my))
+        for gx, gy in spots:                      # centred first, then nearest
+            for dy, row in enumerate(rows):       # the Japanese word's own ink index
+                for dx, v in enumerate(row):
+                    if v:
+                        grid[gy + dy][gx + dx] = fill
+            if edge != fill:                      # its outline ring, where it has one
+                for y in range(gy - 1, gy + gh + 1):
+                    for x in range(gx - 1, gx + gw + 1):
+                        if x0 <= x < x1 and y0 <= y < y1 and grid[y][x] == body and any(
+                                grid[yy][xx] == fill
+                                for yy in range(max(y - 1, 0), min(y + 2, H))
+                                for xx in range(max(x - 1, 0), min(x + 2, W))):
+                            grid[y][x] = edge
+            break
 
-    for _, cx, cy, off, ln, fx, fy in grid_cells:
-        tile = [grid[cy + y][cx:cx + 8] for y in range(8)]
-        if fx:
+    def encode(c):
+        tile = [grid[c[2] + y][c[1]:c[1] + 8] for y in range(8)]
+        if c[5]:
             tile = [r[::-1] for r in tile]
-        if fy:
+        if c[6]:
             tile = tile[::-1]
-        new = enc(tile, bpp)
-        old = bytes(rom)[off:off + ln]
-        if new != old:
-            touched = [c for c in grid_cells if c[3] == off]
-            if len(touched) > 1:                            # shared block: every cell must agree
-                for c in touched:
-                    t = [grid[c[2] + y][c[1]:c[1] + 8] for y in range(8)]
-                    if c[5]:
-                        t = [r[::-1] for r in t]
-                    if c[6]:
-                        t = t[::-1]
-                    if enc(t, bpp) != new:
-                        raise SystemExit(f"{map_off:#x}: atlas block {off:#x} is shared by cells "
-                                         f"that would paint differently - box crosses shared art")
-            for i in range(ln):
-                changed[off + i] = new[i]
+        return enc(tile, bpp)
+    plate_core.check_shared_blocks(changed, grid_cells, encode,
+                                   lambda off, ln: bytes(rom)[off:off + ln])
     for a, v in changed.items():
         rom[a] = v
     return changed
-
-
-def fits(word, avail_w, avail_h, scale, font):
-    gh = len(font["A"]) * scale
-    gw = len(font["A"][0]) * scale
-    return len(word) * (gw + scale) - scale <= avail_w and gh <= avail_h
-
-
-def typeset(word, scale, font):
-    """Glyph grid (list of rows of 0/1) for `word` at integer `scale`."""
-    gw, gh = len(font["A"][0]), len(font["A"])
-    out = []
-    for gy in range(gh):
-        row = []
-        for ch in word.upper():
-            g = font.get(ch, font[" "])[gy]
-            for gx in range(gw):
-                row.extend([1 if g[gx] == "#" else 0] * scale)
-            row.extend([0] * scale)                    # inter-character gap
-        out.append(row[:-scale])
-    return out
 
 
 def main() -> int:
@@ -267,25 +231,15 @@ def main() -> int:
         changed.update(repaint(rom, map_off))
     print(f"{len(changed)} bytes changed (HG01+HG04 records "
           f"{', '.join(f'{m:#x}' for m in a.map)})")
-    runs = []
-    for off in sorted(changed):
-        if runs and runs[-1][0] + runs[-1][1] == off:
-            runs[-1][1] += 1
-            runs[-1][2].append(orig[off])
-            runs[-1][3].append(changed[off])
-        else:
-            runs.append([off, 1, [orig[off]], [changed[off]]])
-    print(f"-> {len(runs)} runs, {sum(r[1] for r in runs)} bytes")
+    rows = plate_core.runs_from(orig, changed)
+    print(f"-> {len(rows)} runs, {sum(len(r[2]) for r in rows)} bytes")
     if a.tsv:
-        with open(a.tsv, "w", encoding="ascii") as f:
-            f.write("# gfx_hg04plate HG01+HG04 BG plates -> English (tools/gfx_hg04plate.py)\n")
-            for map_off in a.map:
-                for word, x0, y0, x1, y1, body, fill, edge, *_rest in SPEC[map_off]:
-                    f.write(f"#   map {map_off:06X} box {x0},{y0}-{x1},{y1} -> {word} "
-                            f"(plate {body}, ink {fill}/{edge})\n")
-            for off, ln, ob, nb in runs:
-                f.write(f"{off}\t{bytes(ob).hex()}\t{bytes(nb).hex()}\n")
-        print("tsv", a.tsv)
+        header = ["# gfx_hg04plate HG01+HG04 BG plates -> English (tools/gfx_hg04plate.py)"]
+        for map_off in a.map:
+            for word, x0, y0, x1, y1, body, fill, edge, *_rest in SPEC[map_off]:
+                header.append(f"#   map {map_off:06X} box {x0},{y0}-{x1},{y1} -> {word} "
+                              f"(plate {body}, ink {fill}/{edge})")
+        plate_core.write_stage(a.tsv, header, rows)
     if a.out:
         open(a.out, "wb").write(rom)
         print("wrote", a.out)

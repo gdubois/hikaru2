@@ -14,6 +14,16 @@
   words read there too; guards 0 px at f2400/f3450/f3600. Battery: the `collection` f5700 row
   gains 1,482 px at x[143,216] y[24,76], no other row moves.
   `docs/passes/pass-35-stone-browser-tabs-and-set-titles-for-play-equip-genbu-set-the-bands-per-item-path-2026-11-26.md`.
+- **The plate-repaint cluster is one deep core now (pass 37)**: `tools/plate_core.py` holds the
+  shared contract (blank-to-face fill helpers, the three typeset rules incl. the pass-31 pill
+  advances, modal-ink selection, `check_tables`/`check_slack`/`check_shared_blocks` validation,
+  the run-merged stage-TSV writer); `gfx_hg04plate` / `gfx_hg05plate` / `gfx_nameblob` keep their
+  CLIs and tables and became carrier adapters. All 13 shipped gfx stages regenerate
+  **cmp-identical** from the base ROM (collection-objs via the documented two-tool rows path);
+  `gfx_matchbars`/`gfx_nameentry_gender` restaged with tool-emitted headers - data rows
+  byte-identical. New `tests/test_plate_core.py` + `tests/test_gfx_nameblob.py`; the two old
+  plate tests pass unmodified.
+  `docs/passes/pass-37-the-plate-repaint-cluster-deepens-one-plate-core-three-thin-carrier-adapters-2026-11-26.md`.
 - **Engine patch e04 fixes the story printer's `①`/`②` name tokens (pass 36)**: the expander at
   `0x080409B4` forced the first TWO bytes of every `①`/`②` expansion into one CJK-shaped u16 record
   (`" kun"` -> `0x206B`, `Konami` -> `0x4B6F`; 12-px advance, no tile, whole line shifted), because
@@ -339,5 +349,6 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-32-result-panel-names-fixed-at-hops-2-and-3-the-hop-1-list-record-is-a-save-format-2026-11-26.md
 - docs/passes/pass-33-collection-screen-and-the-survival-leftovers-the-strip-tags-are-block-budgeted-2026-11-26.md
 - docs/passes/pass-34-campaign-story-proof-the-cold-open-speaks-english-and-the-two-arcs-render-for-the-first-time-2026-11-26.md
+- docs/passes/pass-37-the-plate-repaint-cluster-deepens-one-plate-core-three-thin-carrier-adapters-2026-11-26.md
 - docs/passes/pass-36-the-story-printer-name-token-expander-now-packs-half-width-pool-text-per-byte-engine-patch-e04-2026-11-26.md
 - docs/passes/pass-35-stone-browser-tabs-and-set-titles-for-play-equip-genbu-set-the-bands-per-item-path-2026-11-26.md

@@ -110,6 +110,8 @@ stayed and why.
 - `gfx_barwords.py` - the match top bar's word canvas
 - `gfx_hg05plate.py` - repaint label words shipped as HG02+HG05 OBJ pairs (SPEC whole-item bars, TOGGLES pills, BANDS chrome strips incl. per-item boxes for mixed-height pairs)
 - `gfx_hg04plate.py` - repaint words baked into HG01+HG04 BG plates with block-budget boxes (shared atlas blocks stay byte-identical)
+- `plate_core.py` - the shared core of the three live repainters: blank/typeset (plate, bar and pill-advance rules), modal ink, table-membership / carrier-slack / shared-block validation, and the run-merged stage-TSV writer (`tools/passes` pass 37)
+- `gfx_nameblob.py` - repaint the words baked into the name-entry mode-2 bitmap blob (`--map tools/nameentry_tiles.txt --stage pills`)
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
 - `gfx_rankup.py` - the rank-up banner (`patches/gfx_rankup.tsv`); `--dump PNG` reads a ROM's shipped banner bytes back as a grey ramp

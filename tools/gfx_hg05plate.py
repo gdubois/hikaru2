@@ -15,6 +15,9 @@ Pipeline (the pass-15 house method for every HG02+HG05 plate):
   (tools/gfx_font) -> re-encode, writing ink with that bar's own modal JP ink index.
   Same item, same tile count: the swap is in-place, byte-for-byte, so the OBJ size and
   the palette indices never move and no colour can shift.
+The painting logic itself (typeset rules, modal ink, validation, stage writing) is the
+shared `tools/plate_core.py` (pass 37); this tool owns only the HG02+HG05 carrier and
+its SPEC / TOGGLES / BANDS tables.
 
 Item geometry comes from the tile count (every bar family painted so far stacks 8px tiles
 to height 16 - two rows - except single-tile sprites = 8x8). Left-to-right item order is
@@ -39,6 +42,7 @@ import atlas_codec
 import gfx_font
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hg05
+import plate_core
 
 # One entry per label pair: English word -> on-screen left-to-right HG05 item indices.
 # Indices are into the pair's item list (hg05 order). The bar's canvas = the item
@@ -126,43 +130,9 @@ def bar_words(pair: int):
             or [(w, [b for (b, *_r) in boxes]) for w, boxes in BANDS.get(pair, {}).items()])
 
 
-
-def modal_ink(rom: bytes, runs) -> int:
-    """The most-used non-transparent palette index of a bar's JP tiles."""
-    c = collections.Counter()
-    for off, blen in runs:
-        for i in range(blen // 32):
-            for row in atlas_codec.dec(rom[off + i * 32:off + i * 32 + 32]):
-                for v in row:
-                    if v:
-                        c[v] += 1
-    return c.most_common(1)[0][0]
-
-
-def typeset(word: str, avail_w: int, avail_h: int = 16):
-    """(grid[rows][cols], w, h, font) for the widest cap font that fits the canvas."""
-    for font in FONTS:
-        gh = len(font["A"])
-        gw = len(font["A"][0])
-        pitch = gw + 1
-        need = len(word) * pitch - 1
-        if need <= avail_w and gh <= avail_h:
-            cols = need
-            grid = [[0] * cols for _ in range(gh)]
-            x = 0
-            for ch in word.upper():
-                g = font.get(ch, font[" "])
-                for gy in range(gh):
-                    for gx in range(gw):
-                        if g[gy][gx] == "#":
-                            grid[gy][x + gx] = 1
-                x += pitch
-            return grid, cols, gh
-    return None  # nothing fits
-
-
 def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     """Paint SPEC's words over the pair's items in `rom` (a bytearray, in place)."""
+    plate_core.check_tables(pair, [("SPEC", SPEC), ("TOGGLES", TOGGLES), ("BANDS", BANDS)])
     if pair in TOGGLES:
         return repaint_toggles(rom, pair)
     if pair in BANDS:
@@ -172,7 +142,7 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     changed: dict[int, int] = {}
     for word, idxs in SPEC[pair].items():
         bar_runs = [runs[i] for i in idxs]
-        ink = modal_ink(bytes(rom), bar_runs)
+        ink = plate_core.modal_ink(bytes(rom), bar_runs)
         dims = [hg05.item_dims(labels[i], runs[i][1] // 32) for i in idxs]
         # canvas = the word's sprites in SPEC order. Single-tile 8x8 sprites (the trailing
         # kana of ヒント, a lone dot) ride the bar but carry no word pixels: blanked, not
@@ -180,11 +150,12 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
         main = [k for k in range(len(idxs)) if runs[idxs[k]][1] // 32 > 1]
         canvas_w = sum(dims[k][0] for k in main)
         canvas_h = max(dims[k][1] for k in main)
-        grid, gw, gh = typeset(word, canvas_w, canvas_h)
-        if grid is None:
+        g = plate_core.typeset_w(word, canvas_w, canvas_h, FONTS)
+        if g is None:
             raise SystemExit(f"'{word}' does not fit {canvas_w}x{canvas_h} in bar {idxs}")
-        ox = (canvas_w - gw) // 2           # centre the word in the canvas
-        oy = (canvas_h - gh) // 2
+        grid, gw, gh = g
+        ox = plate_core.centre(canvas_w, gw)      # centre the word in the canvas
+        oy = plate_core.centre(canvas_h, gh)
         cx = 0
         for k in range(len(idxs)):
             off, blen = runs[idxs[k]]
@@ -240,9 +211,10 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
             item_boxes.append((item, x0, y0, x1, y1, pts, cols, body, fill, edge))
         avail_w = sum(b[3] - b[1] for b in item_boxes)
         avail_h = min(b[4] - b[2] for b in item_boxes)
-        grid, gw, gh = typeset(word, avail_w, avail_h)
-        if grid is None:
+        g = plate_core.typeset_w(word, avail_w, avail_h, FONTS)
+        if g is None:
             raise SystemExit(f"'{word}' does not fit {avail_w}x{avail_h} px in band {pair:#x}")
+        grid, gw, gh = g
         ring = [[grid[gy][gx] == 0 and any(
                     0 <= gy + dy < gh and 0 <= gx + dx < gw and grid[gy + dy][gx + dx]
                     for dy in (-1, 0, 1) for dx in (-1, 0, 1))
@@ -251,7 +223,7 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
             for y in range(y0, y1):
                 for x in range(x0, x1):
                     pts[y][x] = body
-        woff = (avail_w - gw) // 2                # centred in the summed box canvas
+        woff = plate_core.centre(avail_w, gw)    # centred in the summed box canvas
         acc = 0
         for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
             oy = y0 + (y1 - y0 - gh) // 2
@@ -285,11 +257,8 @@ def repaint_toggles(rom: bytearray, pair: int) -> tuple[list, dict]:
     runs = [(data_off + o, ln) for o, ln in runs]
     changed: dict[int, int] = {}
     for word, (bi, ci, bx, by, band_w, cap_cols, adv) in TOGGLES[pair].items():
-        grid, gw = [], 0
-        for ch, a in zip(word, adv):
-            grid.append((gw, gfx_font.FONT3[ch]))
-            gw += a
-        ox = bx + (band_w - gw) // 2
+        grid, gw = plate_core.typeset_adv(word, adv, gfx_font.FONT3)
+        ox = bx + plate_core.centre(band_w, gw)
         body_w = runs[bi][1] // 32 * 4
         # (item, canvas-x of its column 0, columns the band may touch)
         for item, x_off, cols in ((bi, 0, body_w), (ci, body_w, cap_cols)):
@@ -344,26 +313,15 @@ def main() -> int:
         changed.update(ch)
     print(f"{len(changed)} bytes changed (HG05 pairs "
           f"{', '.join(f'{p:#x}' for p in a.pair)})")
-    if changed:
-        runs = []
-        for off in sorted(changed):
-            runs.append([off, 1, bytearray(orig[off:off + 1]), bytearray([changed[off]])])
-        merged = []
-        for off, ln, ob, nb in runs:
-            if merged and merged[-1][0] + merged[-1][1] == off:
-                merged[-1][1] += 1; merged[-1][2] += ob; merged[-1][3] += nb
-            else:
-                merged.append([off, ln, ob, nb])
-        print(f"-> {len(merged)} runs, {sum(m[1] for m in merged)} bytes")
+    rows = plate_core.runs_from(orig, changed)
+    if rows:
+        print(f"-> {len(rows)} runs, {sum(len(r[2]) for r in rows)} bytes")
     if a.tsv:
-        with open(a.tsv, "w", encoding="ascii") as f:
-            f.write("# gfx_hg05plate HG02+HG05 label bars -> English (tools/gfx_hg05plate.py)\n")
-            for pair in a.pair:
-                for word, idxs in bar_words(pair):
-                    f.write(f"#   pair {pair:06X} items {' '.join(map(str, idxs))} -> {word}\n")
-            for off, ln, ob, nb in merged:
-                f.write(f"{off}\t{ob.hex()}\t{nb.hex()}\n")
-        print("tsv", a.tsv)
+        header = ["# gfx_hg05plate HG02+HG05 label bars -> English (tools/gfx_hg05plate.py)"]
+        for pair in a.pair:
+            for word, idxs in bar_words(pair):
+                header.append(f"#   pair {pair:06X} items {' '.join(map(str, idxs))} -> {word}")
+        plate_core.write_stage(a.tsv, header, rows)
     if a.out:
         open(a.out, "wb").write(rom)
         print("wrote", a.out)
