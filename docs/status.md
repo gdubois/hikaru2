@@ -2,6 +2,16 @@
 
 ## Resume here (2026-11-26, after passes 25, 27 and 28)
 
+- **Playtest bug 5 is a gfx card, not text staging (pass 52)**: pass 51's "every banner glyph is inline
+  script text" is wrong. The campaign-transition cards (f2920 キャンペーン, f3000 葉瀬中 理科室,
+  f13050 ヒカルの部屋) are drawn white-on-black BG-plate signage - the named slots (`0x73FF60`/`0x70682C`
+  /`0x723514`/`0x6D7B5C`/`0x7246D8`, SJIS `0x809EC`/slot `0x0E9D8`) are all spoken dialogue bubbles, and
+  repointing them leaves the cards JP. cp932 `葉` exists exactly once in the whole ROM (a dialogue line),
+  the cards never touch layout buffer `0x0202FA78` (zero at f2920/f3060), and at f3060 `DISPCNT=0x1640`
+  shows a BG2/BG3 bottom-strip window. No banner text slot exists to fit a copy into; route to the gfx
+  plate pipeline (pass-23/33/35 family): `gfx_platemap.py --sweep` at f2920/f3060/~f8800, then typeset
+  CAMPAIGN / Haze-junior-high+science-room / HIKARU'S ROOM (glossary: 葉瀬中 = Haze, not HAYASE).
+  Forensics `work/banners/`, `docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md`.
 - **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
   装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
   stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
@@ -368,3 +378,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-50-the-name-entry-mode-pills-were-painted-on-the-wrong-face-index-the-face-is-6-not-5-2026-11-26.md
 - docs/passes/pass-47-name-entry-boots-on-the-a-z-panel-the-typed-char-table-and-the-art-object-both-default-to-alphanumeric-engine-patch-e05-2026-11-26.md
 - docs/passes/pass-51-campaign-transition-cards-survey-every-banner-glyph-is-script-text-not-drawn-art-2026-11-26.md
+- docs/passes/pass-52-the-campaign-transition-banners-are-drawn-bg-plate-signage-not-inline-script-text-2026-11-26.md
