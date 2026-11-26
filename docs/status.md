@@ -353,3 +353,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-36-the-story-printer-name-token-expander-now-packs-half-width-pool-text-per-byte-engine-patch-e04-2026-11-26.md
 - docs/passes/pass-35-stone-browser-tabs-and-set-titles-for-play-equip-genbu-set-the-bands-per-item-path-2026-11-26.md
 - docs/passes/pass-38-the-screen-battery-gets-a-machine-baseline-qa-baseline-tsv-compared-on-every-run-2026-11-26.md
+- docs/passes/pass-39-the-en-overlay-grammar-moves-into-one-module-read-slots-and-the-sanctioned-sets-2026-11-26.md
