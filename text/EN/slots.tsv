@@ -3585,7 +3585,7 @@
 0x74AC2C	It's ①.
 0x74AC44	What brings you on a↓day like this? The pro↓exam finals are on -↓you go to the other side.
 0x74AC64	...Hmph.↓I've been watching↓your record closely.
-0x74AC7C	Well, do your best.↓Ku ku ku.
+0x74AC7C	Well, do your best.↓Kukuku.
 0x74AE40	Oh, ①.
 0x74AE50	. . . . . . . .
 0x74AE74	.........You failed,↓huh.
@@ -3652,7 +3652,7 @@
 0x74CEBC	It's ①!
 0x74CEDC	The pro exam is going↓really well for you,↓isn't it.
 0x74CEF4	Ha ha ha.↓So that easy-going↓spirit is the secret of↓your record?
-0x74CF0C	Ku ku ku ku.↓Well, see you.
+0x74CF0C	Kukuku.↓Well, see you.
 0x74D5D8	Oh my, ①-kun.
 0x74D5F8	Have you come to↓study? Good for you.
 0x74D618	If you ask me, I can↓set you individual↓homework on weekdays.
@@ -5669,3 +5669,787 @@
 0x7D60C0	I slipped up, but the↓end of the game is all↓about practice.
 0x7D6110	Well done.
 0x7D6138	For the end of the↓game, just grow used↓to it.
+0x7D0FB4	3-5↓Endgame
+0x7D0FE0	A game of Go starts↓with the fuseki, then↓the middle game,
+0x7D1008	and in the end it↓ends.
+0x7D1058	By the endgame the B↓and W territory is↓mostly settled.
+0x7D10A8	You then widen the↓border between the↓two territories a↓little in your favour,
+0x7D10D0	and you guard the↓frame of the ground↓you have fenced in.
+0x7D10F8	That is the endgame.
+0x7D1148	It is also called↓"yose".
+0x7D1198	Here we explain the↓basic techniques of↓the shapes that often↓appear in yose.
+0x7D11EC	The upper-right B↓ground and the↓upper-left W ground↓are nearly settled.
+0x7D1214	Only the top border↓is not clear yet.
+0x7D123C	Once it is settled,↓you can count the↓moku of either side.
+0x7D1298	So I play B1 and↓finish off the↓upper-right B ground.
+0x7D12F4	Quite right.
+0x7D131C	White plays W2 and↓finishes the left↓W ground.
+0x7D1344	The count: B ground↓17 moku, W ground↓18 moku.
+0x7D1394	So W ground is 1↓moku more.
+0x7D13F8	Now the scene where↓the border is settled.
+0x7D142C	B1 may run this far.
+0x7D1460	Even if white plays↓W2 here,
+0x7D148C	black plays B3 and↓takes the W2 stone↓just played.
+0x7D150C	Against B1, white↓can only block W2.
+0x7D155C	Quite right.
+0x7D1584	Now B1 is in atari,↓so
+0x7D15B8	black plays B3 and↓guards it.
+0x7D1614	White cannot leave↓this: W4 guards here.
+0x7D1664	Quite right.
+0x7D169C	If black cuts here↓with B5,
+0x7D16C4	the W2 stone is in↓atari and driven↓against the edge.
+0x7D1724	Then the upper-left↓W ground shrinks↓badly.
+0x7D175C	So W4's guard is↓needed.
+0x7D17AC	Now the border is↓settled.
+0x7D17DC	This time B ground↓17 moku, W ground↓16 moku.
+0x7D182C	Now B ground is↓more.
+0x7D187C	B1 the hane and↓B3 the connect,↓together, are the↓"hane-connect".
+0x7D18E4	Even a little way↓in from the edge,↓as here,
+0x7D190C	you can still play↓a hane-connect.
+0x7D1968	If white enters with↓W2, black plays B3↓and takes the W2↓stone.
+0x7D19B8	Just so - W2 is an↓overreach, so
+0x7D1A18	W2 and then B3 is↓the right answer.
+0x7D1A7C	After B1 and W2,
+0x7D1AB0	Can't B3 cut down↓the W ground more?
+0x7D1B00	This is a mistake↓everyone makes at↓first:
+0x7D1B28	B3 has to be↓guarded.
+0x7D1B5C	Otherwise white↓plays W4 and puts↓B1 in atari.
+0x7D1BA4	If B5 guards the↓atari, W6 puts all↓three stones in↓atari.
+0x7D1C08	Even if B7 runs,↓W8 takes the lot.
+0x7D1C3C	A heavy loss for↓black.
+0x7D1C8C	Once you hane, the↓connect that guards↓it is part of the↓pair.
+0x7D1CBC	This hane-connect↓settles the border.
+0x7D1CE8	One stage before a↓hane-connect, what↓often appears is
+0x7D1D3C	stones facing each↓other on the 3rd↓line, as here.
+0x7D1D70	In such a shape,↓B1's kosumi is a↓good yose move.
+0x7D1DCC	white blocks with↓W2 and guards its↓left ground.
+0x7D1E2C	Then black plays↓B3 and B5.
+0x7D1E7C	A hane-connect.
+0x7D1ED8	Quite so. Up to W6↓the border here is↓settled, but
+0x7D1F08	the B ground is↓much wider now.
+0x7D1F78	What if black's↓kosumi runs on to↓B1 here?
+0x7D1FC8	This stone is too↓far from the B△↓stone.
+0x7D1FF0	The B stones are↓not well joined.
+0x7D202C	White plays W2 and↓cuts the B1 stone↓off.
+0x7D2078	If black plays B3,↓white plays W4 and↓takes the B1 stone.
+0x7D20C4	B1 went too far.
+0x7D20F8	Lastly: in yose,↓mind the weak↓points in your own↓frame as well.
+0x7D2120	Ground you fenced↓in can be broken↓at the last moment,
+0x7D2148	and the game often↓turns over.
+0x7D21AC	If white plays W1,↓for example, black↓must guard with B2.
+0x7D21E4	And if black forgets↓B2 ...
+0x7D2218	white plays W3 and↓the B△ stones are↓in atari, trapped.
+0x7D2268	Black has lost a↓great deal here.
+0x7D22CC	This shape, too, is↓safe as it stands,↓but
+0x7D2300	if white plays W1,↓the three B stones↓are in atari, so
+0x7D2334	black must guard↓with B2 or they↓are taken.
+0x7D2368	In this way the↓borders of the↓ground all over the↓board
+0x7D2390	are finished off by↓both sides.
+0x7D23B8	Now let's practice.
+0x7D240C	The end of the game↓is near. Use a↓hane-connect to↓settle the border.
+0x7D2440	3-5↓Endgame↓ ↓ ↓ ↓ДPlay
+0x7D2454	3-5↓Endgame
+0x7D24A4	You can't play there.
+0x7D24F0	That move is not↓part of this yose↓drill.
+0x7D253C	This does not use a↓hane-connect.
+0x7D2590	The hane stone was↓taken.
+0x7D25D8	Now the B stones↓are taken.
+0x7D2620	White came in a↓little too deep in↓the B ground.
+0x7D2674	The B stones cannot↓be saved now; they↓had to be guarded.
+0x7D26BC	There is no need to↓bend down to block.
+0x7D2700	Would you like to try↓again?
+0x7D2770	Well done.↓You have mastered↓the hane-connect.
+0x7AAD40	B area
+0x7AAD44	W area
+0x7AAD48	Same
+0x7AAD4C	17
+0x7AAD50	27
+0x7AAD54	37
+0x7AAD58	B
+0x7AAD5C	W
+0x7AAD60	Tie (draw)
+0x7AAD64	A little low - count↓again.
+0x7AAD68	A little high - count↓again.
+0x7AADF4	1-4↓Winning↓and Losing
+0x7AAE20	Go is a game won by↓the one who takes↓more ground.
+0x7AAE48	That ground is↓called "territory".
+0x7AAE70	Black's ground is↓"B territory",↓white's is "W↓territory".
+0x7AAE98	Here we explain↓territory.
+0x7AAEC8	Now, this board - can↓you tell where the B↓territory and the W↓territory are?
+0x7AAF1C	What are you talking↓about? Nobody could↓tell that!
+0x7AAF6C	Quite so. The first↓board is all empty.
+0x7AAF94	That is why you↓place stones so as↓to make a little↓more of it yours.
+0x7AAFBC	That is the whole↓game.
+0x7AAFEC	Now suppose a game↓went like this.
+0x7AB038	Black and white each↓put down 9 stones.
+0x7AB060	Here, unlike before,
+0x7AB088	you can see the right↓is B territory, the↓left W territory.
+0x7AB0B0	Now which do you↓think is larger, the↓B or the W territory?
+0x7AB138	The B territory is↓right of the B↓stones, the W↓territory is left.
+0x7AB160	Look well once more↓at which is larger.
+0x7AB1D8	Quite right.
+0x7AB200	Even by eye the B↓territory is larger.
+0x7AB228	Now for how big the↓difference really is:
+0x7AB250	each point where a↓stone can stand is↓one point.
+0x7AB2A4	The B territory is↓what shows in black.
+0x7AB2CC	There are 36 points↓in it, so black has↓36 points.
+0x7AB338	The W territory is↓what shows in white.
+0x7AB360	How many points do↓you think are in it?
+0x7AB448	Quite right: B 36, W↓27 - black has 9↓points more.
+0x7AB470	That is a win of 9↓points for black.
+0x7AB4C4	In Go, territory is↓counted in "moku".
+0x7AB4EC	So this is B territory↓36 moku, W territory↓27 moku, a win of 9↓moku for black -
+0x7AB514	that is how it is↓said.
+0x7AB568	Go is a game won by↓the one who surrounds↓more territory.
+0x7AB590	Now let's practice.
+0x7AB5DC	The game is near its↓end.↓Who is winning?
+0x7AB650	Incorrect.
+0x7AB698	Correct.
+0x7AB6C8	This becomes B↓territory.
+0x7AB71C	27 moku in all.
+0x7AB748	This becomes W↓territory.
+0x7AB79C	24 moku in all.
+0x7AB7C8	Black wins by 3 moku.
+0x7AB7FC	By the way, when you↓count territory,
+0x7AB824	the enemy stones you↓took (the prisoners)↓matter too.
+0x7AB84C	First let's go over↓one thing.
+0x7AB8A0	Black is next, and↓W△ is in atari.
+0x7AB8C8	Where can black play↓to take W△?
+0x7AB8FC	1-4↓Winning↓and Losing↓ ↓ ↓ДPlay
+0x7AB910	1-4↓Winning↓and Losing
+0x7AB948	You can't play there.
+0x7AB9A8	That's not it - play↓once more.
+0x7ABA18	Now W△ is taken.
+0x7ABA60	White plays W1 to↓guard the W territory↓on the left side.
+0x7ABA94	Here is another review↓of the same thing.
+0x7ABABC	B△ is now in atari.↓Guard it.
+0x7ABAF0	1-4↓Winning↓and Losing↓ ↓ ↓ДPlay
+0x7ABB04	1-4↓Winning↓and Losing
+0x7ABB3C	You can't play there.
+0x7ABB9C	That's not it - play↓once more.
+0x7ABC0C	Now B△ has been↓guarded.
+0x7ABC38	With this the game↓ends.
+0x7ABC88	Why does the game↓end here?
+0x7ABCB0	We take that up↓later; you need not↓know it now.
+0x7ABD10	The B territory is on↓the right side.
+0x7ABD38	Let's count it.
+0x7ABD8C	21 moku.
+0x7ABDF4	The W territory is on↓the left side.
+0x7ABE48	22 moku there.
+0x7ABEA0	But one thing matters↓here.
+0x7ABEC8	Black took 3 white↓stones.
+0x7ABEF0	When the game ends,↓the stones you took↓can fill the enemy's↓territory -
+0x7ABF18	that is the rule.
+0x7ABF40	So let us fill the W↓territory with those 3↓white stones.
+0x7ABF8C	Now count it once↓more.
+0x7ABFF0	The W territory is↓19 moku.
+0x7AC01C	The B territory was↓21, so black wins by 2↓moku.
+0x7AC048	To sum up.
+0x7AC070	Go: the one with more↓territory wins.
+0x7AC098	The enemy stones you↓took during the game
+0x7AC0C0	can fill the enemy's↓territory at the end.
+0x7C3384	3-1↓Opening↓(Joseki)
+0x7C33B0	Now let us explain the↓first moves of a↓real game.
+0x7C3400	A game begins with↓the fuseki, then the↓middle game,
+0x7C3450	Of course, at first↓no part of the board↓is B or W territory.
+0x7C3478	You make your↓territory on it.
+0x7C34A0	So you begin with↓the "sumi" - the↓corner, easiest for↓territory.
+0x7C350C	A B1 in the corner↓makes this side a↓B sphere.
+0x7C3580	This is the "side".
+0x7C35B4	Two moves on the↓side make a shape↓likely to become↓territory.
+0x7C3610	This is the↓"centre".
+0x7C3638	In the centre it is↓hard to make↓territory.
+0x7C3660	Even with a B1↓here,
+0x7C3688	can you picture↓where the B↓territory will be?
+0x7C36B0	Handling the centre↓takes real strength.
+0x7C3704	So one starts in the↓corner, where↓territory comes easy.
+0x7C3754	Quite right.
+0x7C377C	And one more thing:↓in the fuseki stage
+0x7C37A4	play along the 3rd↓and 4th lines from↓the edge -
+0x7C3808	these two lines are↓the base of the↓opening.
+0x7C383C	Take a first move in↓the corner.
+0x7C3888	Play B1 too close to↓the edge and
+0x7C38BC	the ground it holds↓is only this much.
+0x7C3928	Play B1 too near the↓centre, on the other↓hand ...
+0x7C3978	Its territory would↓be large, but
+0x7C39AC	white enters with W2↓and simply takes the↓corner.
+0x7C39EC	Now, where does the↓first move really go?
+0x7C3A20	The first move is a↓corner: A～C are the↓three usual ones.
+0x7C3A70	First, this B1 is the↓"star point".
+0x7C3AA0	It runs easily to the↓side or centre, and↓makes big territory.
+0x7C3AD4	But its guard is↓loose: white aims↓to invade with W2.
+0x7C3B24	In a handicap game↓all the stones start↓on star points; it is↓the most popular move.
+0x7C3B90	This B1 is a↓"komoku".
+0x7C3BB8	It both secures the↓corner and grows to↓the side in a
+0x7C3BE8	well balanced way.
+0x7C3C38	This is Sai's↓favourite move.
+0x7C3C60	Sai's first move is↓always upper-right↓komoku, isn't it?
+0x7C3CB0	I have never lost a↓game with it.
+0x7C3D0C	This B1 is↓"san-san".
+0x7C3D40	This one makes the↓corner sure territory.
+0x7C3D6C	Its guard is solid,↓but the size is small,↓and
+0x7C3D94	it takes time to grow↓to the side or centre.
+0x7C3DE8	There are also↓A's "takamoku",↓B's "mokuzushi",↓C's "daka-takamoku",
+0x7C3E10	and D's "5-5", but↓those need some↓versatility.
+0x7C3E40	Learn the basic↓shapes first.
+0x7C3E94	Well, at first do not↓worry too much:
+0x7C3EBC	play star, komoku and↓san-san in many↓places, I think.
+0x7C3F0C	Let us see an actual↓fuseki.
+0x7C3F60	There are four↓corners, but
+0x7C3F88	good manners say the↓first move is in the↓upper-right corner.
+0x7C3FE8	White too plays an↓empty corner.
+0x7C4048	First each side takes↓a corner, as here.
+0x7C4094	B5 is a move called a↓"shimari".
+0x7C40BC	With B1 and B5 the↓upper-right corner is↓now almost B ground.
+0x7C40EC	A shimari is a big↓move.
+0x7C414C	White may shimari↓this corner as well.
+0x7C41CC	For B5, spoiling↓that white shimari↓is also a big move.
+0x7C41F4	Such a move is called↓a "kakari".
+0x7C425C	At this point black's↓ground looks like↓this.
+0x7C42AC	White's ground looks↓like this.
+0x7C42D4	The other sides and↓the centre are still↓the ground of neither↓side.
+0x7C4300	After the corners, it↓is best to play the↓sides.
+0x7C436C	A, making the top a↓B side;
+0x7C4394	B, making the right↓side a B side;
+0x7C43BC	C, making the bottom↓a B side;
+0x7C43E4	D, stopping the left↓side from becoming↓W ground - these are↓the strong moves.
+0x7C4444	Let us play B7 on the↓top side here.
+0x7C44A4	White plays a move to↓make the left side↓ground.
+0x7C4504	Now let us play to↓make the right side↓ground.
+0x7C4564	It is best to take the↓bottom side, left at↓the end.
+0x7C45B4	Now the corners and↓the sides have each↓become ground.
+0x7C461C	Black's ground is↓about here,
+0x7C466C	and white's about↓here, it seems.
+0x7C46C0	Only the centre is↓left.
+0x7C4710	Quite right.
+0x7C474C	Corners and sides are↓taken, so black plays↓B11 and
+0x7C4780	white plays W12, and↓both turn to fencing↓in the centre.
+0x7C47DC	Well?↓The board that was at↓first the ground of↓neither side
+0x7C4804	has split into B and↓W ground, has it not?
+0x7C482C	This is how you build↓ground larger than↓your rival's.
+0x7CA994	3-3↓Middlegame
+0x7CA9C0	In the middle game you↓come up against the↓enemy stones at last.
+0x7CA9E8	Here we explain how↓to keep your distance↓from them.
+0x7CAA3C	Take this position,↓for example.
+0x7CAA70	Black has made firm↓the upper-right↓corner, white the↓upper-left.
+0x7CAAD0	Next, the top side is↓the place to take.
+0x7CAB24	Quite right.
+0x7CAB58	Here it is good play↓to keep one space from↓W△ with B1.
+0x7CABC8	Would not B1 pressed↓as close as possible↓take more ground?
+0x7CAC18	If B1 collides as↓close as it can go,
+0x7CAC4C	then white has the↓move W2, entering↓the top side.
+0x7CACA8	Black blocks with B3,↓and then ...
+0x7CAD04	white cuts with W4.
+0x7CAD60	The B1 stone is in↓atari, so black runs↓with B5.
+0x7CADBC	But if white plays W6,↓the B3 stone is taken↓instead.
+0x7CADE4	And now the top side↓has become W ground.
+0x7CAE40	Had B1 kept one↓space away,
+0x7CAE74	then even if white↓tried the same W2↓incursion,
+0x7CAEB0	black could block with↓B3 and make the top↓surely B ground.
+0x7CAF00	Since B1 is there, B3↓may collide with W2↓and still be all↓right.
+0x7CAF50	Quite right.
+0x7CAF78	It is bad to collide↓with an enemy stone↓by yourself.
+0x7CAFA0	If you keep in touch↓with your own stones↓it is safe.
+0x7CB010	But what if I play B1↓properly one space↓off,
+0x7CB044	and white clings with↓W2?
+0x7CB0A8	Then you chase it off↓with B3, I think.
+0x7CB104	Unless white guards↓with W4, the W2 stone↓is taken.
+0x7CB160	Black plays B5 and↓joins B1 and B3↓firmly together.
+0x7CB188	And so the B ground on↓the top side is↓guarded.
+0x7CB1E4	Against that W2, once↓you are used to it,↓a stiff B3 is also↓possible.
+0x7CB240	white plays W4 and↓cuts black, but ...
+0x7CB29C	To that, black plays↓B5 and puts W2 in↓atari.
+0x7CB2C4	W2 can be driven to↓the edge and taken,↓was it not?
+0x7CB2F8	Let us see one more↓example.
+0x7CB344	Here white wants to↓escape with W△ to↓the centre, and black↓shuts it on the top.
+0x7CB36C	How should black play?
+0x7CB3C0	As black, this is the↓image I want.
+0x7CB3F4	So how about playing↓B1 like this?
+0x7CB444	Quite right.
+0x7CB480	It is tempting to play↓so, but white tries↓to run with W2.
+0x7CB4DC	Black blocks with B3↓and lets it not↓escape.
+0x7CB538	Then white runs out↓here too with W4.
+0x7CB58C	B1 is in atari, but↓the W2 stones can↓be taken.
+0x7CB5F8	But white sacrifices↓W2, and the main↓group escapes to the↓centre with W6.
+0x7CB620	That is a failure for↓black.
+0x7CB670	At such a time too, it↓is best to keep one↓space from the enemy
+0x7CB6A4	and play B1.
+0x7CB700	I see - even if white↓plays W2,
+0x7CB734	black need only block↓with B3.
+0x7CB790	Quite so.↓Even if white tries to↓run with W4,
+0x7CB7C4	black cuts it off with↓B5.
+0x7CB7F8	When you do not want↓an enemy stone to go↓farther on,
+0x7CB820	or when you want to↓play near an enemy↓stone,
+0x7CB848	do not collide with it↓alone:
+0x7CB870	one space away does↓the purpose better.
+0x7CB898	Now let's practice.
+0x7CB8EC	Let us make as much B↓ground on the top↓side as we can.
+0x7CB920	3-3↓Middlegame↓ ↓ ↓ ↓ДPlay
+0x7CB934	3-3↓Middlegame
+0x7CB978	You can't play there.
+0x7CB9D0	More ground could be↓made here.
+0x7CBA24	No B ground came of↓it.
+0x7CBA78	At this rate the B↓stones are taken.
+0x7CBAB0	Would you like to try↓again?
+0x7CBB20	It looks a little↓unsafe, but it will↓do.
+0x7CBB70	A devised move makes↓B ground.↓Correct.
+0x7CBBC0	Well done, just as↓the basics teach.
+0x7CBBE8	Now the top side is↓large ground.
+0x7B03A4	1-6↓Kou / Seki
+0x7B03D0	We explain two shapes↓that come up in play,↓both of them special.
+0x7B03F8	The first is the shape↓called "kou".
+0x7B0450	Suppose, in a shape↓like this, black plays↓B1.
+0x7B04A0	B1 is an illegal↓play, but it can be↓played because it↓takes W△, right?
+0x7B0500	Quite right.
+0x7B0530	And after the capture↓the shape becomes↓this.
+0x7B0580	Now B1 is in atari.
+0x7B05D0	Quite right.
+0x7B0604	It is white's turn↓now, so let us take↓with W2.
+0x7B0664	But now it is W2 that↓is in atari ...
+0x7B06B4	Quite so.
+0x7B06E0	So black plays B3 and↓takes W2 once more ...
+0x7B072C	And if you keep that↓up, the game never↓ends.
+0x7B0790	This shape, where each↓side takes the other's↓single stone
+0x7B07B8	and never ends,↓is called a "kou".
+0x7B07E0	From the words for↓eternity, "mirai↓eigou",
+0x7B0808	it is said to have↓taken the name "kou".
+0x7B0858	If it never ends, that↓is a problem, so
+0x7B0880	the kou has a special↓rule set for it.
+0x7B08C8	When black takes W△↓with B1 at the start,
+0x7B0918	white may not at once↓take it back with W2.
+0x7B0974	White must play once↓somewhere else,
+0x7B099C	and give black the↓chance to guard with↓B1.
+0x7B09D0	If black guards the↓kou point with B3, the↓kou is over.
+0x7B0A20	Then we say that black↓has settled the kou,
+0x7B0A48	or that black has↓won the kou.
+0x7B0AB8	If black took with B1,
+0x7B0B10	and white played once↓elsewhere with W2,
+0x7B0B44	but black did not↓guard the kou with B3,
+0x7B0B70	then white may play W4↓and take the kou.
+0x7B0BBC	Now it is black who↓may not take it back↓at once:
+0x7B0BE4	black must play once↓elsewhere and give↓white the chance to↓guard W4.
+0x7B0C18	Black plays elsewhere↓once, with B5, say.
+0x7B0C74	If white joins here↓with W6, it is white↓who has won the kou.
+0x7B0CC4	Quite so.
+0x7B0D20	Let us practise the↓flow of a kou fight.
+0x7B0D54	1-6↓Kou / Seki↓ ↓ ↓ ↓ДPlay
+0x7B0D68	1-6↓Kou / Seki
+0x7B0DA8	You can't play there.
+0x7B0E00	This is a kou: you may↓not take it back↓at once.
+0x7B0E6C	Careful, W is in↓atari.↓This has to be↓guarded.
+0x7B0EC8	Making the rival↓answer like this is↓called "kou-date".
+0x7B0EF0	That is clever.
+0x7B0F50	Now this kou is my↓win.
+0x7B0FA4	Would you like to try↓again?
+0x7B1014	In fine style, black↓has won this kou.
+0x7B1058	Next we explain the↓shape called "seki".
+0x7B10AC	There is a shape like↓this.
+0x7B10D4	B△ and W□ are↓attacking each other.
+0x7B1104	Hikaru, please try↓attacking from black.
+0x7B1160	Tch. To attack the↓three W stones there↓is no way but A or B.
+0x7B11D8	Now W□ is in atari↓too, but so is B△.
+0x7B1204	It is white's turn, so↓white takes with W2.
+0x7B1280	Now let us attack from↓white with W1.
+0x7B12D0	B△ is in atari, but↓so is W□.
+0x7B12FC	It is black's turn, so↓B2 can take W□.
+0x7B1364	Yes: in the end this↓shape is one where↓whoever starts to take
+0x7B1394	loses the stones.
+0x7B13F8	This staring-down↓shape, where neither↓side can act,
+0x7B1420	is what we call↓"seki".
+0x7B1470	In a seki the one who↓acts first is taken.
+0x7B1498	So in a real game both↓sides leave it be
+0x7B14C0	and go on playing.
+0x7B14E8	In a seki, B△ and W□↓both count as living.
+0x7B1510	Neither of them can be↓taken, you see.
+0x7B81A4	2-3↓Snapback↓(Trap)
+0x7B81D0	This time we explain↓the snapback and the↓oiotoshi.
+0x7B81F8	First the "snapback".
+0x7B824C	This W△ can be taken↓by a snapback.
+0x7B829C	Give it a try.
+0x7B82C8	2-3↓Snapback↓(Trap)↓ ↓ ↓ДPlay
+0x7B82DC	2-3↓Snapback↓(Trap)
+0x7B8314	You can't play there.
+0x7B8360	Too bad.↓Now the W△ cannot↓be taken.
+0x7B83D8	Splendid.↓That is the rhythm of↓the snapback.
+0x7B841C	Now let us explain the↓"snapback".
+0x7B8470	In this shape the five↓W△ stones can be↓taken by a snapback.
+0x7B84A4	Attacking W△ plainly↓with B1 puts it in↓atari, but ...
+0x7B8500	let white join with↓W2 and guard.
+0x7B8550	Now W△ can be↓touched no more.
+0x7B85B0	So black attacks W△↓with B1.
+0x7B8604	White plays W2 and↓takes the B1 stone↓just played.
+0x7B8664	Black finds it hard to↓play, since the stone↓is taken at once,↓but ...
+0x7B86A0	Look well at the shape↓white has made: the↓six W△ stones are↓in atari.
+0x7B86CC	Now it is black's↓turn, so black takes↓with B3.
+0x7B872C	Let one stone be↓taken, and take a↓large enemy group.
+0x7B8754	That is the snapback.
+0x7B87A8	Now let's practice.
+0x7B87F4	Save the B△ stones.
+0x7B8824	The only way is to use↓a snapback and take↓W□ or W×.
+0x7B8858	2-3↓Snapback↓(Trap)↓ ↓ ↓ДPlay
+0x7B886C	2-3↓Snapback↓(Trap)
+0x7B88A4	You can't play there.
+0x7B8904	At this rate the W↓stones cannot be↓taken any more.
+0x7B8958	Would you like to try↓again?
+0x7B89C8	Splendid.↓You are making full↓use of the snapback.
+0x7B8A0C	Next we explain the↓"oiotoshi".
+0x7B8A34	The oiotoshi, too, is↓a technique that puts↓the enemy in atari↓with no escape.
+0x7B8A88	Take this W△, for↓example.
+0x7B8ABC	Play B1 and W△ is in↓atari.
+0x7B8B18	With W2 white tries to↓guard W△'s atari.
+0x7B8B74	Look well at this↓state: the five W△↓stones are all in↓atari at once.
+0x7B8BA0	Black plays B3 and↓takes them in a lot.
+0x7B8C00	The stones in atari↓run, but they are↓still in atari on a↓large scale:
+0x7B8C28	that is the oiotoshi.
+0x7B8C7C	Now and then you can↓make the atari simply↓as just now, but
+0x7B8CD0	in a shape like this↓one needs a device to↓reach the oiotoshi.
+0x7B8D04	To make the atari↓plainly with B1↓only ...
+0x7B8D60	white guards with↓W2, doesn't he.
+0x7B8DBC	Black chases with the↓atari B3, but ...
+0x7B8E18	if white runs with↓W4, there is no↓chasing further.
+0x7B8E7C	Let us go back to the↓first shape once more.
+0x7B8EB0	B1 here is the good↓move.
+0x7B8F04	white takes B1 with↓W2, surely.
+0x7B8F70	And when black plays↓B3 and puts W△ in↓atari ...
+0x7B8FCC	if white joins with↓W4 to guard W△'s↓atari,
+0x7B9020	then B5 takes the↓whole group.
+0x7B9078	Now let's practice.
+0x7B90C4	To save the B△ stones↓the W□ stones must↓be taken.
+0x7B90EC	Make good use of the↓oiotoshi.
+0x7B9118	2-3↓Snapback↓(Trap)↓ ↓ ↓ДPlay
+0x7B912C	2-3↓Snapback↓(Trap)
+0x7B9164	You can't play there.
+0x7B91C4	At this rate the W↓stones cannot be↓taken any more.
+0x7B9218	Would you like to try↓again?
+0x7B9288	Splendid.
+0x7B92B0	If you could play this↓well in a real game,↓that would be real↓strength.
+0x7B92F4	So in a real game,↓when you attack the↓enemy's stones,
+0x7B931C	try to be able to use↓the snapback and the↓oiotoshi.
+0x7B5A44	2-2↓Ladder
+0x7B5A70	We explain the↓"ladder", a famous↓technique for taking↓stones.
+0x7B5AD0	Try taking the W△ by↓putting it in atari.
+0x7B5AF8	If you stop making↓atari, it is a↓failure.
+0x7B5B24	2-2↓Ladder↓ ↓ ↓ ↓ДPlay
+0x7B5B38	2-2↓Ladder
+0x7B5B74	You can't play there.
+0x7B5BC0	Now the W stones can↓not be put in atari.↓That is a failure.
+0x7B5C18	Now white cannot↓escape.
+0x7B5C70	That was splendid.
+0x7B5CC8	Now let us see in fact↓how this W△ is taken.
+0x7B5CFC	First, black makes the↓atari with B1.
+0x7B5D58	If W△ is in atari,↓running here with W2↓is the only way.
+0x7B5DB4	So now black puts the↓W stones in atari from↓this side with B3.
+0x7B5E10	Again W△ and W2 are↓in atari, so white↓runs with W4.
+0x7B5E6C	Now once more black↓makes the atari from↓this side with B5.
+0x7B5EC8	White only runs away.
+0x7B5F1C	Black gives chase,↓never letting the↓atari break off.
+0x7B5F68	At the last, driven to↓the edge, the W↓stones can be taken.
+0x7B5FBC	To chase the enemy's↓stones with atari↓after atari,
+0x7B5FE4	and at the last to↓drive them to the↓edge and take them:
+0x7B600C	that is the "ladder".
+0x7B6040	In a real game the↓ladder starts from↓many shapes, but
+0x7B608C	once the ladder has↓begun,
+0x7B60E0	it zigzags as it↓chases the rival down.
+0x7B6128	The ladder is an↓effective play, but↓using it takes care.
+0x7B617C	For example, in this↓state black plays B1
+0x7B61B0	and puts W△ in atari↓so that a ladder↓follows.
+0x7B620C	White runs with W2 in↓the same way.
+0x7B6268	Once more, as before,
+0x7B6290	black chases with B3↓into the ladder.
+0x7B62E4	White keeps running↓on.
+0x7B6348	Suppose black plays↓B11 and takes the↓wrong direction for↓the atari.
+0x7B63A4	White runs with W12.
+0x7B6400	After this black can↓no longer make an↓atari.
+0x7B6428	It would be well if↓that were all.
+0x7B6454	A failed ladder leaves↓many weaknesses in↓the wall of B stones.
+0x7B64B0	A white play at 14↓puts both B△ stones↓in atari at once.
+0x7B6500	The two B△ cannot be↓guarded in one move,↓so
+0x7B6528	one of the B△ is sure↓to be taken.
+0x7B6550	Hikaru's move here is↓called a double atari.
+0x7B657C	If the ladder fails,
+0x7B65A4	your own stones are↓taken by a double↓atari instead: take↓care.
+0x7B65CC	The ladder asks one↓more care.
+0x7B6620	Where the ladder's↓path holds an enemy↓stone, as here,
+0x7B6648	you must not use the↓ladder.
+0x7B667C	If black goes for the↓W△ with the ladder↓at B1 ...
+0x7B66D8	white tries running↓with W2.
+0x7B6734	The chase goes on by↓ladder, as after B3.
+0x7B6794	It has run into W□.
+0x7B67E4	Yes: come this far,↓black cannot put the↓W stones in atari.
+0x7B6818	Worse: a play at A or↓B brings a counter-↓attack of double↓atari.
+0x7B6848	Along the way the↓ladder chases down,
+0x7B6870	an enemy stone there↓spoils the ladder.
+0x7B68C0	A stone like this W□↓is called a↓"ladder breaker".
+0x7B6914	Now let's practice.
+0x7B6968	Before the B□ is↓taken, use the ladder↓to take the W△↓stones.
+0x7B699C	2-2↓Ladder↓ ↓ ↓ ↓ДPlay
+0x7B69B0	2-2↓Ladder
+0x7B69E8	You can't play there.
+0x7B6A34	Too bad.↓Would you like to try↓it again?
+0x7B6AA8	Well done.↓This is the ladder.
+0x7B6AEC	In a real game too,↓work hard to use the↓ladder well.
+0x7BC694	2-5↓Living↓Technique
+0x7BC6C0	We have touched a↓little on the life and↓death of stones.
+0x7BC6E8	Here, when your own↓stones stand alone↓inside the enemy's,
+0x7BC710	how can they make two↓eyes and live?
+0x7BC738	Let us explain the↓trick of it.
+0x7BC760	An eye is a ground of↓1 moku.
+0x7BC788	The trick is to play↓so as to enclose↓1-moku ground in two↓places.
+0x7BC7D4	However many stones↓there are,
+0x7BC804	a shape like this can↓enclose no ground.
+0x7BC82C	Such stones find it↓hard to live.
+0x7BC880	These B stones, on the↓contrary, are few, but
+0x7BC8A8	they hold B ground, so↓they live easily.
+0x7BC8DC	To live inside an↓enemy ring,
+0x7BC904	it is hard to make one↓eye and then a second.
+0x7BC92C	Enclose a small space↓first,
+0x7BC954	and split it in two to↓make the eyes: that is↓the way to live.
+0x7BC97C	Now how many moku must↓you enclose for two↓eyes? Let us see.
+0x7BC9D0	This is black,↓enclosing 2 moku.
+0x7BC9F8	In this shape black↓can make only one eye,↓however it plays.
+0x7BCA4C	This is black,↓enclosing 3 moku.
+0x7BCA80	In this shape B1 makes↓eyes at A and B.
+0x7BCAD0	Enclose 3 moku of↓ground and play the↓middle: that is the↓first trick.
+0x7BCB20	Quite right.
+0x7BCB4C	Now let's practice.
+0x7BCBA0	Can the five B stones↓left behind on the top↓side live?
+0x7BCBD4	2-5↓Living↓Technique↓ ↓ ↓ДPlay
+0x7BCBE8	2-5↓Living↓Technique
+0x7BCC20	You can't play there.
+0x7BCC80	This B can make two↓eyes no longer.
+0x7BCCD4	Would you like to try↓again?
+0x7BCD44	Correct.↓The B stones have↓lived in fine style.
+0x7BCD6C	Now the B stones on↓the top side can never↓be taken.
+0x7BCDBC	You have the trick↓already, it seems.
+0x7BCE10	Just now we explained↓the way of enclosing 3↓moku and playing the↓middle, but
+0x7BCE38	living is not only↓that way, of course.
+0x7BCE60	By the situation you↓may enclose 4 or 5↓moku, but
+0x7BCE88	the same 4 moku of↓ground gives many↓results by its shape.
+0x7BCEDC	While 4 moku are↓enclosed in a straight↓line like this,
+0x7BCF10	even if white enters↓with W1,
+0x7BCF44	black plays B2 and↓makes one eye on each↓side, left and right.
+0x7BCF6C	This group lives.
+0x7BCFD0	With 4 moku of ground↓in this shape,
+0x7BD004	it is not fully alive↓until black plays B1.
+0x7BD06C	A square 4 moku of↓ground, like this, has↓only one eye as it is.
+0x7BD0CC	So for 4 moku of↓ground, a straight↓line serves better↓than a square.
+0x7BD11C	Besides that, ground↓of 4～6 moku has↓many cases.
+0x7BD144	At the last, let us↓check one thing.
+0x7BD198	These B stones hold a↓large ground, and
+0x7BD1C0	they need no care for↓life and death.
+0x7BD1E8	This B holds 11 moku↓of ground.
+0x7BD21C	White may enter with↓W1 to go for this B↓group, but
+0x7BD278	black attacks the↓stone that entered↓with B2.
+0x7BD2C8	Quite right.
+0x7BD314	As long as black takes↓the W stones that↓enter like this,
+0x7BD33C	the B group can never↓be taken.
+0x7BD364	A B group with ground↓this large
+0x7BD394	needs no two eyes to↓be safe: it lives.
+0x746290	　　　　↓　　　　the Go lectures
+0x7462AC	...Well then, at this↓point I shall close my↓lecture...
+0x7462BC	...Thank you very much↓for today...
+0x7462E0	＜That was Touya Akira,↓        2-dan. Thank you＞
+0x74633C	. . . . . . .
+0x746360	＜Next: Ashihara Hiroyuki↓  4-dan, "Stronger Yose↓  and Life and Death＞
+0x746370	＜Ashihara 4-dan, then -↓        please go ahead＞
+0x74639C	Phew...↓It's over...
+0x7463BC	I'm not much good at↓this sort of thing...
+0x7463E4	Now, what is next...
+0x746414	. . . . . . !
+0x746438	①, so it's you...
+0x746458	Why is it that↓I keep meeting you...
+0x746470	Right.↓I'm sorry about at↓Ochi-kun's house.
+0x746488	I did not much want to↓talk about you to↓Ochi-kun...
+0x7464A8	...That's all.
+0x7464C8	Well then, I take my↓leave.
+0x7464E4	What, is it over↓already?
+0x746518	?
+0x746558	Ogata-san!
+0x746588	Ogata-san! Could it↓be...
+0x7465C0	!
+0x7465E0	...Yes.
+0x746610	Yes, I met him once↓recently.
+0x746648	No, it's nothing...
+0x746680	I'm really not...!
+0x7466A0	My losing then was my↓own carelessness...↓Now ① is no match↓for me...!
+0x7466B8	My goal is my father↓and Ogata-san - you↓top pros!
+0x7466E8	Nonsense...!
+0x746700	Maybe I was still↓green then...↓But now is different!
+0x746718	Don't tell me you↓think one win made↓you my equal!
+0x746760	I have no time to↓play a game with him...
+0x746790	I have no time to↓play a game with her...
+0x7467D0	If Ogata-san puts it↓that way...
+0x7467F0	The 1st of next↓month... I think that↓will be all right.
+0x746830	!
+0x746874	. . . . . . .
+0x746890	No, ①.↓On the 1st I↓challenge you to a↓game.
+0x7468C0	Last year I too missed↓the exam's first day,↓for one game...
+0x7468E0	If you are indeed my↓equal...
+0x746900	you can pass without↓thinking a single↓loss a problem, as I↓did.
+0x746918	Come, if you have that↓resolve! The place is↓the usual Go parlor.
+0x746938	Well then, Ogata-san.↓I have work next, so↓I take my leave.
+0x746958	①, I look forward to↓our game.
+0x746A04	And I had set the↓table for you...
+0x746A3C	①, was it.
+0x746A5C	Oh, and where is↓Shindou?
+0x746A7C	I see, just you.↓Well, that's fine.
+0x746A94	Well?↓Are you enjoying the↓Festival? Fufufu.
+0x746ADC	Right.↓By chance I met him at↓the Ki-in, and I asked↓him to this event.
+0x746AF4	Him, isn't it? The↓rival you have been↓thinking on all along...
+0x746B24	Right.↓By chance I met her at↓the Ki-in, and I asked↓her to this event.
+0x746B3C	Her, isn't it? The↓rival you have been↓thinking on all along...
+0x746B84	He had become an↓insei too. Did you↓know that?
+0x746BAC	She had become an↓insei too. Did you↓know that?
+0x746BEC	What, was that so.
+0x746C0C	For all that, the mood↓was strangely hostile.
+0x746C24	Did something happen↓at that time?
+0x746C54	Fufufu.↓Akira-kun cannot help↓not marking the rival↓who beat him.
+0x746C84	Hmph, is that so.
+0x746C9C	I thought you were↓keener to play a game↓with ① than this.
+0x746CBC	And how does ① feel?
+0x746CD4	Don't you yourself↓want a rematch with↓Akira-kun?
+0x746D0C	Kukuku.↓Don't say no - why not↓try a game?
+0x746D2C	For my part, I am very↓interested.
+0x746D64	It need not be today,↓surely.
+0x746D7C	If Akira-kun takes us↓as his goal, then↓fumbling with the↓insei is no good.
+0x746DB4	The 1st...↓Come to think of it, is↓not that the pro exam's↓first day?
+0x746DEC	With the pro exam in↓the way, ① cannot be↓expected to come.
+0x746E0C	Then it cannot be↓helped. Your game is↓put off for a while.
+0x746E4C	?
+0x746E8C	Kukuku.
+0x746EA4	This is becoming↓interesting.
+0x746EBC	I too must keep the↓1st free, must I not.↓Fufufu.
+0x746EDC	Then I hope you will↓come on the day.
+0x746EFC	See you.
+0x7447C8	Come to think of it,↓you've been thick with↓Ochi lately.
+0x7447E0	You play him on days↓that are not insei↓practice, right?
+0x744800	When he loses, does he↓holed himself up in↓the toilet?
+0x744838	Have you ever been to↓his place? It must be↓huge.
+0x744858	He's the complete rich↓boy, that one.
+0x744878	Say, do they bring out↓cake and things? If so↓I'll be nice to Ochi↓too!
+0x7448A8	Just kidding.
+0x7448C0	More to the point, he's↓strong - ①, that's↓good schooling for you.
+0x7448F8	Hm?
+0x744920	Ah!
+0x744958	Ogata-sensei!
+0x744988	Uh-oh. Well...
+0x7449A0	It looks like I'll make↓it to the pro exam↓after all, um...
+0x7449D8	Touya, huh...↓I'll catch up to him,↓for sure! ①!
+0x744A08	He isn't just a goal!
+0x744A20	We played him back in↓the Go club. A real↓rival, through and↓through!
+0x744A58	We're at the same↓junior high. That time↓we took on Kaio.
+0x744A88	I don't know about↓that...
+0x744AC0	He's gone...
+0x744AF8	Hmm. It says "festival",↓so... a festival, then. A↓Go festival.
+0x744B30	Aww, that's such a↓hassle.
+0x744B68	Waaah!↓Oh, stop it, you're↓too loud!
+0x744B88	I'm not going!
+0x744BA8	① isn't going either,↓right?
+0x744BF8	Eh! You're going?
+0x744C30	Oh, come on, Sai.↓You get ① to take you↓along.
+0x744C68	Well, that's a story↓for if we could do that.
+0x744C98	Well, sorry, but↓① has to go to the Go↓Festival alone.
+0x744CB0	See you!
+0x744CFC	See, I told you.↓Nobody goes to those↓things.
+0x744D34	Ahh, it's the amateur↓uncles and aunties who↓go, I'll bet.
+0x744D64	Ogata-sensei is in it↓too, so he pushed it.↓Publicity.
+0x744D7C	Don't go falling for↓everything like that.
+0x744DB4	Come on, let's head↓home.
+0x744DCC	See you, ①.
+0x744E44	Ochi is a bad loser,↓you see.
+0x744E7C	Aah, Hikaru, so that's↓how you choose friends.
+0x744EB4	Oh, Hikaru.
+0x744F2C	What is this↓"Go fesuteribaru"?
+0x744F64	Eh! A Go↓festival...!
+0x744F88	Let's go, Hikaru!↓Let's go!
+0x744FC0	I'm going! We're↓going! I'm absolutely↓going!
+0x745024	Look! Look!↓Hikaru too, Hikaru↓too, hey!
+0x74505C	Eh! Not that!
+0x745098	That's cruel...
+0x7450D8	Sniff.
+0x7450F0	Go festival... sniff.
+0x74512C	Eh! You too, ①!
+0x745164	It's the Go Festival!↓Every Go player would↓show interest, wouldn't↓they?
+0x745194	That pro said there was↓something fun to see!
+0x7451D0	Oh, that's too bad...
+0x745210	Sniff.
+0x745228	Go festival... sniff.
+0x7452D4	If it isn't Shindou.
+0x745304	I see.↓Today was the insei↓practice day.
+0x745324	How goes it, Shindou?↓Your results?
+0x74535C	I see.↓Well, do your best.
+0x74537C	Akira-kun, your rival,↓is far ahead of you,↓you know. Kukuku.
+0x7453B4	And your goal is↓Akira-kun as well.↓Fufufu, he is popular,↓that Akira-kun.
+0x7453E4	Ho...
+0x745404	. . . . . . !
+0x745424	Could it be that the↓one who played Akira-kun↓in the Go club was you?
+0x74545C	Hmph, is that so.
+0x745474	The one who gave↓Akira-kun a hard game.↓It would be no wonder↓if you were an insei.
+0x745494	...I see...
+0x7454B4	Right.↓The weekend after next↓there is an event called↓the Go Festival.
+0x7454CC	Do you know of it?
+0x745504	Go and see it if you↓get the chance.
+0x745524	I think you will see↓something fun there.
+0x7648E4	1-24↓Cut the W↓stones on the↓top in two.
+0x764CE4	1-25↓Cut the top↓W stones off↓the centre↓all that↓you can.
+0x7653A8	1-26↓Cut the top↓W stones off↓the centre↓all that↓you can.
+0x765D34	1-27↓Cut the left↓and right W↓apart.
+0x765DF0	The W stones↓connected.
+0x765DF4	Failed at the last,↓but W ground fell↓a great deal.
+0x765DF8	The W was cut off↓and captured.
+0x7660C0	1-28↓Cut the left↓and right W↓apart.
+0x766A34	1-29↓Cut the left↓and right W↓apart.
+0x767050	1-30↓Cut the top↓W stones↓apart.
+0x767100	W ground was not↓broken.
+0x767104	W ground was broken↓a good deal.
+0x767108	Took W stones↓and broke W↓ground.
+0x767980	2-01↓W ground has↓a weak spot:↓break into↓the W land.
+0x767A10	No W stones captured.
+0x767A14	Captured 1W stone.
+0x767A18	Captured a big W↓group.
+0x767CE8	2-02↓Take as many↓W stones↓as you can.
+0x767D80	No W stones captured.
+0x767D84	Captured 1W stone.
+0x767D88	Captured a big W↓group.
+0x7684A0	2-03↓Take as many↓W stones↓as you can.
+0x768530	W ground was not↓broken.
+0x768534	W ground was broken↓a good deal.
+0x768538	W territory badly cut.
+0x768BE8	2-04↓Take W stones↓and break the↓W ground.
+0x769704	2-05↓How to hit↓the W weak↓spot up top?
+0x7697C0	W ground could not↓be shrunk.
+0x7697C4	W territory shrank↓some.
+0x7697C8	The top B stones↓joined, and W↓ground fell a lot.
+0x769B40	2-06↓Save the top↓B stones and↓shrink the↓W ground.
+0x76B300	2-07↓Join the B↓stones and↓make the top↓B ground.
+0x76BF18	2-08↓Join the B↓stones; more↓B ground on↓top.
+0x76CEF0	2-09↓Join the top↓B stones and↓let no W↓ground be↓made.
+0x76DA94	2-10↓Join the top↓B stones and↓shrink the↓W ground.
+0x76E3F8	2-11↓Cut the W↓apart and↓take them.
+0x76E8B4	2-12↓Break into↓the W ground↓up top.
+0x76EFBC	2-13↓Cut the left↓and right W↓apart.
+0x76FD50	2-14↓Cut the W↓stones apart.
+0x77060C	2-15↓Cut the W↓stones apart.
+0x770F98	2-16↓Top-right B↓stones: make↓them live.
+0x771510	2-17↓Attack the W↓top-right↓corner.
+0x771B9C	2-18↓Attack the W↓top-right↓corner.
+0x772708	2-19↓Top-right B↓stones: make↓them live.
+0x7727C0	The B stones were↓taken.
+0x7727C4	B failed to live, but↓it was one step away.
+0x7727C8	B was able to live.
+0x772DF0	2-20↓Top-right B↓stones: make↓them live.
+0x7735AC	2-21↓Shrink the↓W ground↓up top.
+0x774370	2-22↓Guard the B↓top-right↓corner land.
+0x774B78	2-23↓Shrink the↓W ground↓up top.
+0x776888	2-26↓Let the B↓stones escape.
+0x777010	2-27↓Join the B↓stones, left↓and right.
+0x777AA8	2-28↓Guard the B↓top-right↓corner land.
+0x7780E4	2-29↓Settle the↓top-right B↓with sabaki.
+0x778664	2-30↓Escape with↓the B stones↓up top.
+0x7BEC80	2-6↓Life↓Capture
+0x7BF250	2-6↓Life↓Capture
+0x7BF748	2-6↓Life↓Capture
+0x7BFD80	2-6↓Life↓Capture
+0x7C0A10	2-6↓Life↓Capture
+0x7C0CB0	2-6↓Life↓Capture
+0x7C1130	2-6↓Life↓Capture

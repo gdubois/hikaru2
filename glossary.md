@@ -51,6 +51,8 @@ here, with the contradiction noted.
 | 本田さん | Honda-san | - | game-2-only: a pro-exam finals candidate in the story streams (0x757CA4/0x757CBC) - no furigana, reading unverified; distinct from the staff credit 本田敏則 above | "Honda" as a first name |
 | 冴木 | Saeki | - | game-2-only: a 4-dan at the Ki-in in the study-group block (0x72A270 "おい、冴木。", 0x72A2C0 "彼は冴木四段" - male); same surname as the staff credit 冴木光二 above, which stays romanised | assuming the credit and the player are one person |
 | しげ子 | Shigeko | - | game-2-only: Morishita's eldest daughter (0x72BA50 "森下家の長女のしげ子", 0x72BBDC, 0x72DCC8 しげ子ちゃん) | dropping the -chan on しげ子ちゃん |
+| 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Ogata Seiji) |
+| 芦原弘幸 | Ashihara Hiroyuki | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -123,6 +125,10 @@ here, with the contradiction noted.
 | 勝負手 / ツギ / 石取り / 最良 (pool 0x687998-0x6879A4) | Gamble / Join / Seize / Best | 4 JP cols, unmeasured | course-mode problem labels - ツギ = tsugi (the connection), 石取り the capture mini-game; short words chosen for the unmeasured field | "Connect", "Capture", "Best move" |
 | 指導碁 | teaching game | 26-cell bubble | the story-word form of the 指導碁コーナー glossary row above ("Go class" is the place label only); 指導してくれる棋士 = the pro teaching here | "instruction game", "coaching game" |
 | 調整手合い | tune-up game | 26-cell bubble | a game played to keep form during the pro-exam finals (0x7560A8); 武者修行 in the same block = training trip | "practice game" (that is the mode label 研修手合い) |
+| 持碁 | tie (draw) | 26-cell box | the who-wins quiz's third answer (`同じ(持碁)` 0x7AAD60) - the shipped lesson-quiz wording reused, not a new one | "draw" on its own |
+| コウダテ | kou-date | 22-cell lesson box | the ko threat (0x7B0EC8); the lesson glosses it as making the rival answer | bare "ko threat" - the lesson teaches the term |
+| 研修日 | insei practice day | 26-cell bubble | the insei's weekly practice day (0x7449A0/0x745304); not the mode label 研修手合い = practice game | "training day" |
+| 地 (technique narration) | ground | 22-cell lesson box | the lesson/problem-course boxes say B/W ground, as shipped (0x7BEEC0, 0x7C0620, 0x77E2C0); the shipped quiz feedback lines keep "territory" ("This becomes B territory.") | forcing one wording on both surfaces |
 
 ## Decisions from earlier batches
 - 2026-11-21 archive screen: the four buttons + screen title above (chosen to fit the fixed 32/64 px art slots at the engine's 5-px font; "RECORDS" at scale 2 would be 82 px, so the title stays scale 1).
@@ -180,3 +186,16 @@ here, with the contradiction noted.
   3-4 happen to agree ("Atari", "Moving↓Stones", "Making↓Territory"), but 終局について is
   3-6↓The End there while the menu label is 3-6.↓Ending the↓Game - the in-stream title box is
   two rows in the JP, so the three-word label does not fit.
+- 2026-11-26 batch 3f (pass 25): streams 746290 / 7447C8 (the Go-lecture corner and the
+  Festival-challenge block) plus the lesson screens 7AAD40 / 7B03A4 / 7B5A44 / 7B81A4 /
+  7BC694 / 7BEC80 / 7C0A10 / 7C3384 / 7CA994 / 7D0FB4 (lessons 1-4, 1-6, 2-2, 2-3, 2-5, 2-6,
+  3-1, 3-3, 3-5) and the eighteen 1-24..2-30 problem-course briefings. In-stream titles stay
+  the JP's own words at 10 cells and the JP's row count, with the ASCII id the shipped 2-1 /
+  2-6 titles use: 1-4↓Winning↓and Losing, 1-6↓Kou / Seki (the JP writes the nakaguro, ・),
+  2-2↓Ladder, 2-3↓Snapback↓(Trap) (ウッテガエシ + its （追い落とし） gloss), 2-5↓Living↓Technique,
+  2-6↓Life↓Capture (the shipped 0x7BEC18 wording), 3-1↓Opening↓(Joseki) (the JP's third row is
+  （定石）), 3-3↓Middlegame, 3-5↓Endgame. Lesson stock lines again take the shipped screen
+  wording verbatim ("Quite right.", "Quite so.", "You can't play there.", "To sum up.",
+  "Incorrect.", "Correct.", "Captured 1W stone."-family, "Tie (draw)"). 绪方/Ogata and
+  Ashihara are new names (see the character rows): Ogata is blunt and teases with くっくっくっ
+  -> "Kukuku", matching the shipped 0x71C944 rendering, and ふふふ -> "Fufufu".

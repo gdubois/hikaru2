@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-26, after pass 24)
+## Resume here (2026-11-26, after pass 25)
 - **The campaign story / tutorial dialogue is extracted and repointable (pass 16)**: pass 14's
   "no slot string in the ROM at all" was a record-pass limitation, not an engine one - the blue
   bubble, the purple commentary bubble, the lesson label box and the two small pools are all
@@ -12,9 +12,9 @@
   **TSUTSUI!** in the story bubble, shot-proven (`work/inline/`, JP f4835 vs scratch f4835; typewriter
   reveal works for ASCII - `TSUTS` at f4805). Bubble budgets measured in pass 18: story bubbles 26
   half-width cells a line (the box height follows the loaded string), lesson-screen bubbles 22 with
-  mid-word engine breaks, the label box 10. 4,172 of the 5,944 inline slots carry English (passes 18, 20, 21, 22, 24).
-- **English text (batches 1 + 2a + 2b + 3a + 3b + 3c + 3d + 3e, passes 13-14, 18, 20, 21, 22, 24)**: `text/EN/slots.tsv` holds
-  5,593 English slot rows (5,671 lines). Pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the
+  mid-word engine breaks, the label box 10. 4,956 of the 5,944 inline slots carry English (passes 18, 20, 21, 22, 24, 25).
+- **English text (batches 1 + 2a + 2b + 3a + 3b + 3c + 3d + 3e + 3f, passes 13-14, 18, 20, 21, 22, 24, 25)**: `text/EN/slots.tsv` holds
+  6,377 English slot rows (6,455 lines). Pass 13 added the 557-line tutorial/analysis block `75C600`-`77FDE0`, the
   life-and-death words `7BEC10`, the tutorial commentary stream `7BECC4`, the effect-line names
   `6F74C4` and the leftovers pass 12 listed; pass 14 closed `6F7320` (105 FX asset names inside
   their JP-line budgets against the 8-cell name box). **Pass 18 opened the story: 711 `inline`
@@ -41,9 +41,17 @@
   `7CDE94` 3-4 making territory, `7D46B4` 3-6 ending the game): all six streams closed whole. Lesson rows budget at 22
   cells and lesson title rows at the JP's own row count; 44 rows (17 unique JP) reused wording already shipped, all
   verbatim; g1 overlap 0 strings; enwidth-inline 0 flags over `700000`-`7DFFFF`.
+  **Pass 25 added 784 more `inline` rows** - ten more `700000`-`7DFFFF` streams (`746290` the Go-lecture
+  corner and Ogata's Festival challenge) closed whole, the lesson band 3e had left open (`7AAD40` 1-4 who wins,
+  `7B03A4` 1-6 ko and seki, `7B5A44` 2-2 ladder, `7B81A4` 2-3 snapback,
+  `7BC694` 2-5 living, `7BEC80`/`7C0A10` 2-6 titles, `7C3384` 3-1 opening, `7CA994` 3-3 middlegame, `7D0FB4` 3-5
+  endgame) and the eighteen problem-course streams holding briefings `1-24`-`2-30`: thirty streams closed whole.
+  New names 緒方 Ogata and 芦原 Ashihara; 65 rows (28 unique JP) reused shipped wording verbatim; g1 overlap 3
+  strings, all shipped wording; enwidth-inline 0 flags over `700000`-`7DFFFF`.
   Open now: 40 `6D7774` control-byte stubs, 35 kept-JP label-pool rows (洪秀英 + the digit/counter tokens),
-  3 rows the JP ROM ships in English, and 1,772 inline strings left - 1,478 of them in 43 unstarted `700000`-`7DFFFF`
-  streams, biggest `7D0FB4` 90 / `7AAD40` 89 / `7C3384` 79 (per-file map in pass 24).
+  3 rows the JP ROM ships in English, and 988 inline strings left in 47 open `text/` streams - the `71xxxx`
+  story block 369/6, the low-band match-result fields 187/19, lesson 1-5 `7AD3C4` 85, `6xxxxx` menu and
+  label rows 107/15, `72xxxx` 91/2, `74775C`/`75CD30` 81/2, `7616CC` 24 (per-block map in pass 25).
   Gates green: `tools/enwidth.py`, `--inline` (0 over-budget over `700000`-`7DFFFF`),
   `pytest tests/test_enwidth.py`, `tools/g1align.py`.
 - **The campaign tutorial and the FX collection are reached cold (pass 14)**:
@@ -255,4 +263,6 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-20-english-batch-3b-the-7808e0-problem-course-stream-speaks-english-2026-11-25.md
 - docs/passes/pass-21-english-batch-3c-the-server-mode-story-arcs-and-the-label-pool-speak-english-2026-11-25.md
 - docs/passes/pass-22-english-batch-3d-the-go-festival-the-outings-and-the-pro-exam-finals-speak-english-2026-11-25.md
+- docs/passes/pass-23-title-banners-options-banner-panel-words-the-hg01-hg04-plates-2026-11-26.md
 - docs/passes/pass-24-english-batch-3e-the-study-group-audition-and-the-lesson-screens-speak-english-2026-11-25.md
+- docs/passes/pass-25-english-batch-3f-the-lesson-band-and-the-go-lecture-block-speak-english-2026-11-26.md
