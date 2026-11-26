@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (12)
+## painted (13)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -19,6 +19,7 @@ g11 | rank records: right-panel words under the portrait and the stat boxes | BG
 g12 | stone-browser corner tag + survival-ladder corner tag and section banners | BG tile art | HG01+HG04 map+atlas 0xEAE528 / 0xE8CDF0 / 0xE8D088 / 0xE8D82C / 0xE8E010 / 0xE8E8F4 / 0xE8F098 | 碁石コレクション サバイバル コースセレクト EASYコース NORMALコース HARDコース EXTRAコース | COLLECTION / SURVIVAL / COURSES / EASY / NORMAL / HARD / EXTRA | strip plate 12 written unchanged, ink 1 (white) flat; banner plate 15 unchanged, ink 3 (the JP outline) flat - the JP fills are dithered strips | tags 240x16, word boxes 0,0-80,16 and 8,2-64,14 = each strip's run of cells whose atlas blocks are not shared with a cell outside the word; banners 176x24, word boxes x40-128 / 40-136 / 40-112 with blank boxes x24-152 | patches/gfx_collection_banners.tsv | * | painted
 g13 | survival course-select panel: the average-points label bar | OBJ tile art | HG02+HG05 pair 0xE90300 item 0, payload 0xE903A0+0x400 | 平均ポイント | AVG POINTS | item indices unchanged; body = the grey strip's own index 6, ink = the strip's modal ink 11 | 64x32 panel bar at screen (3,107); only the glyph box 6,16-58,30 in item-local px is rewritten, so the panel border, rounded ends and shading survive | patches/gfx_survival_points.tsv | * | painted
 g14 | collection stone browser + effect editor: the two tab labels and the stone-row set title | OBJ + BG tile art | HG02+HG05 pairs 0xECAEE8 / 0xECC3E8 / 0xECC628 / 0xECC868 / 0xECCAA8 / 0xECCCE8 + HG01+HG04 map+atlas 0xEC6E20+0xEC6FD0 (8bpp) | 対局用 玄武の碁石 青竜の碁石 朱雀の碁石 白虎の碁石 麒麟の碁石 装備中 | FOR PLAY / GENBU SET / SEIRYU SET / SUZAKU SET / BYAKKO SET / KIRIN SET / EQUIP | OBJ words keep the JP inks on transparency: fill 14 (white) + 1 px outline 2 (navy), blank body 0; the Equip tab keeps body 13 (yellow), fill 1, edge 14 | FOR PLAY 48x16 canvas (32x16 + 16x16 items) at screen (164,24), the pair 16x8/32x8 underline-bar items untouched (objmap f5600); set titles 64x16 (32x16 + 32x16 items) at (156,64), five byte-identical JP copies of the 碁石 tile; EQUIP box = the 12 tab cells x8-40 y16-34 of the 104x128 plate that own their atlas blocks - x40+ rides the yellow body block shared with 70 cells, trim owns x0-7 (block budget, pass-33 rule) | patches/gfx_collection_objs.tsv | 0xECB008+0x180,0xECC428+0x200,0xECC668+0x200,0xECC8A8+0x200,0xECCAE8+0x200,0xECCD28+0x200,0xEC6FE0+0x1780 | painted
+g15 | campaign scene-transition title cards (science-room + Hikaru-room bottom black strip) | OBJ tile art | standalone HG05 0x991d50/0x9911f0 (no HG02 pair), 32x16 4bpp OBJ-pal2 prio0 | 葉瀬中 理科室; ヒカルの部屋 | HAZE JH - SCIENCE ROOM; HIKARU S ROOM | ink nibble 15 = white in OBJ pal2, transparent 0; index 1 renders black (invisible) | 3 x 32x16 OBJ per card, screen y128, x72-168 (~96 px strip) | patches/gfx_campaign_titles.tsv | * | painted
 
 ## shipped (7)
 
