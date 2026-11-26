@@ -19,6 +19,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 from freespace import runs_of  # noqa: E402
+from slots import read_slots  # noqa: E402
 
 
 def read_overrides(en):
@@ -26,13 +27,7 @@ def read_overrides(en):
     paths = [en] if os.path.isfile(en) else sorted(glob.glob(os.path.join(en, "*.tsv")))
     out = []
     for path in paths:
-        for line in open(path, encoding="utf-8"):
-            if not line.strip() or line.startswith("#"):
-                continue
-            # keep the value's own spaces: the result-line colour word is `B ` / `W `
-            # (a 1-byte fragment swallows the fragment after it, pass 28)
-            slot, text = line.rstrip("\r\n").split("\t", 1)
-            out.append((int(slot, 0), text))
+        out += read_slots(path)  # the grammar - comments, blanks, the value's own spaces - is tools/slots.py
     return out
 
 

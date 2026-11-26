@@ -22,6 +22,8 @@ import glob
 import os
 import sys
 
+from slots import read_slots
+
 BREAK = "↓"  # 0x81AB line break
 
 # Pass-18 inline script-stream surfaces, measured on screen. Story bubbles (the
@@ -121,11 +123,7 @@ def audit(text_dir, en_path, lo=None, hi=None, inline=False):
             else:
                 jp_of.setdefault(entry, c[4])
     out, seen = [], {}
-    for line in open(en_path, encoding="utf-8"):
-        if not line.strip() or line.startswith("#"):
-            continue
-        slot, en = line.rstrip("\r\n").split("\t", 1)  # the value's own spaces count
-        slot = int(slot, 0)
+    for slot, en in read_slots(en_path):  # the value's own spaces count (grammar in tools/slots.py)
         problems = []
         if slot in seen:
             problems.append(f"duplicate slot (also: {seen[slot]!r})")

@@ -20,6 +20,9 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(TOOLS)
 
+sys.path.insert(0, TOOLS)
+from slots import read_slots  # noqa: E402
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -31,21 +34,18 @@ def main() -> int:
         if len(row) >= 4 and row[2] and row[3]:
             g1.setdefault(row[2].strip(), set()).add(row[3].strip())
 
-    jp_by_slot: dict[str, str] = {}
+    jp_by_slot: dict[int, str] = {}
     tdir = os.path.join(ROOT, "text")
     for f in os.listdir(tdir):
         if not f.endswith(".tsv"):
             continue
         for row in csv.reader(open(os.path.join(tdir, f), encoding="utf-8"), delimiter="\t"):
             if len(row) >= 5 and row[0] in ("ptr", "rec") and row[1].startswith("0x"):
-                jp_by_slot.setdefault(row[1].lower(), row[4])
+                jp_by_slot.setdefault(int(row[1], 0), row[4])
 
     shared = diff = 0
-    for line in open(os.path.join(tdir, "EN", "slots.tsv"), encoding="utf-8"):
-        if line.startswith("#") or "\t" not in line:
-            continue
-        slot, en = line.rstrip("\n").split("\t", 1)
-        jp = jp_by_slot.get(slot.strip().lower())
+    for slot, en in read_slots(os.path.join(tdir, "EN", "slots.tsv")):
+        jp = jp_by_slot.get(slot)
         if not jp:
             continue
         opts = g1.get(jp.strip())
@@ -53,7 +53,7 @@ def main() -> int:
             shared += 1
             if en.strip() not in opts:
                 diff += 1
-                print(f"DIFF {slot} jp={jp!r} g2={en.strip()!r} g1={sorted(opts)}")
+                print(f"DIFF 0x{slot:06X} jp={jp!r} g2={en.strip()!r} g1={sorted(opts)}")
     print(f"shared JP strings: {shared}; wording differs: {diff}")
     return 0
 
