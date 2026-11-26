@@ -55,3 +55,19 @@ def test_en_accepts_file_and_dir_and_empty_fails():
         "--en takes one .tsv or a dir of them"
     with pytest.raises(SystemExit):
         textins.insert(open(ROM, "rb").read(), [])
+
+
+def test_result_fragments_align_and_keep_their_spaces():
+    """Pass 28 (result screen, work/res28/): the winner word is drawn as two
+    fragments. A fragment placed at an odd offset is dropped, and a 1-byte
+    fragment swallows the one after it - so every string starts at an even
+    offset and the colour word ships as `B ` / `W ` with its space intact."""
+    rom = open(ROM, "rb").read()
+    new, placed = textins.insert(rom, [(0x017058, "B "), (0x01705C, "+Res")])
+    assert [off % 2 for _, off, _ in placed] == [0, 0], "halfword-aligned"
+    for slot, off, _ in placed:
+        assert struct.unpack_from("<I", new, slot)[0] == 0x08000000 | off
+    assert new[placed[0][1]:placed[0][1] + 3] == b"B \x00"
+    assert new[placed[1][1]:placed[1][1] + 5] == b"+Res\x00"
+    vals = dict(textins.read_overrides(os.path.join(ROOT, "text", "EN", "slots.tsv")))
+    assert vals[0x017058] == "B ", "the overlay keeps the value's own spaces"

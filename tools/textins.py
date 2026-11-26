@@ -27,10 +27,11 @@ def read_overrides(en):
     out = []
     for path in paths:
         for line in open(path, encoding="utf-8"):
-            line = line.strip()
-            if not line or line.startswith("#"):
+            if not line.strip() or line.startswith("#"):
                 continue
-            slot, text = line.split("\t", 1)
+            # keep the value's own spaces: the result-line colour word is `B ` / `W `
+            # (a 1-byte fragment swallows the fragment after it, pass 28)
+            slot, text = line.rstrip("\r\n").split("\t", 1)
             out.append((int(slot, 0), text))
     return out
 
@@ -40,12 +41,14 @@ def insert(rom, overrides):
     if not overrides:
         raise SystemExit("no overrides found - check --en path (file or dir)")
     blobs = [(slot, text.encode("cp932") + b"\x00") for slot, text in overrides]
-    need = sum(len(b) for _, b in blobs)
+    need = sum(len(b) for _, b in blobs) + len(blobs)  # slack for the pad byte below
     run = max(runs_of(rom, 0x00, need), key=lambda r: r[1])
     rom = bytearray(rom)
     at = run[0]
     placed = []
     for slot, blob in blobs:
+        if at & 1:
+            at += 1  # the match-result panel printer drops odd-addressed strings (pass 28)
         cur = struct.unpack_from("<I", rom, slot)[0]
         if not 0x08000000 <= cur < 0x09000000:
             raise SystemExit(f"slot 0x{slot:X} holds {cur:08X}, not a 0x08xxxxxx pointer")

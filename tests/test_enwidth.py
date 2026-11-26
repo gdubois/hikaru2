@@ -1,6 +1,7 @@
 """tools/enwidth.py width math + the batch gates: no duplicate slots in
 text/EN/slots.tsv, and 0 over-budget lines inside the opponent-dialogue
 block (docs/style-guide.md field-width rule)."""
+import glob
 import os
 import sys
 
@@ -104,3 +105,33 @@ def test_tutorial_block_within_budget():
                                             os.path.join(ROOT, "text", "EN", "slots.tsv"))}
     missing = sorted(slots - overlaid)
     assert not missing, f"block slots with no EN line: {[hex(s) for s in missing]}"
+
+# The match-result band (pass 28): every inline row below 0x100000 - the result-word
+# pool (016EF4), the rank-record rows (02DC8C), the game-record rows (0357E0), the
+# standings, setup and file-list tables. Widths measured on the cold result screen
+# (tools/routes/freeplay_resign.txt, shot f7800). LOW_KEEP is the sanctioned
+# remainder: format/padding strings the engine composes itself, the full-width digit
+# and dash glyph tables, and the name-entry keyboard palette (kana / symbol sets).
+LOW_KEEP = """011E2C 011F18 011FFC 017184 01AD6C 029DA0 029E28 02DC90 02DD38 031864
+031904 031BE8 0357E0 035ACC 036FE0 03707C 03733C 0434AC 080FD0 080FD4 080FD8""".split()
+
+
+def test_low_band_result_words_within_budget():
+    slots = set()
+    for path in sorted(glob.glob(os.path.join(ROOT, "text", "0*.tsv"))):
+        for line in open(path, encoding="utf-8"):
+            if line.startswith("#") or line.startswith("kind"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            if len(c) >= 5 and c[0] == "inline" and c[1]:
+                slots.add(int(c[1], 16))
+    rows = enwidth.audit(os.path.join(ROOT, "text"),
+                         os.path.join(ROOT, "text", "EN", "slots.tsv"))
+    bad = [r for r in rows if r[3] and r[0] in slots]
+    assert not bad, "\n".join(f"0x{s:06X} {p}" for s, _, _, p in bad)
+    missing = {f"{s:06X}" for s in slots} - {f"{r[0]:06X}" for r in rows}
+    assert missing == set(LOW_KEEP), f"low-band rows with no EN line: {sorted(missing)}"
+    # the result-line colour word keeps its trailing space: a 1-byte fragment
+    # swallows the fragment that follows it on screen
+    en = {r[0]: r[2] for r in rows}
+    assert en[0x017058] == "B " and en[0x01705C] == "+Res"

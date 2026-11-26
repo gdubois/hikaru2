@@ -49,6 +49,21 @@ INLINE_SURFACES = (
     (0x7A5844, 0x7A9FFF, 22, None),      # lesson-screen bubbles (Sai / Hikaru)
 )
 
+# Pass-28 low-band (< 0x100000) code-literal streams - the match-result and record
+# fields. Their JP strings are fragments of a wider rendered field, so a row inside
+# one of these measured fields may run to the FIELD's cell count: the result-screen
+# panel is 104 px inside = 17 cells (header centred, result words and move count
+# right-aligned to x=102; work/res28 JP f7800 dark-pixel map), the in-match purple
+# panel is 84x52 px = 14 cells (pass 11). Everywhere else the JP column count stays
+# the budget.
+LOW_HI = 0x0FFFFF
+LOW_FIELDS = (
+    (0x00EA04, 0x00EA04, 17),      # result-screen header (フリー対局)
+    (0x016EEC, 0x016EEC, 17),      # result-screen move count (%4s手完)
+    (0x017020, 0x017184, 17),      # result words (黒 / 中押し勝ち / ───)
+    (0x011D9C, 0x012364, 14),      # in-match score / review / hint panel
+)
+
 
 def surface(slot):
     """(cells a line, max lines) of the fixed box a stream slot feeds.
@@ -61,6 +76,14 @@ def surface(slot):
     if INLINE_LO <= slot <= INLINE_HI:
         return INLINE_CELLS, None
     return None, None
+
+
+def lowfield(slot):
+    """Measured cell width of the low-band field a slot feeds, or None."""
+    for lo, hi, cells in LOW_FIELDS:
+        if lo <= slot <= hi:
+            return cells
+    return None
 
 
 def cols(s):
@@ -83,21 +106,25 @@ def audit(text_dir, en_path, lo=None, hi=None, inline=False):
             c = line.rstrip("\n").split("\t")
             if len(c) < 5 or not c[1]:
                 continue
-            if c[0] not in ("ptr", "rec") and not (inline and c[0] == "inline"):
+            if c[0] not in ("ptr", "rec", "inline"):
                 continue
             entry = int(c[1], 16)
+            if c[0] == "inline" and not (inline or entry < LOW_HI):
+                continue
             off = int(c[2], 16) if c[2] else None
             if lo is not None and not (
                 lo <= entry <= hi or (off is not None and lo <= off <= hi)
             ):
                 continue
-            (inline_of if c[0] == "inline" else jp_of).setdefault(entry, c[4])
+            if c[0] == "inline" and entry >= LOW_HI:
+                inline_of.setdefault(entry, c[4])
+            else:
+                jp_of.setdefault(entry, c[4])
     out, seen = [], {}
     for line in open(en_path, encoding="utf-8"):
-        line = line.strip()
-        if not line or line.startswith("#"):
+        if not line.strip() or line.startswith("#"):
             continue
-        slot, en = line.split("\t", 1)
+        slot, en = line.rstrip("\r\n").split("\t", 1)  # the value's own spaces count
         slot = int(slot, 0)
         problems = []
         if slot in seen:
@@ -124,10 +151,13 @@ def audit(text_dir, en_path, lo=None, hi=None, inline=False):
         jl, el = lines(jp), lines(en)
         if len(el) > len(jl):
             problems.append(f"line count {len(jl)} -> {len(el)}")
+        cells = lowfield(slot)
         for i, e in enumerate(el):
             budget = cols(jl[i]) if i < len(jl) else 0
+            if cells is not None:
+                budget = max(budget, cells)
             if cols(e) > budget:
-                problems.append(f"line {i + 1}: JP {budget} cols -> EN {cols(e)}")
+                problems.append(f"line {i + 1}: {budget}-cell field -> EN {cols(e)}")
         out.append((slot, jp, en, problems))
     return out
 
