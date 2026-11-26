@@ -49,6 +49,8 @@ here, with the contradiction noted.
 | 飯島良 | Iijima Ryo | - | game-2-only: staff credit (0x687420) | "Ryou" |
 | 真柴充 | Makishiba Mitsuru | - | game-2-only: staff credit (0x687424) | 充 = "Mitsuru" unverified |
 | 本田さん | Honda-san | - | game-2-only: a pro-exam finals candidate in the story streams (0x757CA4/0x757CBC) - no furigana, reading unverified; distinct from the staff credit 本田敏則 above | "Honda" as a first name |
+| 冴木 | Saeki | - | game-2-only: a 4-dan at the Ki-in in the study-group block (0x72A270 "おい、冴木。", 0x72A2C0 "彼は冴木四段" - male); same surname as the staff credit 冴木光二 above, which stays romanised | assuming the credit and the player are one person |
+| しげ子 | Shigeko | - | game-2-only: Morishita's eldest daughter (0x72BA50 "森下家の長女のしげ子", 0x72BBDC, 0x72DCC8 しげ子ちゃん) | dropping the -chan on しげ子ちゃん |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -166,3 +168,15 @@ here, with the contradiction noted.
   unbeaten / win them all, 合格点 = pass mark (problem-course tutor), 半目 = half a moku
   (glossary 目 = moku). 「５」/「碁」 wordplay kept as a gloss ("Aren't you punning on
   'Go' and 'five'?") - it is the only pun in the three streams.
+- 2026-11-25 batch 3e (pass 24): streams 7258A0 / 729BA0 (the Ki-in study-group audition and
+  the Morishita-house block) plus the lesson screens 7B24C4 / 7C6284 / 7CDE94 / 7D46B4
+  (lessons 2-1, 3-2, 3-4, 3-6). Wording fixed as used: 研究会 = study group (already shipped
+  from batch 3c), 師匠 = Master as Waya says it, ダメ = dame (pass 20), 通い弟子 = a pupil
+  (no live-in claim on the JP). 冴木 = Saeki is a story player, not the staff credit (see the
+  character row). Lesson screens: the stock lines keep the wording already shipped on that
+  screen (0x7A6AB4/0x7A8AA4), not the problem-course form of the same JP - "You can't play
+  there.", "Would you like to try↓again?", "Now let's practice.", "Cheese . . .". In-stream
+  lesson titles are the JP's own words, not the menu labels in the 0x750B50 table: 2-1 / 3-2 /
+  3-4 happen to agree ("Atari", "Moving↓Stones", "Making↓Territory"), but 終局について is
+  3-6↓The End there while the menu label is 3-6.↓Ending the↓Game - the in-stream title box is
+  two rows in the JP, so the three-word label does not fit.
