@@ -2,6 +2,16 @@
 
 ## Resume here (2026-11-26, after passes 25, 27 and 28)
 
+- **Engine patch e04 fixes the story printer's `①`/`②` name tokens (pass 36)**: the expander at
+  `0x080409B4` forced the first TWO bytes of every `①`/`②` expansion into one CJK-shaped u16 record
+  (`" kun"` -> `0x206B`, `Konami` -> `0x4B6F`; 12-px advance, no tile, whole line shifted), because
+  unlike `③④⑤` the `①`/`②` branches jumped to the wide writer `0x08040A8E` instead of back to the
+  layout loop head `0x08040B28`. Two branch retargets (`patches/code_honorific.tsv`, `0x409D4`/`0x409EE`)
+  make the loop classify the first glyph, so ASCII packs per byte and CJK stays pair-packed; JP
+  layout-buffer dumps and shots are byte-identical, and the confirm dialog / ladder / rankrec /
+  freeplay / menu battery rows are 0 px. Campaign story f4720 now reads `both Mitani-kun and コナミ kun`
+  (was `コナミΞun` + a stray `w`). Decode `docs/re/engine-patches.md` e04, proof `work/honorific/`,
+  `docs/passes/pass-36-the-story-printer-name-token-expander-now-packs-half-width-pool-text-per-byte-engine-patch-e04-2026-11-26.md`.
 - **The campaign story is proven on screen end-to-end (pass 34)**: the cold open
   (science room, f4720 of `campaign_tutorial.txt`) needs no poke - the shipped English
   renders in the blue story bubble and the layout buffer `0x0202FA78` names the live
@@ -317,3 +327,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-32-result-panel-names-fixed-at-hops-2-and-3-the-hop-1-list-record-is-a-save-format-2026-11-26.md
 - docs/passes/pass-33-collection-screen-and-the-survival-leftovers-the-strip-tags-are-block-budgeted-2026-11-26.md
 - docs/passes/pass-34-campaign-story-proof-the-cold-open-speaks-english-and-the-two-arcs-render-for-the-first-time-2026-11-26.md
+- docs/passes/pass-36-the-story-printer-name-token-expander-now-packs-half-width-pool-text-per-byte-engine-patch-e04-2026-11-26.md

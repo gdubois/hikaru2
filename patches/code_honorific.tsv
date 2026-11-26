@@ -1,0 +1,16 @@
+# e04 (pass 36): the story printer's ①/② name tokens mispack a half-width expansion.
+# The dialogue/menu printer's layout routine (0x08040744-0x08040BA0, writing the 4-byte records at
+# EWRAM 0x0202FA78) dispatches the engine's circled-number tokens at 0x080409B4 (SJIS 0x8740-0x8745:
+# ① = the saved player name, ② = the gender honorific - EN " kun"/" san", JP くん/さん).
+# ③④⑤ jump back to the loop head (0x08040B28) so the first glyph of the expansion is classified like
+# any other glyph; ① and ② instead jump to the wide-glyph writer at 0x08040A8E, which takes TWO bytes
+# of the expansion into one u16 record unconditionally. For a half-width expansion that record is
+# `lead<<8|trail` (" k" = 0x206B, "AB" = 0x4142): a 12-px advance and a garbage tile, so the EN
+# honorific renders broken ("Ξ" after コナミ). Retarget both branches to the loop head - the ③④⑤ form -
+# and the classifier at 0x08043280 (SJIS lead byte 0x81-0x9F / 0xE0-0xEF) pairs CJK and takes ASCII
+# per byte, exactly as the menu printer already packs the same pool strings. CJK expansions
+# (JP くん/さん and the JP default name コナミ) produce byte-identical records.
+# shortcut: an EMPTY ①/② expansion now ends the line instead of emitting one garbage record - the
+# behaviour ③④⑤ already ship; no name or honorific this game can produce is empty.
+264660	5be0	a8e0
+264686	4ee0	9be0

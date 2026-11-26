@@ -19,7 +19,7 @@ g11 | rank records: right-panel words under the portrait and the stat boxes | BG
 g12 | stone-browser corner tag + survival-ladder corner tag and section banners | BG tile art | HG01+HG04 map+atlas 0xEAE528 / 0xE8CDF0 / 0xE8D088 / 0xE8D82C / 0xE8E010 / 0xE8E8F4 / 0xE8F098 | 碁石コレクション サバイバル コースセレクト EASYコース NORMALコース HARDコース EXTRAコース | COLLECTION / SURVIVAL / COURSES / EASY / NORMAL / HARD / EXTRA | strip plate 12 written unchanged, ink 1 (white) flat; banner plate 15 unchanged, ink 3 (the JP outline) flat - the JP fills are dithered strips | tags 240x16, word boxes 0,0-80,16 and 8,2-64,14 = each strip's run of cells whose atlas blocks are not shared with a cell outside the word; banners 176x24, word boxes x40-128 / 40-136 / 40-112 with blank boxes x24-152 | patches/gfx_collection_banners.tsv | * | painted
 g13 | survival course-select panel: the average-points label bar | OBJ tile art | HG02+HG05 pair 0xE90300 item 0, payload 0xE903A0+0x400 | 平均ポイント | AVG POINTS | item indices unchanged; body = the grey strip's own index 6, ink = the strip's modal ink 11 | 64x32 panel bar at screen (3,107); only the glyph box 6,16-58,30 in item-local px is rewritten, so the panel border, rounded ends and shading survive | patches/gfx_survival_points.tsv | * | painted
 
-## shipped (4)
+## shipped (5)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -27,6 +27,7 @@ t02 | script bank B - record-embedded pointers | script | sjis | - | - | - | - |
 t04 | pointers outside the 101 tables | script | sjis | - | - | - | - | - | 0x00D3CC+0x4,0x081600+0x3E9 | shipped
 e01 | 成績管理 (rank records): the four VS rows | engine code patch | - | 5-kanji names (進藤ヒカル, 伊角慎一郎) | 14-char Latin names (Shindou Hikaru, Waya Yoshitaka, Sumikoro Shini, Fukui Yuta) | - | name ink x=48..119, row portrait object frame at x=120 (measured off f2450) | patches/code_rankname.tsv | * | shipped
 e02 | 対局結果 (match result panel): the two name rows | engine code patch | - | 進藤ヒカル / コナミ - every JP name fits its 12-byte slot | 14-char Latin names on both rows (Shindou Hikaru, Waya Yoshitaka) | - | winner name = panel field 0x02020780+0x18 (16 B), loser = +0x28 (16 B); printed by %14s at 0x08017114 (minimum width, no maximum) | patches/code_namechain.tsv | * | shipped
+e04 | campaign story / dialogue bubble (①② name tokens) | engine code patch | sjis | コナミくん (①=name ②=honorific pool - CJK pairs, so JP was never broken) | コナミ kun - the pool suffix packed as one CJK-shaped cell (the Ξ tile) | - | story bubble body x18-227; the ② run measured x=90..120 at f4950 (layout buffer 0x0202FA78) | patches/code_honorific.tsv | * | shipped
 
 ## open (3)
 

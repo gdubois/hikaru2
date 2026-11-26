@@ -146,3 +146,87 @@ that box is now byte-equal to JP). Hop 1 (the `0x0201B708` list) is **not** patc
 `u32 rating + name[13] + 3 bytes` = the stride exactly, it is the EWRAM image of a SRAM save block
 (loaded by `0x08007A7FC` and checksummed at `0x0800114A`), and no proven screen draws those names.
 Full decode: pass 32.
+
+## e04 (pass 36) - `patches/code_honorific.tsv`: the story printer's ①/② name tokens and half-width pool text
+
+**Symptom** (campaign story, `tools/routes/campaign_story.txt` f4720/f4950): the blue bubble
+prints `play コナミΞun.` where the script says `play ①②.` — the JP pool suffix 「くん」 was replaced
+by the EN `" kun"` (pool slots `0x687428`/`0x68742C`, `text/EN/slots.tsv` rows 19-20), and the
+suffix came out as one 12-px cell with no tile, then `un`. The same pool string packs correctly in
+the name-confirm dialog (`docs/re/ramwp.md`, `work/campaign/conf_ram_f950.bin`), so the defect is
+the story printer's token expander, not the string.
+
+**Where the loop lives.** The routine `0x08040744`-`0x08040BA0` (`push {r4-r7,lr}; push {r5,r6,r7}`
+at the head, epilogue at `0x08040B86`) lays one string out into pass-30's layout buffer: r0 = the
+printer object, records at `object+0x10`, i.e. `0x0202FA78` for the campaign bubble (watchpoint on
+the record `0x0202FB4C` at f4725 hits `strh r1,[r6]` at `0x08040A9A`, LR inside the routine).
+
+- loop head `0x08040B28`: source = `[sp,#0x58] + sb` (`sb` = byte offset), exits on NUL / 64 records;
+- per-record classification `0x0804092C bl 0x08043280` - returns 1 iff the lead byte is SJIS
+  (`0x81`-`0x9F` or `0xE0`-`0xEF`);
+- half-width path `0x08040ABC`: `strh` the single byte, `sb += 1`, x += width/2;
+- wide path `0x08040A8E`: two `ldrb` combined as `(lead<<8)|trail`, `strh`, `sb += 2`, x += width.
+
+**The token dispatch** (`0x080409B4`, the only `cmp r0,#0x87` in the ROM's code): the second byte
+`0x40`-`0x45` selects ①..⑤. Each handler saves `sb+2` at `[sp,#0x5C]`, repoints `[sp,#0x58]` at the
+frame slot the expansion string was staged into (① `sp+0x00`, ② `sp+0x0C`, ③ `0x14`, ④ `0x1C`,
+⑤ `0x24` - the prologue `0x0804081E`-`0x08040852` stages text into those slots (`bl 0x0807B06C`
+into `sp+0x00`, a 12-byte fill/copy at `sp+0x0C`; the f4950 record dumps prove `②`'s slot holds the
+pool string verbatim), zeroes `sb`, sets the in-expansion flag `[sp,#0x64]=1`,
+and then the two families diverge:
+
+| token | branch | target |
+| --- | --- | --- |
+| ③ ④ ⑤ | `0x08040A4C` `b #0x40b28` | the loop head - the first expansion glyph is classified like any other |
+| ① | `0x080409D4` `b #0x40a8e` | the **wide writer** - consumes two expansion bytes into one record, unclassified |
+| ② | `0x080409EE` `b #0x40a8e` | same |
+
+So the *first* record of every ①/② expansion is forced CJK-shaped. A CJK expansion is right by
+accident (`くん` = `0x82AD 0x82F3`, コナミ = `0x8352 0x8369 0x837E` - the forced pair is the real
+pair); a half-width expansion is not: `" kun"` -> `0x206B` (" k", 12-px advance, no glyph) + `u` + `n`,
+and an ASCII name does the same (`Konami` -> `0x4B6F` "Ko" + `nami`; pass 34's "ABC" rendered as
+`0x4142` + `C`, so its ① was never clean either). The forced path also skips the wrap/advance
+accounting at `0x08040936`-`0x08040976`, and the 6-px shift is what leaves the stray `w` at the end
+of the third bubble line at f4720.
+
+**The patch** (two 2-byte branch retargets - ① and ② do what ③④⑤ already ship):
+
+| file | old | new | effect |
+|---|---|---|---|
+| `0x409D4` | `5be0` `b #0x40a8e` | `a8e0` `b #0x40b28` | ① expansion: classify the first glyph |
+| `0x409EE` | `4ee0` `b #0x40a8e` | `9be0` `b #0x40b28` | ② expansion: same |
+
+`shortcut:` an empty ①/② expansion now ends the line instead of emitting one garbage record - the
+behaviour ③④⑤ already ship, and no name or honorific this game produces is empty.
+
+**Side-effect scan.**
+- The ①..⑤ dispatch exists once: `cmp r0,#0x87` occurs at `0x0409B8` only (every other hit of that
+  byte pair is tile/palette data in `0x9F`-`0xEA`).
+- The routine has exactly one direct call site: `0x0804324C` inside the printer dispatcher
+  `0x08043234` (object kind 1/3 -> `0x08040744`, the other kind -> `0x08040DF0`). The dispatcher has
+  six call sites, two dialogue-object handler families: `0x3B756`, `0x3B766` and `0x3FE60`, `0x3FE72`,
+  `0x3FEE8`, `0x3FF24`. No pointer literal names the routine, so nothing else reaches it.
+- The sibling layout routines (`0x0804071C`, `0x08040DF0`, `0x080432A4`, `0x08043380`) contain no
+  `0x87` dispatch: they never expand ①..⑤, so they cannot change.
+- Only strings that carry the tokens can differ: 32 of the 213 extracted text TSVs, 521 `①` + 109 `②`
+  occurrences (story/inline streams + the in-match dialogue blocks). The name-confirm dialog reaches
+  the pool text through the `%s%s` format at `0x0803681C` (already-concatenated strings), never as a
+  token - confirmed by its 0-px battery rows.
+
+**Proof.** `tools/mgba_run.py` cold `campaign_story.txt`, layout buffer read record by record
+(`work/honorific/layrec.py`; EN `" kun"` case, ① = コナミ):
+
+| run (frame f4950 unless noted) | the `①②` records |
+|---|---|
+| EN before | `8352 8369 837E` **`206B`** `0075 006E` (`+12,+12,+6`) - `play コナミΞun.` |
+| EN after | `8352 8369 837E` `0020 006B 0075 006E` (all `+6`) - `play コナミ kun.` |
+| EN, ① poked to `Konami` (`0x0201B750`/`0x02021154`/`0x0202A9C0`) | before **`4B6F`** `006E 0061 006D 0069` **`206B`** -> after `004B 006F 006E 0061 006D 0069 0020 006B 0075 006E` |
+| EN with the pool rows reverted to くん/さん (`work/honorific/jppool.py`, scratch) | `8352 8369 837E 82AD 82F1` identical before/after (`0x200`-byte window byte-equal, 0 px) |
+| JP base ROM + the stage (`work/honorific/jp_after.gba`) | layout window byte-identical at f4835/f4950/f5000/f5100/f5200/f5300, and on the poked `0x702EF0` line (f5250); 0 px at f4720/f4950 |
+
+Battery (`tools/patchdiff.py --patch e04=@patches/code_honorific.tsv`, cold A/B of the two bytes):
+campaign_story f4720 `106 px` bbox `(126,130)-(192,154)` (bubble line 2-3: `both Mitani-kun and
+コナミ kun` clean, the stray `w` gone), confirm_dialog f950 `0 px`, f1010 `0 px`, survival_game f5450
+`0 px`, f6250 `0 px`, rankrec f2450 `0 px`, freeplay f2200 `0 px`, menu f2100 `0 px`. Shipped image
+`ab25831c…` (`build.py`, 16 stages) reads the per-byte records at f4950; `tools/smoke.py --smoke` ok.
+Artifacts in `work/honorific/`. Full decode: pass 36.
