@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (9)
+## painted (11)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -16,6 +16,8 @@ g08 | options screen: the three option bars | OBJ tile art | HG02+HG05 label pai
 g09 | mode-entry title banners (champion / freeplay / server) | BG tile art | HG01+HG04 map+atlas 0x9AF9D4+0x9AFA94 / 0x866C6C+0x866D00 / 0xE8F8FC+0xE8F990 | キャンペーンモード フリー対局モード サーバイバルモード | CAMPAIGN / FREE GAME / SURVIVAL | plate index written unchanged (11 / 15 / 15); ink = the JP glyph's own outline index (1 / 3 / 3), flat - the JP fills are dithered multi-index art; the plate's live palette was learned by pairing the composed plate with the f2200 shot | plate 176x32 (champion) / 176x24 at screen (32,21); word boxes x 23-153 / 33-145, rows 2-20 | patches/gfx_title_banners.tsv | * | painted
 g10 | options screen: the title banner over the option bars | BG tile art | HG01+HG04 map+atlas 0xEE11B8+0xEE124C (8bpp) | オプション | OPTIONS | plate index 110 written unchanged; ink 97 = the JP outline (the JP fill 107 is a dithered blue, so the word is painted flat) | plate 176x24 at screen (32,20); word box x 33-145, rows 2-20 | patches/gfx_options_banner.tsv | * | painted
 g11 | rank records: right-panel words under the portrait and the stat boxes | BG tile art | HG01+HG04 map+atlas 0xEDDF98+0xEDE0E8 (8bpp) | 通算成績 キャンペーン達成度 問題達成度 | TOTAL / CAMPAIGN / PROBLEM | panel index 84 (beige) written unchanged; ink 67 (orange) + outline 72 - the JP words' own indices, the same pair the panel's baked English RANK uses | panel 80x128 at screen (160,19); word bands rows 30-41 / 67-78 / 92-103, x from 3; 1x house caps | patches/gfx_rankrec_panel.tsv | * | painted
+g12 | stone-browser corner tag + survival-ladder corner tag and section banners | BG tile art | HG01+HG04 map+atlas 0xEAE528 / 0xE8CDF0 / 0xE8D088 / 0xE8D82C / 0xE8E010 / 0xE8E8F4 / 0xE8F098 | 碁石コレクション サバイバル コースセレクト EASYコース NORMALコース HARDコース EXTRAコース | COLLECTION / SURVIVAL / COURSES / EASY / NORMAL / HARD / EXTRA | strip plate 12 written unchanged, ink 1 (white) flat; banner plate 15 unchanged, ink 3 (the JP outline) flat - the JP fills are dithered strips | tags 240x16, word boxes 0,0-80,16 and 8,2-64,14 = each strip's run of cells whose atlas blocks are not shared with a cell outside the word; banners 176x24, word boxes x40-128 / 40-136 / 40-112 with blank boxes x24-152 | patches/gfx_collection_banners.tsv | * | painted
+g13 | survival course-select panel: the average-points label bar | OBJ tile art | HG02+HG05 pair 0xE90300 item 0, payload 0xE903A0+0x400 | 平均ポイント | AVG POINTS | item indices unchanged; body = the grey strip's own index 6, ink = the strip's modal ink 11 | 64x32 panel bar at screen (3,107); only the glyph box 6,16-58,30 in item-local px is rewritten, so the panel border, rounded ends and shading survive | patches/gfx_survival_points.tsv | * | painted
 
 ## shipped (4)
 
