@@ -24,8 +24,8 @@ stayed and why.
 - `skill.py` - prints the translate-retro-game skill path (`$SKILL`)
 - `coupling.py` - measure which tool scripts are bound to game 1's data (the split above)
 
-## Emulator harness (mGBA python bindings; the runners preload `tools/mgba-build/mgba-shim.so` themselves via `mgba_boot.ensure_env()`)
-- `mgba_boot.py` - the one boot seam (pass 40): `ensure_env()` = sys.path for the vendored build + the LD_PRELOAD re-exec (marker: `LD_PRELOAD` already containing `mgba-shim.so`, so external `LD_PRELOAD=` calls never re-exec); `parse_pokes` = the `FRAME:ADDR:VAL[:WIDTH]` grammar; `poke`/`Session.poke32` = the EWRAM/IWRAM writer every probe shares.
+## Emulator harness (mGBA python bindings; the runners preload `tools/mgba-build/mgba-shim.so` themselves via the shared boot seam)
+- `tools/shared/tools/mgba_env.py` (the submodule - pass 43 deleted this repo's `mgba_boot.py`) - the one boot seam: `ensure_env()` = sys.path for the vendored build + the LD_PRELOAD re-exec (marker: `LD_PRELOAD` already containing `mgba-shim.so`, so external `LD_PRELOAD=` calls never re-exec); the import runs it, so a bare `import mgba_env` is the whole preamble. `parse_pokes` = the `FRAME:ADDR:VAL[:WIDTH]` grammar; `poke`/`Session.poke32` = the EWRAM/IWRAM writer every probe shares.
 - `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse. `--dump vramfull=` gives the whole 0x20000 VRAM image; `vram` is only 0x18000 and misses the BG screen maps.
   RAM probes: `--poke FRAME:ADDR:VAL` (u32 into EWRAM/IWRAM), `--findram FRAME:VAL`, `--ramdump FRAME:REGION=out.bin`; `--sav FILE` loads SRAM before and writes it after the run (unconditionally - never point it at a real save).
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run

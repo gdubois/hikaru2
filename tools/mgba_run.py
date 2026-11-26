@@ -8,8 +8,9 @@ whole route in ~2 s and lets Python read RAM/ROM directly.
         --probe 2000,4700,4900 --dump wram=work/ram.bin --dump vram=work/vram.bin
 
 --route lines are "<frames> <keys>", keys = "-" (none) or "a|b|start|right|...".
-`ensure_env()` above the bindings preloads tools/mgba-build/mgba-shim.so (stubs for the
-eReader symbols libmgba drops when it is built without PNG); it re-execs the script once.
+`import mgba_env` (the shared package's boot seam) above the bindings preloads
+tools/mgba-build/mgba-shim.so (stubs for the eReader symbols libmgba drops when it is built
+without PNG); it re-execs the script once.
 """
 from __future__ import annotations
 import argparse
@@ -18,10 +19,8 @@ import sys
 from collections.abc import Iterator, Sequence
 from typing import NamedTuple
 
-import mgba_boot
-from mgba_boot import parse_pokes, poke
-
-mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
+from mgba_env import parse_pokes, poke  # noqa: E402  (boot seam: sys.path + the LD_PRELOAD re-exec at import)
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 

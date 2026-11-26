@@ -21,9 +21,8 @@ import hashlib
 import os
 import sys
 
-import mgba_boot
-
-mgba_boot.ensure_env()  # re-execs with mgba-shim.so preloaded; must precede the bindings
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
+import mgba_env  # noqa: F401,E402  (boot seam: sys.path + the LD_PRELOAD re-exec at import, before the bindings)
 import mgba.core  # noqa: E402
 import mgba.image  # noqa: E402
 from mgba import log as _log  # noqa: E402

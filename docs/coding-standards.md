@@ -29,10 +29,12 @@ calls the reviewer makes. Nothing here is a style preference the suite does not 
 - No venv, no manifest, no package installs: stdlib plus numpy and PIL on the machine's interpreter, run
   as `python3 -X utf8 tools/x.py ARGS`. `-X utf8` is not decoration - the default console codec eats
   Japanese.
-- Anything that imports the mGBA bindings calls `ensure_env()` from `tools/mgba_boot.py` first (pass 40):
-  it puts the vendored build on `sys.path` and re-execs with `tools/mgba-build/mgba-shim.so` preloaded,
-  and owns the one `--poke` grammar (`parse_pokes`) and RAM writer (`poke` / `Session.poke32`). Mesen runs
-  go through `tools/smoke.py` for the same reason (`DOTNET_ROOT`).
+- Anything that imports the mGBA bindings imports the shared boot seam first - the package's
+  `tools/shared/tools/mgba_env.py` (pass 43 moved it out of this repo's `tools/mgba_boot.py`), whose import
+  runs `ensure_env()`: it puts the vendored build on `sys.path` and re-execs with
+  `tools/mgba-build/mgba-shim.so` preloaded, and it owns the one `--poke` grammar (`parse_pokes`) and RAM
+  writer (`poke` / `Session.poke32`). Mesen runs go through `tools/smoke.py` for the same reason
+  (`DOTNET_ROOT`).
 - Scripts analyse; the file-edit tool owns repo sources. The pre-commit NUL check catches an escape that a
   shell rewrite mangled, and rejects staged ROM/savestate images.
 - Second use promotes a helper into `tools/`: one line in `tools/README.md`, and a pytest whenever the

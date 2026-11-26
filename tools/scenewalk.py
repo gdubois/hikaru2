@@ -25,8 +25,9 @@ import numpy as np
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 import mgba_run as R  # noqa: E402
-from mgba_boot import parse_pokes  # noqa: E402
+from mgba_env import parse_pokes  # noqa: E402  (the shared boot seam's poke grammar)
 
 TAIL_LO, TAIL_HI = 0x08FB0000, 0x08FC0000  # the English overlay tail (textins.py)
 

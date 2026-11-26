@@ -19,9 +19,10 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from skill import SKILL  # noqa: E402
 from mgba_run import Session, plan_of  # noqa: E402
-from mgba_boot import parse_pokes  # noqa: E402
+from mgba_env import parse_pokes  # noqa: E402  (the shared boot seam's poke grammar)
 
 # screen -> (route file, [shot frames], [--poke specs])
 SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
