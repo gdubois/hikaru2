@@ -101,3 +101,48 @@ block has no room for a 30-byte name pair (`+0xC4..+0xDB` = 24; `+0xDC` and the 
 `+0xE0` are live, and 0x02020978 onward is inside the 0xE4-halfword save copy at `0x08019002`).
 A complete fix needs hop 2 to name its pair in fresh EWRAM (or a save-block change) plus hop 1's
 stride-preserving repack; decision handed to the coordinator. Full decode: pass 29.
+
+## e03 (pass 32) - `patches/code_namechain.tsv`: the result panel's name pair, hops 2 and 3
+
+e02's table said hop 2 is the block at `0x02020884` (`+0xC4`/`+0xD0`, 12 B). That pair is written and
+clipped but never drawn. The pair the setter writes and the composer prints is in the **match struct
+`0x020200A0`**: name1 at `+0x50`, name2 at `+0x5C`, 12 bytes each, so a strcpy into either stopped
+one byte short of a 12-character name and the composer (`%14s` at `0x08017114`) walked into the next
+field. Fix, in the module that owns the struct (pointer literals only at `0x0800CC9C`-`0x0800EC18`):
+name1 keeps `+0x50` and grows to `+0x5E`; name2 moves to the dead gap at `+0x40` (`+0x30..+0x4F` is
+zero in every dump of the struct and no `adds` in the module computes an offset inside it). Keeping
+name1 in place leaves its chained computes (`+0x50`+`0x90` -> `+0xE0`, `+0x50`+`0x8C` -> `+0xDC`)
+valid; the three that read `+0x5C` are retargeted, two of them only in their *second* leg:
+
+| site | before | after | note |
+| --- | --- | --- | --- |
+| `0xE94E`, `0xE95A` | `adds r0,#0x5C` | `#0x40` | the two name2 writers |
+| `0xE98A`, `0xE9A6` | `adds r0/r1,#0x5C` | `#0x40` | the setter-call sources |
+| `0xCE18`, `0xCE3E`, `0x0CED2` | `adds r2,#0x5C` | `#0x40` | composer label slots (`sp+0x68`) |
+| `0xCE2C` | `adds r2,#0x0C` (from `+0x5C`) | `#0x28` | still lands on `+0x68` |
+| `0xCE4C` | `adds r2,#0x84` (from `+0x5C`) | `#0xA0` | still lands on `+0xE0` |
+| `0x0CE88` | `adds r2,#0x33` (from `+0x29`) | `#0x17` | chained `+0x29+0x33` = `+0x5C` -> `+0x40` |
+
+Hop 3 is the record (`0x020280D4`, 0xDC) pair: `0x2904E 24->A0`, `0x29056 30->B0`, `0x29074 24->A0`,
+`0x2907A 30->B0` move it into the dead `+0xA0`/`+0xB0`; the record pointer literal occurs only inside
+the record module (37 sites, `0x28FA8`-`0x29784`) and the whole-record copies (`0xDC` at `0x292EC`,
+`0x29304`) are layout-free, so no other consumer exists.
+
+**Side-effect scan.** After the stage: no `adds #0x5C` remains in the match module and no
+`adds #0x24`/`#0x30` in the record module; `#0xA0`/`#0xB0` appear exactly at the four patched sites.
+The struct's other field offsets (`+0x0C`..`+0x2C`, `+0x33`, `+0x36`, `+0x37`, `+0x50`, `+0x68`,
+`+0x84`..`+0xE0`) are untouched. Saves are unaffected: the saved record stores the two *ids*, not the
+name strings (no record name appears in SRAM after a survival save), and both block copies that carry
+these blocks are verbatim (`0x08019002` copies `0xE4` halfwords between pointer slots; the record
+travels as 0xDC copies), so the moved fields ride along and the writers re-run every match.
+
+**Proof.** f7800 of `tools/routes/freeplay_resign.txt` on `work/namechain/scratch.gba`: `Shindou
+Hikaru` and `コナミ` whole on the two rows, dashes and `SCORE -1080` intact; struct `+0x50`/`+0x40`,
+record `+0xA0`/`+0xB0` and panel `0x02020780+0x18`/`+0x28` all hold the pair. Booting with a save
+file present (`--sav`) reproduces the same shot. Battery: rankrec f2450 and freeplay f2200 byte-
+identical to the recorded EN shots (5249/3178 unchanged), freeplay_resign f7800 `2113 -> 1936`,
+freeplay_game f6200 `394 -> 341` (the in-match plate's junk glyph after the clipped name is gone;
+that box is now byte-equal to JP). Hop 1 (the `0x0201B708` list) is **not** patched: its record is
+`u32 rating + name[13] + 3 bytes` = the stride exactly, it is the EWRAM image of a SRAM save block
+(loaded by `0x08007A7FC` and checksummed at `0x0800114A`), and no proven screen draws those names.
+Full decode: pass 32.

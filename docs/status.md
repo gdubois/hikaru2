@@ -253,12 +253,17 @@
   row's name run is 72 px (x=48..119, portrait object at x=120) and 19 glyphs of the engine font need
   ~92 px, so the remaining fix is a <=14-character display form (`S. Shinichiro`) in `text/EN/slots.tsv`
   row `0x6873EC`. Measurements and the record layout: `docs/re/engine-patches.md`.
-- Match-result winner row: the *match record* (RAM `0x0201B7B0`: u32 id, `name[13]` at +8, then three bytes)
-  is printed with `%14s`, a minimum field width, so a 14-byte English name has no NUL and the read runs into
-  the next field (`Shindou Hika` + junk). Pass 17's `patches/code_rankname.tsv` widened only the *rankrec*
-  array; this array needs the same move, or the two 14-char names stay at 13. JP fits at 8 bytes.
-  g1's own name list prints those two rows as `Shindou H` / `Touya A` (`tools/g1align.py`), so abbreviating
-  the two 14-char rows is the no-patch fix - it reverses the full-name ruling, so it needs the coordinator.
+- Match-result name rows: fixed at the engine in pass 32 (`patches/code_namechain.tsv`) - the panel prints
+  `Shindou Hikaru` and `コナミ` whole. Hop 2 was the *match struct* `0x020200A0` (name pair `+0x50`/`+0x5C`),
+  not the `0x02020884` snapshot pass 29 named: name1 grew in place, name2 moved to the dead gap at `+0x40`
+  and the three chained pointer computes followed; hop 3 (the record `0x020280D4`, `+0x24`/`+0x30`) took the
+  four `adds` immediates into `+0xA0`/`+0xB0`. The in-match plate at f6200 also lost its junk glyph
+  (row 394 -> 341, now byte-equal to JP there). Hop 1 - the `0x0201B708` freeplay list - is deliberately
+  not patched: `u32 rating + name[13] + 3 id bytes` equals the `0x14` stride exactly and the block is the
+  EWRAM image of a SRAM save block, and no proven screen draws those names. Decode: pass 32.
+- Freeplay-list names (hop 1, pass 32): the 13-byte field stays clipped in save data. If a screen ever
+  draws it, the fix is a save-format change (`0x14` -> `0x18` stride, block 516 -> 612 bytes, existing
+  saves need migration), not a stage patch.
 
 ## Pass log
 One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by number. A new entry is a new file (heading slugged, lowercase) plus its line here - `python3 tools/splitstatus.py --check` fails on a file that is missing from the list or missing from disk.
@@ -295,3 +300,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-29-result-panel-name-rows-the-record-chain-caps-every-name-at-12-characters-2026-11-26.md
 - docs/passes/pass-30-survival-ladder-cold-route-the-dialogue-band-confirmed-the-arcs-unrendered-2026-11-26.md
 - docs/passes/pass-31-name-entry-gender-toggle-boy-girl-the-selected-pill-is-the-live-obj-2026-11-26.md
+- docs/passes/pass-32-result-panel-names-fixed-at-hops-2-and-3-the-hop-1-list-record-is-a-save-format-2026-11-26.md
