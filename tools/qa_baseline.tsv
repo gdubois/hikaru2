@@ -1,8 +1,8 @@
 screen	frame	diff_px	x0	x1	y0	y1
 boot	330	0	0	0	0	0
 title	4600	0	0	0	0	0
-name_entry	1015	3936	15	226	27	138
-name_entry_female	1060	3966	15	226	27	138
+name_entry	1015	3898	15	226	27	138
+name_entry_female	1060	3928	15	226	27	138
 survival_course	4600	4127	2	183	4	156
 survival_game	10000	1186	24	140	59	128
 campaign_story	4720	2252	24	237	98	153
