@@ -44,15 +44,22 @@ so a pending page shows it for free - visible in the proof shots.
    (`m_cold_room.png`; f14700 page 1 + arrow, f14950 page 2 typing).
 3. record-level: the trace shows page 1 = 64 records, then a 9-record page 2 for the poked R1-class line
    (`work/paging/trace.py`: f4722 `n=64/64`, after the press f4725 `n=0/9`).
+5. the resume pointer is the *source* byte (works through ①② token expansion): poked renders of ten
+   over-cap rows read `SCRATCH.resume` from a wram dump and decode the source string there - the exact
+   captured tails, `work/paging/gates.py`:
+   `0x703BF4 self too.` | `0x7122E4  geezer!` | `0x7129B0 r!` | `0x7143CC ha!` | `0x716FD4 o\u2193just fine!`
+   | `0x724E34 of the Gods.` | `0x72DA2C d!` | `0x72ED18 !` | `0x74AC44 u go to the other side.` |
+   `0x75AF18 e...` - the five bands of `work/trunc/overflow.tsv` (702B48, 712190, 714128, 715E10, 7246A8,
+   729BA0, 72EA24, 748CB8, 754EC4) all hand the tail to the next page.
 4. battery, cold A/B (`tools/patchdiff.py work/paging/noe06.gba --patch e06=@patches/code_storypaging.tsv`):
    confirm_dialog f950/f1010, survival_game f5450/f6250, freeplay f2200, menu f2100, rankrec f2450 =
    **0 px**; campaign_story f4720 (before the first page) 0 px, f5250/f6000 differ (paging shift);
    campaign_tutorial f17800/f20300/f25140 differ (the route's A cadence now spends presses on pages).
 ### Residuals
-- Poked diagnostic renders (`--poke 5050:0x0202CBB8/CBD8`) render page 1 and then *advance* on the next
-  press instead of turning the page: the story-stream stall re-dispatches the printer object, so hook 2's
-  `SCRATCH.obj == object` identity test fails. Gameplay (cursor never poked) is proven; the poked recipe
-  is a diagnostic path, and its "one line per run" habit still shows page 1.
+- Poked diagnostic renders need a wider shot window than the old one-line habit: page 2 of a 65-90 record
+  line types ~30 frames after the page press, so the route's next press (148 f later) is already the
+  following beat. A poked run shot at f5300/f5700 shows page 1 and then the *next* line - both correct,
+  the page turn happened in between (gate 3 above reads the captured tail straight from the scratch).
 - A page break is the record cap only, so it can land mid-word ("all ar" / "hard s"); the row budget
   (4 rows in the blue bubble) never binds, since 64 records at >= 2 cells each cannot exceed 4 x 32
   cells. Awkward breaks are a text-pass concern, as ruled.
