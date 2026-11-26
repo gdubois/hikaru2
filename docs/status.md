@@ -46,6 +46,14 @@
   copies verbatim ROM->VRAM, so the title repaints in place (pass-56 clone/repoint NOT needed; shared-check clean).
   Paint pending: drive the HG05 payload through `gfx_hg05plate` per-object tile decode + pal2 ink (a global
   row-major canvas mis-ordered the glyphs), verify on the cold-boot frame the dumps came from. `docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md`.
+- **Two campaign scene-transition cards SHIPPED as HG05 OBJ paint; キャンペーン routed (pass 58)**: stage
+  `patches/gfx_campaign_titles.tsv` (108 rows/1096 B, text row g15) paints ヒカルの部屋 -> **HIKARU S ROOM**
+  (objs 0x991218/318/418, live f13050) and 葉瀬中 理科室 -> **HAZE JH - SCIENCE ROOM** (objs 0x991d78/e78/f78,
+  f3000) - standalone `HG05` 32x16 4bpp OBJ, pal2, ink nibble 15, per-object 4x2 row-major house caps; each run
+  unique in ROM (no clone/repoint). Built image (sha1 513173be): both cards EN + kanji-free, **title/menu/freeplay/
+  name_entry 0 px**. House GLYPHS has no apostrophe -> HIKARU S ROOM. Card 3 (f2920 キャンペーン top-left) is BG
+  from shared pool `HG04` 0x99C2E0 (34-map shared, smears) -> the pass-56 tile-pool clone/repoint feature, routed.
+  `docs/passes/pass-58-campaign-scene-transition-cards-hikaru-s-room-and-haze-jh-science-room-ship-as-hg05-obj-paint-2026-11-26.md`.
 - **The stone browser's last three words are painted (pass 35)**: 対局用 -> **FOR PLAY**,
   装備中 -> **EQUIP**, 玄武..麒麟 の碁石 -> **GENBU/SEIRYU/SUZAKU/BYAKKO/KIRIN SET**, one new
   stage `patches/gfx_collection_objs.tsv` (9 runs, text row g14). objmap at f5600 pinned the
@@ -417,3 +425,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-55-the-campaign-card-glyph-pool-is-one-tile-pool-shared-by-34-bg-maps-so-in-place-plate-paint-smears-2026-11-26.md
 - docs/passes/pass-56-the-campaign-strip-own-adjacent-8bpp-atlas-read-as-4bpp-is-its-glyph-set-and-loads-at-free-tiles-960-2026-11-26.md
 - docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md
+- docs/passes/pass-58-campaign-scene-transition-cards-hikaru-s-room-and-haze-jh-science-room-ship-as-hg05-obj-paint-2026-11-26.md
