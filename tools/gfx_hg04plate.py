@@ -93,11 +93,15 @@ SPEC = {
     0xEC6E20: [("Equip", 8, 22, 40, 34, 1, 14, 4)],
     # pass 59 - the free-play setup chain's title bars: the same yellow-bar plate family as the
     # shipped 0x866C6C banner (body 15 = the bar's yellow, ink 3 = its black word), one 176x24
-    # plate per screen. Block budget live-probed: the bars own atlas blocks x20-156 except
-    # 0x866588 at x44-144 (wider boxes silently drop letters), and 0xEDC908 cell 0 rides a body
-    # block shared by 48 cells, so RECORDS starts at x8.
+    # plate per screen. Block budget is live-probed and table-checked: the bars own atlas blocks
+    # across x20-156, 0xEDC908 cell 0 rides a body block shared by 48 cells (so RECORDS starts at
+    # x8), and 0x866588 stops owning blocks at x127 - see its own note below.
     0x83CEE8: [("Character select", 20, 3, 156, 21, 15, 3, 3)],  # opponent select キャラクター選択
-    0x866588: [("Game mode", 44, 3, 144, 21, 15, 3, 3)],         # match mode 対局モード
+    # GAME MODE's own cells stop owning atlas blocks at x127 (x128/136/144 all point at one
+    # body tile), so 2x FONT4 (88 px) lost its final E there: the box ends at x136 and the word
+    # takes 2x FONT3 (70 px, the same face the CHARACTER SELECT bar uses) - see plate_core's
+    # shared-block note.
+    0x866588: [("Game mode", 44, 3, 136, 21, 15, 3, 3)],          # match mode 対局モード
     0x825C04: [("Game rules", 20, 3, 156, 21, 15, 3, 3)],        # rules 対局ルール設定
     0x826D4C: [("Game support", 20, 3, 156, 21, 15, 3, 3)],      # support 対局サポート設定
     0x82596C: [("Free game", 0, 0, 56, 16, 12, 1, 1)],           # フリー対局 corner tag
@@ -110,7 +114,11 @@ STYLES = [(2, gfx_font.GLYPHS), (2, gfx_font.FONT4), (2, gfx_font.FONT3),
 # English word (RANK, 5x7 caps at 1x), so its repainted words match that instead of the
 # biggest that fits - and the panel's 8x8 art blocks repeat along the panel, so a 12 px tall
 # word would have to sit on shared art.
-STYLE_OF = {0xEDDF98: [(1, gfx_font.GLYPHS)]}
+STYLE_OF = {0xEDDF98: [(1, gfx_font.GLYPHS)],
+            # 対局モード: 2x FONT4 (88 px) fits the declared box but its last 10 px land on the
+            # plate's repeated body tile, so the guard skips that block and the word loses its
+            # final E - 2x FONT3 (70 px) is the widest face whose ink stays on owned cells.
+            0x866588: [(2, gfx_font.FONT3)]}
 
 
 def parse(rom: bytes, map_off: int):

@@ -38,11 +38,11 @@ Plate family detail: the 176x24 setup bars are the same plate family as the ship
 "dithered". `plate_core.grid`'s "scale 2" doubles the letter *width* only (7 px tall), which is
 what every shipped banner uses.
 
-Block budget (pass-33 rule, live-measured): the four 176x24 bars own their atlas blocks across
-x20-156 except `0x866588`, whose run is x44-144 - GAME MODE at 2x GLYPHS (106 px) painted off
-the run and lost its first/last letter, so that row takes box (44,3,144,21) and 2x FONT4
-(88 px). The strips: `0x82596C` cells 0-6 own their blocks (56 px), `0xEDC908` cell 0 rides the
-body block shared by 48 cells, so RECORDS starts at x8 (48 px).
+Block budget (pass-33 rule, live-probed and table-checked): the four 176x24 bars own their atlas
+blocks across x20-156; on the strips `0x82596C` cells 0-6 own their blocks (56 px) and `0xEDC908`
+cell 0 rides the body block shared by 48 cells, so RECORDS starts at x8 (48 px). Caveat learned
+the hard way: a 32 KB sentinel fill *overstates* ownership (filling a shared block moves every
+cell that uses it), so "x44-144" for `0x866588` was not writable width - see the truncation note.
 
 ## Stages
 
@@ -71,6 +71,28 @@ AUTO HANDICAP / CHALLENGE, f2600 GAME RULES, f3500 GAME SUPPORT, f2450 RECORDS.
 
 Gates: `tools/check.py` green (pre-commit), `tools/splitstatus.py --check` rc 0,
 `tools/textindex.py --check` rc 0.
+
+The clipped-E fix lands in the stage/tool only: the image built before it (`7d2545f18a...`) still
+carries GAME MOD, so the fix reaches playtesters on the next `build.py` run.
+
+## The clipped E: shared atlas blocks are skipped silently (playtest fix)
+
+The first built f2350 read **GAME MOD**. `0x866588`'s cells stop owning atlas blocks at plate x127
+(the map entries for x128/x136/x144 all point at one 32-byte body tile), so the last 10 px of the
+2x FONT4 canvas (88 px) landed on that tile. `plate_core.check_shared_blocks` then skips the block
+instead of raising: it tests only the *first* cell it meets for an offset, and when that cell's
+bytes are unchanged it `continue`s without inspecting the block's other users - silent truncation
+rather than the pass-33 "box crosses shared art" error. GAME MODE now takes 2x FONT3 (70 px,
+`STYLE_OF[0x866588]`, box (44,3,136,21)); its ink sits on owned cells only (plate x55-124 = screen
+x87-156, letter-by-letter check in the shot `work/gfx/p59/fixed/*_f002350.png`).
+
+Audit of the rest, drawn ink vs typeset canvas: CHARACTER SELECT 126/126, GAME RULES 118/118,
+GAME SUPPORT 118/118, FREE GAME 53/53, RECORDS 41/41 px - nothing else was clipped.
+`tests/test_gfx_freeplay.py::test_no_word_is_silently_clipped` pins that equality, so the guard's
+hole cannot bite one of these words again unnoticed. Closing the hole itself (group the cells by
+block offset, compare every user, raise when any would change) is deliberately left as a separate
+tool change: it converts silent skips into `SystemExit`s and would have to be run against the
+older shipped plate stages before it can land.
 
 ## Battery rows expected to move
 

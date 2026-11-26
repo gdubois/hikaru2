@@ -25,6 +25,11 @@
    two 12x12 glyphs pinned at `0x802000-0x802200` (screen 164,50) and `0x805400-0x805600`
    (176,50), no HG record header, block-local (not the shared pool): a `gfx_nameblob`/`plate_core`
    blob-map job, the rest of the counters need the same 1 KB sweep at their own x.
+  Fix after playtest: built f2350 read GAME MOD - `0x866588`'s cells stop owning atlas blocks at
+  x127 and `plate_core.check_shared_blocks` skips (not raises) a block whose first-seen cell is
+  unchanged, so 2x FONT4 lost its final E; GAME MODE now takes 2x FONT3 (70 px, box x44-136) and
+  `tests/test_gfx_freeplay.py::test_no_word_is_silently_clipped` pins ink==canvas for all six words
+  (the other five were clean). Rebuild needed for `7d2545f18a` to carry it.
 - **Playtest bug 5 is a gfx card, not text staging (pass 52)**: pass 51's "every banner glyph is inline
   script text" is wrong. The campaign-transition cards (f2920 キャンペーン, f3000 葉瀬中 理科室,
   f13050 ヒカルの部屋) are drawn white-on-black BG-plate signage - the named slots (`0x73FF60`/`0x70682C`

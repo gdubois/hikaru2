@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools", "shared", "tools"))
 
 import gfx_hg04plate as hp  # noqa: E402
 import gfx_hg05plate as gp  # noqa: E402
+import plate_core           # noqa: E402
 
 ROM = "rom/Hikaru no Go 2 (Japan).gba"
 if not os.path.exists(ROM):
@@ -59,13 +60,47 @@ def test_word_stage_round_trips_from_spec():
 
 
 def test_measured_block_budgets():
-    """The plate boxes stay inside the atlas-block runs their cells own (sentinel-fill probes at
-    f1900/f2350/f2600/f3500/f2450); 0x866588's run is clipped by the orb caps."""
+    """The plate boxes stay inside the atlas-block runs their cells own: live probes at the
+    anchor frames, plus the cell/tile tables (0x866588's cells stop owning blocks at x127 - the
+    plate repeats one body tile from x128 - so its box ends at x136)."""
     box = lambda m: hp.SPEC[m][0][1:5]
     assert box(0x83CEE8) == (20, 3, 156, 21)
-    assert box(0x866588) == (44, 3, 144, 21)
+    assert box(0x866588) == (44, 3, 136, 21)
     assert box(0x825C04) == (20, 3, 156, 21)
     assert box(0x826D4C) == (20, 3, 156, 21)
     # the 240x16 strips: only the leading cells own their blocks (56 px / 48 px of word room)
     assert box(0x82596C) == (0, 0, 56, 16)
     assert box(0xEDC908) == (8, 2, 56, 14)
+
+
+def plate_grid(rom, map_off):
+    cells, bpp = hp.cells(bytes(rom), map_off)
+    w, h = hp.parse(bytes(rom), map_off)[:2]
+    g = [[0] * (w * 8) for _ in range(h * 8)]
+    for _, cx, cy, off, ln, fx, fy in cells:
+        p = hp.dec(bytes(rom)[off:off + ln], bpp)
+        if fx:
+            p = [r[::-1] for r in p]
+        if fy:
+            p = p[::-1]
+        for y in range(8):
+            for x in range(8):
+                g[cy + y][cx + x] = p[y][x]
+    return g
+
+
+def test_no_word_is_silently_clipped():
+    """A box that reaches atlas cells the plate does not own paints nothing there (the shared
+    block is skipped), which is how GAME MODE first shipped as GAME MOD. The drawn ink must span
+    the whole typeset canvas - every word here begins and ends with an inked column."""
+    for map_off in MAPS:
+        word, x0, y0, x1, y1, body, fill, edge = hp.SPEC[map_off][0][:8]
+        rom = bytearray(BASE)
+        hp.repaint(rom, map_off)
+        before, after = plate_grid(BASE, map_off), plate_grid(rom, map_off)
+        ink = [(x, y) for y, row in enumerate(after) for x, v in enumerate(row)
+               if v == edge and before[y][x] != edge]
+        g = plate_core.grid_fit(word, hp.STYLE_OF.get(map_off, hp.STYLES), x1 - x0, y1 - y0)
+        assert g, f"{map_off:#x}: no style fits {word!r}"
+        span = max(x for x, _ in ink) - min(x for x, _ in ink) + 1
+        assert span == len(g[0][0]), f"{word!r}: ink spans {span}px, canvas is {len(g[0][0])}px"
