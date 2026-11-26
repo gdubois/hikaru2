@@ -78,3 +78,18 @@ freeplay_game / freeplay family frames (f1900/f2350/f2600, and any frame showing
 or the corner tag: the f7500 file-select screen's tag moves while its FILE SELECT bar stays JP),
 rankrec (f2450 title band), and freeplay_support (a NEW route: `tools/routes/freeplay_support.txt`,
 f3500). freeplay_resign and the title/menu/name_entry rows are unchanged (0 px proven).
+
+## VS-board rank-box counter labels (user playtest follow-up; not shipped)
+
+The opponent-select VS board shows each player's record as drawn art: `0 勝` / `0 分` (the
+rankrec screen's rows are `0勝/0敗/0分`, so the vocabulary is wins / losses / draws - not komi,
+not points; copy ruling still owed). probe 8 (`work/gfx/p59/probe8.py`, 32 KB sentinel fills at
+f1900) localized the ink; probe 9 (`probe9.py`, 1 KB steps) pinned two of it: a 12x12 glyph at
+screen (164,50) fed by a run in `0x802000-0x802200`, and a 12x12 at (176,50) fed by
+`0x805400-0x805600`. Neither range carries an `HG01/02/04/05` record header, and filling the
+whole 32 KB block moves only those labels - so this is raw tile art in the `0x800000` block
+(g01's blob family), not an HG05 pair and not the shared pool: paintable through the
+`gfx_nameblob`/`plate_core` blob-map route, per-glyph, with the digits (`0`) drawn elsewhere.
+The other boxes' counters (left box, the middle 分) sit in blocks whose fills also move BG maps,
+so their carriers need the same 1 KB step sweep at their own x positions before anything is
+claimed. Not attempted this pass.

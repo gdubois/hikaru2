@@ -20,7 +20,11 @@
   (`0x834EC8` + `0x835088`). New route `tools/routes/freeplay_support.txt`; battery rows that move:
    freeplay_game family frames, rankrec f2450, the f7500 tag, freeplay_support (new row);
    freeplay_resign / title / menu / name_entry unchanged. Shots `work/gfx/p59/ab/new/` (built
-   image) vs `.../ab/prev/`, probes `work/gfx/p59/probe*.py`.
+   image) vs `.../ab/prev/`, probes `work/gfx/p59/probe*.py`. VS-board counter labels (`0 勝` /
+   `0 分` = wins/draws, rankrec rows are `0勝/0敗/0分`) are raw tile art in the `0x800000` block -
+   two 12x12 glyphs pinned at `0x802000-0x802200` (screen 164,50) and `0x805400-0x805600`
+   (176,50), no HG record header, block-local (not the shared pool): a `gfx_nameblob`/`plate_core`
+   blob-map job, the rest of the counters need the same 1 KB sweep at their own x.
 - **Playtest bug 5 is a gfx card, not text staging (pass 52)**: pass 51's "every banner glyph is inline
   script text" is wrong. The campaign-transition cards (f2920 キャンペーン, f3000 葉瀬中 理科室,
   f13050 ヒカルの部屋) are drawn white-on-black BG-plate signage - the named slots (`0x73FF60`/`0x70682C`
