@@ -11,8 +11,8 @@ ss_png2raw sweep2tsv tilefind vramsum`, their logic tests with them in `tools/sh
 left here is game 2's own tooling plus game 1's **worked example**, not game-2 tooling:
 `python3 -X utf8 tools/shared/tools/coupling.py` prints which scripts bake game-1 addresses, offsets, tile
 codes or ROM names and which are generic. Read the game-1 ones for method; never trust their numbers against
-this dump. The bullets below still name every tool by its short name; `tools/shared/README.md` lists what
-stayed and why.
+this dump. The bullets below still name every tool by its short name; `docs/re/tool-seam.md` lists what
+stayed and why (inventory `docs/re/seam.tsv`).
 
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
@@ -152,8 +152,8 @@ means new `tools/routes/` files and new lettering tables - not new probe tools.
 Measure both halves of that claim instead of trusting it: `tools/romkin.py A.gba B.gba`
 reports how kin two dumps are (header, text/pointer/`HG` shape, 4 KiB block intersection -
 game 2 vs game 1 shares **1 block of ~2000**, see `docs/re/hikaru2.md`), and
-`tools/shared/tools/coupling.py` classifies this tree by what actually bakes game facts (**100 of 119**
-tools, **19** generic candidates - each triaged, see `tools/shared/README.md`, 75 files juggling `sys.path`). That split
+`tools/shared/tools/coupling.py` classifies this tree by what actually bakes game facts (**99 of 118**
+tools, **19** generic candidates - each triaged in `docs/re/tool-seam.md` + `docs/re/seam.tsv`, 86 of 147 files juggling `sys.path`). That split
 is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 
 ## Text engine (already translated upstream; only for fixing text bugs)

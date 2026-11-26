@@ -143,10 +143,13 @@
   `0x6B26A0-0x6DE454` dialogue block; the ten in-match menu buttons are tile art, not text.
   `docs/passes/pass-11-in-match-routes-and-dialogue-box-widths-2026-11-25.md`.
 - **The shared tool package is in use**: submodule `tools/shared` -> `github.com/gdubois/gba-re-tools`
-  holds 25 game-agnostic tools at `tools/shared/tools/<name>.py` plus their logic tests, the seam tool
-  `tools/shared/tools/coupling.py` and the inventories `tools/shared/seam-*.tsv`. Repo tools reach them with
-  `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`; the 17 generic-classed tools that stayed and
-  the reason for each are listed in `tools/shared/README.md` and `docs/passes/pass-03-...-2026-11-25.md`.
+  holds 26 game-agnostic tools at `tools/shared/tools/<name>.py` plus their logic tests, and the seam
+  tool `tools/shared/tools/coupling.py`. This repo's seam inventory `docs/re/seam.tsv` and the per-tool
+  stay verdicts `docs/re/tool-seam.md` moved out of the package into this repo (pass 46, proven
+  byte-identical); `hikaru`'s inventory is still pinned in the package, handed off to that repo. Repo
+  tools reach the package with `sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))`; the
+  generic-classed tools that stayed here and the reason for each are listed in `docs/re/tool-seam.md`
+  and `docs/passes/pass-03-...-2026-11-25.md`.
   Ruling `docs/decisions.md` 12; `AGENTS.md` Paths carries the numbers.
 - Nothing is patched: `build.py` is an identity build, `patches/` is empty, `GFX_STAGES` is `()`,
   `docs/text-index.tsv` has 7 open rows.
@@ -360,3 +363,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-43-the-boot-seam-and-the-poke-grammar-move-into-the-shared-package-mgba-boot-is-gone-2026-11-26.md
 - docs/passes/pass-44-the-shared-package-doc-pass-every-tool-docstring-becomes-its-interface-2026-11-26.md
 - docs/passes/pass-45-one-hg-header-predicate-measured-on-both-dumps-the-untested-tools-get-package-tests-2026-11-26.md
+- docs/passes/pass-46-the-seam-inventories-and-stay-verdicts-move-to-the-repo-they-measure-2026-11-26.md
