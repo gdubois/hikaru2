@@ -7,6 +7,8 @@ ROM verbatim. Attribution therefore has to come from painting ROM windows and re
 localized pixel diff. This sweeps a ROM range at a fixed granularity.
 
     gfx_blobpaint.py ROM BASESHOT LO HI [STEP] [VAL]
+
+Stays repo-side (pass 42 verdict): the route, shot frames and pixel threshold it bakes are game-2 knowledge.
 """
 import os
 import subprocess

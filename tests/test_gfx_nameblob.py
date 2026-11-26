@@ -1,5 +1,5 @@
 """gfx_nameblob repaints the words baked into the name-entry art blob (pass 26), now
-through tools/plate_core (pass 37). Pins the stage round-trip like the other two plate
+through tools/shared/tools/plate_core (pass 37). Pins the stage round-trip like the other two plate
 tools: repainting the base ROM's `pills` stage and writing the changed bytes through the
 core must reproduce the shipped `patches/gfx_nameentry_pills.tsv` rows byte-for-byte, and
 the validation must raise before painting: a box the sweep map does not attribute to one

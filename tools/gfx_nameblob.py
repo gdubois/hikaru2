@@ -14,8 +14,8 @@ every pixel that is not the plate's own face index, typeset the English word cen
 box with the Japanese word's own ink index, swap in place at the same size. Nothing else in
 the tile changes, so the pill trim, the highlight ring and the keyboard grid are untouched and
 no new colour can appear.
-The centring/slack/stage-writing pieces run through the shared `tools/plate_core.py`
-(pass 37); this tool owns the blob carrier and its sweep map.
+The centring/slack/stage-writing pieces run through the shared
+`tools/shared/tools/plate_core.py` (pass 37, shared package pass 42); this tool owns the blob carrier and its sweep map.
 
     python3 tools/gfx_nameblob.py ROM --map tools/nameentry_tiles.txt --stage pills \
         --out SCRATCH.GBA --tsv patches/gfx_nameentry_pills.tsv [--preview PNG]

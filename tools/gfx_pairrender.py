@@ -4,6 +4,7 @@ OBJ box, coloured from the frame's palette, in on-screen (y,x) order read from O
 
 The printout is the SPEC hand-off: pair, item index, on-screen box, run length, palette bank.
 A tile-count/OAM-shape mismatch falls back to the single-row (n*4 x 16) layout.
+Stays repo-side (pass 42 verdict): it parses the pairs with this repo's `hg05.py`.
 """
 import os
 import sys

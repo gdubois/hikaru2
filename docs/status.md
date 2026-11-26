@@ -14,7 +14,7 @@
   words read there too; guards 0 px at f2400/f3450/f3600. Battery: the `collection` f5700 row
   gains 1,482 px at x[143,216] y[24,76], no other row moves.
   `docs/passes/pass-35-stone-browser-tabs-and-set-titles-for-play-equip-genbu-set-the-bands-per-item-path-2026-11-26.md`.
-- **The plate-repaint cluster is one deep core now (pass 37)**: `tools/plate_core.py` holds the
+- **The plate-repaint cluster is one deep core now (pass 37)**: `tools/shared/tools/plate_core.py` holds the
   shared contract (blank-to-face fill helpers, the three typeset rules incl. the pass-31 pill
   advances, modal-ink selection, `check_tables`/`check_slack`/`check_shared_blocks` validation,
   the run-merged stage-TSV writer); `gfx_hg04plate` / `gfx_hg05plate` / `gfx_nameblob` keep their
@@ -356,3 +356,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-39-the-en-overlay-grammar-moves-into-one-module-read-slots-and-the-sanctioned-sets-2026-11-26.md
 - docs/passes/pass-40-the-emulator-boot-dance-and-the-poke-grammar-fold-into-one-seam-mgba-boot-2026-11-26.md
 - docs/passes/pass-41-dead-game-1-drawing-machinery-quarantined-to-worked-examples-2026-11-26.md
+- docs/passes/pass-42-the-live-generic-tool-layer-moves-into-the-shared-package-2026-11-26.md

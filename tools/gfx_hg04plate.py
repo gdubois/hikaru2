@@ -20,7 +20,8 @@ so shared art cannot be half-painted (the tool raises instead).
 Palette-safe by construction: the only indices written are the box's declared plate index and
 the Japanese word's own ink / outline indices, so no new colour can appear.
 The painting logic itself (typeset rules, ink selection, validation, stage writing) is the
-shared `tools/plate_core.py` (pass 37); this tool owns only the HG01+HG04 carrier and SPEC.
+shared `tools/shared/tools/plate_core.py` (pass 37, shared package pass 42); this tool
+owns only the HG01+HG04 carrier and SPEC.
 
 Fonts are the house caps (`gfx_font`), tried scale 2 then scale 1, widest font first
 (GLYPHS -> FONT4 -> FONT3): the banners take GLYPHS at 2x (the JP title is ~19 px tall),

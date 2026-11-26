@@ -16,8 +16,8 @@ Pipeline (the pass-15 house method for every HG02+HG05 plate):
   Same item, same tile count: the swap is in-place, byte-for-byte, so the OBJ size and
   the palette indices never move and no colour can shift.
 The painting logic itself (typeset rules, modal ink, validation, stage writing) is the
-shared `tools/plate_core.py` (pass 37); this tool owns only the HG02+HG05 carrier and
-its SPEC / TOGGLES / BANDS tables.
+shared `tools/shared/tools/plate_core.py` (pass 37, shared package pass 42); this tool
+owns only the HG02+HG05 carrier and its SPEC / TOGGLES / BANDS tables.
 
 Item geometry comes from the tile count (every bar family painted so far stacks 8px tiles
 to height 16 - two rows - except single-tile sprites = 8x8). Left-to-right item order is

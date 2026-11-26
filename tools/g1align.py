@@ -9,6 +9,7 @@ form) or a drift to fix.
 
     python3 -X utf8 tools/g1align.py [--g1 ../hikaru/text/script.tsv]
 Exit 0 always (findings are judgement calls); the count is the signal.
+Stays repo-side (pass 42 verdict): a two-game cross-check reading this repo's overlay grammar via `slots.read_slots`.
 """
 from __future__ import annotations
 

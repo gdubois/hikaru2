@@ -4,9 +4,9 @@ Names are what they do - no pass numbers. Old RE writeups (`docs/re/*.md`,
 `docs/status.md`) still cite the pre-rename names; the pre-rename list at the bottom maps them.
 
 Seeded 2026-11-25 from `../hikaru/tools/`; the extraction pass (same day) moved the game-agnostic half into
-the submodule: **25 tools now live in `tools/shared/tools/`** and are called as
+the submodule: **26 tools now live in `tools/shared/tools/`** and are called as
 `tools/shared/tools/<name>.py` - `atlas_codec atlasgrid band blobs blockcopy boardcells box bps clean
-dotfind gfx_font gfx_inklines gfxpatch glyphhunt grid hg03 hg03_sheet mgba_env ramdiff romdiff routetl
+dotfind gfx_font gfx_inklines gfxpatch glyphhunt grid hg03 hg03_sheet mgba_env plate_core ramdiff romdiff routetl
 ss_png2raw sweep2tsv tilefind vramsum`, their logic tests with them in `tools/shared/tools/tests/`. What is
 left here is game 2's own tooling plus game 1's **worked example**, not game-2 tooling:
 `python3 -X utf8 tools/shared/tools/coupling.py` prints which scripts bake game-1 addresses, offsets, tile
@@ -106,7 +106,7 @@ stayed and why.
 - `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
 - `gfx_hg05plate.py` - repaint label words shipped as HG02+HG05 OBJ pairs (SPEC whole-item bars, TOGGLES pills, BANDS chrome strips incl. per-item boxes for mixed-height pairs)
 - `gfx_hg04plate.py` - repaint words baked into HG01+HG04 BG plates with block-budget boxes (shared atlas blocks stay byte-identical)
-- `plate_core.py` - the shared core of the three live repainters: blank/typeset (plate, bar and pill-advance rules), modal ink, table-membership / carrier-slack / shared-block validation, and the run-merged stage-TSV writer (`tools/passes` pass 37)
+- `tools/shared/tools/plate_core.py` - the shared core of the three live repainters: blank/typeset (plate, bar and pill-advance rules), modal ink, table-membership / carrier-slack / shared-block validation, and the run-merged stage-TSV writer (pass 37; in the package since pass 42)
 - `gfx_nameblob.py` - repaint the words baked into the name-entry mode-2 bitmap blob (`--map tools/nameentry_tiles.txt --stage pills`)
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
@@ -152,8 +152,8 @@ means new `tools/routes/` files and new lettering tables - not new probe tools.
 Measure both halves of that claim instead of trusting it: `tools/romkin.py A.gba B.gba`
 reports how kin two dumps are (header, text/pointer/`HG` shape, 4 KiB block intersection -
 game 2 vs game 1 shares **1 block of ~2000**, see `docs/re/hikaru2.md`), and
-`tools/shared/tools/coupling.py` classifies this tree by what actually bakes game-1 facts (**92 of 109**
-tools, **17** generic candidates left after the extraction pass, 73 files juggling `sys.path`). That split
+`tools/shared/tools/coupling.py` classifies this tree by what actually bakes game facts (**100 of 119**
+tools, **19** generic candidates - each triaged, see `tools/shared/README.md`, 75 files juggling `sys.path`). That split
 is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 
 ## Text engine (already translated upstream; only for fixing text bugs)
