@@ -7,12 +7,12 @@ inherited from that patch (decisions.md #2). 31 of these strings were confirmed 
 here, with the contradiction noted.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Western** (given first, `Hikaru Shindou`) per `tools/shared/TRANSLATION-RULES.md` 2 (decisions.md #20, supersedes #3/#4; shipped strings flip on next touch).
+- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Japanese** (family first), as game 1's v0.3 has them (decisions.md #3, #4).
 - Romanisation source: **game 1's v0.3 English script** - this game has no patch of its own (decisions.md #2).
-- Credits / decorative kanji: **stay Japanese as shipped** (decisions.md #11 and #19).
+- Credits / decorative kanji: **stay Japanese** for now (decisions.md #11, not yet re-confirmed for this game's art).
 - Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
-- Abbreviations: the length ladder of `tools/shared/TRANSLATION-RULES.md` 1 - full name, then first name only, then first-name letters + final period - rung recorded in the `max` column (decisions.md #20; redrawing the box stays the preferred fix).
-- Full copy rules: `tools/shared/TRANSLATION-RULES.md` (binding; this file is the game's dictionary, rules 3).
+- Abbreviations: full names and terms everywhere; redraw the art wider instead of shortening (the one exception is noted in the table).
+
 ## Style rules
 - Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
 - <voice notes per character, or point to docs/style-reference.md>
@@ -21,38 +21,38 @@ here, with the contradiction noted.
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
-| ヒカル | Hikaru | - | title character; 進藤ヒカル = Hikaru Shindou (Western order, rules 2) | |
-| あかり | Akari | - | 藤崎あかり - Akari Fujisaki; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
-| アキラ | Akira | - | 塔矢アキラ - Akira Touya | |
+| ヒカル | Hikaru | - | title character; 進藤ヒカル = Shindou Hikaru | |
+| あかり | Akari | - | 藤崎あかり - Fujisaki Akari; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
+| アキラ | Akira | - | 塔矢アキラ - Touya Akira | |
 | 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
-| 塔矢 | Touya | - | Akira Touya; his father 塔矢行洋 is Kogyo Touya, the Meijin | "Toya" |
-| 名人 | Meijin | - | title used as a name for Kogyo Touya | |
+| 塔矢 | Touya | - | Touya Akira; his father 塔矢行洋 is the Meijin | "Toya" |
+| 名人 | Meijin | - | title used as a name for Touya Kogyo | |
 | 加賀 | Kaga | - | Kaga of the shogi club | |
-| 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Kimihiro Tsutsui | "Tsitsui" - one speaker tag in docs/re/hikago/hikago.xml has that typo, the ROM never does |
-| 三谷 | Mitani | - | 三谷祐輝 = Yuuki Mitani | |
+| 筒井 | Tsutsui | - | go-club president; 筒井公宏 = Tsutsui Kimihiro | "Tsitsui" - one speaker tag in docs/re/hikago/hikago.xml has that typo, the ROM never does |
+| 三谷 | Mitani | - | 三谷祐輝 = Mitani Yuuki | |
 | 金子 | Kaneko | - | volleyball club | |
 | 岸本 | Kishimoto | - | Touya's secretary; also the opponent name on record screens | |
 | 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
 | 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
 | イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
-| 和谷義高 | Yoshitaka Waya | - | insei; name table 6873E4, schedule rows 6D7B30/... | |
-| 伊角慎一郎 | Shinichiro Sumikoro | rank rows: first name only (`Sumikoro`, rules-1 ladder rung 2 - the 72 px field cannot hold either full form) | insei, Morishita-sensei's pupil (table 6B7450); name table 6873E4, schedule 6D7B34/6D7B58 | |
-| 福井雄太 | Yuta Fukui | - | boy insei (child voice, tables 6B2EB0/6BBD10); name table 6873E4 | |
-| 奈瀬明日美 | Asami Nase | - | girl insei, aims at pro (tables 6B37F0/6BC440); name table 6873E4 | |
-| 越智康介 | Kosuke Ochi | - | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
-| 門脇龍彦 | Tatsuhiko Kadowaki | - | insei shihan (院生師範), ex student triple crown (table 6B53F0); name table 6873E4 | |
-| 椿俊郎 | Toshiro Tsubaki | - | pool 0x687404 (batch 1), schedule row 6D7B4C | "Toshirou" |
+| 和谷義高 | Waya Yoshitaka | - | insei; name table 6873E4, schedule rows 6D7B30/... | |
+| 伊角慎一郎 | Sumikoro Shinichiro | - | insei, Morishita-sensei's pupil (table 6B7450); name table 6873E4, schedule 6D7B34/6D7B58 | |
+| 福井雄太 | Fukui Yuta | - | boy insei (child voice, tables 6B2EB0/6BBD10); name table 6873E4 | |
+| 奈瀬明日美 | Nase Asami | - | girl insei, aims at pro (tables 6B37F0/6BC440); name table 6873E4 | |
+| 越智康介 | Ochi Kosuke | - | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
+| 門脇龍彦 | Kadowaki Tatsuhiko | - | insei shihan (院生師範), ex student triple crown (table 6B53F0); name table 6873E4 | |
+| 椿俊郎 | Tsubaki Toshiro | - | pool 0x687404 (batch 1: Tsubaki Toshiro), schedule row 6D7B4C | "Toshirou" |
 | 森下 | Morishita | - | pro; 森下師匠 = Morishita-sensei (0x6B7464/78), 森下家 = Morishita's (0x6D7B60) | |
 | フク | Fuku | - | nickname in the schedule row 6D7B38 ("A plan with Fuku") - kept as heard | |
-| 本田敏則 | Toshinori Honda | - | game-2-only: staff credit, label pool 0x687404 (0x687418) - romanised by the batch-3c controller ruling, which overrides credits-stay-JP (decisions.md #11); the field is unmeasured, see pass 21 | no ROM furigana - unverified |
-| 冴木光二 | Koji Saeki | - | game-2-only: staff credit (0x68741C) | "Saeki Kouji" |
-| 飯島良 | Ryo Iijima | - | game-2-only: staff credit (0x687420) | "Ryou" |
-| 真柴充 | Mitsuru Makishiba | - | game-2-only: staff credit (0x687424) | 充 = "Mitsuru" unverified |
+| 本田敏則 | Honda Toshinori | - | game-2-only: staff credit, label pool 0x687404 (0x687418) - romanised by the batch-3c controller ruling, which overrides credits-stay-JP (decisions.md #11); the field is unmeasured, see pass 21 | no ROM furigana - unverified |
+| 冴木光二 | Saeki Koji | - | game-2-only: staff credit (0x68741C) | "Saeki Kouji" |
+| 飯島良 | Iijima Ryo | - | game-2-only: staff credit (0x687420) | "Ryou" |
+| 真柴充 | Makishiba Mitsuru | - | game-2-only: staff credit (0x687424) | 充 = "Mitsuru" unverified |
 | 本田さん | Honda-san | - | game-2-only: a pro-exam finals candidate in the story streams (0x757CA4/0x757CBC) - no furigana, reading unverified; distinct from the staff credit 本田敏則 above | "Honda" as a first name |
 | 冴木 | Saeki | - | game-2-only: a 4-dan at the Ki-in in the study-group block (0x72A270 "おい、冴木。", 0x72A2C0 "彼は冴木四段" - male); same surname as the staff credit 冴木光二 above, which stays romanised | assuming the credit and the player are one person |
 | しげ子 | Shigeko | - | game-2-only: Morishita's eldest daughter (0x72BA50 "森下家の長女のしげ子", 0x72BBDC, 0x72DCC8 しげ子ちゃん) | dropping the -chan on しげ子ちゃん |
-| 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Seiji Ogata) |
-| 芦原弘幸 | Hiroyuki Ashihara | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
+| 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Ogata Seiji) |
+| 芦原弘幸 | Ashihara Hiroyuki | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
 | 虎次郎 | Torajiro | - | game-2-only: Sai's first host, named in the farewell block (`0x724988` "私にその身を貸し与えた虎次郎", 140 years ago); the childhood name of the historical Honinbo Shusaku, whom Sai possessed | "Gocharo", "Kojuro" | no ROM furigana - the ordinary kun reading; mark verified against the g1 patch if 虎次郎 ever surfaces there |
 
 ## Places

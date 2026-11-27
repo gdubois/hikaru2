@@ -415,11 +415,10 @@ The standing plan (measured, in dispatch order - detail in pass 62 "What is left
 ## Open bugs
 - Rank-records names: fixed at the engine in pass 17 (`patches/code_rankname.tsv`) - the VS rows now
   print 14 characters (`Shindou Hikaru`, `Waya Yoshitaka`, `Fukui Yuta` whole) and the junk glyph that
-  followed the 13th character is gone. Per TRANSLATION-RULES 1+2 the display forms become Western order
-  (`Hikaru Shindou`, `Yoshitaka Waya`, `Yuta Fukui` - all <=14 and fit) and `Sumikoro Shinichiro` takes
-  ladder rung 2: the row shows **`Sumikoro`** (first name only; the 72 px name run, x=48..119, cannot
-  hold either full form - 19 glyphs need ~92 px). Stage change only: `text/EN/slots.tsv` row `0x6873EC`.
-  Measurements and the record layout: `docs/re/engine-patches.md`.
+  followed the 13th character is gone. `Sumikoro Shinichiro` (19 chars) still reads `Sumikoro Shini`: the
+  row's name run is 72 px (x=48..119, portrait object at x=120) and 19 glyphs of the engine font need
+  ~92 px, so the remaining fix is a <=14-character display form (`S. Shinichiro`) in `text/EN/slots.tsv`
+  row `0x6873EC`. Measurements and the record layout: `docs/re/engine-patches.md`.
 - Match-result name rows: fixed at the engine in pass 32 (`patches/code_namechain.tsv`) - the panel prints
   `Shindou Hikaru` and `コナミ` whole. Hop 2 was the *match struct* `0x020200A0` (name pair `+0x50`/`+0x5C`),
   not the `0x02020884` snapshot pass 29 named: name1 grew in place, name2 moved to the dead gap at `+0x40`
