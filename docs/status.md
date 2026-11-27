@@ -2,6 +2,27 @@
 
 ## Resume here (2026-11-26, after passes 25, 27 and 28)
 
+- **Whole-dump vision audit of `work/hgscan` (pass 60)**: all 1,615 PNG-bearing records read (8
+  montage sheets + a pixel-dedup pass down to 434 distinct contents, `work/hgscan/crops/`). Two
+  results. (a) **The shipped title card is Japanese and no stage touches it**: `title_en.png`
+  shows 「ヒカルの碁 2」 + the 「GO!」 burst and the credit block 「© ほったゆめ・HMC・小畑健／エル」
+  「／集英社・テレビ東京・電通・スタジオぴえろ」 above the Latin (c) line; g02 is still `open` and
+  its nine HG04 records (`0xEE8AD8` `0xEE96E4` `0xEEB0F4` `0xEECF04` `0xEEEA54` `0xEF17C4`
+  `0xEF4D20` `0xEF8280` `0xEFEAC8`) are all unpainted, the text rows living in `0xEEB0F4` /
+  `0xEECF04` / `0xEEEA54`. (b) **The dump cannot show 4bpp art**: hgscan resolves an HG05 run at
+  `HG05 header + run_off` where `hg05.py`/`gfx_hg05plate` use `(header + 16 + 8*count) + run_off`,
+  and its 4bpp plane order renders the shipped FREE GAME tag (`0x8259F4`, payload `0x825A04`) as
+  vertical stripes under all three candidate layouts (`work/hgscan/crops/_strip_all.png`) - so
+  1,455 of the 1,615 records (all 4bpp: 1,333 hg05 + 120 hg04-b4 + 2 raw windows) cannot be
+  adjudicated by eye, while the 157 8bpp reads are legible (`OPTIONS` at `0xEE124C`, `EQUIP` at
+  `0xEC6FD0` show up verbatim). Coverage by arithmetic: **72 records sit inside a shipped
+  `patches/gfx_*.tsv` stage**; 19 more carry JP with no stage - g02's five text/logo records, the
+  pass-59 tab words `0x829510`/`0x829690`/`0x8299D8`, tab strips `0x829D50`/`0x82ABB0`, panel rows
+  `0x834B28`/`0x834CA8`/`0x834DA8`/`0x834EA8`/`0x835068`/`0x8374C8`/`0x837680`/`0x8377B8`/
+  `0x83C908`/`0x83CA88`, file-select `0xEDB000`, and the campaign pools `0x99C2E0`/`0x98DE78`/
+  `0x993A78`. Prerequisite before any per-pool JP verdict is trusted: fix hgscan's HG05 base and
+  4bpp plane order and re-dump (not attempted - read-only pass).
+
 - **Free-play setup chain: bars + corner tag ship as HG01+HG04 plate paint (pass 59)**: pass-54's
   "family A = hg05 label pair" was wrong for every bar - sentinel-ROM probes at the anchors put
   キャラクター選択 `0x83CEE8`, 対局モード `0x866588`, 対局ルール設定 `0x825C04`, 対局サポート設定
@@ -456,3 +477,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-57-the-campaign-scene-transition-title-is-hg05-obj-sprite-art-per-scene-not-a-bg-pool-carrier-pinned-at-f13050-2026-11-26.md
 - docs/passes/pass-58-campaign-scene-transition-cards-hikaru-s-room-and-haze-jh-science-room-ship-as-hg05-obj-paint-2026-11-26.md
 - docs/passes/pass-59-the-free-play-setup-bars-and-corner-tag-are-hg01-hg04-plate-carriers-not-the-hg05-label-pair-family-2026-11-26.md
+- docs/passes/pass-60-hgscan-vision-audit-the-title-card-still-speaks-japanese-and-4bpp-art-does-not-render-2026-11-27.md
