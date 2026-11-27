@@ -49,8 +49,8 @@ def test_swap_is_in_place_and_palette_safe(pair, tmp_path):
     assert any(changed.values()), f"pair {pair:#x} painted nothing"
     # 4. the emitted stage round-trips: gfxpatch reproduces the patched ROM byte-for-byte
     tsv = tmp_path / "stage.tsv"
-    off = min(changed)
-    data = bytes(changed[a] for a in range(off, max(changed) + 1))
+    off, hi = min(changed), max(changed)
+    data = bytes(rom[a] for a in range(off, hi + 1))  # boxes can leave untouched gaps
     orig = BASE[off:off + len(data)]
     tsv.write_text(f"0x{off:06X}\t{orig.hex()}\t{data.hex()}\n", encoding="ascii")
     out = tmp_path / "patched.gba"

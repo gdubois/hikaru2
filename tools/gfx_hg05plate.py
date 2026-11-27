@@ -83,12 +83,6 @@ SPEC = {
     0x868320: {"Manual": [1, 0]},             # マニュアル
     0x868560: {"Auto handicap": [2, 1, 0]},   # オートハンデ (item 0 = the trailing 8x16 slice)
     0x8687F0: {"Challenge": [2, 1, 0]},       # チャレンジ
-    # The rules / support tab words are measured and fit, but they are NOT in the stage yet: the
-    # tab row's own strip pair (0x829D20 rules screen f2600, 0x82AB80 support screen f3500 - box
-    # (7,49,224,32)) carries the same katakana baked in, and the standalone word sprites are
-    # transparent, so painting only ルール / サポート / オプション left the strip's JP showing
-    # through (work/gfx/p59/e/scratch_gba_f002600.png). Ship them with a strip BANDS pass:
-    #   0x8294F0: {"Rules": [1, 0]}      0x829670: {"Support": [1, 0]}   0x8299B0: {"Options": [2, 1, 0]}
 }
 # Box-limited gender-toggle repaints (pass 31): the pair feeds the SELECTED-state
 # pill at name entry; only the glyph band inside the pill is rewritten, so the
@@ -128,12 +122,43 @@ BANDS = {
     0xECCCE8: {"Kirin set":  [(1, 0, 0, 32, 16, 0, 14, 2), (0, 0, 0, 32, 16, 0, 14, 2)]},
     # the free-play file-select bar (f7500): one pair, its two 64x32 items are the bar itself -
     # the katakana is baked into them, so only the word slice is rewritten (the left cap disc,
-    # the bar border and the right orb stay byte-identical).
-    # FILE SELECT is measured but NOT in the stage yet: the katakana runs to screen x178, i.e.
-    # past the right orb - item 3's slice x46-64 and item 2's x0-16 both carry word ink that sits
-    # on the orb art (f7500: "FILE SELEC" + leftover ト/ク with the boxes below commented). Needs
-    # a box that repaints the orb slice with the word, or the last two glyphs move left.
-    #   0xEDAFC8: {"File select": [(4, 36, 4, 64, 20), (3, 0, 4, 46, 20), (2, 0, 0, 16, 16)]},
+    # the bar border and the right orb stay byte-identical). Pass-60 retune: the JP katakana
+    # runs to screen x178, i.e. into item 2, and the pass-54 boxes stopped short of it (shot:
+    # "FILE SELEC" + leftover ト/ク, and the item-2 slice was centred 6 px off the other two).
+    # The boxes now share one band - rows 3-19 of items 4/3, rows 3-15 of the 16-row item 2,
+    # item 2 stopping at x27 where the orb ring begins - so all three slices centre the word on
+    # the same rows, and the 32x8 tail item's descender is blanked by its own empty-word entry.
+    # 119 px of band puts "File select" in GLYPHS (65 px), centred clear of the disc and the orb.
+    0xEDAFC8: {"File select": [(4, 36, 3, 64, 20), (3, 0, 3, 64, 20), (2, 0, 3, 27, 16)],
+               "": [(1, 0, 0, 26, 4)]},
+    # the rules / support tab row (pass 60): the strip pair bakes the whole pill row - both
+    # caps, the arrows, the GO! pill AND the neighbouring tab's katakana - while the standalone
+    # word sprites ride on top of it and only partly cover that bake, so painting the words
+    # alone left JP showing through (the pass-59 stop). One stage, both carriers: the strip's
+    # katakana boxes blank to the pill body, the word sprites get the English. The boxes cover
+    # measured per copy: the katakana band is rows 3-16 of the 32-row sprite; the arrows (item
+    # 3 local x5-17, item 0 local x16-28), the GO! pill (item 2 x28-63) and every chrome row of
+    # the capsule stay byte-identical. Three copies of the strip exist (they share the same OBJ
+    # tile slots 0x194/0x1a4/0x1c4/0x1e4); a fourth copy lives inside the in-match panel pair
+    # 0xCA99B4 item 17, another screen's carrier - left alone.
+    # body 5 is declared, never inferred: the dense OPTIONS-side katakana makes the dark outline
+    # index 8 the modal pixel of that box, and inferring the body from the box painted a black
+    # inset over the pill (the pass-60 f2600/f3500 defect).
+    0x829D20: {"": [(3, 19, 3, 64, 16, 5), (2, 0, 3, 6, 16, 5), (1, 29, 3, 64, 16, 5), (0, 0, 3, 15, 16, 5)]},
+    0x82AB80: {"": [(3, 22, 3, 64, 16, 5), (1, 27, 3, 64, 16, 5), (0, 0, 3, 14, 16, 5)]},
+    0x82B9E0: {"": [(3, 22, 3, 64, 16, 5), (2, 0, 3, 6, 16, 5), (1, 37, 3, 64, 16, 5), (0, 0, 3, 11, 16, 5)]},
+    0x8294F0: {"Rules":   [(1, 0, 0, 32, 16), (0, 0, 0, 8, 16)]},                   # ルール
+    0x829670: {"Support": [(1, 0, 0, 32, 16), (0, 0, 0, 16, 16)]},                  # サポート
+    0x8299B0: {"Options": [(2, 0, 0, 32, 16), (1, 0, 0, 16, 16), (0, 0, 0, 8, 16)]},  # オプション
+    # PARKED (pass 60, the mangled-row defect): the rules/support panel value rows - にぎり/
+    # 五路盤/九路盤/十三路盤/十九路盤/5目半/ノーマル/なし/最良 at 0x834B08/0x834E88/0x835048/
+    # 0x835208/0x8353C8/0x838068/0x83C728/0x83C8E8/0x83CD68. The typeset comes out clean, but the
+    # engine composites these labels as 16x8/8x16 PIECES (OAM shape/size fields at f2600,
+    # work/gfx/p60/o2600.bin), not the 32x16+16x16 canvases hg05.item_dims reports, so the
+    # row-major tile grid misregisters on screen: "5.5 KOMI" loses the M's middle stroke,
+    # "9x9" shreds, "None" doubles. And 0x83C8E8's tiles are live in three OAM slots (the reuse
+    # extends to the board/komi ring siblings 0x8374A8-0x838C28). Needs its own pass: declare
+    # boxes in piece geometry with the tile order read back from the JP tiles.
 }
 # the pill face index (band interior) and modal glyph ink of the JP art
 TOG_FACE, TOG_INK = 6, 15
@@ -222,13 +247,15 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
             box = [pts[y][x] for y in range(y0, y1) for x in range(x0, x1)]
             body = spec[5] if len(spec) > 5 else collections.Counter(box).most_common(1)[0][0]
             nz = collections.Counter(v for v in box if v and v != body)
-            fill = spec[6] if len(spec) > 6 else nz.most_common(1)[0][0]      # JP word ink
+            fill = spec[6] if len(spec) > 6 else (nz.most_common(1)[0][0] if nz else body)
             edge = spec[7] if len(spec) > 7 else (
                 nz.most_common(2)[1][0] if body == 0 and len(nz) > 1 else fill)
             item_boxes.append((item, x0, y0, x1, y1, pts, cols, body, fill, edge))
         avail_w = sum(b[3] - b[1] for b in item_boxes)
         avail_h = min(b[4] - b[2] for b in item_boxes)
-        g = plate_core.typeset_w(word, avail_w, avail_h, FONTS)
+        # an empty word = blank the box only (the gfx_nameblob convention): the tab strips bake
+        # the katakana that must go away without any English of their own being set on them
+        g = plate_core.typeset_w(word, avail_w, avail_h, FONTS) if word else ([], 0, 0)
         if g is None:
             raise SystemExit(f"'{word}' does not fit {avail_w}x{avail_h} px in band {pair:#x}")
         grid, gw, gh = g
