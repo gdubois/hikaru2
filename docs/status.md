@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-11-26, after passes 25, 27 and 28)
+## Resume here (2026-11-27, after pass 61)
+- **Shared tool layer expanded (pass 61)**: `screenprobe.py` one-call screen attribution replaces
+  the vramfind+lzmatch+vramsum+blobs chain (f2920 dump: 1,758 blocks, 239 runtime-only, 0 LZ - the
+  documented picture, in ~4 s); `tileocr.py` OCRs screens against a font atlas; `atlas_clone.py`
+  plans a record clone (name-entry atlas `0xF447D0`: 0xB910 bytes, no absolute pointer refs, cave
+  `0xFB4488`); `hgscan --pal` recolours 4bpp renders and montages carry burned record offsets.
+  `mgba_run.py --state/--save-state` (both repos) warps raw mGBA states - proven at name-entry
+  f900 and title f4200. Pass 60's hgscan prerequisite is fixed in the package (`a4ff287`): the
+  whole-dump re-render of `work/hgscan` is still owed, with labels now readable off the sheets.
+  Gates green on both repos (210/12 here, 165/6 in game 1); shared at `9cb96ad`.
 
 - **Whole-dump vision audit of `work/hgscan` (pass 60)**: all 1,615 PNG-bearing records read (8
   montage sheets + a pixel-dedup pass down to 434 distinct contents, `work/hgscan/crops/`). Two
@@ -478,3 +487,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-58-campaign-scene-transition-cards-hikaru-s-room-and-haze-jh-science-room-ship-as-hg05-obj-paint-2026-11-26.md
 - docs/passes/pass-59-the-free-play-setup-bars-and-corner-tag-are-hg01-hg04-plate-carriers-not-the-hg05-label-pair-family-2026-11-26.md
 - docs/passes/pass-60-hgscan-vision-audit-the-title-card-still-speaks-japanese-and-4bpp-art-does-not-render-2026-11-27.md
+- docs/passes/pass-61-the-shared-layer-gains-screenprobe-tileocr-and-atlas-clone-mgba-run-warps-through-raw-save-states-2026-11-27.md

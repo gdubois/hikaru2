@@ -169,6 +169,8 @@ def main():
     ap.add_argument("--ramdump", action="append", default=[],
                     help="FRAME:REGION=out.bin write a RAM region at that frame")
     ap.add_argument("--sav", help="SRAM save file: loaded before the run, written back after")
+    ap.add_argument("--state", help="raw state file (from --save-state): warp into it at f=0")
+    ap.add_argument("--save-state", help="write the raw state stream at the end of the run")
     a = ap.parse_args()
 
     core = mgba.core.load_path(a.rom)
@@ -204,6 +206,10 @@ def main():
         os.makedirs(a.shot_out, exist_ok=True)
 
 
+    if a.state:
+        if not core.load_raw_state(open(a.state, "rb").read()):
+            sys.exit(f"{a.state} is not an mGBA state for this ROM")
+        print("loaded state %s (frames count from here)" % a.state)
     pokes, finds = {}, {}
     for fr, addr, val, w in parse_pokes(a.poke):
         pokes.setdefault(fr, []).append((addr, val, w))
@@ -266,6 +272,10 @@ def main():
     while frame < a.frames and not hit:
         step(0)
     print("ran", frame, "frames", ("| VRAM signature hit at f=%d" % hit) if hit else "| no signature hit")
+    if a.save_state:
+        os.makedirs(os.path.dirname(a.save_state) or ".", exist_ok=True)
+        open(a.save_state, "wb").write(bytes(core.save_raw_state()))
+        print("wrote state -> %s" % a.save_state)
     if a.sav:
         os.makedirs(os.path.dirname(a.sav) or ".", exist_ok=True)
         open(a.sav, "wb").write(region_bytes(core, "sram"))
