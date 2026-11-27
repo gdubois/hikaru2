@@ -36,17 +36,17 @@ e06 | campaign story / dialogue bubble: every glyph past the 64th record | engin
 e05 | name entry (new game): the D-pad keyboard's default panel | engine code patch | - | ひらがな panel painted + kana inserted under A | A-Z panel painted + Latin inserted under A | - | keyboard grid x0-239 y60-130; mode-pill labels x70-141 y110-124 | patches/code_kbddefault.tsv | * | shipped
 g18 | free-play rules/support tab row + file-select bar | OBJ tile art | HG02+HG05 label pairs 0x8294F0 / 0x829670 / 0x8299B0 (words) + strip copies 0x829D20 / 0x82AB80 / 0x82B9E0 + bar 0xEDAFC8 | ルール サポート オプション ファイルセレクト | Rules / Support / Options / File select | strip: katakana band blanked to declared body 5 (never inferred - dense katakana makes outline index 8 modal, the pass-60 black-inset defect), arrows/GO!/caps byte-intact; words keep JP pill ink {15}+edge {8} | strip boxes measured per copy; three strip copies share OBJ slots 0x194/0x1a4/0x1c4/0x1e4, a 4th copy lives in-match panel pair 0xCA99B4 item 17 (left for that pass); FILE SELECT boxes retuned clear of the orb ring (item 2 stops at x27) | patches/gfx_freeplay_bands.tsv | * | shipped
 
-## open (3)
+## open (1)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 t01 | script conversations | script | sjis | - | - | - | - | - | 0x6B1440+0x60,0x6B37F0+0x60,0x6D7B28+0x70 | open
-g02 | title screen: ヒカルの碁 2 logo, GO! burst, PUSH START BUTTON, both copyright lines | painted | - | - | - | - | - | - | 0xEE8AD8+0xA80,0xEE96E4+0xA80,0xEEB0F4+0x1940,0xEECF04+0x1680,0xEEEA54+0x2800,0xEF17C4+0x100,0xEF4D20+0x3180,0xEF8280+0x5E80,0xEFEAC8+0x2340 | open
-g03 | pre-title rules/copyright page (Japanese block on white) | script | - | - | - | - | - | - | 0x002050+0x1 | open
 
-## nothing (1)
+## nothing (3)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
 t03 | bank C strings | script | sjis | - | - | - | - | - | 0xF00000+0x71140,0xF72810+0x41BF0 | nothing
+g02 | title screen: ヒカルの碁 2 logo, GO! burst, PUSH START BUTTON, both copyright lines | painted | - | - | - | - | - | - | 0xEE8AD8+0xA80,0xEE96E4+0xA80,0xEEB0F4+0x1940,0xEECF04+0x1680,0xEEEA54+0x2800,0xEF17C4+0x100,0xEF4D20+0x3180,0xEF8280+0x5E80,0xEFEAC8+0x2340 | nothing
+g03 | pre-title rules/copyright page (Japanese block on white) | script | - | - | - | - | - | - | 0x002050+0x1 | nothing
 

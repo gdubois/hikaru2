@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-11-27, after pass 61)
+## Resume here (2026-11-27, after pass 62)
+- **Ruling 19 closed the last graphics targets (pass 62)**: user shown the pre-title splash
+  (g03) and the title card (g02) ruled the legal/copyright blocks **stay Japanese** - supersedes
+  ruling 17; both index rows `open -> nothing`, and no `open` gfx row is left in the index.
+  Pins: hgscan montage `--pal` RGB/L pin in the package; byte-exact `--save-state`/`--state`
+  WRAM round-trip tests in both repos. The standing plan for what remains is pass 62's
+  "What is left" list (in-match panel family -> campaign pools `0x99C2E0`/`0x98DE78`/`0x993A78`
+  -> 4bpp re-render adjudication -> the text translation queue). Gates: 211/12 here, 166/6 game 1.
 - **Shared tool layer expanded (pass 61)**: `screenprobe.py` one-call screen attribution replaces
   the vramfind+lzmatch+vramsum+blobs chain (f2920 dump: 1,758 blocks, 239 runtime-only, 0 LZ - the
   documented picture, in ~4 s); `tileocr.py` OCRs screens against a font atlas; `atlas_clone.py`
@@ -387,23 +394,23 @@
   `freeplay_quit.txt` (中断 -> save -> ファイルセレクト -> main menu).
 
 ## Next
-1. **`smoke.py`'s first-flag-is-the-ROM-path bug** is still owed to game 1 (`tools/smoke.py` is a copy of
-   game 1's).
-2. **Phase 2 debug tool**: routes into every mode, the name-entry skip warp (pass 05) and the
-   `tools/qa_tour.py` `SCREENS` tour (16 screens sheet-proven: pass 06 + the four pass-11 match
-   screens) are done, and フリー対局 is played through cold - setup, match, SELECT menu, resign,
-   quit. Left: the キャンペーン / サーバイバル inside-mode flows as routes (their ニューゲーム
-   entries exist: `champion.txt`, `server.txt`), then run the `tools/qa_shots.py` battery
-   (coordinator).
-3. **HG05 label grammar (phase-5 engine spike, now load-bearing)**: engine-drawn strings (`PUSH START
-   BUTTON`, name-entry labels, dialogs' boxes) are HG02+HG05 pairs fed through the `0x08007FC0` DMA
-   routine - decode before redrawing engine-text screens. HG04-baked art is editable today.
-4. **Text extraction, tail ends** (passes 07 + 09 + 16: tables, the record pass and the inline
-   script streams - 213/213 byte-exact, coverage 0 unaccounted, and the code-literal pointers in
-   low ROM that `t04` names have landed): still open is the `0xF00000`-`0xFB4000` bank (`t03`, no
-   tables there). The English side is now a translation queue, not an extraction problem: 5,557
-   inline strings are `inline` rows in `text/` and `tools/textins.py` repoints their slots exactly
-   like table slots (bubble / lesson / label budgets and the cave arithmetic in `docs/re/text.md`).
+The standing plan (measured, in dispatch order - detail in pass 62 "What is left"):
+1. **In-match rules-panel family** - the last graphics cluster: value rows
+   `0x834B08/0x834E88/0x835048/0x835208/0x8353C8/0x838068/0x83C728/0x83C8E8/0x83CD68` are engine
+   composites of 16x8/8x16 OAM pieces (`work/gfx/p60/o2600.bin`) - needs a piece-geometry pass in
+   `gfx_hg05plate`; carries the 4th tab-strip copy (`0xCA99B4` item 17). Survey 2026-11-27: in-match
+   OPTIONS closes the menu to the goban and opens no panel - the panel's opener is unidentified.
+2. **Campaign label pools** `0x99C2E0` (199 blocks) / `0x98DE78` / `0x993A78` (HG04, JP, no stage):
+   colours are not BG pal0 (a `hgscan --pal` crop from the f2200 dump is mush - verified); learn the
+   live bank the pass-59 way (plate x shot pairing), then the `gfx_hg04plate` SPEC chain.
+3. **4bpp adjudication**: re-render `work/hgscan` whole-dump with the fixed HG05 base/plane
+   (package `a4ff287`) + burned offsets, then read the 1,455 pass-60 unreadables. Cheap
+   prerequisite: `hgscan --pal-bank N` (or per-record palettes) in the package.
+4. **Text: the translation queue** - t01's 101 tables + the 5,557 `inline` rows in `text/` await
+   English copy (translator batches + `docs/reviewer-brief.md` review; `tools/textins.py` repoints
+   mechanically). Extraction itself is done (213/213 byte-exact); `t03` stays `nothing`.
+5. Small debts: `smoke.py`'s first-flag-is-the-ROM-path fix owed to game 1; `Sumikoro Shini` ->
+   <=14-char display form in `text/EN/slots.tsv` row `0x6873EC`.
 
 ## Open bugs
 - Rank-records names: fixed at the engine in pass 17 (`patches/code_rankname.tsv`) - the VS rows now
@@ -488,3 +495,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-59-the-free-play-setup-bars-and-corner-tag-are-hg01-hg04-plate-carriers-not-the-hg05-label-pair-family-2026-11-26.md
 - docs/passes/pass-60-hgscan-vision-audit-the-title-card-still-speaks-japanese-and-4bpp-art-does-not-render-2026-11-27.md
 - docs/passes/pass-61-the-shared-layer-gains-screenprobe-tileocr-and-atlas-clone-mgba-run-warps-through-raw-save-states-2026-11-27.md
+- docs/passes/pass-62-ruling-19-keeps-the-legal-blocks-japanese-and-the-new-tools-get-their-pins-2026-11-27.md
