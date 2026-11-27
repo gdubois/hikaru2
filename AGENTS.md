@@ -31,11 +31,12 @@ Hard limit of 2 subagents at a time.
   Findings: `docs/re/text.md`. Graphics: `docs/re/graphics.md` (HG03/HG04 parse unchanged; the record ->
   atlas/palette pairing rule is in it, pass 03).
 - Two-dump analysis: `docs/re/kinship-with-game1.md`. Status: `docs/status.md`. Decisions: `docs/decisions.md`. RE index: `docs/re/README.md`. Method: `docs/re/method.md`. Tool map: `tools/README.md`. Traps already paid for: `docs/skill-gotchas.md`. Fonts/licences: `docs/fonts.md`. Standards: `docs/coding-standards.md` (read at review); graphics-copy review pass: `docs/reviewer-brief.md`.
-- Glossary: `glossary.md`, seeded from game 1; 31 of its terms are confirmed present in this ROM.
+- Glossary: `glossary.md` (the game dictionary), seeded from game 1; 31 of its terms are confirmed present in this ROM.
+- Translation copy rules: `tools/shared/TRANSLATION-RULES.md` (binding in both games; decisions.md 20).
 
 ## Rulings
 - Edit source files only with the file-edit tool; probe scripts read/analyse, never sed/heredoc rewrites.
-- Names and terms follow the game-1 v0.3 English names in `glossary.md`; honorifics kept.
+- Names/terms follow the game-1 v0.3 English names in `glossary.md`; honorifics kept; name order Western, length ladder per the shared rules file (decisions.md 20).
 - Graphics text is in scope, all of it redrawn to English; the title logo and decorative background kanji stay Japanese (carried from game 1 ruling 8 - re-confirm with the user before the first title pass).
 - Pre-approved run: continue through phase checkpoints and report at the end; update `docs/status.md` at every phase end.
 - Never push the patch release or this repo without the user's say-so. EXCEPTION (user's standing
