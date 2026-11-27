@@ -20,7 +20,7 @@ from collections.abc import Iterator, Sequence
 from typing import NamedTuple
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
-from mgba_env import parse_pokes, poke  # noqa: E402  (boot seam: sys.path + the LD_PRELOAD re-exec at import)
+from mgba_env import parse_pokes, poke, KEYS, plan_of  # noqa: E402  (boot seam + the shared poke/route grammars)
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 
@@ -30,11 +30,6 @@ from PIL import Image
 
 _log.silence()  # the HLE BIOS logs one line per SWI; 8000 lines per run
 from mgba._pylib import ffi  # noqa: E402
-KEYS = {
-    "a": "KEY_A", "b": "KEY_B", "select": "KEY_SELECT", "start": "KEY_START",
-    "right": "KEY_RIGHT", "left": "KEY_LEFT", "up": "KEY_UP", "down": "KEY_DOWN",
-    "l": "KEY_L", "r": "KEY_R",
-}
 
 # DISPCNT, BGCNT0-3, BGxOFS(4), WIN0H, WIN0V, WININ, MOSAIC, BLDCNT, BLDALPHA,
 # KEYINPUT (active low)
@@ -47,15 +42,6 @@ def ppu(core, frame):
     io = core.memory.io.u16
     print(f"f={frame:<5} " + " ".join(f"{r:02X}:{io[r]:04X}" for r in REGS))
 
-
-def plan_of(path):
-    """Route lines "<frames> <keys>" -> [(span, keys)]."""
-    out = []
-    for line in open(path):
-        parts = line.split()
-        if len(parts) >= 2 and not line.startswith("#"):
-            out.append((int(parts[0]), parts[1]))
-    return out
 
 
 class Frame(NamedTuple):
