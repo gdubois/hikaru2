@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7295
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "0ec745fabec616003204b0a3ead250b6a40bc15aa3f23118bcdfe002a12f81c7"
+        "94e5549dda0957bfb09370d359ac8dc64d1e99f4ea650b551d092205f2c584f8"  # 2026-11-27: name slots to Western order + ladder (TRANSLATION-RULES 1+2)
 
 
 def test_values_keep_their_own_spaces():

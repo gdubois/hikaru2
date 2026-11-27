@@ -69,20 +69,21 @@
 0x682B44	ENDING
 0x682B48	EPILOGUE
 
-# player names (table 6873E4) - family first, per the glossary ruling
-0x6873E4	Shindou Hikaru
-0x6873E8	Waya Yoshitaka
-0x6873EC	Sumikoro S.
-0x6873F0	Fukui Yuta
-0x6873F4	Nase Asami
-0x6873F8	Ochi Kosuke
-0x6873FC	Touya Akira
-0x687400	Kadowaki Tatsuhiko
+# player names (table 6873E4) - Western order (TRANSLATION-RULES 2); rank rows render 14 glyphs,
+# longer names take ladder rung 2, first name only (TRANSLATION-RULES 1)
+0x6873E4	Hikaru Shindou
+0x6873E8	Yoshitaka Waya
+0x6873EC	Sumikoro
+0x6873F0	Yuta Fukui
+0x6873F4	Asami Nase
+0x6873F8	Kosuke Ochi
+0x6873FC	Akira Touya
+0x687400	Tatsuhiko
 
 # same pool, the slots outside the table (staff credits stay Japanese,
 # decisions.md 11; 洪秀英 left Japanese - no confirmed romanisation in ROM)
 0x68740C	Fujiwara no Sai
-0x687404	Tsubaki Toshiro
+0x687404	Toshiro Tsubaki
 0x687414	GIRL
 0x687410	BOY
 

@@ -409,17 +409,16 @@ The standing plan (measured, in dispatch order - detail in pass 62 "What is left
 4. **Text: the translation queue** - t01's 101 tables + the 5,557 `inline` rows in `text/` await
    English copy (translator batches + `docs/reviewer-brief.md` review; `tools/textins.py` repoints
    mechanically). Extraction itself is done (213/213 byte-exact); `t03` stays `nothing`.
-5. Small debts: `smoke.py`'s first-flag-is-the-ROM-path fix owed to game 1; `Sumikoro Shini` ->
-   <=14-char display form in `text/EN/slots.tsv` row `0x6873EC`.
+5. Small debts: `smoke.py`'s first-flag-is-the-ROM-path fix owed to game 1. (`Sumikoro Shini`
+   display form: **done** 2026-11-27 - see Open bugs, TRANSLATION-RULES ladder applied.)
 
 ## Open bugs
-- Rank-records names: fixed at the engine in pass 17 (`patches/code_rankname.tsv`) - the VS rows now
-  print 14 characters (`Shindou Hikaru`, `Waya Yoshitaka`, `Fukui Yuta` whole) and the junk glyph that
-  followed the 13th character is gone. Per TRANSLATION-RULES 1+2 the display forms become Western order
-  (`Hikaru Shindou`, `Yoshitaka Waya`, `Yuta Fukui` - all <=14 and fit) and `Sumikoro Shinichiro` takes
-  ladder rung 2: the row shows **`Sumikoro`** (first name only; the 72 px name run, x=48..119, cannot
-  hold either full form - 19 glyphs need ~92 px). Stage change only: `text/EN/slots.tsv` row `0x6873EC`.
-  Measurements and the record layout: `docs/re/engine-patches.md`.
+- RESOLVED (2026-11-27, TRANSLATION-RULES 1+2 applied): the name slots in `text/EN/slots.tsv`
+  (table 6873E4) are Western order - `Hikaru Shindou`, `Yoshitaka Waya`, `Yuta Fukui`, `Asami Nase`,
+  `Kosuke Ochi`, `Akira Touya` (all <=14 glyphs) - and the two that cannot fit take ladder rung 2:
+  `Sumikoro` and `Tatsuhiko`. Proven on the RECORDS screen, `rankrec.txt` f2550
+  (`work/qa/p63/rankrec_en.png`); smoke ok on the rebuild. The engine fix (pass 17
+  `patches/code_rankname.tsv`) stands. Measurements: `docs/re/engine-patches.md`.
 - Match-result name rows: fixed at the engine in pass 32 (`patches/code_namechain.tsv`) - the panel prints
   `Shindou Hikaru` and `コナミ` whole. Hop 2 was the *match struct* `0x020200A0` (name pair `+0x50`/`+0x5C`),
   not the `0x02020884` snapshot pass 29 named: name1 grew in place, name2 moved to the dead gap at `+0x40`
