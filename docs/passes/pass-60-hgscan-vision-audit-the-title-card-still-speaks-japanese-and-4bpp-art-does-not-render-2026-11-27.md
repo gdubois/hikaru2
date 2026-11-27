@@ -112,9 +112,9 @@ no stage touches its payload. Kind `b4`/`b8` = the container's declared bpp.
 
 Counts: 1,615 records read; 72 covered by a shipped stage; **JP-read confirmed by pixels: 1 screen /
 5 records** (the g02 title card family); **JP-by-design: the name-entry kana grids**; **LEFTOVER
-candidates with no stage: 19 records** (the 5 g02 text/logo records + the 16 pass-59/pass-55-56
-label, panel-row and campaign-pool records listed above); **unadjudicable at the dump's current
-decode: 1,455 records** (all 4bpp).
+candidates with no stage: 24 records** (the 5 g02 text/logo records + the 16 pass-59 tab-word,
+tab-strip, panel-row and file-select records + the 3 campaign-pool atlases); **unadjudicable at the
+dump's current decode: 1,455 records** (all 4bpp).
 
 ### Crops for the coordinator
 

@@ -16,7 +16,7 @@
   1,455 of the 1,615 records (all 4bpp: 1,333 hg05 + 120 hg04-b4 + 2 raw windows) cannot be
   adjudicated by eye, while the 157 8bpp reads are legible (`OPTIONS` at `0xEE124C`, `EQUIP` at
   `0xEC6FD0` show up verbatim). Coverage by arithmetic: **72 records sit inside a shipped
-  `patches/gfx_*.tsv` stage**; 19 more carry JP with no stage - g02's five text/logo records, the
+  `patches/gfx_*.tsv` stage**; 24 more carry JP with no stage - g02's five text/logo records, the
   pass-59 tab words `0x829510`/`0x829690`/`0x8299D8`, tab strips `0x829D50`/`0x82ABB0`, panel rows
   `0x834B28`/`0x834CA8`/`0x834DA8`/`0x834EA8`/`0x835068`/`0x8374C8`/`0x837680`/`0x8377B8`/
   `0x83C908`/`0x83CA88`, file-select `0xEDB000`, and the campaign pools `0x99C2E0`/`0x98DE78`/
