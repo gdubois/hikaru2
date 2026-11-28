@@ -497,3 +497,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-61-the-shared-layer-gains-screenprobe-tileocr-and-atlas-clone-mgba-run-warps-through-raw-save-states-2026-11-27.md
 - docs/passes/pass-62-ruling-19-keeps-the-legal-blocks-japanese-and-the-new-tools-get-their-pins-2026-11-27.md
 - docs/passes/pass-63-the-shared-copy-rules-grow-case-rules-and-claim-the-shipped-strings-2026-11-27.md
+- docs/passes/pass-64-2026-11-28-the-t01-tail-closes-the-text-corpus-one-line-was-the-last-open-row.md
+- docs/passes/pass-65-2026-11-28-the-rules-setup-value-pills-84-hg02-hg05-pairs-paint-english.md

@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (15)
+## painted (16)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -22,11 +22,13 @@ g14 | collection stone browser + effect editor: the two tab labels and the stone
 g15 | campaign scene-transition title cards (science-room + Hikaru-room bottom black strip) | OBJ tile art | standalone HG05 0x991d50/0x9911f0 (no HG02 pair), 32x16 4bpp OBJ-pal2 prio0 | 葉瀬中 理科室; ヒカルの部屋 | HAZE JH - SCIENCE ROOM; HIKARU S ROOM | ink nibble 15 = white in OBJ pal2, transparent 0; index 1 renders black (invisible) | 3 x 32x16 OBJ per card, screen y128, x72-168 (~96 px strip) | patches/gfx_campaign_titles.tsv | * | painted
 g16 | free-play setup chain: opponent-select / match-mode / rules / support title bars, the フリー対局 corner tag, the rank-records title band | BG tile art | HG01 maps + HG04 atlases 0x83CEE8 / 0x866588 / 0x825C04 / 0x826D4C; 240x16 strips 0x82596C (+ atlas 0x8259F4) and 0xEDC908 | キャラクター選択 対局モード 対局ルール設定 対局サポート設定 フリー対局 成績管理 | CHARACTER SELECT / GAME MODE / GAME RULES / GAME SUPPORT / FREE GAME / RECORDS | plate body index 15 written unchanged (the bars' yellow), ink 3 = black word (BG pal bank 1 at f2350 reads 0xBFD / 0x0000); strips body 12, ink 1 | bars 176x24, word run x20-156; 0x866588's cells own blocks only to x127 (one body tile repeats from x128), so its box is x44-136 and the word takes 2x FONT3 (70 px); strips: the word may cover only the first 48-56 px (later cells ride shared atlas blocks) | patches/gfx_freeplay_bars.tsv | * | painted
 g17 | match-mode setup: the MANUAL / AUTO HANDICAP / CHALLENGE buttons | OBJ tile art | HG02+HG05 label pairs 0x868320 / 0x868560 / 0x8687F0 | マニュアル オートハンデ チャレンジ | MANUAL / AUTO HANDICAP / CHALLENGE | modal ink index kept; house caps (no apostrophe in the house fonts) | 3 items per pair (0x868560 item 0 is the trailing 8x16 slice), pills/orbs outside the band | patches/gfx_freeplay_words.tsv | * | painted
+g19 | free-play / course rules + support panel value rows (the six rules pills, the three support pills, the handicap and clock rows) | OBJ tile art | HG02+HG05 value pairs x82, 0x834B08-0x83C8E8 - one pair per value, its wide 32x16 piece the left OBJ and its narrow 8x16/16x16 piece the right one | 五路盤 九路盤 十三路盤 十九路盤 / にぎり 黒番 白番 / -10目半..10目半 なし / 10分 20分 30分 1時間 2時間 / 10秒 30秒 1分 3分 5分 / 二子置き..九子置き 自由二子..自由九子 中国式 朝鮮式 / ノーマル リアルタイム あり なし 最良 三段 SEのみ | 5X5 9X9 13X13 19X19 / NIGIRI BLACK WHITE / -10.5..10.5 NONE / 10MIN 20MIN 30MIN 1 HOUR 2 HOUR / 10SEC 30SEC 1MIN 3MIN 5MIN / 2 STONE..9 STONE 2 FREE..9 FREE CHINESE KOREAN / NORMAL REALTIME ON NONE BEST 3 DAN SE ONLY | ink declared index 10 (the JP words are white body index 1 inside a black outline index 10 in OBJ pal0 at f2600; which of the two is modal differs per record, and white caps disappear on the light-blue highlighted pill, so all 82 take the outline index); blank = 0 | word canvas = the pair's two pieces summed: 48 px (32+16), 40 px (32+8) or 32 px x 16; the whole canvas is cleared then typeset at 1x house GLYPHS (5 px + 1 pitch) | patches/gfx_rules_values.tsv | * | painted
 
-## shipped (8)
+## shipped (9)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+t01 | script conversations | script | sjis | - | - | - | - | - | 0x6B1440+0x60,0x6B37F0+0x60,0x6D7B28+0x70 | shipped
 t02 | script bank B - record-embedded pointers | script | sjis | - | - | - | - | - | 0x700000+0xD0000 | shipped
 t04 | pointers outside the 101 tables | script | sjis | - | - | - | - | - | 0x00D3CC+0x4,0x081600+0x3E9 | shipped
 e01 | 成績管理 (rank records): the four VS rows | engine code patch | - | 5-kanji names (進藤ヒカル, 伊角慎一郎) | 14-char Latin names (Shindou Hikaru, Waya Yoshitaka, Sumikoro Shini, Fukui Yuta) | - | name ink x=48..119, row portrait object frame at x=120 (measured off f2450) | patches/code_rankname.tsv | * | shipped
@@ -35,12 +37,6 @@ e04 | campaign story / dialogue bubble (①② name tokens) | engine code patch 
 e06 | campaign story / dialogue bubble: every glyph past the 64th record | engine code patch | sjis | 64 records is never reached - JP say lines fit inside the cap | 306 inline rows lost their tails (2,400 records) once the string passed 64 glyph records | - | story bubble body x18-227, rows y=117/130/143/156; layout buffer 0x0202FA78; the purple analysis box runs through the same routine | patches/code_storypaging.tsv | * | shipped
 e05 | name entry (new game): the D-pad keyboard's default panel | engine code patch | - | ひらがな panel painted + kana inserted under A | A-Z panel painted + Latin inserted under A | - | keyboard grid x0-239 y60-130; mode-pill labels x70-141 y110-124 | patches/code_kbddefault.tsv | * | shipped
 g18 | free-play rules/support tab row + file-select bar | OBJ tile art | HG02+HG05 label pairs 0x8294F0 / 0x829670 / 0x8299B0 (words) + strip copies 0x829D20 / 0x82AB80 / 0x82B9E0 + bar 0xEDAFC8 | ルール サポート オプション ファイルセレクト | Rules / Support / Options / File select | strip: katakana band blanked to declared body 5 (never inferred - dense katakana makes outline index 8 modal, the pass-60 black-inset defect), arrows/GO!/caps byte-intact; words keep JP pill ink {15}+edge {8} | strip boxes measured per copy; three strip copies share OBJ slots 0x194/0x1a4/0x1c4/0x1e4, a 4th copy lives in-match panel pair 0xCA99B4 item 17 (left for that pass); FILE SELECT boxes retuned clear of the orb ring (item 2 stops at x27) | patches/gfx_freeplay_bands.tsv | * | shipped
-
-## open (1)
-
-ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-t01 | script conversations | script | sjis | - | - | - | - | - | 0x6B1440+0x60,0x6B37F0+0x60,0x6D7B28+0x70 | open
 
 ## nothing (3)
 

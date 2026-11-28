@@ -150,16 +150,129 @@ BANDS = {
     0x8294F0: {"Rules":   [(1, 0, 0, 32, 16), (0, 0, 0, 8, 16)]},                   # ルール
     0x829670: {"Support": [(1, 0, 0, 32, 16), (0, 0, 0, 16, 16)]},                  # サポート
     0x8299B0: {"Options": [(2, 0, 0, 32, 16), (1, 0, 0, 16, 16), (0, 0, 0, 8, 16)]},  # オプション
-    # PARKED (pass 60, the mangled-row defect): the rules/support panel value rows - にぎり/
-    # 五路盤/九路盤/十三路盤/十九路盤/5目半/ノーマル/なし/最良 at 0x834B08/0x834E88/0x835048/
-    # 0x835208/0x8353C8/0x838068/0x83C728/0x83C8E8/0x83CD68. The typeset comes out clean, but the
-    # engine composites these labels as 16x8/8x16 PIECES (OAM shape/size fields at f2600,
-    # work/gfx/p60/o2600.bin), not the 32x16+16x16 canvases hg05.item_dims reports, so the
-    # row-major tile grid misregisters on screen: "5.5 KOMI" loses the M's middle stroke,
-    # "9x9" shreds, "None" doubles. And 0x83C8E8's tiles are live in three OAM slots (the reuse
-    # extends to the board/komi ring siblings 0x8374A8-0x838C28). Needs its own pass: declare
-    # boxes in piece geometry with the tile order read back from the JP tiles.
+    # The rules/support panel value rows (にぎり/五路盤/九路盤/…/5目半/ノーマル/なし/最良)
+    # are NOT declared here: they ride their own HG02+HG05 pair per value, so they live in
+    # `VALUES` below (pass 65). Pass 60 parked them on a wrong reading of the OAM shapes;
+    # the f2722 full-run attribution (work/gfx/p65/attr2.py) shows each value's pair streams
+    # exactly the two pieces it declares, the wide OBJ left and the narrow OBJ right.
 }
+
+# The rules / support pill-row value words (pass 65): one HG02+HG05 pair per value; the
+# pair's wide piece (32x16) is the LEFT OBJ and its narrow piece (8x16 / 16x16) the RIGHT
+# one - measured from the live OAM boxes at f2722, not inferred from the HG02 attrs, which
+# give the pieces' tile indices but not their screen order. The word canvas = both pieces
+# summed, so a value that needs fewer glyphs still blanks the pieces English does not use
+# (the tile count and the pair's tile indices never move).
+# Every record below is the record the engine streams into that row's slots for that value:
+# the rings were walked on screen and paired by full-run VRAM match (work/gfx/p65/inventory
+# .tsv), the value itself read off the live pill (work/gfx/p65/m_komi.png, m_rows.png).
+# komi = the freeplay ring walked from the 5目半 default (46 presses, one wrap: -10.5 ..
+# -0.5, なし, 0.5 .. 5目, back to 5.5); the negative numbers use the house '-' - the house
+# charset has no minus, and the JP art draws the same flat bar.
+VALUES = {
+    # board size (五路盤 is not in the freeplay ring; it shows on the course setups)
+    0x834E88: ("5X5",   [1, 0]),      # 五路盤
+    0x835048: ("9X9",   [1, 0]),      # 九路盤
+    0x835208: ("13X13", [1, 0]),      # 十三路盤
+    0x8353C8: ("19X19", [1, 0]),      # 十九路盤
+    # first move
+    0x834B08: ("NIGIRI", [1, 0]),     # にぎり
+    0x834C88: ("BLACK",  [1, 0]),     # 黒番
+    0x834D88: ("WHITE",  [1, 0]),     # 白番
+    # komi, ring order; the single-piece records are the whole-point values (no 半)
+    0x838068: ("5.5",   [1, 0]),      # 5目半
+    0x838228: ("6",     [0]),         # 6目
+    0x838358: ("6.5",   [1, 0]),      # 6目半
+    0x838518: ("7",     [0]),         # 7目
+    0x838648: ("7.5",   [1, 0]),      # 7目半
+    0x838808: ("8",     [0]),         # 8目
+    0x838938: ("8.5",   [1, 0]),      # 8目半
+    0x838AF8: ("9",     [0]),         # 9目
+    0x838C28: ("9.5",   [1, 0]),      # 9目半
+    0x838DE8: ("10",    [0]),         # 10目
+    0x838F18: ("10.5",  [1, 0]),      # 10目半
+    0x835588: ("-10.5", [1, 0]),      # -10目半 (the challenge-mode default)
+    0x835748: ("-10",   [1, 0]),      # -10目
+    0x835908: ("-9.5",  [1, 0]),      # -9目半
+    0x835AC8: ("-9",    [0]),         # -9目
+    0x835BF8: ("-8.5",  [1, 0]),      # -8目半
+    0x835DB8: ("-8",    [0]),         # -8目
+    0x835EE8: ("-7.5",  [1, 0]),      # -7目半
+    0x8360A8: ("-7",    [0]),         # -7目
+    0x8361D8: ("-6.5",  [1, 0]),      # -6目半
+    0x836398: ("-6",    [0]),         # -6目
+    0x8364C8: ("-5.5",  [1, 0]),      # -5目半
+    0x836688: ("-5",    [0]),         # -5目
+    0x8367B8: ("-4.5",  [1, 0]),      # -4目半
+    0x836978: ("-4",    [0]),         # -4目
+    0x836AA8: ("-3.5",  [1, 0]),      # -3目半
+    0x836C68: ("-3",    [0]),         # -3目
+    0x836D98: ("-2.5",  [1, 0]),      # -2目半
+    0x836F58: ("-2",    [0]),         # -2目
+    0x837088: ("-1.5",  [1, 0]),      # -1目半
+    0x837248: ("-1",    [0]),         # -1目
+    0x8390D8: ("-0.5",  [1, 0]),      # -半目
+    0x839258: ("0.5",   [1, 0]),      # 半目
+    0x837378: ("1",     [0]),         # 1目
+    0x8374A8: ("1.5",   [1, 0]),      # 1目半
+    0x837668: ("2",     [0]),         # 2目
+    0x837798: ("2.5",   [1, 0]),      # 2目半
+    0x837958: ("3",     [0]),         # 3目
+    0x837A88: ("3.5",   [1, 0]),      # 3目半
+    0x837C48: ("4",     [0]),         # 4目
+    0x837D78: ("4.5",   [1, 0]),      # 4目半
+    0x837F38: ("5",     [0]),         # 5目
+    # clock: main time and byo-yomi (なし = the shared record at the foot of this table)
+    0x83B2D8: ("10MIN",  [0]),        # 10分
+    0x83B408: ("20MIN",  [0]),        # 20分
+    0x83B538: ("30MIN",  [0]),        # 30分
+    0x83B668: ("1 HOUR", [1, 0]),     # 1時間
+    0x83B828: ("2 HOUR", [1, 0]),     # 2時間
+    0x83B9E8: ("10SEC",  [0]),        # 10秒
+    0x83BB18: ("30SEC",  [1, 0]),     # 30秒
+    0x83BCD8: ("1MIN",   [0]),        # 1分
+    0x83BE08: ("3MIN",   [0]),        # 3分
+    0x83BF38: ("5MIN",   [0]),        # 5分
+    # handicap stones, then the handicap continuance pair
+    0x8393D8: ("2 STONE", [1, 0]),    # 二子置き
+    0x839598: ("3 STONE", [1, 0]),    # 三子置き
+    0x839758: ("4 STONE", [1, 0]),    # 四子置き
+    0x839918: ("5 STONE", [1, 0]),    # 五子置き
+    0x839AD8: ("6 STONE", [1, 0]),    # 六子置き
+    0x839C98: ("7 STONE", [1, 0]),    # 七子置き
+    0x839E58: ("8 STONE", [1, 0]),    # 八子置き
+    0x83A018: ("9 STONE", [1, 0]),    # 九子置き
+    0x83A1D8: ("2 FREE", [1, 0]),     # 自由二子 (N handicap stones, free placement)
+    0x83A398: ("3 FREE", [1, 0]),     # 自由三子
+    0x83A558: ("4 FREE", [1, 0]),     # 自由四子
+    0x83A718: ("5 FREE", [1, 0]),     # 自由五子
+    0x83A8D8: ("6 FREE", [1, 0]),     # 自由六子
+    0x83AA98: ("7 FREE", [1, 0]),     # 自由七子
+    0x83AC58: ("8 FREE", [1, 0]),     # 自由八子
+    0x83AE18: ("9 FREE", [1, 0]),     # 自由九子
+    0x83AFD8: ("CHINESE", [1, 0]),    # 中国式 (Chinese-style handicap continuance)
+    0x83B158: ("KOREAN",  [1, 0]),    # 朝鮮式 (Korean-style handicap continuance)
+    # support settings
+    0x83C728: ("NORMAL",   [1, 0]),   # ノーマル
+    0x83C568: ("REALTIME", [1, 0]),   # リアルタイム (8 glyphs = 47 px of the 48 px canvas)
+    0x83CA68: ("ON",       [1, 0]),   # あり
+    0x83CBE8: ("3 DAN",    [1, 0]),   # 三段 (support strength, in dan ranks)
+    0x83CD68: ("BEST",     [1, 0]),   # 最良
+    0x83C068: ("SE ONLY",  [1, 0]),   # SEのみ
+    0x83C8E8: ("NONE",     [1, 0]),   # なし - one record, live in the komi/handicap/clock rows
+}
+SPEC.update({pair: {word: idxs} for pair, (word, idxs) in VALUES.items()})
+# Ink is declared, not modal: these sprites draw white (OBJ pal0 index 1) inside a black
+# outline (index 10), and which of the two is the modal pixel differs per record - modal
+# ink would paint some rows white, and white caps disappear on the light-blue highlighted
+# pill. Every record here carries index 10, so the caps are black on every pill.
+INK = {pair: 10 for pair in VALUES}
+
+# NOT painted (pass 65, work/gfx/p65/NOTES.md): 0x83C228 / 0x83C3E8 - one row's two values.
+# 0x83C3E8 is 一色碁; 0x83C228's six katakana read ス・ト・ラ・ブ・プ・ル, which is no word that
+# pairs with it, and no reachable screen shows that row - the pair stays Japanese rather
+# than shipping a guessed label. Also left alone: the panel carriers 0x830940 / 0x831680
+# and the 15 icon-only pairs 0x8323C0-0x834920 (stone and board shapes, no text).
 # the pill face index (band interior) and modal glyph ink of the JP art
 TOG_FACE, TOG_INK = 6, 15
 # cap fonts tried widest-first; the first that fits the bar canvas wins
@@ -184,7 +297,7 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
     changed: dict[int, int] = {}
     for word, idxs in SPEC[pair].items():
         bar_runs = [runs[i] for i in idxs]
-        ink = plate_core.modal_ink(bytes(rom), bar_runs)
+        ink = INK.get(pair, plate_core.modal_ink(bytes(rom), bar_runs))
         dims = [hg05.item_dims(labels[i], runs[i][1] // 32) for i in idxs]
         # canvas = the word's sprites in SPEC order. Single-tile 8x8 sprites (the trailing
         # kana of ヒント, a lone dot) ride the bar but carry no word pixels: blanked, not

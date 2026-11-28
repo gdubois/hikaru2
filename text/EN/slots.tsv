@@ -289,9 +289,9 @@
 
 # ---- batch 2a (pass 12): the opponent-dialogue block 0x6B26A0-0x6DE454
 # (33 tables + the record streams inside the block). Every line fits its JP
-# column budget (tools/enwidth.py, 0 over-budget). Left Japanese: スヨンとの
-# 約束 (0x6D7B50, same ruling as 洪秀英) and the 0x6D7774 stub records
-# ([01].. control-code arguments and 0/H/` data, not text).
+# column budget (tools/enwidth.py, 0 over-budget). Left Japanese: the
+# 0x6D7774 stub records ([01].. control-code arguments and 0/H/` data,
+# not text). 0x6D7B50 shipped at the t01 close, katakana name kept.
 0x6B26A0	Well, let's go.
 0x6B26A4	I grant your strength,↓but it's not that I↓think you beat me.
 0x6B26A8	No! Don't lose heart!
@@ -791,6 +791,7 @@
 0x6D7B44	A plan with↓Akira
 0x6D7B48	A plan with↓Kadowaki
 0x6D7B4C	A plan with↓Tsubaki
+0x6D7B50	A plan with↓スヨン
 0x6D7B54	Trip to the↓burger↓shop
 0x6D7B58	To see↓Sumikoro
 0x6D7B5C	To see↓Hikaru

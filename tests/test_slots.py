@@ -21,9 +21,9 @@ def test_overlay_parse_snapshot():
     grammar - a comment rule, the tab split, a stripped space - changes this."""
     rows = read_slots(SLOTS)
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
-    assert len(rows) == 7295
+    assert len(rows) == 7296
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "94e5549dda0957bfb09370d359ac8dc64d1e99f4ea650b551d092205f2c584f8"  # 2026-11-27: name slots to Western order + ladder (TRANSLATION-RULES 1+2)
+        "f010f870fa6832067b06bcbe0b8e778e9c4e900e3943c494dec3b493619f9f58"  # 2026-11-27: t01 tail closed (pass 64)
 
 
 def test_values_keep_their_own_spaces():
