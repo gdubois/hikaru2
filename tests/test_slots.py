@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7296
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "f010f870fa6832067b06bcbe0b8e778e9c4e900e3943c494dec3b493619f9f58"  # 2026-11-27: t01 tail closed (pass 64)
+        "1ddaf1d36ecb0e884a9dce2d4b5bb1a6a18aa8d20d60ab1eecfaa878635a79b0"  # 2026-11-28: shipped-copy compliance edits (pass 73)
 
 
 def test_values_keep_their_own_spaces():

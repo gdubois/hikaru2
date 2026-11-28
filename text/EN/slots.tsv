@@ -395,7 +395,7 @@
 0x6B4BD8	But when next we meet,↓I will not be as I am now.
 0x6B4BDC	Impossible!↓How could this...
 0x6B4BE0	So this is your strength↓... this far, hm...
-0x6B4BE4	Is it you!?↓You are the sai!?
+0x6B4BE4	Is it you!?↓You are the Sai!?
 0x6B4BE8	Don't tell me you think↓this makes us even now.
 0x6B53F0	Let me test your skill↓will you?
 0x6B53F4	I am the student triple crown.
@@ -427,7 +427,7 @@
 0x6B5CDC	What, one loss - forget it!
 0x6B5CE0	Wahahaha!
 0x6B5CE4	Whoo!↓Thanks to you,↓I'm all fired up now!
-0x6B5CE8	You idiot!↓You don't throw the game!
+0x6B5CE8	Don't you dare↓throw the game!
 0x6B5CEC	Damn,↓luck won't come again soon.↓Next one's mine!
 0x6B5CF0	Ah, I lost, I lost.↓Time to blow off steam.
 0x6B5CF4	Well I'll be, you're strong!
@@ -613,7 +613,7 @@
 0x6BD2E0	What!?
 0x6BCB78	Practice↓is paying off!
 0x6BCB7C	close in now
-0x6BCB80	Hah!↓Got hit!
+0x6BCB80	Hah!↓Got me!
 0x6BCB84	Behold!
 0x6BCB88	Wait...↓not good!
 0x6BCB8C	This works,↓this one
@@ -1397,7 +1397,7 @@
 # 水系 Wtr 雷系 Bolt 花系 Flwr 聖獣系 Beast 花札系 Cards 可愛い Cute 擬音系 Sfx
 # 武器系 Arms 平安系 Heian 宝石系 Gems 松竹梅 Pine 宇宙系 Space. 合成 Mix; the
 # one-kanji mix names (雨炎光像裂円) only carry a 2-cell budget, so they are
-# two-letter codes. 雷神/風神 = Raijin/Fuujin, 秀策 = Jaku (Hon'inbo Jaku).
+# two-letter codes. 雷神/風神 = Raijin/Fujin, 秀策 = Jussaku (Hon'inbo Jussaku).
 0x6F7320	No.01↓FireLnk
 0x6F7324	No.02↓FireBest
 0x6F7328	No.03↓FireTake
@@ -1451,8 +1451,8 @@
 0x6F73E8	No.51↓Nase
 0x6F73EC	No.52↓Akira
 0x6F73F0	No.53↓RaijinLn
-0x6F73F4	No.54↓FuujinTk
-0x6F73F8	No.55↓JakuAny
+0x6F73F4	No.54↓FujinTk
+0x6F73F8	No.55↓Jussaku
 0x6F73FC	No.201↓NormLnk
 0x6F7400	No.202↓NormBest
 0x6F7404	No.203↓NormTake
@@ -1704,9 +1704,9 @@
 0x706E90	Well, let's head home!
 0x706EF8	Huh?↓Sumikoro-san - you know↓him?
 0x706F30	I met him when he came↓for the insei exam. He's↓Shindou's year, right?
-0x706F68	Huh?!↓He beat Touya Akira?
+0x706F68	Huh?!↓He beat Akira Touya?
 0x706F88	Again. Is that joke going↓around or something?
-0x706FA8	Touya Akira has gotten↓cheap. Maybe he's really a↓different person.
+0x706FA8	Akira Touya has gotten↓cheap. Maybe he's really a↓different person.
 0x706FC8	So Sumikoro-san came over↓here, curious about him.
 0x707000	Huh.↓And today's result?
 0x707058	Oh, is that so. For a↓first day, that's not bad.
@@ -1714,7 +1714,7 @@
 0x7070B0	Well, one day's score↓doesn't show a player's↓real strength.
 0x7070E8	The hard part starts now,↓anyway. Good luck.
 0x707134	. . . Not much of a↓player, huh.
-0x70714C	Maybe this "Touya Akira"↓you two talk about really↓is an impostor.
+0x70714C	Maybe this "Akira Touya"↓you two talk about really↓is an impostor.
 0x70716C	Hey, Sumikoro-san.
 0x7071A4	There's no room for↓nerves at that level.
 0x7071D4	Well, jokes only so far.↓Take care of yourself.
@@ -1794,7 +1794,7 @@
 0x709830	That's for sure.↓Even today's top players -↓could any beat Jaku?
 0x709854	①②, how do you go about↓your daily Go study?
 0x709874	Oh!↓First - you don't know my↓name, do you . . .
-0x709894	I'm Nase Asami.↓Nice to meet you. Have you↓a teacher, ①②?
+0x709894	I'm Asami Nase.↓Nice to meet you. Have you↓a teacher, ①②?
 0x7098C4	Oh, is that so.
 0x7098FC	Quite right.↓See you, ①②.
 0x7099BC	Come on Hikaru, sit up!↓You're startling ① too.
@@ -3531,7 +3531,7 @@
 0x7493E4	Really...!?
 0x749434	I barely understood a↓word, but it got↓through somehow.
 0x74944C	①, try playing him.
-0x7494B4	Shindou Hikaru!↓I've been waiting!
+0x7494B4	Hikaru Shindou!↓I've been waiting!
 0x7494E4	What are you saying!↓Come, play me!
 0x74962C	. . . . . . . . . .
 0x749644	Is he telling me to↓play this guy?
@@ -3565,8 +3565,8 @@
 0x749DE4	Hikaru, Hikaru,↓let's go home and play↓right away. Please!
 0x749F1C	Ha ha.
 0x749F34	I don't play the likes↓of you.
-0x749F74	Come, Shindou Hikaru.↓It's a promise!↓Play me!
-0x749FF0	Well? What's the matter,↓Shindou Hikaru!↓Play me! Play me!
+0x749F74	Come, Hikaru Shindou.↓It's a promise!↓Play me!
+0x749FF0	Well? What's the matter,↓Hikaru Shindou!↓Play me! Play me!
 0x74A058	①, that was close.
 0x74A070	It wasn't a bad game...
 0x74A0A8	W-what?↓I don't get what↓you're saying.
@@ -3604,7 +3604,7 @@
 0x74B850	Hm?↓Who are you?
 0x74B868	An insei?↓A new one?
 0x74B880	Hm? Me?
-0x74B8A0	I'm 'pro Go player'↓Makishiba Mitsuru.
+0x74B8A0	I'm 'pro Go player'↓Mitsuru Makishiba.
 0x74B8B8	Last year I was the only↓insei to pass!　Don't↓forget it!
 0x74B8D0	Ha ha ha ha ha.
 0x74B8E8	Well～ then!
@@ -3914,10 +3914,10 @@
 0x7543B0	Seriously.↓If you're coming for↓hamburgers, invite me!
 0x7543D0	...wait, that's me, the↓one who got here first.↓Hee hee.
 0x7543F0	Let's go for ramen↓sometime.
-0x687418	Honda Toshinori
-0x68741C	Saeki Koji
-0x687420	Iijima Ryo
-0x687424	Makishiba Mitsuru
+0x687418	Toshinori Honda
+0x68741C	Koji Saeki
+0x687420	Ryo Iijima
+0x687424	Mitsuru Makishiba
 0x687998	Gamble
 0x68799C	Join
 0x6879A0	Seize
@@ -4243,7 +4243,7 @@
 0x73CCEC	There's a stall of↓every kind.↓①, where do we start?
 0x73CD0C	Free-game stall,↓computer Go...↓oh, a Go class stall!
 0x73CD2C	①, why not have a↓teaching game? It↓might do you good.↓Ha ha.
-0x73CD4C	The pro teaching here↓is... um...↓Makishiba Mitsuru,↓1-dan...
+0x73CD4C	The pro teaching here↓is... um...↓Mitsuru Makishiba,↓1-dan...
 0x73CD6C	Yuck! Makishiba?!
 0x73CDBC	Hmph!↓I don't need your↓help!
 0x73CDEC	Grr...↓That's infuriating...!
@@ -4390,7 +4390,7 @@
 0x73FEC8	...ah!
 0x73FF10	Ochi... you're here.
 0x73FF48	You can't know until↓you try!
-0x73FF60	This kid here once↓beat Touya Akira back↓at Haze junior high!
+0x73FF60	This kid here once↓beat Akira Touya back↓at Haze junior high!
 0x73FF84	. . . . . . . .
 0x73FFAC	...ah
 0x73FFE8	Ah, it's about time...
@@ -4403,7 +4403,7 @@
 0x7401B8	And I'm supposed to↓lose to her?
 0x7401E0	Hmph!↓Drop the jokes.
 0x740258	. . . . . . . . . .!?
-0x740274	You beat Touya Akira?
+0x740274	You beat Akira Touya?
 0x740290	Is that true?
 0x7402D0	. . . . . . . .
 0x7402F4	All right. If what you↓just said is true, I'll↓see it in this game...
@@ -4804,7 +4804,7 @@
 0x75AE04	Strange - the other pros'↓stalls are thriving...
 0x75AE14	Oh, are you here?
 0x75AE78	Welcome, welcome!
-0x75AE98	I am Makishiba Mitsuru,↓1-dan!
+0x75AE98	I am Mitsuru Makishiba,↓1-dan!
 0x75AEB8	Thank you for booking a↓teaching game with me↓today!
 0x75AED8	Huh?↓You haven't booked?
 0x75AEF8	Oh, now I recall - not↓one booking came in...
@@ -6250,9 +6250,9 @@
 0x746290	　　　　↓　　　　the Go lectures
 0x7462AC	...Well then, at this↓point I shall close my↓lecture...
 0x7462BC	...Thank you very much↓for today...
-0x7462E0	＜That was Touya Akira,↓        2-dan. Thank you＞
+0x7462E0	＜That was Akira Touya,↓        2-dan. Thank you＞
 0x74633C	. . . . . . .
-0x746360	＜Next: Ashihara Hiroyuki↓  4-dan, "Stronger Yose↓  and Life and Death＞
+0x746360	＜Next: Hiroyuki Ashihara↓  4-dan, "Stronger Yose↓  and Life and Death＞
 0x746370	＜Ashihara 4-dan, then -↓        please go ahead＞
 0x74639C	Phew...↓It's over...
 0x7463BC	I'm not much good at↓this sort of thing...

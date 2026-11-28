@@ -199,6 +199,22 @@ BANDS = {
 # komi = the freeplay ring walked from the 5目半 default (46 presses, one wrap: -10.5 ..
 # -0.5, なし, 0.5 .. 5目, back to 5.5); the negative numbers use the house '-' - the house
 # charset has no minus, and the JP art draws the same flat bar.
+# Rule 16 (tools/shared/TRANSLATION-RULES.md): text centered in its pill. The SPEC canvas is
+# the JP ink extent, so centring the word in the canvas only re-centres it in the pill when JP
+# was itself centred (kana rows often are not: `NIGIRI` shipped pill-right beside pill-left
+# `9X9`). dx (screen px) re-centres the word on the pill; measured off the live 対局ルール設定
+# screen against the JP original (work/qa/p74/rules/), closed-loop on the rebuilt screen.
+# Rule 16 centring: the LEFT column (board/komi/clock) words were off-centre and re-slide
+# inside their run cleanly -> centred. The RIGHT column's word run starts exactly at the
+# pill's centre with no left headroom - any shift left clips the leading glyph at the run
+# edge (measured: dx -6 clipped NIGIRI to `IIGIRI`, -12 cut the N off NONE). JP itself puts
+# the right-column words right-of-centre (icon at the pill's left end), so the faithful and
+# rule-consistent placement is: left column centred, right column untouched. If a future
+# pass moves the OBJ strips (engine-side), give the right column its centring then.
+VALUE_DX = {
+    0x835048:  7,   # 九路盤  -> 9X9
+    0x838068:  6,   # 5目半   -> 5.5
+}
 VALUES = {
     # board size (五路盤 is not in the freeplay ring; it shows on the course setups)
     0x834E88: ("5X5",   [1, 0]),      # 五路盤
@@ -368,7 +384,7 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
         if g is None:
             raise SystemExit(f"'{word}' does not fit {canvas_w}x{canvas_h} in bar {idxs}")
         grid, gw, gh = g
-        ox = plate_core.centre(canvas_w, gw)      # centre the word in the canvas
+        ox = plate_core.centre(canvas_w, gw) + VALUE_DX.get(pair, 0)  # centred on the pill (rule 16)
         oy = plate_core.centre(canvas_h, gh)
         cx = 0
         for k in range(len(idxs)):
