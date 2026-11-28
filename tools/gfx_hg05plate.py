@@ -147,6 +147,16 @@ BANDS = {
     0x829D20: {"": [(3, 19, 3, 64, 16, 5), (2, 0, 3, 6, 16, 5), (1, 29, 3, 64, 16, 5), (0, 0, 3, 15, 16, 5)]},
     0x82AB80: {"": [(3, 22, 3, 64, 16, 5), (1, 27, 3, 64, 16, 5), (0, 0, 3, 14, 16, 5)]},
     0x82B9E0: {"": [(3, 22, 3, 64, 16, 5), (2, 0, 3, 6, 16, 5), (1, 37, 3, 64, 16, 5), (0, 0, 3, 11, 16, 5)]},
+    # The name-entry mode-pill HIGHLIGHT capsules (ruling 23 residual, pass 68): walking the
+    # keyboard cursor onto the pill row arms one HG02+HG05 pair per pill - item 1 is the 32x16
+    # capsule body, item 0 its 8x16 right cap - and the pair's own body art carries the bright
+    # capsule plus the baked JP word (ひらがな / カタカナ / 英数字). The g01 blob stage paints only
+    # the un-highlighted pills, so the walk state repainted JP 英数字 white-on-bright. Blank the
+    # word box to the capsule face 6; the capsule arcs, bevel and cap stay byte-identical, and
+    # the EN A-Z 0-9 label stays only where g01 typeset it (the un-highlighted pill).
+    0x8231F0: {"": [(1, 5, 4, 32, 12, 6)]},    # ひらがな pill highlighted
+    0x823370: {"": [(1, 5, 4, 32, 12, 6)]},    # カタカナ pill highlighted
+    0x8234F0: {"": [(1, 5, 4, 32, 12, 6)]},    # 英数字 pill highlighted (the proven state)
     0x8294F0: {"Rules":   [(1, 0, 0, 32, 16), (0, 0, 0, 8, 16)]},                   # ルール
     0x829670: {"Support": [(1, 0, 0, 32, 16), (0, 0, 0, 16, 16)]},                  # サポート
     0x8299B0: {"Options": [(2, 0, 0, 32, 16), (1, 0, 0, 16, 16), (0, 0, 0, 8, 16)]},  # オプション

@@ -93,3 +93,7 @@
   included) the moment `dbg.platform.setBreakpoint` runs on a bare `DEBUGGER_CUSTOM` debugger:
   `tools/mgba_bp.py` aborts on game-2 ROMs (identical on the pre-pass-40 file); `ramwp.py` watchpoints
   are unaffected (pass 40 probe runs).
+- platform-gba: derived (column-dropped) narrow font tables can make a letter read as another at
+  small sizes while staying bitmap-distinct - 4 px W collapsed onto N's diagonal and the battery
+  shipped "REVIEN" for weeks; the "no two chars share a bitmap" test passed throughout. Only
+  reading the rendered screen catches it; hand-override the letter in the table (`HAND3` pattern).
