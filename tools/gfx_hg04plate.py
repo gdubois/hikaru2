@@ -106,6 +106,17 @@ SPEC = {
     0x826D4C: [("Game support", 20, 3, 156, 21, 15, 3, 3)],      # support 対局サポート設定
     0x82596C: [("Free game", 0, 0, 56, 16, 12, 1, 1)],           # フリー対局 corner tag
     0xEDC908: [("Records", 8, 2, 56, 14, 12, 1, 1)],             # rank records 成績管理 band
+    # pass 66 - the three mode-entry CARDS (campaign/free/survival) each carry their mode name
+    # as a tilted white label over the card photo: the same HG01 strip + HG04 atlas family as the
+    # corner tags, 30x2 cells / 8 atlas blocks, where the label owns the run of cells at the strip
+    # head and every cell after it rides one shared blank block (45 cells there). Two of the three
+    # were already painted above (0x82596C Free game, 0xE8CDF0 Survival - one record is both the
+    # card label and the corner tag); only the campaign card was missed. JP ink measured
+    # 7,3-64,13: the label owns cells 1-7 of both rows (blocks 1-7 top, 8-15 bottom); cell 0's
+    # block is also the blank 44 other cells ride, so the box starts at x8 and one stray JP px
+    # at x7 stays (pass-59's shared-block limit). body 12, ink 1 with the JP AA ramp 8-11 blanked.
+    0x99F8C8: [("Campaign", 8, 0, 64, 16, 12, 1, 1)],
+
 }
 # (scale, font) tried in order; the first that fits the box wins
 STYLES = [(2, gfx_font.GLYPHS), (2, gfx_font.FONT4), (2, gfx_font.FONT3),
@@ -135,10 +146,15 @@ def parse(rom: bytes, map_off: int):
     return w, h, ents, aoff, blocks, bpp, flags
 
 
-def tile_at(rom, aoff, bpp, flags, tile):
-    """(rom offset, byte length) of one map tile index inside the atlas."""
-    base = flags // (32 if bpp == 4 else 64)
-    t = tile - base
+def tile_at(rom, aoff, bpp, tile0, tile):
+    """(rom offset, byte length) of one map tile index inside the atlas.
+
+    `tile0` is the map's own first tile index. The HG04 header's u16 is the VRAM *destination*,
+    which only equals tile0 * (32 if bpp == 4 else 64) when the plate's BG reads from char block
+    0: the campaign mode-entry card (0x99F8C8) streams to VRAM 0x7800 but its map indexes from
+    tile 0x1C0 because that BG's char base is 0x4000, so the destination is not the base.
+    """
+    t = tile - tile0
     if bpp == 8:
         return aoff + 16 + t * 64, 64
     return aoff + 16 + (t // 2) * 64 + (t % 2) * 32, 32
@@ -157,9 +173,10 @@ def enc(grid, bpp):
 def cells(rom, map_off):
     """Every painted map cell: (cell index, screen x, y, rom offset, len, flipx, flipy)."""
     w, h, ents, aoff, blocks, bpp, flags = parse(rom, map_off)
-    out = []
+    tile0 = min(e & 0x3FF for e in ents)   # every shipped plate numbers its cells from
+    out = []                               # dest/(32|64); the campaign card is the exception
     for i, e in enumerate(ents):
-        off, ln = tile_at(rom, aoff, bpp, flags, e & 0x3FF)
+        off, ln = tile_at(rom, aoff, bpp, tile0, e & 0x3FF)
         out.append((i, (i % w) * 8, (i // w) * 8, off, ln, (e >> 14) & 1, (e >> 15) & 1))
     return out, bpp
 

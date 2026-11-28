@@ -500,3 +500,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-64-2026-11-28-the-t01-tail-closes-the-text-corpus-one-line-was-the-last-open-row.md
 - docs/passes/pass-65-2026-11-28-the-rules-setup-value-pills-84-hg02-hg05-pairs-paint-english.md
 - docs/passes/pass-66-2026-11-28-the-collection-tab-labels-ship-three-katakana-sprites-paint-outlined-latin.md
+- docs/passes/pass-67-2026-11-28-the-campaign-card-prints-campaign-one-tile-base-line-was-wrong-pass-55-misdiagnosed.md

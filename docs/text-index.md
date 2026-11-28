@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (17)
+## painted (18)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -24,6 +24,7 @@ g16 | free-play setup chain: opponent-select / match-mode / rules / support titl
 g17 | match-mode setup: the MANUAL / AUTO HANDICAP / CHALLENGE buttons | OBJ tile art | HG02+HG05 label pairs 0x868320 / 0x868560 / 0x8687F0 | マニュアル オートハンデ チャレンジ | MANUAL / AUTO HANDICAP / CHALLENGE | modal ink index kept; house caps (no apostrophe in the house fonts) | 3 items per pair (0x868560 item 0 is the trailing 8x16 slice), pills/orbs outside the band | patches/gfx_freeplay_words.tsv | * | painted
 g19 | free-play / course rules + support panel value rows (the six rules pills, the three support pills, the handicap and clock rows) | OBJ tile art | HG02+HG05 value pairs x82, 0x834B08-0x83C8E8 - one pair per value, its wide 32x16 piece the left OBJ and its narrow 8x16/16x16 piece the right one | 五路盤 九路盤 十三路盤 十九路盤 / にぎり 黒番 白番 / -10目半..10目半 なし / 10分 20分 30分 1時間 2時間 / 10秒 30秒 1分 3分 5分 / 二子置き..九子置き 自由二子..自由九子 中国式 朝鮮式 / ノーマル リアルタイム あり なし 最良 三段 SEのみ | 5X5 9X9 13X13 19X19 / NIGIRI BLACK WHITE / -10.5..10.5 NONE / 10MIN 20MIN 30MIN 1 HOUR 2 HOUR / 10SEC 30SEC 1MIN 3MIN 5MIN / 2 STONE..9 STONE 2 FREE..9 FREE CHINESE KOREAN / NORMAL REALTIME ON NONE BEST 3 DAN SE ONLY | ink declared index 10 (the JP words are white body index 1 inside a black outline index 10 in OBJ pal0 at f2600; which of the two is modal differs per record, and white caps disappear on the light-blue highlighted pill, so all 82 take the outline index); blank = 0 | word canvas = the pair's two pieces summed: 48 px (32+16), 40 px (32+8) or 32 px x 16; the whole canvas is cleared then typeset at 1x house GLYPHS (5 px + 1 pitch) | patches/gfx_rules_values.tsv | * | painted
 g20 | collection submenu: the three tab banners (コレクション / エチケット / トレード) | OBJ tile art | HG02+HG05 word pairs 0xEE572C / 0xEE59FC / 0xEE5C3C (payloads 0xEE577C / 0xEE5A3C / 0xEE5C7C) | コレクション エチケット トレード | COLLECTION / ETIQUETTE / TRADE | OBJ bank 6, JP inks kept: fill 11 (mid-blue core) + 1 px outline 4 (dark navy), blank body 0 on transparency | canvases = the word items summed in live-OAM order at f3450: 0xEE572C 80x16 (32+32+16 at x84/116/148), 0xEE59FC 64x16 (32+32 at x90/122), 0xEE5C3C 48x16 (32+16 at x97/129) | patches/gfx_collection_tabs.tsv | * | painted
+g21 | mode-entry cards: campaign card label (the free-play/survival cards already ride the shipped corner-tag records) | BG tile art (HG01 map + own HG04 atlas) | - | キャンペーン | CAMPAIGN | JP ink 7,3 kept; box x8 - cell 0's blank block is shared by the 44 pad cells (one stray JP px at x7, pass-59 limit) | 30x2 map 0x99F8C8, atlas 0x99F950 (8 blocks bpp4), BG char base 0x4000 -> VRAM 0x7800 | patches/gfx_mode_cards.tsv | * | painted
 
 ## shipped (9)
 

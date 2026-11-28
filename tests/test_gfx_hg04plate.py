@@ -31,6 +31,26 @@ def atlas_window(map_off):
     return aoff + 16, aoff + 16 + blocks * 64
 
 
+def test_mode_card_stage_is_what_spec_paints():
+    """The campaign card label stage (pass 66) is exactly what SPEC paints - pinned here so the
+    swap is proved round-trip even before the stage is wired into build.py's GFX_STAGES."""
+    stage = bytearray(BASE)
+    for row in open(os.path.join(ROOT, "patches", "gfx_mode_cards.tsv"), encoding="utf-8"):
+        if not row.strip() or row.startswith("#"):
+            continue
+        off, old, new = row.rstrip("\n").split("\t")
+        off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
+        assert stage[off:off + len(old)] == old, f"stage drift at {off:#x}"
+        stage[off:off + len(new)] = new
+    assert bytes(stage) != bytes(BASE), "the stage must repaint the campaign card label"
+    painted = bytearray(BASE)
+    hp.repaint(painted, 0x99F8C8)
+    lo, hi = atlas_window(0x99F8C8)
+    assert stage[lo:hi] == painted[lo:hi], (
+        "patches/gfx_mode_cards.tsv: regenerate from SPEC (tools/gfx_hg04plate.py "
+        "ROM --map 0x99F8C8 --tsv patches/gfx_mode_cards.tsv)")
+
+
 @pytest.mark.parametrize("map_off", sorted(hp.SPEC))
 def test_swap_is_in_place_and_palette_safe(map_off):
     rom = bytearray(BASE)
