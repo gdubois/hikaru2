@@ -1,9 +1,10 @@
 # Status
 
-## Resume here (2026-11-28, after pass 71)
+## Resume here (2026-11-28, after pass 72)
 - **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `dc72c4de27fa74aaff47c74c8d785d6cbe95b126`
   (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
-  `tools/check.py` green. Shared package gitlink `1af42c2` (`FONT4` W hand-fixed, pushed).
+  `tools/check.py` green. Shared package gitlink `3ba6200` (art-pass boot probes: `probeboot`,
+  `atlasmap`, `zerowindow`, `shotpair`, `gfxpatch merge`, `gbagfx` 5-bit; pushed).
 - **Resume point**: the graphics queue is EMPTY apart from two engine-sized doors - the VS-counter
   tile clone (pass 70 map) and the in-match rules-panel opener (unidentified). Scene cards: 12 of
   14 shipped blind (pass 71, g23 caveat); the two-line composites `0x990138` wait for a live frame
@@ -250,3 +251,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-69-2026-11-28-the-campaign-card-ticket-dies-the-card-already-ships-campaign-the-pools-carry-no-lettering.md
 - docs/passes/pass-70-2026-11-28-the-vs-counters-live-in-shared-chrome-an-in-place-repaint-cannot-close-them.md
 - docs/passes/pass-71-2026-11-28-the-story-s-speaker-cards-ship-12-place-cards-blind-a-live-frame-is-unknowable.md
+- docs/passes/pass-72-2026-11-28-shared-bump-the-art-pass-boot-probes-arrive-atlasmap-becomes-a-shim.md

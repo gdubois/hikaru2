@@ -97,3 +97,7 @@
   small sizes while staying bitmap-distinct - 4 px W collapsed onto N's diagonal and the battery
   shipped "REVIEN" for weeks; the "no two chars share a bitmap" test passed throughout. Only
   reading the rendered screen catches it; hand-override the letter in the table (`HAND3` pattern).
+- (emulator-qa) A wrapper that rewrites `sys.argv` and then imports an mgba_env tool re-execs
+  with the REWRITTEN argv (ensure_env replays sys.argv) - the tool re-runs the wrapper with the
+  callee-style arguments and dies in argparse. Pass argv to the callee instead (`main(argv=None)`
+  -> `parse_args(argv[1:])`; parse_args does not skip a prog name) (game-1 pass 73).

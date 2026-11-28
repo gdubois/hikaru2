@@ -31,6 +31,7 @@ A tour only sees what it visits. Also do a **static sweep**: render every raw an
 - Recompress and write through the same block writer as text, so `romdiff.py` ranges and free-space checks cover graphics too.
 - **Every copy:** after a redraw, search every ROM region and unpacked file for the original pixel bytes. The same image has shipped two or three times (a texture also embedded in a scene file, identical files under two names, three copies of one kanji cell), and only one got the English.
 - **Change only what you meant to:** diff each new image against the original and fail on any changed pixel outside the rects you declared. Three rounds of user reports on one logo were pixels lost outside the text (letters of the logo art, the ring around it).
+- **Tile crops need the tile's true screen origin.** When a painter looks pixels up from a screenshot by `origin + row/col`, a dummy origin (0,0) outside the target box puts every lookup outside the canvas: the pass keeps every source byte and still reports success. Refuse origins that cannot reach the box (game-1 lost a whole clear pass to this).
 - **Preview under every palette** that uses the image: a selected/highlighted menu state uses another palette, and a stroke invisible in the normal one showed as a strike through "Continue" when selected.
 - **Glyphs use the font's colour indices:** new text tiles take the ink and shadow indices of the ROM font they sit beside (one condensed font drawn with index 5 instead of 15 came out purple).
 

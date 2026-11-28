@@ -49,7 +49,7 @@ stayed and why (inventory `docs/re/seam.tsv`).
 
 ## Finding where art lives
 - `hunt.py` - bisect ROM windows by mutation to find what paints a screen box
-- `atlasmap.py` - zeroing sweep that maps every visible tile in a window to its screen rect
+- `atlasmap.py` - wrapper for the package's boot-probe tile map (mGBA seam since 2026-11-28); `--route` required
 - `atlasgrid.py` - exact 8x8 cell origin per atlas tile from an atlasmap TSV
 - `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
 - `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
@@ -103,7 +103,7 @@ stayed and why (inventory `docs/re/seam.tsv`).
 - `applypoke.py` - apply "<off> <oldhex> <newhex>" scratch pokes to a ROM copy, asserting the old bytes match (never ship a poked ROM)
 - `gfx_diff2tsv.py` - painted ROM -> gfx stage TSV (contiguous runs, old bytes from the ROM the stage applies to)
 - `gfx_labels.py` - redraw tile-drawn menu labels (label codec, atlas cells, preview)
-- `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells)
+- `gfx_labelbands.py` - typeset one label over a tile-atlased region (atlas cells); refuses `--tile` origins outside `--box` (game-1 pass 72 guard)
 - `gfx_hg05plate.py` - repaint label words shipped as HG02+HG05 OBJ pairs (SPEC whole-item bars, TOGGLES pills, BANDS chrome strips incl. per-item boxes for mixed-height pairs)
 - `gfx_hg04plate.py` - repaint words baked into HG01+HG04 BG plates with block-budget boxes (shared atlas blocks stay byte-identical)
 - `tools/shared/tools/plate_core.py` - the shared core of the three live repainters: blank/typeset (plate, bar and pill-advance rules), modal ink, table-membership / carrier-slack / shared-block validation, and the run-merged stage-TSV writer (pass 37; in the package since pass 42)
@@ -160,7 +160,7 @@ is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
 
 ## QA
-- `qa_tour.py`, `qa_shots.py` - route tours + shots; `smoke.py` does the boot gate
+- `qa_tour.py`, `qa_shots.py` - route tours + shots vs the baseline; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
 - `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete
 - `romdiff.py` - what a patch changed, by region
 - `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.

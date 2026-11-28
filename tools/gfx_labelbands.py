@@ -74,6 +74,28 @@ def stamp(mask, bw, bh, x, y, im):
                 mask[(y + j) * bw + x + i] = 1
 
 
+def tile_list(specs, box):
+    """Parse `--tile OFF:X:Y` specs, REJECTING origins whose 8x8 cannot reach the box.
+
+    The crop looks each tile pixel up on the canvas at (x+col, y+row); an origin
+    outside the box puts every lookup outside, so the pass keeps every source byte
+    and still reports "patched N tiles" - `OFF:0:0` clear passes silently rewrote
+    nothing for a whole pass (game-1 pass 72)."""
+    bx, by, bw, bh = box
+    out = []
+    for t in specs:
+        f = t.split(":")
+        if len(f) != 3:
+            raise SystemExit("--tile %r: expected OFF:X:Y" % t)
+        off, x, y = (int(v, 0) for v in f)
+        if x >= bx + bw or y >= by + bh or x + 8 <= bx or y + 8 <= by:
+            raise SystemExit("--tile %s: origin %d,%d paints nothing inside box "
+                             "%d,%d %dx%d - give it the tile's true screen origin"
+                             % (t, x, y, bx, by, bw, bh))
+        out.append((off, x, y))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rom")
@@ -108,8 +130,7 @@ def main():
 
     bx, by, bw, bh = [int(v, 0) for v in a.box.split(":")]
     ink_idx = {int(v, 0) for v in a.ink.split(",")} if a.ink else set()
-    tiles = [(int(t.split(":")[0], 0), int(t.split(":")[1], 0), int(t.split(":")[2], 0))
-             for t in a.tile]
+    tiles = tile_list(a.tile, (bx, by, bw, bh))
     if a.tiles_from:
         assert a.only, "--tiles-from needs --only"
         tiles += tiles_from_tsv(a.tiles_from, [int(v, 0) for v in a.only.split(":")])
