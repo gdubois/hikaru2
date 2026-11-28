@@ -1,15 +1,15 @@
 # Status
 
-## Resume here (2026-11-28, after pass 68)
+## Resume here (2026-11-28, after pass 69)
 - **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `1006ca736d1f25c037527c7d1ac9cc78df057bb0`
   (26 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv` (re-measured after the
   pass-68 W fix); smoke ok; `tools/check.py` 313 passed / 12 skipped. Shared package gitlink `1af42c2`
   (`FONT4` W hand-fixed, pushed to `origin/main`).
-- **Resume point**: nothing is broken. Next is the standing plan in `## Next` (in-match rules-panel
-  family -> campaign label pools `0x99C2E0`/`0x98DE78`/`0x993A78` -> hgscan 4bpp re-render
-  adjudication -> the text translation queue). Two redraws are mechanism-pinned, only the paint is
-  owed: the `キャンペーン` card needs the pass-56 tile-pool clone/repoint (routed in pass 58), the
-  VS-counter kanji a `gfx_nameblob`/`plate_core` blob-map pass (pass 59).
+- **Resume point**: nothing is broken. Two slices were dispatched after pass 68; one returned
+  disproven (pass 69: the campaign-card / label-pool line is dead - the f2920 card already ships
+  CAMPAIGN, the three pools carry no lettering). Still open in `## Next`: the in-match rules-panel
+  opener, the VS-counter kanji blob-map paint (dispatched, in flight), and the un-pinned campaign
+  scene-card OBJ runs.
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
   standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
   `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
@@ -22,6 +22,11 @@
 
 ## Done
 
+- **Campaign-card ticket disproven, pools pinned clean, 2026-11-28** - entry:
+  `docs/passes/pass-69-2026-11-28-the-campaign-card-ticket-dies-the-card-already-ships-campaign-the-pools-carry-no-lettering.md`.
+  The f2920 story card IS the pass-67 mode-card map `0x99F8C8` (own atlas, already EN); the
+  pass-55 shared-pool smear story is dead (0 px elsewhere); clone/repoint machinery NOT built
+  (no consumer). `SHARED_POOLS` test pin + shortlist pruned.
 - **Name-entry pill highlight capsules painted out + FONT4's W hand-fixed in the shared package,
   2026-11-28** - entry:
   `docs/passes/pass-68-2026-11-28-the-pill-highlight-capsules-paint-out-and-the-four-px-w-gets-a-hand-drawn-glyph.md`.
@@ -125,23 +130,21 @@
   `freeplay_quit.txt` (中断 -> save -> ファイルセレクト -> main menu).
 
 ## Next
-The standing plan (measured, in dispatch order - detail in pass 62 "What is left"):
-1. **In-match rules-panel family** - the last graphics cluster: value rows
-   `0x834B08/0x834E88/0x835048/0x835208/0x8353C8/0x838068/0x83C728/0x83C8E8/0x83CD68` are engine
-   composites of 16x8/8x16 OAM pieces (`work/gfx/p60/o2600.bin`) - needs a piece-geometry pass in
-   `gfx_hg05plate`; carries the 4th tab-strip copy (`0xCA99B4` item 17). Survey 2026-11-27: in-match
-   OPTIONS closes the menu to the goban and opens no panel - the panel's opener is unidentified.
-2. **Campaign label pools** `0x99C2E0` (199 blocks) / `0x98DE78` / `0x993A78` (HG04, JP, no stage):
-   colours are not BG pal0 (a `hgscan --pal` crop from the f2200 dump is mush - verified); learn the
-   live bank the pass-59 way (plate x shot pairing), then the `gfx_hg04plate` SPEC chain.
-3. **4bpp adjudication**: re-render `work/hgscan` whole-dump with the fixed HG05 base/plane
-   (package `a4ff287`) + burned offsets, then read the 1,455 pass-60 unreadables. Cheap
-   prerequisite: `hgscan --pal-bank N` (or per-record palettes) in the package.
-4. **Text: the translation queue** - t01's 101 tables + the 5,557 `inline` rows in `text/` await
-   English copy (translator batches + `docs/reviewer-brief.md` review; `tools/textins.py` repoints
-   mechanically). Extraction itself is done (213/213 byte-exact); `t03` stays `nothing`.
-5. Small debts: `smoke.py`'s first-flag-is-the-ROM-path fix owed to game 1. (`Sumikoro Shini`
-   display form: **done** 2026-11-27 - see Open bugs, TRANSLATION-RULES ladder applied.)
+The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded):
+1. **In-match rules panel** - the freeplay-SETUP pills shipped whole in pass 65; the *in-match*
+   panel (from the SELECT OPTIONS row) never opened on screen - the opener is unidentified.
+2. **VS-counter kanji** (`0 勝` / `0 分`, raw tile art at `0x802000-0x802200` /
+   `0x805400-0x805600`, pass 59) - dispatched 2026-11-28 (VsCounters); blob-map paint like
+   `gfx_nameentry_pillwalk`.
+3. **Campaign scene cards beyond the proven routes**: pass-58's other scene OBJ runs
+   (arcade/rink backdrops rendered in `work/gfx/campcard/`) were never pinned to a frame; if any
+   carries words, they need `gfx_hg05plate` rows of their own.
+4. Small debts: `smoke.py`'s first-flag-is-the-ROM-path fix owed to game 1; the one stray JP px
+   at campaign-card x7 (needs pad-tile clone + engine DMA wiring, pass 69).
+Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
+passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
+EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
+`LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 ## Open bugs
 - RESOLVED (2026-11-27, TRANSLATION-RULES 1+2 applied): the name slots in `text/EN/slots.tsv`
@@ -233,3 +236,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-66-2026-11-28-the-collection-tab-labels-ship-three-katakana-sprites-paint-outlined-latin.md
 - docs/passes/pass-67-2026-11-28-the-campaign-card-prints-campaign-one-tile-base-line-was-wrong-pass-55-misdiagnosed.md
 - docs/passes/pass-68-2026-11-28-the-pill-highlight-capsules-paint-out-and-the-four-px-w-gets-a-hand-drawn-glyph.md
+- docs/passes/pass-69-2026-11-28-the-campaign-card-ticket-dies-the-card-already-ships-campaign-the-pools-carry-no-lettering.md

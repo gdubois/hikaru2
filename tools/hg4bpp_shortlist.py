@@ -25,12 +25,14 @@ sys.path.insert(0, os.path.join(TOOLS, "shared", "tools"))
 from hg4bpp_sheets import payload, stage_runs, glyph_like      # noqa: E402
 
 # pass 60's shortlist: the 5 g02 title records (8bpp, already read on screen), the 3 tab
-# words, 2 tab strips, 10 panel rows, the file-select bar, the 3 campaign glyph pools.
+# words, 2 tab strips, 10 panel rows, the file-select bar. The 3 campaign "glyph pools"
+# (0x99C2E0 / 0x98DE78 / 0x993A78) were dropped after the pass-63 adjudication: they are
+# chrome, a blank bar and the name-box/コナミ tiles - no campaign lettering (pass 69).
 SHORTLIST = [0xEEEA54, 0xEECF04, 0xEEB0F4, 0xEE8AD8, 0xEE96E4,
              0x829510, 0x829690, 0x8299D8, 0x829D50, 0x82ABB0,
              0x834B28, 0x834CA8, 0x834DA8, 0x834EA8, 0x835068,
              0x8374C8, 0x837680, 0x8377B8, 0x83C908, 0x83CA88,
-             0xEDB000, 0x99C2E0, 0x98DE78, 0x993A78]
+             0xEDB000]
 
 
 def main():

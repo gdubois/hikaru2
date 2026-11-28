@@ -6,6 +6,7 @@ declares), and the shipped `patches/gfx_*.tsv` stages still match the SPEC table
 (docs/re/graphics.md §Redraw pipeline).
 """
 import os
+import struct
 import sys
 
 import pytest
@@ -49,6 +50,40 @@ def test_mode_card_stage_is_what_spec_paints():
     assert stage[lo:hi] == painted[lo:hi], (
         "patches/gfx_mode_cards.tsv: regenerate from SPEC (tools/gfx_hg04plate.py "
         "ROM --map 0x99F8C8 --tsv patches/gfx_mode_cards.tsv)")
+
+
+# The pools pass 55 blamed for a "shared glyph pool smeared by in-place paint" - its base
+# error was root-caused and fixed in pass 67. Pinning them here keeps a future painter from
+# re-introducing the smear: the campaign card label owns its own 8-block atlas, so painting
+# the card may not touch a byte of these shared atlases.
+SHARED_POOLS = [0x99C2E0, 0x98DE78, 0x993A78, 0xF577D0]
+
+
+def pool_window(off):
+    """(lo, hi) of an HG04 tile payload in the base ROM."""
+    assert BASE[off:off + 4] == b"HG\x04\x00", f"no HG04 at {off:#x}"
+    blocks = struct.unpack_from("<H", BASE, off + 4)[0]
+    return off + 16, off + 16 + blocks * 64
+
+
+def test_campaign_card_paint_leaves_the_shared_pools_untouched():
+    rom = bytearray(BASE)
+    changed = hp.repaint(rom, 0x99F8C8)
+    assert changed, "the campaign card painted nothing"
+    for lo, hi in (pool_window(p) for p in SHARED_POOLS):
+        hit = [a for a in changed if lo <= a < hi]
+        assert not hit, (f"card paint touches shared pool {hit[0]:#x} - the pass-55 smear "
+                         f"is back; the card label lives in its own atlas")
+    # the shipped stage obeys the same rule (the build applies rows, not the tool)
+    for row in open(os.path.join(ROOT, "patches", "gfx_mode_cards.tsv"), encoding="utf-8"):
+        if not row.strip() or row.startswith("#"):
+            continue
+        off = int(row.split("\t", 1)[0])
+        assert all(not (lo <= off < hi) for lo, hi in
+                   (pool_window(p) for p in SHARED_POOLS)), \
+            f"stage row at {off:#x} lands inside a shared pool"
+    # and the card's own atlas is not one of them (carrier identity, pinned at f2920)
+    assert atlas_window(0x99F8C8) not in [pool_window(p) for p in SHARED_POOLS]
 
 
 @pytest.mark.parametrize("map_off", sorted(hp.SPEC))
