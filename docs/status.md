@@ -5,7 +5,7 @@
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `954944e67921cc645addf028c03336166deadcc6`
   (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
-  `tools/check.py` green. Shared package gitlink `3ba6200` (pushed to the package's
+  `tools/check.py` green. Shared package gitlink `a63c609` (rule 16/17 copy-rule wording; pushed
   `origin/main`). BPS NOT cut/pushed - release needs the user (AGENTS ruling).
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
