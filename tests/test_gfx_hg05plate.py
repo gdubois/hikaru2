@@ -38,11 +38,18 @@ def test_swap_is_in_place_and_palette_safe(pair, tmp_path):
     rom = bytearray(BASE)
     runs, changed = gp.repaint(rom, pair)
     lo, hi = run_window(pair)
+    # rule 16: a shifted word also moves its x_attr u16s (2nd u16 of each item)
+    attrs = {pair + 0x10 + i * 8 + 2 + b
+             for w, ix in gp.SPEC.get(pair, {}).items()
+             if gp.ATTR_DX.get(pair, {}).get(w) for i in ix for b in (0, 1)}
     # 1. every moved byte lies inside the record's tile run (no repointing, same size)
-    assert all(lo <= a < hi for a in changed), "swap must stay inside the HG05 run"
+    assert all(lo <= a < hi or a in attrs for a in changed), \
+        "swap must stay inside the HG05 run or the pair's x_attr slots"
     # 2. palette-safe: each new byte's nibbles are indices the JP run already used
     jp_idx = {v >> s & 15 for v in BASE[lo:hi] for s in (0, 4)}
     for a, v in changed.items():
+        if a in attrs:
+            continue  # x_attr bytes are coordinates, not pixels
         for s in (0, 4):
             assert (v >> s) & 15 in jp_idx, f"new index at {a:#x} not in the JP palette"
     # 3. every bar in the SPEC row drew ink

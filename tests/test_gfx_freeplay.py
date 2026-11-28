@@ -104,3 +104,39 @@ def test_no_word_is_silently_clipped():
         assert g, f"{map_off:#x}: no style fits {word!r}"
         span = max(x for x, _ in ink) - min(x for x, _ in ink) + 1
         assert span == len(g[0][0]), f"{word!r}: ink spans {span}px, canvas is {len(g[0][0])}px"
+
+
+MATCHBARS = os.path.join(ROOT, "patches", "gfx_matchbars.tsv")
+MENU_PAIR = 0xB736CC
+
+
+def test_select_menu_stage_round_trips_from_spec():
+    assert bytes(paint(pairs=[MENU_PAIR])) == bytes(apply_stage(MATCHBARS))
+
+
+def test_select_menu_words_centred_on_their_pills():
+    """Rule 16: the SELECT-menu pill art is untouched JP; each word's ink must
+    centre on its pill (interiors at screen x 10..70 and 84..148, measured off
+    the shipped frame work/qa/p75) within 2 px. x_attr = the 2nd u16 of each
+    HG02 item record."""
+    import atlas_codec
+    import hg05
+    rom = paint(pairs=[MENU_PAIR])
+    labels, runs, _, data_off = hg05.parse(bytes(rom), MENU_PAIR)
+    for word, idxs in gp.SPEC[MENU_PAIR].items():
+        cols = []
+        for i in idxs:
+            off, ln = runs[i]
+            w, h = hg05.item_dims(labels[i], ln // 32)
+            if ln // 32 == 1 and (w, h) == (8, 8):
+                continue  # blanked kana rider, no ink
+            x = (rom[MENU_PAIR + 0x10 + i * 8 + 2] |
+                  (rom[MENU_PAIR + 0x10 + i * 8 + 3] << 8)) & 0x1FF
+            for t in range(ln // 32):
+                for px, row in enumerate(atlas_codec.dec(
+                        bytes(rom)[data_off + off + t * 32:][:32])):
+                    if any(row):
+                        cols.append(x + (t % (w // 8)) * 8 + px)
+        centre = (min(cols) + max(cols)) / 2
+        pill = 40 if max(cols) < 80 else 116
+        assert abs(centre - pill) <= 2, f"{word}: ink centre {centre} vs pill {pill}"

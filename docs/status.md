@@ -1,10 +1,11 @@
 # Status
 
-## Resume here (2026-11-28, after pass 72)
-- **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `dc72c4de27fa74aaff47c74c8d785d6cbe95b126`
-  (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
-  `tools/check.py` green. Shared package gitlink `3ba6200` (art-pass boot probes: `probeboot`,
-  `atlasmap`, `zerowindow`, `shotpair`, `gfxpatch merge`, `gbagfx` 5-bit; pushed).
+## Resume here (2026-11-28, after pass 74)
+- **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `954944e67921cc645addf028c03336166deadcc6`
+  (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv` (freeplay_menu row
+  re-measured by pass 74); smoke ok; `tools/check.py` green. Shared package gitlink `3ba6200`
+  (art-pass boot probes: `probeboot`, `atlasmap`, `zerowindow`, `shotpair`, `gfxpatch merge`,
+  `gbagfx` 5-bit; pushed).
 - **Resume point**: the graphics queue is EMPTY apart from two engine-sized doors - the VS-counter
   tile clone (pass 70 map) and the in-match rules-panel opener (unidentified). Scene cards: 12 of
   14 shipped blind (pass 71, g23 caveat); the two-line composites `0x990138` wait for a live frame
@@ -22,6 +23,11 @@
 
 ## Done
 
+- **SELECT-menu pills centred via HG02 x_attr shifts, 2026-11-28** - entry:
+  `docs/passes/pass-74-2026-11-28-the-select-menu-pills-centred-the-words-slide-on-their-x-attrs.md`.
+  `ATTR_DX` in `gfx_hg05plate` slides each word's x_attr u16s (+1..+4 px) onto the JP pill centres
+  (ink decode within 2 px, new test); 18 attribute bytes ride `gfx_matchbars.tsv`; x_attr = the
+  2nd u16 of each HG02 item record. text-index g04 widened to `0xB736CC+0xA0`.
 - **12 campaign scene cards shipped blind, 2 held for a live frame, 2026-11-28** - entry:
   `docs/passes/pass-71-2026-11-28-the-story-s-speaker-cards-ship-12-place-cards-blind-a-live-frame-is-unknowable.md`.
   Family = 16 standalone HG02+HG05 pairs, one strip (`0x380-0x3BF`); sweep pinned all 25 story
@@ -252,3 +258,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-70-2026-11-28-the-vs-counters-live-in-shared-chrome-an-in-place-repaint-cannot-close-them.md
 - docs/passes/pass-71-2026-11-28-the-story-s-speaker-cards-ship-12-place-cards-blind-a-live-frame-is-unknowable.md
 - docs/passes/pass-72-2026-11-28-shared-bump-the-art-pass-boot-probes-arrive-atlasmap-becomes-a-shim.md
+- docs/passes/pass-73-2026-11-28-rules-value-pills-centred-shipped-copy-compliance-sweep.md
+- docs/passes/pass-74-2026-11-28-the-select-menu-pills-centred-the-words-slide-on-their-x-attrs.md

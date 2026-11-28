@@ -84,6 +84,17 @@ SPEC = {
     0x868560: {"Auto handicap": [2, 1, 0]},   # オートハンデ (item 0 = the trailing 8x16 slice)
     0x8687F0: {"Challenge": [2, 1, 0]},       # チャレンジ
 }
+# Per-word OBJ x shifts (px), rule 16 centring on the visible pill: the JP label
+# canvases sit a few px off the pill centres; measured from the shipped frame
+# (pill interiors 10..70 / 84..148 on screen, work/qa/p75) against the decoded
+# plate ink centres (ink 24..52 in a 32-px canvas at x23 etc). x_attr bits 0..8
+# of the word's items move together; the tile bytes never move.
+ATTR_DX = {
+    0xB736CC: {            # freeplay_menu SELECT pills (gfx_matchbars.tsv)
+        "End game": +1, "Resign": +2, "Pass": +2, "Pause": +2,
+        "Options": +1, "Undo": +4, "Review": +1, "Hint": +4, "Score": +1, "Support": +3,
+    },
+}
 # Box-limited gender-toggle repaints (pass 31): the pair feeds the SELECTED-state
 # pill at name entry; only the glyph band inside the pill is rewritten, so the
 # baked pill arcs survive.
@@ -406,6 +417,16 @@ def repaint(rom: bytearray, pair: int, out=None) -> tuple[list, dict]:
                 for b in range(32):
                     changed[off + t * 32 + b] = atlas[b]
             cx += w
+    # rule 16: slide the word's OBJ slots so the ink centres on the visible pill
+    for word, idxs in SPEC.get(pair, {}).items():
+        dx = ATTR_DX.get(pair, {}).get(word, 0)
+        if dx:
+            for i in idxs:
+                ao = pair + 0x10 + i * 8 + 2      # x_attr u16 (bits 0..8 = OBJ x)
+                v = rom[ao] | (rom[ao + 1] << 8)
+                nv = (v & ~0x1FF) | ((v & 0x1FF) + dx)
+                changed[ao] = nv & 0xFF
+                changed[ao + 1] = (nv >> 8) & 0xFF
     for a, v in changed.items():
         rom[a] = v
     return runs, changed
