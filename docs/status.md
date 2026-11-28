@@ -499,3 +499,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-63-the-shared-copy-rules-grow-case-rules-and-claim-the-shipped-strings-2026-11-27.md
 - docs/passes/pass-64-2026-11-28-the-t01-tail-closes-the-text-corpus-one-line-was-the-last-open-row.md
 - docs/passes/pass-65-2026-11-28-the-rules-setup-value-pills-84-hg02-hg05-pairs-paint-english.md
+- docs/passes/pass-66-2026-11-28-the-collection-tab-labels-ship-three-katakana-sprites-paint-outlined-latin.md

@@ -150,6 +150,26 @@ BANDS = {
     0x8294F0: {"Rules":   [(1, 0, 0, 32, 16), (0, 0, 0, 8, 16)]},                   # ルール
     0x829670: {"Support": [(1, 0, 0, 32, 16), (0, 0, 0, 16, 16)]},                  # サポート
     0x8299B0: {"Options": [(2, 0, 0, 32, 16), (1, 0, 0, 16, 16), (0, 0, 0, 8, 16)]},  # オプション
+    # The collection menu's three tab labels (the pass-64 adjudication's last actionable rows,
+    # work/hgscan2/VERDICTS.md): コレクション / エチケット / トレード are standalone word
+    # sprites riding ON TOP of the pill pairs 0xEE514C (blue) and 0xEE3754 (cream) - those two
+    # bake no lettering at all (their runs are pill caps, borders and bands,
+    # work/gfx/tabs/zoom_EE37C4_pal.png / zoom_EE519C_pal.png), so only the word pairs are
+    # painted, and the pills survive byte-identical. Item order is the live OAM x at f3450
+    # (work/gfx/tabs/order.py over tools/probes/collection/f003450_oam.bin): 0xEE572C streams
+    # its 16x16 piece LAST (item 2 at x84, 1 at x116, 0 at x148); the other two stream their
+    # right-hand piece first. Each item box is the whole item - the JP labels carry no chrome
+    # of their own, so every JP glyph pixel of the run sits inside one declared box.
+    # Ink declared, not modal: the JP display type is a 1 px dark-navy OUTLINE (OBJ bank 6
+    # index 4, 271 of the 550 ink pixels of 0xEE572C) around a mid-blue CORE (index 11, 151);
+    # modal ink would paint navy letters with a blue halo - the inverse of the JP look.
+    0xEE572C: {"Collection": [(2, 0, 0, 32, 16, 0, 11, 4),
+                              (1, 0, 0, 32, 16, 0, 11, 4),
+                              (0, 0, 0, 16, 16, 0, 11, 4)]},   # 80x16 canvas
+    0xEE59FC: {"Etiquette":  [(1, 0, 0, 32, 16, 0, 11, 4),
+                              (0, 0, 0, 32, 16, 0, 11, 4)]},   # 64x16 canvas
+    0xEE5C3C: {"Trade":      [(1, 0, 0, 32, 16, 0, 11, 4),
+                              (0, 0, 0, 16, 16, 0, 11, 4)]},   # 48x16 canvas
     # The rules/support panel value rows (にぎり/五路盤/九路盤/…/5目半/ノーマル/なし/最良)
     # are NOT declared here: they ride their own HG02+HG05 pair per value, so they live in
     # `VALUES` below (pass 65). Pass 60 parked them on a wrong reading of the OAM shapes;
