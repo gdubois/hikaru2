@@ -1,16 +1,26 @@
 # Status
 
 ## Resume here (2026-11-28, after pass 74)
-- **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `954944e67921cc645addf028c03336166deadcc6`
-  (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv` (freeplay_menu row
-  re-measured by pass 74); smoke ok; `tools/check.py` green. Shared package gitlink `3ba6200`
-  (art-pass boot probes: `probeboot`, `atlasmap`, `zerowindow`, `shotpair`, `gfxpatch merge`,
-  `gbagfx` 5-bit; pushed).
-- **Resume point**: the graphics queue is EMPTY apart from two engine-sized doors - the VS-counter
-  tile clone (pass 70 map) and the in-match rules-panel opener (unidentified). Scene cards: 12 of
-  14 shipped blind (pass 71, g23 caveat); the two-line composites `0x990138` wait for a live frame
-  from the playtest. What both games need now is the **user playtest** (game 1 v0.3 addendum; game
-  2 = this build).
+- **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
+  `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `954944e67921cc645addf028c03336166deadcc6`
+  (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
+  `tools/check.py` green. Shared package gitlink `3ba6200` (pushed to the package's
+  `origin/main`). BPS NOT cut/pushed - release needs the user (AGENTS ruling).
+- **What is left, in dispatch order** (full detail in `## Next` below):
+  1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
+     build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
+  2. engine-sized doors only, no plate work queued: the VS-counter tile-clone stage
+     (pass 70 map, `atlas_clone` cost sheet) and the in-match rules-panel opener
+     (unidentified - `p75_*` probe routes reproduce the JP-layout softlock family);
+  3. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
+     `gfx_hg05plate` SPEC rows;
+  4. small debts: one stray JP px at campaign-card x7 (pass 69), the 13-byte save-format
+     name clip (Open bugs, save-migration change, not a stage).
+- **Fresh-session gotcha** (paid by pass 74): HG02 label-record items are
+  `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
+  shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
+  from screenshot pixel scans (pill borders and highlight inks wreck naive scans).
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
   standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
   `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
