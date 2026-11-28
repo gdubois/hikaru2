@@ -1,15 +1,15 @@
 # Status
 
-## Resume here (2026-11-28, after pass 69)
+## Resume here (2026-11-28, after pass 70)
 - **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `1006ca736d1f25c037527c7d1ac9cc78df057bb0`
   (26 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv` (re-measured after the
   pass-68 W fix); smoke ok; `tools/check.py` 313 passed / 12 skipped. Shared package gitlink `1af42c2`
   (`FONT4` W hand-fixed, pushed to `origin/main`).
-- **Resume point**: nothing is broken. Two slices were dispatched after pass 68; one returned
-  disproven (pass 69: the campaign-card / label-pool line is dead - the f2920 card already ships
-  CAMPAIGN, the three pools carry no lettering). Still open in `## Next`: the in-match rules-panel
-  opener, the VS-counter kanji blob-map paint (dispatched, in flight), and the un-pinned campaign
-  scene-card OBJ runs.
+- **Resume point**: nothing is broken. The two post-68 slices both closed with verdicts, not
+  stages: the campaign-card ticket was disproven (pass 69) and the VS counters live in shared
+  chrome - in-place paint cannot close them, the clone route is the remaining door (pass 70).
+  Open in `## Next`: the in-match rules-panel opener, the campaign scene-card sweep, the
+  counter-label tile-clone (engine), game 1's smoke fix is **paid** (`a102447`).
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
   standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
   `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
@@ -22,6 +22,11 @@
 
 ## Done
 
+- **VS counters fully mapped, in-place repaint ruled out, 2026-11-28** - entry:
+  `docs/passes/pass-70-2026-11-28-the-vs-counters-live-in-shared-chrome-an-in-place-repaint-cannot-close-them.md`.
+  Fill-attribution (`tools/gfx_windowattrib.py`, new): the counter glyphs are BG chrome tiles
+  `0x841xxx`/`0x842xxx` shared with the boxes/pill plus OBJ overlays; a byte swap cannot close
+  it - only the tile-clone engine route. rankrec rows need nothing (engine text).
 - **Campaign-card ticket disproven, pools pinned clean, 2026-11-28** - entry:
   `docs/passes/pass-69-2026-11-28-the-campaign-card-ticket-dies-the-card-already-ships-campaign-the-pools-carry-no-lettering.md`.
   The f2920 story card IS the pass-67 mode-card map `0x99F8C8` (own atlas, already EN); the
@@ -133,9 +138,10 @@
 The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded):
 1. **In-match rules panel** - the freeplay-SETUP pills shipped whole in pass 65; the *in-match*
    panel (from the SELECT OPTIONS row) never opened on screen - the opener is unidentified.
-2. **VS-counter kanji** (`0 勝` / `0 分`, raw tile art at `0x802000-0x802200` /
-   `0x805400-0x805600`, pass 59) - dispatched 2026-11-28 (VsCounters); blob-map paint like
-   `gfx_nameentry_pillwalk`.
+2. **VS-counter labels** - attribution is DONE (pass 70 map: BG chrome tiles `0x841xxx`/
+   `0x842xxx` + OBJ overlays, shared everywhere). Closing needs the tile-CLONE engine stage
+   (clone chrome tiles to free VRAM + map-cell rewrite, the pass-61 `atlas_clone` cost sheet) -
+   dispatch only as an engine slice, not a plate pass.
 3. **Campaign scene cards beyond the proven routes**: pass-58's other scene OBJ runs
    (arcade/rink backdrops rendered in `work/gfx/campcard/`) were never pinned to a frame; if any
    carries words, they need `gfx_hg05plate` rows of their own.
@@ -237,3 +243,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-67-2026-11-28-the-campaign-card-prints-campaign-one-tile-base-line-was-wrong-pass-55-misdiagnosed.md
 - docs/passes/pass-68-2026-11-28-the-pill-highlight-capsules-paint-out-and-the-four-px-w-gets-a-hand-drawn-glyph.md
 - docs/passes/pass-69-2026-11-28-the-campaign-card-ticket-dies-the-card-already-ships-campaign-the-pools-carry-no-lettering.md
+- docs/passes/pass-70-2026-11-28-the-vs-counters-live-in-shared-chrome-an-in-place-repaint-cannot-close-them.md
