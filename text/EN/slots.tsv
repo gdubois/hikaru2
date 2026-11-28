@@ -7373,3 +7373,9 @@
 0x035BF0	W +%s
 0x035C7C	W +%s.5
 0x043544	0 1 2 3 4 5 6 7 8 9 0
+
+# pass 75: the default player name (ruling 18 - Latin name, coordinator picked
+# HIKARU). Slots 0x0245CC/0x0254E8 are code-pool pointers to the string at
+# 0x08128C, newly extracted as two 1-slot tables.
+0x0245CC	HIKARU
+0x0254E8	HIKARU

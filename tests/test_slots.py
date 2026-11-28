@@ -21,9 +21,9 @@ def test_overlay_parse_snapshot():
     grammar - a comment rule, the tab split, a stripped space - changes this."""
     rows = read_slots(SLOTS)
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
-    assert len(rows) == 7296
+    assert len(rows) == 7299
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "1ddaf1d36ecb0e884a9dce2d4b5bb1a6a18aa8d20d60ab1eecfaa878635a79b0"  # 2026-11-28: shipped-copy compliance edits (pass 73)
+        "d3606cbfb39d53b8e01bdfb6e6c4512249393a0f9f9a9d3e26c28d743a5a3658"  # 2026-11-28: default name -> HIKARU, 洪秀英 -> Suyong Hong (pass 75)
 
 
 def test_values_keep_their_own_spaces():

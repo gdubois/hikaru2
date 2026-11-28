@@ -1,12 +1,16 @@
 # Status
 
-## Resume here (2026-11-28, after pass 74)
+## Resume here (2026-11-28, after pass 79)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `954944e67921cc645addf028c03336166deadcc6`
   (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
   `tools/check.py` green. Shared package gitlink `a63c609` (rule 16/17 copy-rule wording; pushed
   `origin/main`). BPS NOT cut/pushed - release needs the user (AGENTS ruling).
+- **The build is stale for text**: `954944e6…` predates every 2026-11-28 overlay row (default
+  name HIKARU, the W/L/D counters, the copy-compliance edits). Coordinator step when the live
+  text agents land: `build.py` -> `tools/qa_shots.py` battery -> `smoke.py` -> re-pin
+  `tests/test_slots.py`'s overlay hash.
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
@@ -33,6 +37,12 @@
 
 ## Done
 
+- **Default player name ships as HIKARU; the counter inventory trap, 2026-11-28** - entry:
+  `docs/passes/pass-75-2026-11-28-the-default-name-ships-as-hikaru-short-form-slot-addresses-bite.md`.
+  Two missed code-pool tables (`0x0245CC`/`0x0254E8` -> `コナミ` at `0x08128C`) extracted, EN =
+  HIKARU, rankrec scratch-ROM shot proves it; 103 tables / 215 streams still byte-exact, corpus
+  pins 1106/1094/37644, overlay pin 7298 rows. `tools/jp_backlog.py` (new) is the inventory tool -
+  it compares slot addresses as ints because `text/EN/slots.tsv` carries short-form addresses.
 - **SELECT-menu pills centred via HG02 x_attr shifts, 2026-11-28** - entry:
   `docs/passes/pass-74-2026-11-28-the-select-menu-pills-centred-the-words-slide-on-their-x-attrs.md`.
   `ATTR_DX` in `gfx_hg05plate` slides each word's x_attr u16s (+1..+4 px) onto the JP pill centres
@@ -270,3 +280,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-72-2026-11-28-shared-bump-the-art-pass-boot-probes-arrive-atlasmap-becomes-a-shim.md
 - docs/passes/pass-73-2026-11-28-rules-value-pills-centred-shipped-copy-compliance-sweep.md
 - docs/passes/pass-74-2026-11-28-the-select-menu-pills-centred-the-words-slide-on-their-x-attrs.md
+- docs/passes/pass-75-2026-11-28-the-default-name-ships-as-hikaru-short-form-slot-addresses-bite.md

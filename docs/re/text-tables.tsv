@@ -100,3 +100,5 @@ table_start	table_end	slots	target_min	target_max	first_string
 0x77F0B0	0x77F0F8	18	0x77ED60	0x77F06B	一番大きい辺↓はどこでしょ↓う？
 0x77FDE0	0x77FE24	17	0x77FB00	0x77FD9A	石の強弱も考↓えて大きなと↓ころに向かっ↓てください。
 0x7BEC10	0x7BEC20	4	0x7BDAD7	0x7BEBFB	生きている
+0x0245CC	0x0245D0	1	0x08128C	0x08128C	コナミ (default player name, code pool)
+0x0254E8	0x0254EC	1	0x08128C	0x08128C	コナミ (default player name, code pool)

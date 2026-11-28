@@ -26,7 +26,7 @@ if not os.path.exists(ROM):
 def corpus(tmp_path_factory):
     out = tmp_path_factory.mktemp("text")
     stats, rstats, istats = textex.extract(ROM, TABLES, str(out))
-    assert len(stats) == 101
+    assert len(stats) == 103
     assert len(rstats) == 13
     assert len(istats) == 99
     return str(out)
@@ -34,22 +34,22 @@ def corpus(tmp_path_factory):
 
 def test_roundtrip_is_byte_exact_on_every_table(corpus):
     n, problems, holes = textex.reassemble(ROM, corpus)
-    assert n == 213, "101 tables + 13 record streams + 99 inline streams"
+    assert n == 215, "103 tables + 13 record streams + 99 inline streams"
     assert problems == [], problems[:5]
     assert holes == [], ["%06X@%06X" % (b, ts) for ts, b in holes[:5]]
 
 
 def test_extraction_counts_match_phase_1_facts(corpus):
     stats, rstats, istats = textex.extract(ROM, TABLES, corpus + "_again")
-    assert sum(s[1] for s in stats) == 1104, "pointer slots (docs/re/text.md)"
-    assert sum(s[2] for s in stats) == 1092, "distinct strings"
+    assert sum(s[1] for s in stats) == 1106, "pointer slots (docs/re/text.md)"
+    assert sum(s[2] for s in stats) == 1094, "distinct strings"
     strs = {}
     for _, rows in textex.read_text(corpus):
         for kind, _entry, off, raw in rows:
             if kind == "ptr":
                 strs.setdefault(off, raw)
-    # claimed bytes are disjoint: 1104 slot spans + 1092 string spans incl. NUL
-    assert 1104 * 4 + sum(len(r) + 1 for r in strs.values()) == 37629
+    # claimed bytes are disjoint: 1106 slot spans + 1093 string spans incl. NUL
+    assert 1106 * 4 + sum(len(r) + 1 for r in strs.values()) == 37644
     # pads are disjoint by construction and fill the hulls' unclaimed bytes
     pad = sum(s[4] for s in stats) + sum(r[3] for r in rstats)
     assert pad == 3875 + 13462, pad
