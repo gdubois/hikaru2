@@ -4,35 +4,112 @@ A fan translation of **Hikaru no Go 2** (Game Boy Advance, Konami/KCEJ, 2002; JP
 `HIKARUNOGO2`, game code `AKEJ`, 16 MB). Japanese ROM required and **not included** - no ROM or
 savestate may be committed here (`.gitignore` and the pre-commit hook both enforce it).
 
-Status: **seeded 2026-11-25, Phase 1 (recon) not started**. This game has no upstream translation to
-build on, so text extraction, translation and redrawn graphics are all in scope - unlike
-[`../hikaru`](../hikaru), where the game-1 text came from the open-source hikago v0.3 patch. See
-`docs/status.md` for the standing state and `docs/re/kinship-with-game1.md` for how far the two games
-actually share anything.
+Unlike [the first game](https://github.com/gdubois/hikaru), this one has **no upstream translation**
+to build on: the text was extracted from the cart, translated, and re-inserted here, and every piece of
+in-game text drawn as graphics is redrawn here too. The result is a **single standalone patch** - no
+other patch needed.
+
+**Alpha 1** (2026-11-28): the game is playable start to finish in English. Two counters in the match
+HUD and two story cards are still Japanese - see *Known issues*.
+
+**Just want to play?** See [Install](#install). This repository holds no game data you can play.
+
+**Found a bug?** [Open an issue](../../issues/new): name the screen, say what is still Japanese or
+mis-translated, attach a savestate if you can.
+
+## Install
+
+1. Dump **Hikaru no Go 2 (Japan).gba** - 16 MiB, SHA-1
+   `c2ba3a59aaa0a6f607d570500f4d085222869908`.
+2. Apply **`Hikaru-no-Go-2-English.bps`** from [Releases](../../releases). Any BPS patcher works
+   (LunarIPS, [`fliip/beat`](https://github.com/fliip/beat)).
+
+The current patch is 350,863 bytes, SHA-1 `a10a9c9265f11c705694689426ee1a6fb4e5ea01`; it expects the
+dump above and produces a ROM with SHA-1 `954944e67921cc645addf028c03336166deadcc6` (crc32 `AC20583A`).
+The patch is self-verifying, so a wrong base fails loudly instead of semi-working.
+
+Japanese saves keep working: the save format is untouched by the patch.
+
+## Translation status
+
+| Part | Status |
+|---|---|
+| Dialogue, story text, menus, system messages | Translated - 7,296 English strings over 7,380 extracted text slots (101 pointer tables plus the record and inline streams) |
+| Text drawn as graphics (menu chrome, tabs, mode cards, panels, banners, marquee, story speaker cards) | Redrawn in English, 27 build stages |
+| Name entry | Boots on the Latin A-Z grid with `OK`; two of the three mode pills blanked |
+| Match-record names | Western name order with the honorific ladder from the shared rules file |
+| Title logo, brush-kanji name splashes, decorative background kanji | Left in Japanese (deliberate) |
+
+### Known issues
+
+- The **win/loss counters in the match HUD** are still Japanese: those digits-and-label glyphs live in
+  shared background chrome, so closing them needs an engine-side tile change, not a art swap.
+- **Two two-line story scene cards** (`0x990138`) still show their Japanese lettering; they need one
+  in-game frame that no scripted route reaches yet.
+- **Name entry**: the third mode pill (the kana toggle, `あ→お`) still carries its Japanese lettering.
+  The keypad never switches to kana, so it is leftover art, not a mode you can reach.
+- One stray Japanese pixel on campaign card x7.
+- The freeplay opponent list keeps its 13-byte name field clipped in save data (nothing draws those
+  names today; fixing it means a save-format change with save migration).
+
+## Build your own patched ROM
+
+Needs Python 3.12+, git submodules, and your own dump of the Japanese game.
+
+```sh
+git clone --recurse-submodules https://github.com/gdubois/hikaru2
+cd hikaru2
+# copy your dump to: rom/Hikaru no Go 2 (Japan).gba
+#   (16 MiB, SHA-1 c2ba3a59aaa0a6f607d570500f4d085222869908; the build refuses any other dump)
+python3 -X utf8 build.py        # -> "build/Hikaru no Go 2 (English).gba"
+python3 -X utf8 tools/check.py  # pytest gate + text lints
+```
+
+To cut the release patch yourself:
+
+```sh
+python3 -X utf8 tools/shared/tools/bps.py make "rom/Hikaru no Go 2 (Japan).gba" \
+  "build/Hikaru no Go 2 (English).gba" dist/Hikaru-no-Go-2-English.bps
+```
+
+## QA, so you know what was actually looked at
+
+- `tools/qa_shots.py` runs a scripted tour of 22 screens (title, mode select, management, records,
+  options, the whole free-play match chain, the survival ladder, campaign story dialogue) on a real
+  mGBA run and diffs every shot against a measured baseline; all 22 are green on the released build.
+- `tools/smoke.py` boots the build in Mesen and checks that frames come out non-black.
+- Text round-trip is byte-exact: all 213 extracted text streams reassemble to the original bytes, so
+  the patch cannot have shifted a table.
 
 ## Commands
 
 | what | command |
 |---|---|
-| build | `python3 -X utf8 build.py` - identity build until stages exist |
-| check | `python3 -X utf8 tools/check.py` - the pytest gate, also run by `tools/hooks/pre-commit` |
-| smoke | `python3 -X utf8 tools/smoke.py --out work/qa/smoke --route tools/routes/boot.txt --smoke` |
-| reach a screen | `tools/mgba_run.py ROM --frames N --route tools/routes/<name>.txt --shot F` |
+| build | `python3 -X utf8 build.py` |
+| check | `python3 -X utf8 tools/check.py` - also run by `tools/hooks/pre-commit` |
+| smoke | `python3 -X utf8 tools/smoke.py "build/Hikaru no Go 2 (English).gba" --smoke` |
+| screen battery | `python3 -X utf8 tools/qa_shots.py` (needs `rom/`) |
+| reach one screen | `tools/mgba_run.py ROM --frames N --route tools/routes/<name>.txt --shot F` |
 
 A fresh clone needs `git config core.hooksPath tools/hooks` once, or the commit gate is dead.
 
 ## Layout
 
-- `AGENTS.md` - the agent instruction file (commands, paths, rulings); `CLAUDE.md` imports it.
-- `docs/` - `status.md` (standing state + pass log), `decisions.md`, `coding-standards.md`,
-  `reviewer-brief.md`, `skill-gotchas.md`, `fonts.md`, `re/` (reverse-engineering notes).
-- `tools/` - the tool layer, copied from the game-1 repo; `tools/README.md` maps it and
-  `tools/coupling.py` reports which tools are game-1-specific.
-- `rom.sha1` pins the dump the build refuses to run without; `rom/`, `build/`, `work/`, `dist/` are
-  gitignored.
-- `glossary.md` - names and terms, seeded from game 1.
+- `text/` - the extracted corpus (one TSV per pointer table or stream) and the English overlay in
+  `text/EN/slots.tsv`. Translation fixes go here.
+- `patches/` - byte-level stages: graphics redraws, engine patches, the free-space text insertion.
+- `tools/` - the build/QA tool layer; `tools/shared/` is a git submodule
+  ([`gba-re-tools`](https://github.com/gdubois/gba-re-tools)) shared with the first game.
+- `docs/` - `status.md` (standing state + pass log), `decisions.md` (rulings with their reasons),
+  `re/` (reverse-engineering notes), `fonts.md` (the fonts used in the redrawn art and their licences).
+- `glossary.md` - binding names and terms, seeded from game 1.
+- `AGENTS.md` - instructions for coding agents (`CLAUDE.md` points at it).
 
-The tool layer is shared by design: after game 2's Phase 1 names the real differences it becomes a
-package consumed by both repos (rulings 29 + 30 in `../hikaru/docs/decisions.md`).
+## Licence
 
-See `LICENSE` for the code's terms; the ROM and its art belong to Konami.
+Tools and English translation: MIT. The original Japanese text and art belong to Konami and are
+included only so the translation can be checked against them. Hikaru no Go is (c) Konami; this project
+is not affiliated with them. Do not share patched ROMs.
+
+The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very
+welcome.
