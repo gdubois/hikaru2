@@ -36,14 +36,14 @@ def insert(rom, overrides):
     if not overrides:
         raise SystemExit("no overrides found - check --en path (file or dir)")
     blobs = [(slot, text.encode("cp932") + b"\x00") for slot, text in overrides]
-    need = sum(len(b) for _, b in blobs) + len(blobs)  # slack for the pad byte below
+    need = sum(len(b) for _, b in blobs) + 3 * len(blobs)  # slack for the word-align steps
     run = max(runs_of(rom, 0x00, need), key=lambda r: r[1])
     rom = bytearray(rom)
     at = run[0]
     placed = []
     for slot, blob in blobs:
-        if at & 1:
-            at += 1  # the match-result panel printer drops odd-addressed strings (pass 28)
+        while at & 3:
+            at += 1  # the match-result panel printer drops fragments not word-aligned: an even-but-not-%4 '+Res' vanished on the f7800 winner line (pass 28 rule, widened by the label-pool pass)
         cur = struct.unpack_from("<I", rom, slot)[0]
         if not 0x08000000 <= cur < 0x09000000:
             raise SystemExit(f"slot 0x{slot:X} holds {cur:08X}, not a 0x08xxxxxx pointer")
