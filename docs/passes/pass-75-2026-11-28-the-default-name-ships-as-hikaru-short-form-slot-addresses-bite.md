@@ -41,3 +41,22 @@ counters stay invisible until the next `build.py`, which is the coordinator's.
 check must normalise to int first (`tools/slots.read_slots` already returns ints) - a string
 key silently reports translated strings as missing, and the result is a duplicate row that
 only the enwidth gate catches.
+
+### Same pass: the engine-text backlog slice (dispatched)
+- Of 117 backlog rows exactly **one** needed a new EN row: `0x687408 洪秀英` -> **Suyong
+  Hong** - VIZ's own English edition prints that spelling (Vol. 9 blurb), it matches the
+  ROM's furigana ホン・スヨン (`0x74924C`) and it is Western order (rules 2). A glossary
+  row was added and pass 21's keep-JP verdict for that row is reversed; the pool sibling
+  is `0x687404` 椿俊郎 -> `Toshiro Tsubaki`.
+- 12 rows verified as **already shipped** under short-form addresses (the link errors, the
+  END-game confirm pair, the 4-slot file-full box, `was not found.`,
+  `Name: %s%s.↓Is that OK?`); `%s`/`%2d`-only rows are `noop-format`; separators, digits,
+  numerals, the keyboard grids and the 0x6D04DC-group (jp already English) are `leave:`d.
+- Proven on a scratch ROM: name confirm f1010 reads `Name: HIKARU-kun. / Is that OK?`;
+  the END-game menu line f6300 reads `Ask the rival to agree to END GAME.`
+- New route `tools/routes/freeplay_endgame.txt` (the END-GAME family: SELECT -> END GAME
+  after 40 sweep moves). Single-player never shows the Yes/No pair, so `0x011D1C/0x011D20`
+  stay unproven by design - link/2P-only, and one mGBA instance cannot run a link game.
+- Verify on the next real build: on a text-only scratch ROM the name-entry keyboard still
+  boots the kana page and the 男/女 buttons show kanji. Expected (no engine/gfx stages in
+  that ROM) - the battery must confirm ruling 23 holds on the built ROM.

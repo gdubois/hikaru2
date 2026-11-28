@@ -7379,3 +7379,11 @@
 # 0x08128C, newly extracted as two 1-slot tables.
 0x0245CC	HIKARU
 0x0254E8	HIKARU
+
+# pass 79b engine-text backlog (docs/re/jp-backlog.tsv): the one row still open.
+# 洪秀英 = the Korean insei; the ROM's own reading is ホン・スヨン (0x74924C) and the
+# settled English form is "Suyong Hong" (Western order, rules 2), the same shape as the
+# shipped pool sibling 0x687404 "Toshiro Tsubaki". Glossary row proposed, not added.
+# Every other backlog row this pass reviewed already has an EN row here under the legacy
+# short-form address (0x3681C for 0x03681C etc.); the rest are format-only or leave-classes.
+0x687408	Suyong Hong

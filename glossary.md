@@ -54,6 +54,7 @@ here, with the contradiction noted.
 | 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Seiji Ogata) |
 | 芦原弘幸 | Hiroyuki Ashihara | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
 | 虎次郎 | Torajiro | - | game-2-only: Sai's first host, named in the farewell block (`0x724988` "私にその身を貸し与えた虎次郎", 140 years ago); the childhood name of the historical Honinbo Shusaku, whom Sai possessed | "Gocharo", "Kojuro" | no ROM furigana - the ordinary kun reading; mark verified against the g1 patch if 虎次郎 ever surfaces there |
+| 洪秀英 | Suyong Hong | - | game-2-only: the Korean insei in the name/label pool `0x687404` (slot `0x687408`), the sibling of 椿俊郎 above; VIZ's English edition prints exactly "Suyong Hong" (Vol. 9 blurb), and that is Western order (rules 2) over the ROM furigana ホン・スヨン (`0x74924C`). Pass 21 left it JP; pass 75 reversed that | "Hon Suyong" (the Japanese reading in Japanese order), "Hong Su-yeong" (the Korean romanisation - not what the licensed edition uses) |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -172,8 +173,9 @@ here, with the contradiction noted.
   "Thank you very much." would split one phrase two ways), while お願いします takes g1's
   "Let's begin."
 - 2026-11-25 label pool (pass 21): pool 0x687404 closed as translated-or-kept-JP. The digit
-  and counter rows (０-９ and ' ０'-'１０', 〇 and 一-千) and 洪秀英 (0x687408) stay JP -
-  alignment/metrics tokens, not UI copy; the ruling is per row-group in `docs/passes/` pass 21.
+  and counter rows (０-９ and ' ０'-'１０', 〇 and 一-千) stay JP - alignment/metrics
+  tokens, not UI copy; the ruling is per row-group in `docs/passes/` pass 21. 洪秀英
+  (0x687408) is the one row pass 21 kept that pass 75 reversed: `Suyong Hong` (VIZ spelling).
   男の子/女の子 = BOY/GIRL and くん/さん = " kun"/" san" were already shipped in batch 1, so
   those rulings needed no new rows. Staff credits are romanised (controller override of
   decisions.md #11 for this pool only).

@@ -1,0 +1,117 @@
+slot	table	jp	verdict
+0x00D3CC	00D3CC	通信エラーが発生しました。	done
+0x00DBC4	00D3CC	しばらくお待ちください。	done
+0x00DD80	00D3CC	通信エラーが発生しました。	done
+0x011D1C	011D1C	終局に同意しますか？↓Д:はい↓Е:いいえ	done
+0x011D20	011D1C	終局に同意しますか？↓Ё:はい↓ЗИ:いいえ	done
+0x011E2C	011D1C	%s%s↓	noop-format
+0x011F18	011D1C	%s(%s)%s↓	noop-format
+0x011FFC	011D1C	０１２３４５６７８９	leave:full-width digit table, renders as Arabic digits
+0x017184	016EF4	───	leave:box-drawing rule, no text
+0x01AD6C	01AD6C	～%2d/%2d	noop-format
+0x01BA74	01B9D8	%2d位	copy
+0x01BA9C	01B9D8	%2d勝%2d敗	copy
+0x01BAD0	01B9D8	%2d勝%2d敗%2d位	copy
+0x01CC38	01CC38	%2d位	copy
+0x01CC60	01CC38	%2d勝%2d敗	copy
+0x01CC94	01CC38	%2d勝%2d敗%2d位	copy
+0x029DA0	029D28	・	leave:nakaguro separator only, kept (0x29E3C/0x29EC8 keep it too)
+0x029E28	029D28	・	leave:nakaguro separator only, kept
+0x02DC8C	02DC8C	%3d勝 %3d敗 %3d分	copy
+0x02DC90	02DC8C	%s	noop-format
+0x02DD38	02DC8C	VS　%s	noop-format
+0x02E014	02DC8C	%3d勝 %3d敗	copy
+0x02E018	02DC8C	%3d分	copy
+0x031864	031768	%8s    ‥%2d	noop-format
+0x031904	031768	%-8s    ‥%2d	noop-format
+0x035ACC	0357E0	－－－－－－	leave:dash rule, no text
+0x035CCC	035CCC	ありません	done
+0x035D0C	035CCC	新規作成	leave:ruling 23, kana keyboard button unreachable under Latin-only entry
+0x035D6C	035D6C	ファイルが	done
+0x035D70	035D6C	いっぱいで	done
+0x035D74	035D6C	新規作成で	done
+0x035D78	035D6C	きません	done
+0x03681C	03681C	%s%s　に決定します↓よろしいですか？	done
+0x036FE0	03681C	アイウエオハヒフヘホガギグゲゴカキクケコマミムメモザジズゼゾサシスセソヤ　ユ　ヨダヂヅデドタチツテトラリルレロバビブベボナニヌネノワ　ヲ　ンパピプペポァィゥェォ－～　　　　　　　　	leave:ruling 23, kana keyboard page
+0x03707C	03681C	ＡＢＣＤＥｊｋｌｍｎ！？＆（）ＦＧＨＩＪｏｐｑｒｓ＜＞＊＃＋ＫＬＭＮＯｔｕｖｗｘ＾；％「」ＰＱＲＳＴｙｚ０１２／＠○□ГＵＶＷＸＹ３４５６７→БА◆ВＺａｂｃｄ８９　　　　　　　　	leave:keyboard grid, jp already ASCII
+0x0434AC	0434AC	０１２３４５６７８９	leave:full-width digit table
+0x080FD0	080FD0	１	leave:full-width digit
+0x080FD4	080FD0	２	leave:full-width digit
+0x080FD8	080FD0	３	leave:full-width digit
+0x687408	687404	洪秀英	done
+0x687594	687404	０	leave:full-width digit
+0x687598	687404	１	leave:full-width digit
+0x68759C	687404	２	leave:full-width digit
+0x6875A0	687404	３	leave:full-width digit
+0x6875A4	687404	４	leave:full-width digit
+0x6875A8	687404	５	leave:full-width digit
+0x6875AC	687404	６	leave:full-width digit
+0x6875B0	687404	７	leave:full-width digit
+0x6875B4	687404	８	leave:full-width digit
+0x6875B8	687404	９	leave:full-width digit
+0x6875C0	687404	〇	leave:kanji numeral, consumer not identified
+0x6875C4	687404	一	leave:kanji numeral, consumer not identified
+0x6875C8	687404	二	leave:kanji numeral, consumer not identified
+0x6875CC	687404	三	leave:kanji numeral, consumer not identified
+0x6875D0	687404	四	leave:kanji numeral, consumer not identified
+0x6875D4	687404	五	leave:kanji numeral, consumer not identified
+0x6875D8	687404	六	leave:kanji numeral, consumer not identified
+0x6875DC	687404	七	leave:kanji numeral, consumer not identified
+0x6875E0	687404	八	leave:kanji numeral, consumer not identified
+0x6875E4	687404	九	leave:kanji numeral, consumer not identified
+0x6875EC	687404	十	leave:kanji numeral, consumer not identified
+0x6875F0	687404	百	leave:kanji numeral, consumer not identified
+0x6875F4	687404	千	leave:kanji numeral, consumer not identified
+0x687788	687404	０	leave:full-width digit
+0x68778C	687404	１	leave:full-width digit
+0x687790	687404	２	leave:full-width digit
+0x687794	687404	３	leave:full-width digit
+0x687798	687404	４	leave:full-width digit
+0x68779C	687404	５	leave:full-width digit
+0x6877A0	687404	６	leave:full-width digit
+0x6877A4	687404	７	leave:full-width digit
+0x6877A8	687404	８	leave:full-width digit
+0x6877AC	687404	９	leave:full-width digit
+0x6877B0	687404	１０	leave:full-width digits
+0x6D0498	6D0498	I nigiri.	noop-format
+0x6D04DC	6D0498	You'll take black.	leave:jp column already English
+0x6D0520	6D0498	I'll take black.	leave:jp column already English
+0x6D7778	6D7774	[01]	noop-format
+0x6D777C	6D7774	[02]	noop-format
+0x6D7780	6D7774	[03]	noop-format
+0x6D7784	6D7774	[04]	noop-format
+0x6D7788	6D7774	[05]	noop-format
+0x6D778C	6D7774	[06]	noop-format
+0x6D7790	6D7774	[07]	noop-format
+0x6D7794	6D7774	[08]	noop-format
+0x6D7798	6D7774	[09]	noop-format
+0x6D779C	6D7774	[0A]	noop-format
+0x6D77A0	6D7774	[0B]	noop-format
+0x6D77A4	6D7774	[0C]	noop-format
+0x6D77A8	6D7774	[0D]	noop-format
+0x6D77AC	6D7774	[0E]	noop-format
+0x6D77B0	6D7774	[0F]	noop-format
+0x6D77B4	6D7774	[10]	noop-format
+0x6D77B8	6D7774	[11]	noop-format
+0x6D77BC	6D7774	[12]	noop-format
+0x6D77C0	6D7774	[13]	noop-format
+0x6D77C4	6D7774	[14]	noop-format
+0x6D77C8	6D7774	[15]	noop-format
+0x6D77CC	6D7774	[16]	noop-format
+0x6D77D0	6D7774	[11]	noop-format
+0x6D77D4	6D7774	[11]	noop-format
+0x6D77D8	6D7774	[10]	noop-format
+0x6D77DC	6D7774	[04]	noop-format
+0x6D77E0	6D7774	[05]	noop-format
+0x6D79EC	6D7774	[18]	noop-format
+0x6D79F0	6D7774	0	noop-format
+0x6D79F4	6D7774	H	noop-format
+0x6D79F8	6D7774	`	leave:backtick, jp already ASCII
+0x6D79FC	6D7774	[18]	noop-format
+0x6D7A00	6D7774	0	noop-format
+0x6D7A04	6D7774	H	noop-format
+0x6D7A08	6D7774	`	leave:backtick, jp already ASCII
+0x6D7A90	6D7774	[0A][01]	noop-format
+0x6D7A94	6D7774	[0A][01]	noop-format
+0x6D7A98	6D7774	[0A][01]	noop-format
+0x6D7A9C	6D7774	[0A][01]	noop-format
