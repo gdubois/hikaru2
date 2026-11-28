@@ -1,15 +1,14 @@
 # Status
 
-## Resume here (2026-11-28, after pass 70)
-- **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `1006ca736d1f25c037527c7d1ac9cc78df057bb0`
-  (26 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv` (re-measured after the
-  pass-68 W fix); smoke ok; `tools/check.py` 313 passed / 12 skipped. Shared package gitlink `1af42c2`
-  (`FONT4` W hand-fixed, pushed to `origin/main`).
-- **Resume point**: nothing is broken. The two post-68 slices both closed with verdicts, not
-  stages: the campaign-card ticket was disproven (pass 69) and the VS counters live in shared
-  chrome - in-place paint cannot close them, the clone route is the remaining door (pass 70).
-  Open in `## Next`: the in-match rules-panel opener, the campaign scene-card sweep, the
-  counter-label tile-clone (engine), game 1's smoke fix is **paid** (`a102447`).
+## Resume here (2026-11-28, after pass 71)
+- **State**: build `build/Hikaru no Go 2 (English).gba` sha1 `dc72c4de27fa74aaff47c74c8d785d6cbe95b126`
+  (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
+  `tools/check.py` green. Shared package gitlink `1af42c2` (`FONT4` W hand-fixed, pushed).
+- **Resume point**: the graphics queue is EMPTY apart from two engine-sized doors - the VS-counter
+  tile clone (pass 70 map) and the in-match rules-panel opener (unidentified). Scene cards: 12 of
+  14 shipped blind (pass 71, g23 caveat); the two-line composites `0x990138` wait for a live frame
+  from the playtest. What both games need now is the **user playtest** (game 1 v0.3 addendum; game
+  2 = this build).
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
   standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
   `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
@@ -22,6 +21,12 @@
 
 ## Done
 
+- **12 campaign scene cards shipped blind, 2 held for a live frame, 2026-11-28** - entry:
+  `docs/passes/pass-71-2026-11-28-the-story-s-speaker-cards-ship-12-place-cards-blind-a-live-frame-is-unknowable.md`.
+  Family = 16 standalone HG02+HG05 pairs, one strip (`0x380-0x3BF`); sweep pinned all 25 story
+  streams - no cold route crosses a scene boundary, the `0x20000000` warp half-loads. `gfx_cardview
+  .py` (new) decodes the cards; `tests/test_gfx_campaign_cards.py` pins writes/fit/ink. Build
+  `dc72c4de…`, battery 22/22, smoke ok.
 - **VS counters fully mapped, in-place repaint ruled out, 2026-11-28** - entry:
   `docs/passes/pass-70-2026-11-28-the-vs-counters-live-in-shared-chrome-an-in-place-repaint-cannot-close-them.md`.
   Fill-attribution (`tools/gfx_windowattrib.py`, new): the counter glyphs are BG chrome tiles
@@ -142,11 +147,11 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    `0x842xxx` + OBJ overlays, shared everywhere). Closing needs the tile-CLONE engine stage
    (clone chrome tiles to free VRAM + map-cell rewrite, the pass-61 `atlas_clone` cost sheet) -
    dispatch only as an engine slice, not a plate pass.
-3. **Campaign scene cards beyond the proven routes**: pass-58's other scene OBJ runs
-   (arcade/rink backdrops rendered in `work/gfx/campcard/`) were never pinned to a frame; if any
-   carries words, they need `gfx_hg05plate` rows of their own.
-4. Small debts: `smoke.py`'s first-flag-is-the-ROM-path fix owed to game 1; the one stray JP px
-   at campaign-card x7 (needs pad-tile clone + engine DMA wiring, pass 69).
+3. **Two-line scene cards** `0x990138` (KI-IN GO CENTER + GAME ROOM / EXAM ROOM) - shipped
+   nowhere: mixed-height band alignment is derived only. When the playtest crosses a Ki-in
+   transition, `objmap --runs` at the card frame pins it; then two `gfx_hg05plate` SPEC rows.
+4. Small debts: the one stray JP px at campaign-card x7 (needs pad-tile clone + engine DMA
+   wiring, pass 69). (`smoke.py` first-flag-is-ROM-path: **paid** 2026-11-28, game 1 `a102447`.)
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
@@ -244,3 +249,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-68-2026-11-28-the-pill-highlight-capsules-paint-out-and-the-four-px-w-gets-a-hand-drawn-glyph.md
 - docs/passes/pass-69-2026-11-28-the-campaign-card-ticket-dies-the-card-already-ships-campaign-the-pools-carry-no-lettering.md
 - docs/passes/pass-70-2026-11-28-the-vs-counters-live-in-shared-chrome-an-in-place-repaint-cannot-close-them.md
+- docs/passes/pass-71-2026-11-28-the-story-s-speaker-cards-ship-12-place-cards-blind-a-live-frame-is-unknowable.md

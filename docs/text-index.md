@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (19)
+## painted (20)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -26,6 +26,7 @@ g19 | free-play / course rules + support panel value rows (the six rules pills, 
 g20 | collection submenu: the three tab banners (コレクション / エチケット / トレード) | OBJ tile art | HG02+HG05 word pairs 0xEE572C / 0xEE59FC / 0xEE5C3C (payloads 0xEE577C / 0xEE5A3C / 0xEE5C7C) | コレクション エチケット トレード | COLLECTION / ETIQUETTE / TRADE | OBJ bank 6, JP inks kept: fill 11 (mid-blue core) + 1 px outline 4 (dark navy), blank body 0 on transparency | canvases = the word items summed in live-OAM order at f3450: 0xEE572C 80x16 (32+32+16 at x84/116/148), 0xEE59FC 64x16 (32+32 at x90/122), 0xEE5C3C 48x16 (32+16 at x97/129) | patches/gfx_collection_tabs.tsv | * | painted
 g21 | mode-entry cards: campaign card label (the free-play/survival cards already ride the shipped corner-tag records) | BG tile art (HG01 map + own HG04 atlas) | - | キャンペーン | CAMPAIGN | JP ink 7,3 kept; box x8 - cell 0's blank block is shared by the 44 pad cells (one stray JP px at x7, pass-59 limit) | 30x2 map 0x99F8C8, atlas 0x99F950 (8 blocks bpp4), BG char base 0x4000 -> VRAM 0x7800 | patches/gfx_mode_cards.tsv | * | painted
 g22 | name entry: the three mode-pill HIGHLIGHT capsules (keyboard cursor on the pill row) | OBJ tile art | HG02+HG05 pairs 0x8231F0 / 0x823370 / 0x8234F0 (body runs 0x823270 / 0x8233F0 / 0x823570) | ひらがな カタカナ 英数字 | (blank) - the A-Z 0-9 label rides the un-highlighted pill (g01) | capsule face 6; the JP ink indices 13/14/15 are erased to 6 and every other pixel of the run stays byte-identical | 32x16 body item per pair (item 1); word box local x5-31, y4-11; the 8x16 right cap (item 0) untouched | patches/gfx_nameentry_pillwalk.tsv | * | painted
+g23 | campaign story: the 14 remaining scene-transition place cards (2 shipped as g15) | OBJ tile art | HG02+HG05 pairs 0x98ECF8 0x98F1E8 0x98F6D8 0x98FC48 0x991518 0x9917E8 0x9919A8 0x991B68 0x992078 0x9924D8 0x9927A8 0x992C08 | 日本棋院1Fロビー 5F記者室 6F天元の間 6F大広間 伊角の部屋 森下の家 越智の邸 碁会所 ハンバーガーショップ スケート場 囲碁フェスティバル 繁華街 | KI-IN 1F LOBBY / 5F PRESS ROOM / 6F TENGEN ROOM / 6F HALL / SUMIKORO ROOM / MORISHITA / OCHI HOME / GO PARLOR / BURGER SHOP / SKATING RINK / GO FESTIVAL / DOWNTOWN | OBJ pal2, white ink 15 declared - same as the two live cards (g15) | cards load into strip slots 0x380-0x3BF (OBJ VRAM 0x17000); canvases measured from the JP ink rows (work/gfx/sweep/CARDS.md) | patches/gfx_campaign_cards.tsv | * | painted
 
 ## shipped (9)
 

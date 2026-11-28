@@ -298,6 +298,35 @@ SPEC.update({pair: {word: idxs} for pair, (word, idxs) in VALUES.items()})
 # pill. Every record here carries index 10, so the caps are black on every pill.
 INK = {pair: 10 for pair in VALUES}
 
+# The campaign scene-transition cards (pass 71, work/gfx/sweep/CARDS.md): 16 standalone
+# HG02+HG05 OBJ pairs in one bank (0x98ECF8-0x992E48), all loading into the same strip
+# slots 0x380-0x3BF (OBJ VRAM 0x17000); 2 ship via gfx_campaign_titles' carriers (pass 58).
+# Item lists = on-screen order = reversed record order; the caps are white ink 15 in OBJ
+# pal2 - the same recipe the two shipped cards prove live. The 12 rows below have NO live
+# frame yet (the scene cursor warp half-loads: strip empty), so each word is only shipped
+# where its fit against the measured JP canvas is certain and the JP reading is grounded in
+# shipped text/schedule rows or glossary.md. Held, not shipped: the two-line composites
+# 0x990138 (KI-IN GO CENTER + GAME ROOM / EXAM ROOM) - mixed-height band alignment is
+# derived, not screen-proven; ship when a live frame exists. MORISHITA's card is 48 px:
+# "HOME" does not fit, the bare surname is the itinerary reading.
+SPEC.update({
+    0x98ECF8: {"KI-IN 1F LOBBY":       [4, 3, 2, 1, 0]},   # 日本棋院 1F ロビー
+    0x98F1E8: {"KI-IN 5F PRESS ROOM":  [4, 3, 2, 1, 0]},   # 日本棋院 5F 記者室
+    0x98F6D8: {"KI-IN 6F TENGEN ROOM": [4, 3, 2, 1, 0]},   # 日本棋院 6F 天元の間
+    0x98FC48: {"KI-IN 6F HALL":        [4, 3, 2, 1, 0]},   # 日本棋院 6F 大広間
+    0x991518: {"SUMIKORO ROOM":        [2, 1, 0]},         # 伊角の部屋
+    0x9917E8: {"MORISHITA":            [1, 0]},            # 森下の家 (48 px canvas)
+    0x9919A8: {"OCHI HOME":            [1, 0]},            # 越智の邸
+    0x991B68: {"GO PARLOR":            [1, 0]},            # 碁会所
+    0x992078: {"BURGER SHOP":          [3, 2, 1, 0]},      # ハンバーガーショップ
+    0x9924D8: {"SKATING RINK":         [2, 1, 0]},         # スケート場
+    0x9927A8: {"GO FESTIVAL":          [3, 2, 1, 0]},      # 囲碁フェスティバル
+    0x992C08: {"DOWNTOWN":             [1, 0]},            # 繁華街
+})
+INK.update({pair: 15 for pair in (
+    0x98ECF8, 0x98F1E8, 0x98F6D8, 0x98FC48, 0x991518, 0x9917E8,
+    0x9919A8, 0x991B68, 0x992078, 0x9924D8, 0x9927A8, 0x992C08)})
+
 # NOT painted (pass 65, work/gfx/p65/NOTES.md): 0x83C228 / 0x83C3E8 - one row's two values.
 # 0x83C3E8 is 一色碁; 0x83C228's six katakana read ス・ト・ラ・ブ・プ・ル, which is no word that
 # pairs with it, and no reachable screen shows that row - the pair stays Japanese rather

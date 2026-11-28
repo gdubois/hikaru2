@@ -108,6 +108,8 @@ here, with the contradiction noted.
 | 自宅へ戻る | RETURN HOME | 80 px | link-cable menu button (0x4F36FC +0x280, one run right-to-left) | "BACK", "HOME" |
 | 日本棋院 | Ki-in | - | schedule row 0x6D7B6C "To the Ki-in" (Japan Go Association) | "Nihon Ki-in" in engine lines (too long) |
 | 碁会所 | Go parlor | - | schedule row 0x6D7B74 | "Go hall" |
+| スケート場 | skating rink | - | scene card 0x9924D8 (pass 71); the outing block's rink visit | |
+| 繁華街 | downtown | - | scene card 0x992C08; schedule row 0x6D7B70 "Trip to town" | "town" in prose |
 | 学生三冠 | student triple crown | - | Kadowaki's title (0x6B53F4); 元学生三冠 = former champion | |
 | 院生師範 | insei leader | - | Kadowaki's role, schedule row 0x6D7B80 | |
 | 研究生 (Korea) | (Korean) insei | - | the Korean trainee's self-wording (0x6B6570/0x6B6590) | "trainee" |
