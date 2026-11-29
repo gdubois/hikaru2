@@ -7377,11 +7377,13 @@
 0x035C7C	W +%s.5
 0x043544	0 1 2 3 4 5 6 7 8 9 0
 
-# pass 75: the default player name (ruling 18 - Latin name, coordinator picked
-# HIKARU). Slots 0x0245CC/0x0254E8 are code-pool pointers to the string at
-# 0x08128C, newly extracted as two 1-slot tables.
-0x0245CC	HIKARU
-0x0254E8	HIKARU
+# pass 75: the default player name (ruling 18 - Latin name; the name itself is
+# ruled KONAMI by ruling 24, 2026-11-29 - the JP cart's default is コナミ, so the
+# card CPU row and the name strip now read the same word JP shows). Slots
+# 0x0245CC/0x0254E8 are code-pool pointers to the string at 0x08128C, newly
+# extracted as two 1-slot tables.
+0x0245CC	KONAMI
+0x0254E8	KONAMI
 
 # pass 75b engine-text backlog (docs/re/jp-backlog.tsv): the one row still open.
 # 洪秀英 = the Korean insei; the ROM's own reading is ホン・スヨン (0x74924C) and the

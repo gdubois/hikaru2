@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "f403d8642044ba4419f238c86ec32c5bc804eede0da47596111bc2d88bcc3380"  # 2026-11-29: pass-88 twin repoints + Suyong Hong (tools/jptwin.py)
+        "d78e3feb73adb490b384d6b3d905c027702dfdf1897e8ddcd7f6038b5d8a23f6"  # 2026-11-29: default name KONAMI (ruling 24)
 
 
 
