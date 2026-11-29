@@ -127,6 +127,7 @@ tests/test_gfx_nameblob.py	test-generic
 tests/test_gfx_platemap.py	test-generic
 tests/test_gfx_stagescan.py	test-offset
 tests/test_gfx_unstage.py	test-generic
+tests/test_gfx_vscounters.py	test-offset
 tests/test_gfxpatch.py	test-generic
 tests/test_hg05.py	test-offset
 tests/test_hgbank.py	test-offset
