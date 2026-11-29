@@ -230,6 +230,23 @@ BANDS = {
     0x841A58: {"":  [(2, 54, 30, 64, 32, 6)],
                "W": [(2, 54, 32, 64, 44, 6, 1, 14), (0, 0, 0, 4, 12, 6, 1, 14)]},
     0x842368: {"D": [(1, 13, 2, 28, 14, 5, 1, 14)]},
+    # The campaign scene card 0x9908B8 (日本棋院 囲碁研修センター / 受験者控室 - table row 6 of
+    # the campaign card table, docs/re/cards-990138.md). Two lines: the 32x16 items only cover
+    # the strip's top 16 rows, so JP puts line 1 (ink rows 1-13) across the whole 176 px group
+    # and line 2 (rows 18-30) under its three 32x32 items = a 96 px band (measured with
+    # work/gfx/p91/bandboxes.py). Words: 日本棋院 = "Ki-in" (glossary 0x6D7B6C) +
+    # 囲碁研修センター = "Go center" (schedule row 0x6D7B68 "To the Go↓center"); 受験者控室 =
+    # "EXAM ROOM" (the exam wording the shipped rows use, 0x6D7B88/0x6D7B8C). "EXAM ROOM" is
+    # 53 px of the 96 px band at the house 5x7 caps - the same size the 12 one-line cards ship.
+    # body 0 = OBJ transparency (the glyphs ride the shared HG03 plate), fill 15 = the family's
+    # white ink, and the JP art has no outline, so edge == fill.
+    0x9908B8: {"KI-IN GO CENTER": [(6, 0, 0, 32, 16, 0, 15, 15), (5, 0, 0, 8, 16, 0, 15, 15),
+                                   (4, 0, 0, 32, 16, 0, 15, 15), (3, 0, 0, 32, 16, 0, 15, 15),
+                                   (2, 0, 0, 32, 16, 0, 15, 15), (1, 0, 0, 32, 16, 0, 15, 15),
+                                   (0, 0, 0, 8, 16, 0, 15, 15)],
+               "EXAM ROOM":       [(4, 0, 17, 32, 32, 0, 15, 15),
+                                   (3, 0, 17, 32, 32, 0, 15, 15),
+                                   (2, 0, 17, 32, 32, 0, 15, 15)]},
 }
 
 # The rules / support pill-row value words (pass 65): one HG02+HG05 pair per value; the
@@ -363,13 +380,16 @@ INK = {pair: 10 for pair in VALUES}
 # HG02+HG05 OBJ pairs in one bank (0x98ECF8-0x992E48), all loading into the same strip
 # slots 0x380-0x3BF (OBJ VRAM 0x17000); 2 ship via gfx_campaign_titles' carriers (pass 58).
 # Item lists = on-screen order = reversed record order; the caps are white ink 15 in OBJ
-# pal2 - the same recipe the two shipped cards prove live. The 12 rows below have NO live
-# frame yet (the scene cursor warp half-loads: strip empty), so each word is only shipped
-# where its fit against the measured JP canvas is certain and the JP reading is grounded in
-# shipped text/schedule rows or glossary.md. Held, not shipped: the two-line composites
-# 0x990138 (KI-IN GO CENTER + GAME ROOM / EXAM ROOM) - mixed-height band alignment is
-# derived, not screen-proven; ship when a live frame exists. MORISHITA's card is 48 px:
+# pal2 - the same recipe the two shipped cards prove live. These 12 shipped blind (pass 71 found
+# no reachable frame); pass 93 forced every card table row live (`tools/force_scene_card.py`)
+# and the shots confirmed plate, palette and centring, so each word stays grounded in shipped
+# schedule rows / glossary.md and its fit in the measured JP canvas. MORISHITA's card is 48 px:
 # "HOME" does not fit, the bare surname is the itinerary reading.
+# The two-line composites need BANDS, not SPEC (one box per line): 0x9908B8 ships above.
+# 0x990138 stays Japanese - its second line 対局場 is three chars on one 32x32 + one 16x32
+# item, a 48 px band, and "GAME ROOM" (text/EN 0x75CB58 "All into the game room") needs 53 px
+# at the house 5x7 caps: 5 px short. Lettering it is an engine-side OBJ move or a smaller font
+# - a layout call, not a plate pass (docs/re/cards-990138.md).
 SPEC.update({
     0x98ECF8: {"KI-IN 1F LOBBY":       [4, 3, 2, 1, 0]},   # 日本棋院 1F ロビー
     0x98F1E8: {"KI-IN 5F PRESS ROOM":  [4, 3, 2, 1, 0]},   # 日本棋院 5F 記者室

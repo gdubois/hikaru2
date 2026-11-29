@@ -10,7 +10,7 @@
   each when the default name became `KONAMI`), and the kana-ink gate green against
   `tools/qa_kana.tsv` (32 shots: 0 hits on 29, and 13-14 collisions on the 3 shots that show the
   name-entry keyboard - pass 90); smoke ok; `tools/check.py` 400 passed, 11 skipped.
-  Shared package gitlink `e6a390d` (pass 91: the savestate lookers - `ss_warp`, `ss_save`, `ss_disp`,
+  Shared package gitlink `2843359` (pass 91 moved the savestate lookers - `ss_warp`, `ss_save`, `ss_disp`,
   `ss_obj` - moved into the package and this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py` were
   deleted; the seam inventory was regenerated, 140 tools / 27 generic-classed / 113 game-bound).
   BPS NOT cut/pushed - release needs the user (AGENTS ruling).
@@ -412,3 +412,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-90-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero-because-the-en-keyboard-collides.md
 - docs/passes/pass-91-2026-11-29-the-savestate-lookers-move-into-the-package-and-the-seam-inventory-is-refreshed.md
 - docs/passes/pass-93-2026-11-29-the-scene-card-table-at-0x7d6a88-is-the-selector-so-the-two-line-ki-in-card-is-on-screen.md
+- docs/passes/pass-94-2026-11-29-the-band-path-letters-the-two-line-ki-in-card-and-5-px-holds-the-other.md
