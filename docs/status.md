@@ -1,13 +1,14 @@
 # Status
 
-## Resume here (2026-11-29, after pass 83)
+## Resume here (2026-11-29, after pass 84)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `1a9a95879f68fb04794690ea829e36a8fc97a391`
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `f906c208d1bd5c481d3151518a309f5021e7329b`
   (31 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
-  (new rows `freeplay_counters`, `freeplay_nigiri`, every row re-pinned after the pass-83 name fix); smoke ok;
-  `tools/check.py` green. Shared package gitlink `a63c609`. BPS NOT cut/pushed - release needs
+  (rows `freeplay_counters`, `freeplay_nigiri`; re-pinned after the pass-83 name fix, pass-84
+  subset 7/7); smoke ok;
+  `tools/check.py` green. Shared package gitlink `e5df442`. BPS NOT cut/pushed - release needs
   the user (AGENTS ruling).
 - **One copy call waiting on the user** (slots-only, no code): the saved-card CPU row reads `HIKARU`
   where JP has `コナミ` (the default player name, ruling 18, `text/EN/slots.tsv` pass-75 block). Pass 83
@@ -18,9 +19,9 @@
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
   2. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
      `gfx_hg05plate` SPEC rows;
-  3. the plate-cap sweep: every name the composer draws must be 10 characters or fewer - campaign and
-     survival plates fed from pool `0x687404` (`Toshiro Tsubaki` 15, `Suyong Hong` 11) would read blank
-     today (the pass-83 cap);
+  3. prove the campaign plates on screen: the name table's `Sai` / `Toshiro` / `Suyong` entries are
+     fixed statically (pass 84) but no proven route reaches a campaign match - the campaign routes
+     stop at the tutorial board (pass 14), so those three plates have no shot pair yet;
   4. small debts: one stray JP px at campaign-card x7 (pass 69), the 13-byte save-format
      name clip (Open bugs, save-migration change, not a stage).
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
@@ -42,6 +43,14 @@
 
 ## Done
 
+- **The name table's character entries fit the plate cap, 2026-11-29** - entry:
+  `docs/passes/pass-84-2026-11-29-the-name-table-character-entries-take-rung-2-under-the-plate-cap.md`.
+  The "pool at `0x687404`" of pass-83 memory is the name table itself: `0x6873E4` is a 19-entry
+  pointer array and `0x687404` is entry 8. Three character entries were over the 10-character plate
+  cap and blanked in EN - `Toshiro Tsubaki`, `Suyong Hong`, `Fujiwara no Sai` (the last also against
+  the glossary, which prints `Sai` and bans `Fujiwara`) - now `Toshiro`, `Suyong`, `Sai`. The two
+  staff-credit entries stay full (text, never plate-fed). New gate
+  `test_name_table_fits_the_plate_composer`; overlay hash `fea67abe…`.
 - **Name plates stop going blank, 2026-11-29** - entry:
   `docs/passes/pass-83-2026-11-29-a-name-past-10-characters-blanks-the-plate-the-roster-names-take-rung-2.md`.
   The one composer behind the HUD, options panel, result panel and saved-card name rows indexes a
@@ -360,3 +369,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-81-2026-11-29-the-vs-board-counters-ship-w-d-the-letter-box-is-14-px.md
 - docs/passes/pass-82-2026-11-29-the-nigiri-pill-ships-odd-and-the-cart-holds-no-even-variant.md
 - docs/passes/pass-83-2026-11-29-a-name-past-10-characters-blanks-the-plate-the-roster-names-take-rung-2.md
+- docs/passes/pass-84-2026-11-29-the-name-table-character-entries-take-rung-2-under-the-plate-cap.md

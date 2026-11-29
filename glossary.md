@@ -20,7 +20,7 @@ here, with the contradiction noted.
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
-| 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
+| 佐為 | Sai | name table 6873E4: `Sai` (rung 2 - `Fujiwara no Sai` is 15 and blanks the plate, pass 84) | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
 | ヒカル | Hikaru | name plates (table 6873E4): `Hikaru` - rules-1 rung 2, the plate composer blanks past 10 characters (pass 83) | title character; 進藤ヒカル = Hikaru Shindou (Western order, rules 2) | |
 | あかり | Akari | - | 藤崎あかり - Akari Fujisaki; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
 | アキラ | Akira | name plates: `Akira` (rung 2 - `Akira Touya` is 11) | 塔矢アキラ - Akira Touya | |
@@ -41,7 +41,7 @@ here, with the contradiction noted.
 | 奈瀬明日美 | Asami Nase | - | girl insei, aims at pro (tables 6B37F0/6BC440); name table 6873E4 | |
 | 越智康介 | Kosuke Ochi | name plates: `Kosuke` (rung 2 - `Kosuke Ochi` is 11) | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
 | 門脇龍彦 | Tatsuhiko Kadowaki | - | insei shihan (院生師範), ex student triple crown (table 6B53F0); name table 6873E4 | |
-| 椿俊郎 | Toshiro Tsubaki | - | pool 0x687404 (batch 1), schedule row 6D7B4C | "Toshirou" |
+| 椿俊郎 | Toshiro Tsubaki | name plates: `Toshiro` (rung 2 - 15 chars blanks the plate, pass 84) | pool 0x687404 (batch 1), schedule row 6D7B4C | "Toshirou" |
 | 森下 | Morishita | - | pro; 森下師匠 = Morishita-sensei (0x6B7464/78), 森下家 = Morishita's (0x6D7B60) | |
 | フク | Fuku | - | nickname in the schedule row 6D7B38 ("A plan with Fuku") - kept as heard | |
 | 本田敏則 | Toshinori Honda | - | game-2-only: staff credit, label pool 0x687404 (0x687418) - romanised by the batch-3c controller ruling, which overrides credits-stay-JP (decisions.md #11); the field is unmeasured, see pass 21 | no ROM furigana - unverified |
@@ -54,7 +54,7 @@ here, with the contradiction noted.
 | 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Seiji Ogata) |
 | 芦原弘幸 | Hiroyuki Ashihara | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
 | 虎次郎 | Torajiro | - | game-2-only: Sai's first host, named in the farewell block (`0x724988` "私にその身を貸し与えた虎次郎", 140 years ago); the childhood name of the historical Honinbo Shusaku, whom Sai possessed | "Gocharo", "Kojuro" | no ROM furigana - the ordinary kun reading; mark verified against the g1 patch if 虎次郎 ever surfaces there |
-| 洪秀英 | Suyong Hong | - | game-2-only: the Korean insei in the name/label pool `0x687404` (slot `0x687408`), the sibling of 椿俊郎 above; VIZ's English edition prints exactly "Suyong Hong" (Vol. 9 blurb), and that is Western order (rules 2) over the ROM furigana ホン・スヨン (`0x74924C`). Pass 21 left it JP; pass 75 reversed that | "Hon Suyong" (the Japanese reading in Japanese order), "Hong Su-yeong" (the Korean romanisation - not what the licensed edition uses) |
+| 洪秀英 | Suyong Hong | name plates: `Suyong` (rung 2 - 11 chars blanks the plate, pass 84) | game-2-only: the Korean insei in the name/label pool `0x687404` (slot `0x687408`), the sibling of 椿俊郎 above; VIZ's English edition prints exactly "Suyong Hong" (Vol. 9 blurb), and that is Western order (rules 2) over the ROM furigana ホン・スヨン (`0x74924C`). Pass 21 left it JP; pass 75 reversed that | "Hon Suyong" (the Japanese reading in Japanese order), "Hong Su-yeong" (the Korean romanisation - not what the licensed edition uses) |
 
 ## Places
 | JP | EN | max | notes | Avoid |

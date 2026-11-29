@@ -23,7 +23,23 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7310
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "7bfce5c59e9112817f34aeade2b1b285b8c7c9d780bf6057fcbaa6b4b11b3744"  # 2026-11-29: roster names -> rung 2, 10-char plate cap (pass 83)
+        "fea67abed354e1f2013238b35e36c6a75a88afd445ba786137d8e5759b533962"  # 2026-11-29: name table Sai/Toshiro/Suyong -> rung 2 (pass 84)
+
+
+
+def test_name_table_fits_the_plate_composer():
+    """Name table 0x6873E4 feeds the name-plate composer, which indexes a 10-row
+    plate-spec table: past 10 characters it resolves to a cells = 0 block and draws
+    NOTHING (passes 83/84). The character entries must stay <= 10 characters; the two
+    staff-credit pool slots are text (the credits list), never plate-fed, and keep
+    their full romanised names."""
+    en = dict(read_slots(SLOTS))
+    for slot in range(0x6873E4, 0x687430, 4):
+        if slot in (0x687418, 0x687424):  # staff credits (batch-3c ruling)
+            continue
+        v = en.get(slot)
+        if v is not None:
+            assert len(v) <= 10, "0x%06X %r blanks its name plate" % (slot, v)
 
 
 def test_values_keep_their_own_spaces():

@@ -82,10 +82,11 @@
 0x6873FC	Akira
 0x687400	Tatsuhiko
 
-# same pool, the slots outside the table (staff credits stay Japanese,
-# decisions.md 11; 洪秀英 left Japanese - no confirmed romanisation in ROM)
-0x68740C	Fujiwara no Sai
-0x687404	Toshiro Tsubaki
+# same pool, the slots outside the table (staff credits romanised by the batch-3c ruling,
+# overriding decisions.md 11). The character entries take rules-1 rung 2: the name-plate
+# composer indexes a 10-row spec table and draws NOTHING past 10 characters (pass 84).
+0x68740C	Sai
+0x687404	Toshiro
 0x687414	GIRL
 0x687410	BOY
 
@@ -7385,9 +7386,11 @@
 # pass 75b engine-text backlog (docs/re/jp-backlog.tsv): the one row still open.
 # 洪秀英 = the Korean insei; the ROM's own reading is ホン・スヨン (0x74924C) and the
 # settled English form is "Suyong Hong" (Western order, rules 2), the same shape as the
-# shipped pool sibling 0x687404 "Toshiro Tsubaki". Glossary row added (Characters).
+# shipped pool sibling 0x687404 (now rung 2, `Toshiro`). Glossary row added (Characters).
+# The name-table slot takes rules-1 rung 2 (`Suyong`): the plate composer blanks past 10
+# characters (pass 84); the full form stays in the glossary and in story dialogue.
 # short-form address (0x3681C for 0x03681C etc.); the rest are format-only or leave-classes.
-0x687408	Suyong Hong
+0x687408	Suyong
 # kanji numeral table (pointer block 0x6875C0-0x6875EC) -> Arabic digits: the free-play
 # FILE SELECT record card spells its board size as %s路盤, and %s comes from this table, so
 # the card printed 九 next to the board icon (f7500 of tools/routes/freeplay_quit.txt).
