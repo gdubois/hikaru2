@@ -8,6 +8,13 @@
 # for both sides). The JP column in the pass-96 entry uses the SAME rows: JP draws the same
 # plate rects (art unchanged), sometimes with different palette indices — the inks below are
 # present in both shots.
+# The ten pm_ rows are the exception: the capsule the engine paints behind each label is chrome,
+# not plate art, so its interior is measured by tools/pillcapsules.py (the run of the band's
+# modal face colour around the canvas) — the lettering canvas that pillboxes.py reports is
+# narrower than the capsule and moves with ATTR_DX, which is the wrong rectangle for rule 16.
+# Two rows (mm_/gt_ MANAGEMENT) are the LETTER-ROW band of their 16-px canvas: the bar's own
+# highlight carries the letters' colour on the canvas's other rows and the mask cannot tell
+# them apart. Both boxes were checked against the JP shot, whose labels sit on the same rows.
 # frame map: which route/frame each row was shot at (mgba_run.py --route <route>.txt --shot F):
 #   menu f2000          main mode menu (title -> Mode select), pairs F71B30/F717E0/F71490/F71140
 #   mgmt f2000          Management submenu (parent + sub-column), pairs F71140/F72300/F71E80/F720C0/F725D0
@@ -20,12 +27,17 @@
 mm_Campaign	pill	123	39	96	16	393939
 mm_Freegame	pill	132	63	96	16	393939
 mm_Survival	pill	130	87	96	16	292929
-mm_Management	pill	123	111	96	16	525252
-gt_Management	pill	123	39	96	16	525252
-gt_Collection	pill	136	63	80	16	292929
-gt_Records	pill	160	87	64	16	525252
-gt_Games	pill	160	111	64	16	525252
-gt_Options	pill	160	135	64	16	292929
+mm_Management	pill	123	114	96	9	FFFFFF
+gt_Management	pill	123	42	95	9	FFFFFF
+# gt_Collection / gt_Records / gt_Games / gt_Options (mgmt f2000): documented exception, not a
+# green row. The Management sub-column is a flat panel with no pill art, so rule 16's menu
+# clause rules, and this menu's shared edge is the RIGHT one — where JP's own column ends.
+# Right edges (ink FFFFFF for Records/Games, 292929 for Collection/Options, inside the canvas
+# rects trimmed where the panel chrome carries that colour): JP 213 / 210 / 211 / 212; EN
+# before pass 96 204 / 211 / 205 / 211 (ragged); after (ATTR_DX 0xF72300 Collection +9,
+# 0xF720C0 Games +6) 213 / 211 / 211 / 211. pillalign cannot express it: `pill` would report
+# OFF-CENTER on the untouched JP art too (the words are flush-right by design), and `menu`
+# compares left edges, which differ because the words differ in length.
 op_Rename	pill	95	56	48	16	296394
 op_Erasedata	pill	79	87	96	16	296394
 op_Keysetup	pill	91	117	56	16	296394
@@ -37,14 +49,21 @@ fs_Load	pill	87	86	72	16	392900
 fs_Linkgame	pill	87	116	72	16	FF9400
 ch_Newgame	pill	88	66	72	16	392900
 ch_Load	pill	86	105	72	16	392900
-pm_Endgame	pill	16	12	56	16	FF9400
-pm_Undo	pill	100	9	40	16	422900
-pm_Resign	pill	28	33	32	16	422900
-pm_Review	pill	104	35	32	16	422900
-pm_Pass	pill	26	56	32	16	422900
-pm_Score	pill	92	57	56	16	422900
-pm_Hint	pill	103	80	40	16	422900
-pm_Pause	pill	28	81	32	16	FF9400
-pm_Options	pill	12	106	64	16	422900
-pm_Support	pill	96	106	48	16	422900
-rr_labels	menu	3	30	74	75	000000
+pm_Endgame	pill	6	12	69	16	FF9400
+pm_Undo	pill	82	9	69	16	422900
+pm_Resign	pill	6	33	69	16	422900
+pm_Review	pill	82	35	69	16	422900
+pm_Pass	pill	6	56	69	16	422900
+pm_Score	pill	82	57	69	16	422900
+pm_Hint	pill	82	80	69	16	422900
+pm_Pause	pill	6	81	69	16	FF9400
+pm_Options	pill	6	106	69	16	422900
+pm_Support	pill	82	106	69	16	422900
+# rr_labels (rankrec f2450): documented exception, not a green row. The panel's three label
+# cells (gfx_rankrec_panel.tsv map EDDF98: 3,30-47,42 / 3,67-76,79 / 3,92-56,104) do share one
+# indent — EN ink FFFFFF left edges 13/13/13 (TOTAL x13-46, CAMPAIGN x13-66, PROBLEM x13-56),
+# JP's 23/23/23 (x23-45, x23-66, x23-56) — but no single box holds only the labels: the value
+# text, same white, sits in the gaps between the label rows, so pillalign counts 5 bands and
+# reports UNEVEN-INDENT on the untouched JP shot as well, and three per-cell boxes would each
+# hold one band and check nothing. The old row's `ink 000000` was the label cell's background,
+# which fills every column: the 0/0/0 indents it printed were chrome, not text.

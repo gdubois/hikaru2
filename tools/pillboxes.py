@@ -21,6 +21,8 @@ Prints `name kind x y w h ink` rows (kind `pill` unless the pair is a plain row 
 an unrecorded index - e.g. the name-entry gender pills), ambiguous slots, JP/EN ink mismatch.
 Rows are deduplicated per (route, side, frame, pair, word); read the notes before trusting
 a row, and check the box against the shot before shipping it in docs/qa/pillboxes.tsv.
+The in-game capsule backgrounds (`pm_` rows) are engine chrome, not plate art: their interiors come
+from tools/pillcapsules.py, which measures the capsule face colour in the shot.
 """
 import argparse
 import collections

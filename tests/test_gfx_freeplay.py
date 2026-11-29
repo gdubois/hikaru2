@@ -119,10 +119,16 @@ def test_select_menu_stage_round_trips_from_spec():
 
 
 def test_select_menu_words_centred_on_their_pills():
-    """Rule 16: the SELECT-menu pill art is untouched JP; each word's ink must
-    centre on its pill (interiors at screen x 10..70 and 84..148, measured off
-    the shipped frame work/qa/p75) within 2 px. x_attr = the 2nd u16 of each
-    HG02 item record."""
+    """Rule 16: the pause/rules pill art is untouched JP; each word's VISIBLE ink
+    must centre on its capsule (interiors x6..74 and x82..150, centres 40 and 116,
+    tools/pillcapsules.py over the work/gfx/p96 shots) within 2 px. x_attr = the 2nd
+    u16 of each HG02 item record. Pass 96: the ink extent is the atlas PIXELS; counting
+    a tile row that holds any ink also counts the canvas's zero-padded columns, which
+    read `End game` as spanning 13-68 where the screen shows 20-66 and waved a uniform
+    3 px right hug through this gate."""
+    BIAS = 3      # x_attr is OBJ-group-relative; the engine draws this panel 3 px right
+                  # of it (shot canvas starts at x16, the record says 13:
+                  # work/gfx/p96/survival_game f8000)
     import atlas_codec
     import hg05
     rom = paint(pairs=[MENU_PAIR])
@@ -137,10 +143,11 @@ def test_select_menu_words_centred_on_their_pills():
             x = (rom[MENU_PAIR + 0x10 + i * 8 + 2] |
                   (rom[MENU_PAIR + 0x10 + i * 8 + 3] << 8)) & 0x1FF
             for t in range(ln // 32):
-                for px, row in enumerate(atlas_codec.dec(
-                        bytes(rom)[data_off + off + t * 32:][:32])):
-                    if any(row):
-                        cols.append(x + (t % (w // 8)) * 8 + px)
+                for row in atlas_codec.dec(
+                        bytes(rom)[data_off + off + t * 32:][:32]):
+                    for px, v in enumerate(row):
+                        if v:
+                            cols.append(x + (t % (w // 8)) * 8 + px)
         centre = (min(cols) + max(cols)) / 2
         pill = 40 if max(cols) < 80 else 116
-        assert abs(centre - pill) <= 2, f"{word}: ink centre {centre} vs pill {pill}"
+        assert abs(centre + BIAS - pill) <= 2, f"{word}: ink centre {centre}+{BIAS} vs pill {pill}"

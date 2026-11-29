@@ -291,23 +291,28 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    (`0x775864`, `0x77602C`) and six `２－６` title rows (`0x7BEC74..`). slots-only fix; the
    lesson/feedback rows are provable on `campaign_tutorial.txt` and the story-line warp recipe
    (`docs/re/ramwp.md`).
-5. **Rule-16 pill/menu audit** (game 2, pass 96): table built - `tools/pillboxes.py` derives each rect
-   from the plate pair's HG02 item runs -> VRAM slots -> that frame's OAM (byte-verified), and
-   `docs/qa/pillboxes.tsv` holds 31 rows with JP+EN shots under `work/gfx/p96/` (commit `c461243`).
-   Measured offenders, fix in flight: **all ten pause/rules pills sit 3 px right of the capsule centre**
-   (`ATTR_DX[0xB736CC]` -3 per word, and `test_select_menu_words_centred_on_their_pills` must stop
-   counting the canvas's zero-padded columns as ink - its ✓ is an over-counting artifact); the
-   **Management submenu column is ragged** (EN 204/211/205/211 against JP's right edge 213/210/211 -
-   rule 16 reads as right-edge alignment here, `Collection +9`, `Games +6`). The shipped TSVs carry the
-   attr bytes, so regenerate `patches/gfx_matchbars.tsv` + `patches/gfx_mgmt_bars.tsv`, not just the
-   composer. `mm_Management`/`gt_Management` and `rr_labels` are measurement exceptions (pill art and
-   panel rules share the ink colour) - narrow the ink set or document with both numbers.
+5. **Rule-16 pill/menu audit** (game 2) - **closed** (pass 96, 2026-11-29): `tools/pillboxes.py`
+   derives every rect from the plate pair's HG02 item runs -> VRAM slots -> that frame's OAM
+   (byte-verified); `tools/pillcapsules.py` measures the pause panel's engine capsules (interiors
+   x6..74 / x82..150, centres 40 / 116); `docs/qa/pillboxes.tsv` is green on every English shot
+   (24 live rows, |dL-dR| <= 2) with three families kept as commented exceptions carrying their
+   JP/EN numbers. `ATTR_DX[0xB736CC]` -3 per word puts the ten rules pills back on their capsules,
+   the Management submenu shares JP's **right** edge (`Collection +9`, `Games +6`), and
+   `test_select_menu_words_centred_on_their_pills` now counts visible ink - pass 74's ✓ was an
+   over-counting artifact. The main-menu MANAGEMENT bar's white-on-light lettering is filed below
+   (palette plumbing, not centring).
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 ## Open bugs
+- The MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu as well as the Management
+  submenu) letters **white** `FFFFFF` against that bar's near-white face at the main menu, where
+  JP's katakana there reads dark `292929`; on the submenu JP's ink is white too, so the ink index
+  resolves per screen palette. Found by the pass-96 audit (`work/gfx/p96/menu/{en,jp}/f002000.png`);
+  the fix is letting one stage letter with a screen-specific palette, which is colour plumbing
+  outside rule 16.
 - RESOLVED (2026-11-29, pass 80): the file-select card drew no names in English. The card composer
   `0x080358A4` fills its fields from the layout-free whole-block copy of the match record kept at
   `0x0202A064`, and still indexed the pre-pass-32 name slots (`sb+0x74`/`sb+0x80` = record
@@ -428,3 +433,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-93-2026-11-29-the-scene-card-table-at-0x7d6a88-is-the-selector-so-the-two-line-ki-in-card-is-on-screen.md
 - docs/passes/pass-94-2026-11-29-the-band-path-letters-the-two-line-ki-in-card-and-5-px-holds-the-other.md
 - docs/passes/pass-95-2026-11-29-the-last-japanese-scene-card-letters-itself-game-room-re-wraps-to-two-lines.md
+- docs/passes/pass-96-2026-11-29-the-rules-menu-words-centre-on-the-engine-capsule-not-the-lettering-canvas.md

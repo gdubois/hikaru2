@@ -84,16 +84,27 @@ SPEC = {
     0x868560: {"Auto handicap": [2, 1, 0]},   # オートハンデ (item 0 = the trailing 8x16 slice)
     0x8687F0: {"Challenge": [2, 1, 0]},       # チャレンジ
 }
-# Per-word OBJ x shifts (px), rule 16 centring on the visible pill: the JP label
-# canvases sit a few px off the pill centres; measured from the shipped frame
-# (pill interiors 10..70 / 84..148 on screen, work/qa/p75) against the decoded
-# plate ink centres (ink 24..52 in a 32-px canvas at x23 etc). x_attr bits 0..8
-# of the word's items move together; the tile bytes never move.
+# Per-word OBJ x shifts (px), rule 16 centring on the visible pill, not on the plate
+# canvas: the JP label canvases sit a few px off the pill centres, and centring the
+# English word in its canvas (plate_core.centre) therefore lands it off the art. Measured
+# on the shots with rects derived from the plate's own item runs -> VRAM slots -> OAM
+# (tools/pillboxes.py, docs/qa/pillboxes.tsv, pass 96): the pause/rules panel's capsules
+# are interiors x7..73 / x83..149 (centres 40 / 116) while its canvases centre on 43.5 /
+# 119.5, and the JP labels are centred on 40 / 116 - so pass 74's +1..+4 (which centred
+# the canvas on the old, 3-px-too-right pill estimate) hugs every English word right.
+# x_attr bits 0..8 of the word's items move together; the tile bytes never move.
 ATTR_DX = {
-    0xB736CC: {            # freeplay_menu SELECT pills (gfx_matchbars.tsv)
-        "End game": +1, "Resign": +2, "Pass": +2, "Pause": +2,
-        "Options": +1, "Undo": +4, "Review": +1, "Hint": +4, "Score": +1, "Support": +3,
+    0xB736CC: {            # pause/rules pills (gfx_matchbars.tsv): capsule centre - 3
+        "End game": -2, "Resign": -1, "Pass": -1, "Pause": -1,
+        "Options": -2, "Undo": +1, "Review": -2, "Hint": +1, "Score": -2, "Support": 0,
     },
+    # pass 96 - management submenu (gfx_mgmt_bars.tsv): a plain vertical menu over flat
+    # chrome, no pill art, so the rows share JP's own column edge, which is the RIGHT
+    # edge (JP ink right edges Collection 213 / Records 210 / Games 211). EN landed
+    # ragged at 204 / 211 / 205 / 211; these shifts give 213 / 211 / 211 / 211.
+    # (Rule 16's "one edge down the column" read on JP's edge, not a left edge.)
+    0xF72300: {"Collection": +9},
+    0xF720C0: {"Games": +6},
 }
 # Box-limited gender-toggle repaints (pass 31): the pair feeds the SELECTED-state
 # pill at name entry; only the glyph band inside the pill is rewritten, so the
