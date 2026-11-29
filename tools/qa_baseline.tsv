@@ -19,6 +19,7 @@ freeplay_game	6200	608	168	217	69	158
 freeplay_menu	6900	5237	4	217	11	158
 freeplay_resign	7800	22691	0	239	3	159
 freeplay_quit	8100	2908	123	212	39	123
-freeplay_badge	7500	3400	0	171	3	157
+freeplay_badge	7500	3566	0	171	3	157
+freeplay_options	7900	2820	1	208	3	64
 collection	5700	1929	1	216	3	76
 campaign_tutorial	22280	9779	0	219	8	159

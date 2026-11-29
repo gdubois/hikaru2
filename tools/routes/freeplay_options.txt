@@ -1,0 +1,84 @@
+# freeplay_options: the IN-MATCH options panel (対局オプション設定) - the SELECT-menu row
+# オプション, opened from the live free-play goban. Prefix = tools/routes/freeplay_game.txt's
+# key map verbatim through the live goban, then SELECT + down*4 + A.
+# Exact command:
+# python3 -X utf8 tools/mgba_run.py ROM --frames 8000 --route tools/routes/freeplay_options.txt \
+# --poke 800:0x0202A9A8:6 --shot 7500,7650,7900 --shot-out work/qa/p81 \
+# --probe 7900 --dump vramfull:0:131072=work/gfx/p81/v7900.bin \
+# --dump palette:0:1024=work/gfx/p81/p7900.bin --dump oam:0:1024=work/gfx/p81/o7900.bin
+
+# Frame map (cumulative; f1124-f5542 = freeplay_game.txt verbatim, f6144 = freeplay_menu.txt):
+# f1124 A enters フリー対局; f1626 ニューゲーム; f2128 対局相手選択; f2430 マニュアル;
+# f2632 GO!; f5542 the start dialogue closed; f6200 the live goban.
+# f6144 SELECT -> the action menu (freeplay_menu.txt proof shot f6300, 終局確認 highlighted);
+# f6396/f6648/f6900/f7152 down*4 -> オプション, the left column's 5th row (freeplay_quit.txt
+#   stops at 中断, row 4, one above this); the purple box prints the row's description.
+# f7402-7404 A -> the panel opens: f7500 is still goban+box (mid transition), f7650 the panel
+#   is SETTLED - vramfull at f7650 is byte-identical to f7900 over OBJ 0x400-0x1400 and BG2
+#   0x19800-0x1C000. f7900 = the reference frame for the lettering forensics.
+# In-panel keys, measured with the same prefix (work/gfx/p81/rows.txt / nav.txt / tab1.txt):
+# down/up move the row cursor over the 2x2 pill grid and the bottom black bar prints that
+# row's ENGINE description - f8506 BGMの設定, f9208 効果音の設定, nav f8812 エフェクトの設定,
+# nav f9064 使用する碁石の設定: string set 0x6C6A90 (text/6C6A90.tsv), reached from the script
+# records at 0x6C6B14 / 0x6C7B0C-0x6C7BB4 / 0x6C9764-0x6C983C / 0x6CC084-0x6CC0CC. A on a row
+# toggles its ON/OFF pill (measured f9316, the pill at x127-233 y108-127). The strip tab words
+# are NOT in that cursor ring and A on them is inert mid-match: left at ~f7802, A at ~f8104 and
+# ~f8504 leave OBJ 0x400-0x1400, BG2 0x19800-0x1C000 and BG0/1 0x18000-0x19800 byte-identical at
+# f8510 and f8910 (work/gfx/p81/tabprobe.txt; vA/vB/vC.bin) - mid-match the strip is decoration,
+# the panel has no tab switching.
+# Lettering: the only unpainted word on this screen is the BG title plate HG01 map 0x826468 +
+# HG04 atlas 0x8264FC 「対局オプション設定」 (22x3 cells = 176x24, 4bpp atlas, every cell in BG
+# pal bank 1, JP ink box x20-154 y3-19: body 15 = pale yellow 238,255,16, word fill 11 = gold
+# 230,180,0 + shading ramp 8/9/10 and 4/5/6/7, outline 3 = black). The rest
+# is shipped or Latin already: tab words 0x8294F0 Rules / 0x829670 Support, strip chrome copy
+# 0x82B9E0 (live OBJ tile 0x194 == ROM 0x82BA40, byte-checked), GO! 0x829830, the pills'
+# ON/OFF (Latin in the JP ROM already; objmap lists the pill pieces in the 0x830940/0x831680
+# run family), corner tag 0x82596C shipped "Free game". Catalogue g18's 4th strip copy, pair
+# 0xCA99B4 item 17 (OBJ slot 0x194), is a 512-byte ALL-ZERO run - that pair's items 9-20 blank
+# tiles 0x148-0x1d4 - and none of its 21 runs is live in OBJ VRAM at f6300 (menu) or f7900
+# (panel): g18's leftover closes with no stage row.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+2 down
+60 -
+2 a
+500 -
+2 a
+500 -
+2 a
+300 -
+2 a
+200 -
+2 a
+500 -
+2 a
+700 -
+2 a
+900 -
+2 a
+400 -
+2 a
+400 -
+2 a
+600 -
+2 select
+250 -
+2 down
+250 -
+2 down
+250 -
+2 down
+250 -
+2 down
+250 -
+2 a
+400 -

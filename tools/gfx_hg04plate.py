@@ -104,6 +104,11 @@ SPEC = {
     0x866588: [("Game mode", 44, 3, 136, 21, 15, 3, 3)],          # match mode 対局モード
     0x825C04: [("Game rules", 20, 3, 156, 21, 15, 3, 3)],        # rules 対局ルール設定
     0x826D4C: [("Game support", 20, 3, 156, 21, 15, 3, 3)],      # support 対局サポート設定
+    # pass 80 - the in-match options panel (SELECT -> オプション, tools/routes/freeplay_options.txt
+    # f7900): the same 176x24 capsule as the rules/support bars, BG pal bank 1, JP ink x20-154.
+    # The JP word's 3-tone gold shading (fill 11 + ramps 8/9/10 and 4/5/6/7) is blanked to the
+    # plate and repainted flat, the house rule for modal ink (pass 60).
+    0x826468: [("Game options", 20, 3, 156, 21, 15, 11, 3)],    # in-match options 対局オプション設定
     0x82596C: [("Free game", 0, 0, 56, 16, 12, 1, 1)],           # フリー対局 corner tag
     0xEDC908: [("Records", 8, 2, 56, 14, 12, 1, 1)],             # rank records 成績管理 band
     # pass 66 - the three mode-entry CARDS (campaign/free/survival) each carry their mode name

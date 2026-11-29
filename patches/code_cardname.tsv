@@ -1,0 +1,11 @@
+# pass 80: the free-play file-select card prints both player names again (routine 0x080358A4,
+# the card composer; docs/re/engine-patches.md sibling of e03).
+# The card draws its rows from a copy of the match record (0x020280D4) kept at 0x0202A064; the copy
+# is layout-free (whole-block), so pass 32's move of the record's name fields from +0x24/+0x30 to
+# +0xA0/+0xB0 left the card reading the now-empty old slots -> both name rows blank in EN.
+# The composer's two field-offset immediates follow: sb(0x0202A014)+0x74/+0x80 -> r8(=sb+0x50, the
+# block)+0xA0/+0xB0. r8 is already live at both sites (the numeric fields read through it).
+219350	4a46	4246
+219352	7432	a032
+219382	4a46	4246
+219384	8032	b032

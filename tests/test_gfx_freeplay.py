@@ -26,7 +26,7 @@ ROOT = os.path.join(HERE, "..")
 BARS = os.path.join(ROOT, "patches", "gfx_freeplay_bars.tsv")
 WORDS = os.path.join(ROOT, "patches", "gfx_freeplay_words.tsv")
 
-MAPS = [0x83CEE8, 0x866588, 0x825C04, 0x826D4C, 0x82596C, 0xEDC908]
+MAPS = [0x83CEE8, 0x866588, 0x825C04, 0x826D4C, 0x826468, 0x82596C, 0xEDC908]
 PAIRS = [0x868320, 0x868560, 0x8687F0]
 
 
@@ -71,6 +71,7 @@ def test_measured_block_budgets():
     # the 240x16 strips: only the leading cells own their blocks (56 px / 48 px of word room)
     assert box(0x82596C) == (0, 0, 56, 16)
     assert box(0xEDC908) == (8, 2, 56, 14)
+    assert box(0x826468) == (20, 3, 156, 21)
 
 
 def plate_grid(rom, map_off):
@@ -102,8 +103,11 @@ def test_no_word_is_silently_clipped():
                if v == edge and before[y][x] != edge]
         g = plate_core.grid_fit(word, hp.STYLE_OF.get(map_off, hp.STYLES), x1 - x0, y1 - y0)
         assert g, f"{map_off:#x}: no style fits {word!r}"
+        # a word whose ink and outline are different indices (the gold word + black ring) gains a
+        # 1px ring on each side; a flat word (fill == edge, the other bars) has no ring.
+        pad = 2 if fill != edge else 0
         span = max(x for x, _ in ink) - min(x for x, _ in ink) + 1
-        assert span == len(g[0][0]), f"{word!r}: ink spans {span}px, canvas is {len(g[0][0])}px"
+        assert span == len(g[0][0]) + pad, f"{word!r}: ink spans {span}px, canvas is {len(g[0][0])}px"
 
 
 MATCHBARS = os.path.join(ROOT, "patches", "gfx_matchbars.tsv")

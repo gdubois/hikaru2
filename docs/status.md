@@ -1,23 +1,22 @@
 # Status
 
-## Resume here (2026-11-29, after passes 76-77)
+## Resume here (2026-11-29, after pass 80)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `ccd0ad304942fa4f7774ce68213cdf01517f9750`
-  (28 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
-  `tests/test_slots.py`); battery green on all **23** tour rows against the re-pinned
-  `tools/qa_baseline.tsv` (8 explained footprint moves: the `HIKARU` default name, the A-Z
-  keyboard, Western-order rankrec names, longer dialogue lines); smoke ok; `tools/check.py`
-  green. Shared package gitlink `a63c609` (rule 16/17 copy-rule wording; pushed `origin/main`).
-  BPS NOT cut/pushed - release needs the user (AGENTS ruling).
-- **One open bug found by the new battery row**: the file-select card draws no player/opponent
-  names in English (Open bugs; `CardName` slice owns it).
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `4a50a68573f43a05566c62d8b8840eb4ca9b5488`
+  (29 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
+  `tests/test_slots.py`); battery green on all **24** tour rows against `tools/qa_baseline.tsv`
+  (new row `freeplay_options`; the file-select card's name rows draw again); smoke ok;
+  `tools/check.py` green. Shared package gitlink `a63c609`. BPS NOT cut/pushed - release needs
+  the user (AGENTS ruling).
+- **Two copy calls waiting on the user** (both slots-only, no code): the card's CPU row reads
+  `HIKARU` where JP has `コナミ`, and that row pixel-fits ~6 glyphs, so `Hikaru Shindou` draws
+  `HIkaru` (the whole string is in the field).
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
   2. engine-sized doors only, no plate work queued: the VS-counter tile-clone stage
-     (pass 70 map, `atlas_clone` cost sheet) and the in-match rules-panel opener
-     (unidentified - `p75_*` probe routes reproduce the JP-layout softlock family);
+     (pass 70 map, `atlas_clone` cost sheet);
   3. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
      `gfx_hg05plate` SPEC rows;
   4. small debts: one stray JP px at campaign-card x7 (pass 69), the 13-byte save-format
@@ -38,6 +37,17 @@
 
 ## Done
 
+- **The in-match options panel opens, and the saved card names its players again, 2026-11-29** -
+  entry: `docs/passes/pass-80-2026-11-29-the-in-match-options-panel-opens-and-the-saved-card-names-its-players-again.md`.
+  Route `tools/routes/freeplay_options.txt` (SELECT -> down x4 -> A f7402, settled f7650/f7900); the
+  only unpainted word was the title plate HG01 map `0x826468` + HG04 atlas `0x8264FC` -> **GAME
+  OPTIONS** (`gfx_hg04plate` SPEC in `gfx_freeplay_bars.tsv`, gold fill 11 + black outline 3 declared
+  from the decoded tiles, JP shading ramps blanked). Catalogue g18's leftover 4th strip copy
+  (`0xCA99B4` item 17) is a 512-byte all-zero blanker - no stage row. The blank card names: the card
+  composer `0x080358A4` still indexed the record's pre-pass-32 name slots in the layout-free block
+  copy at `0x0202A064` -> 4 two-byte rows `patches/code_cardname.tsv`, proof
+  `work/gfx/p80/final/name_pair_jp_en.png`, pinned by `tests/test_code_cardname.py`. Battery row
+  `freeplay_options` f7900.
 - **Card numerals are engine text, the 中断 badge ships OPEN, the numeral composer is found, 2026-11-29** -
   entries: `docs/passes/pass-76-2026-11-29-the-card-board-size-numerals-are-engine-text-the-interrupt-badge-is-art.md`,
   `docs/passes/pass-77-2026-11-29-the-numeral-composer-lives-at-0x34374-the-card-s-name-rows-are-blank.md`.
@@ -181,9 +191,9 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Live (2026-11-29)**: agent `CardName` - the file-select card's blank name rows (Open bugs):
-  root-cause it at f7500, prove the fix on `work/gfx/p80/scratch.gba`, report the stage rows.
-  Passes 76-77 (badge stage, pill blanking, battery re-pin, numeral composer) are committed.
+- **Nothing live (2026-11-29)**: the two slices `CardName` and `RulesPanel` landed as pass 80
+  (card names fixed, in-match options panel opened + its title plate shipped); passes 76-80 committed.
+  What is dispatchable without the user is engine-sized only (Next 1).
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
   + `--dump palette` writing a full 1024 B with the shim resolved from cwd). Seam re-measured:
@@ -200,16 +210,14 @@
 
 ## Next
 The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded):
-1. **In-match rules panel** - the freeplay-SETUP pills shipped whole in pass 65; the *in-match*
-   panel (from the SELECT OPTIONS row) never opened on screen - the opener is unidentified.
-2. **VS-counter labels** - attribution is DONE (pass 70 map: BG chrome tiles `0x841xxx`/
+1. **VS-counter labels** - attribution is DONE (pass 70 map: BG chrome tiles `0x841xxx`/
    `0x842xxx` + OBJ overlays, shared everywhere). Closing needs the tile-CLONE engine stage
    (clone chrome tiles to free VRAM + map-cell rewrite, the pass-61 `atlas_clone` cost sheet) -
    dispatch only as an engine slice, not a plate pass.
-3. **Two-line scene cards** `0x990138` (KI-IN GO CENTER + GAME ROOM / EXAM ROOM) - shipped
+2. **Two-line scene cards** `0x990138` (KI-IN GO CENTER + GAME ROOM / EXAM ROOM) - shipped
    nowhere: mixed-height band alignment is derived only. When the playtest crosses a Ki-in
    transition, `objmap --runs` at the card frame pins it; then two `gfx_hg05plate` SPEC rows.
-4. Small debts: the one stray JP px at campaign-card x7 (needs pad-tile clone + engine DMA
+3. Small debts: the one stray JP px at campaign-card x7 (needs pad-tile clone + engine DMA
    wiring, pass 69). (`smoke.py` first-flag-is-ROM-path: **paid** 2026-11-28, game 1 `a102447`.)
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
@@ -217,12 +225,13 @@ EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the docume
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 ## Open bugs
-- **The file-select card draws no names in English** (`freeplay_quit.txt` f7500,
-  `work/qa/shots/freeplay_badge_pair.png`): JP `進藤ヒカル ● 0 / コナミ ○ 0`, EN blank with the
-  stone markers and both `0` scores intact, so the default player/opponent name never reaches the
-  card. Pass 75's `HIKARU` default renders on the rank-records panel, so the card reads a different
-  buffer (the match/save name fields - the `e02` name chain in `docs/text-index.tsv`, 12 B each in
-  JP). `CardName` owns the root cause; what to call the CPU row (JP `コナミ`) is the user's copy call.
+- RESOLVED (2026-11-29, pass 80): the file-select card drew no names in English. The card composer
+  `0x080358A4` fills its fields from the layout-free whole-block copy of the match record kept at
+  `0x0202A064`, and still indexed the pre-pass-32 name slots (`sb+0x74`/`sb+0x80` = record
+  `+0x24`/`+0x30`) that hop 3 had emptied; `patches/code_cardname.tsv` re-points the two `adds`
+  immediates to `r8+0xA0`/`r8+0xB0`. JP `進藤ヒカル / コナミ` -> EN `HIkaru / HIKARU`
+  (`work/gfx/p80/final/name_pair_jp_en.png`). The CPU-row wording and the ~6-glyph pixel fit are copy
+  calls, not bugs.
 - RESOLVED (2026-11-27, TRANSLATION-RULES 1+2 applied): the name slots in `text/EN/slots.tsv`
   (table 6873E4) are Western order - `Hikaru Shindou`, `Yoshitaka Waya`, `Yuta Fukui`, `Asami Nase`,
   `Kosuke Ochi`, `Akira Touya` (all <=14 glyphs) - and the two that cannot fit take ladder rung 2:
@@ -321,3 +330,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-75-2026-11-28-the-default-name-ships-as-hikaru-short-form-slot-addresses-bite.md
 - docs/passes/pass-76-2026-11-29-the-card-board-size-numerals-are-engine-text-the-interrupt-badge-is-art.md
 - docs/passes/pass-77-2026-11-29-the-numeral-composer-lives-at-0x34374-the-card-s-name-rows-are-blank.md
+- docs/passes/pass-80-2026-11-29-the-in-match-options-panel-opens-and-the-saved-card-names-its-players-again.md

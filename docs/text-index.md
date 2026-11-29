@@ -29,7 +29,7 @@ g22 | name entry: the three mode-pill HIGHLIGHT capsules (keyboard cursor on the
 g23 | campaign story: the 14 remaining scene-transition place cards (2 shipped as g15) | OBJ tile art | HG02+HG05 pairs 0x98ECF8 0x98F1E8 0x98F6D8 0x98FC48 0x991518 0x9917E8 0x9919A8 0x991B68 0x992078 0x9924D8 0x9927A8 0x992C08 | 日本棋院1Fロビー 5F記者室 6F天元の間 6F大広間 伊角の部屋 森下の家 越智の邸 碁会所 ハンバーガーショップ スケート場 囲碁フェスティバル 繁華街 | KI-IN 1F LOBBY / 5F PRESS ROOM / 6F TENGEN ROOM / 6F HALL / SUMIKORO ROOM / MORISHITA / OCHI HOME / GO PARLOR / BURGER SHOP / SKATING RINK / GO FESTIVAL / DOWNTOWN | OBJ pal2, white ink 15 declared - same as the two live cards (g15) | cards load into strip slots 0x380-0x3BF (OBJ VRAM 0x17000); canvases measured from the JP ink rows (work/gfx/sweep/CARDS.md) | patches/gfx_campaign_cards.tsv | * | painted
 g24 | free-play file select: the interrupt status badge on a saved card | OBJ tile art | HG02 carrier 0xEDC5A8, HG05 header 0xEDC5C0, run 0xEDC5D8 (one 32x16 item) | 中断 | OPEN | faces declared from the decoded tiles, not inferred: body 0 (OBJ transparency), fill 3 (red), edge 1 (black); the modal rule flips ink and outline (pass 60) | 32x16 canvas, word run x0-31 y2-12; the card art and the hand cursor untouched | patches/gfx_fileselect_badge.tsv | 0xEDC5D8+0x100 | painted
 
-## shipped (10)
+## shipped (11)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -43,6 +43,7 @@ e06 | campaign story / dialogue bubble: every glyph past the 64th record | engin
 e05 | name entry (new game): the D-pad keyboard's default panel | engine code patch | - | ひらがな panel painted + kana inserted under A | A-Z panel painted + Latin inserted under A | - | keyboard grid x0-239 y60-130; mode-pill labels x70-141 y110-124 | patches/code_kbddefault.tsv | * | shipped
 g18 | free-play rules/support tab row + file-select bar | OBJ tile art | HG02+HG05 label pairs 0x8294F0 / 0x829670 / 0x8299B0 (words) + strip copies 0x829D20 / 0x82AB80 / 0x82B9E0 + bar 0xEDAFC8 | ルール サポート オプション ファイルセレクト | Rules / Support / Options / File select | strip: katakana band blanked to declared body 5 (never inferred - dense katakana makes outline index 8 modal, the pass-60 black-inset defect), arrows/GO!/caps byte-intact; words keep JP pill ink {15}+edge {8} | strip boxes measured per copy; three strip copies share OBJ slots 0x194/0x1a4/0x1c4/0x1e4, a 4th copy lives in-match panel pair 0xCA99B4 item 17 (left for that pass); FILE SELECT boxes retuned clear of the orb ring (item 2 stops at x27) | patches/gfx_freeplay_bands.tsv | * | shipped
 t05 | free-play file-select record card: the board-size numeral (the %s of %s路盤) | script | sjis | 〇 一 二 三 四 五 六 七 八 九 十 | 0 1 2 3 4 5 6 7 8 9 1 | - | - | - | 0x6875C0+0x38 | shipped
+e07 | free-play file select: the saved card's two name rows | engine code patch | - | 進藤ヒカル / コナミ drawn from the match record's name slots | Hikaru Shindou / HIKARU drawn from the relocated slots | - | card composer 0x080358A4 (fields 0x02029DAC / 0x02029E1C, %s format 0x08081A14); the source is the layout-free whole-block copy of record 0x020280D4 kept at 0x0202A064 (pool base sb=0x0202A014, block r8=sb+0x50) | patches/code_cardname.tsv | * | shipped
 
 ## nothing (3)
 
