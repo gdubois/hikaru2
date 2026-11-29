@@ -30,10 +30,12 @@ stayed and why (inventory `docs/re/seam.tsv`).
 - `mgba_run.py` - cold boot + key route + shots/dumps/probe; also the `Session` class other tools reuse. `--dump vramfull=` gives the whole 0x20000 VRAM image; `vram` is only 0x18000 and misses the BG screen maps.
   RAM probes: `--poke FRAME:ADDR:VAL` (u32 into EWRAM/IWRAM), `--findram FRAME:VAL`, `--ramdump FRAME:REGION=out.bin`; `--sav FILE` loads SRAM before and writes it after the run (unconditionally - never point it at a real save).
 - `mgba_snap.py` - dump wram/iwram/vram/oam/palette + shot at many frames in one run
-- `mgba_state.py` - save/load a savestate; `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
-  - `ss_png2raw.py` - unwrap a GUI quick save from mGBA >= 0.11 (a PNG with the state zlib'd in a `gbAs` chunk) into the raw stream the bindings load; the states `mgba_state.py` writes are already raw
-  - `ss_obj.py` - warp a savestate (GUI PNG states accepted) and print `objmap.py --runs` for that frame: the ROM run behind each OBJ on a screen no key route reaches; `--box` filters
-  - `ss_disp.py` - DISPCNT / BG control+scroll / WIN registers from a warped state: which BG layer draws where, to decode map cells out of a `vramfull` dump
+- `mgba_warp.py` - shoot frames from a savestate (not a proof: confirm edits with a cold route)
+- the savestate bridge is in the submodule (pass 91 deleted this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py`):
+  - `tools/shared/tools/ss_warp.py` - boot the ROM, load a state (raw or a mGBA >= 0.11 GUI quick save, unwrapped through `ss_png2raw.state_of`), run frames; the runner the three below share
+  - `tools/shared/tools/ss_save.py ROM --route --shot --out` - run a route and snapshot it
+  - `tools/shared/tools/ss_obj.py ROM STATE [--frame] [--box] [--rom-pool]` - print this repo's `objmap.py --runs` for that frame: the ROM run behind each OBJ on a screen no key route reaches
+  - `tools/shared/tools/ss_disp.py ROM STATE [--frame]` - DISPCNT / BG control+scroll / WIN registers from a warped state: which BG layer draws where, to decode map cells out of a `vramfull` dump
 - `mgba_sav.py` - patch a raw SRAM save (`--set ADDR:VAL [-w 1|2|4] --out`) so a cold run starts from chosen stats; it knows this ROM's layout (`ABBACKUP` header, the `0x0104` checksum table, the block map) and recomputes the table after every write, so a patched block survives the loader. Gated by `tests/test_mgba_sav.py`
 - `pcbreak.py` - run a route, then single-step until the CPU reaches `--pc`; dumps registers, recent caller PCs and a hexdump of every RAM-pointer register (mGBA's python API has no PC breakpoint)
 - `mgba_sweep.py` - zero ROM windows, one cold boot each, print what changed on screen (bbox)

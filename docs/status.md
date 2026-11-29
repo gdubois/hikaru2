@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 90)
+## Resume here (2026-11-29, after pass 91)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `41914e06aac407c9f82707d368905be8a1904e9a`
@@ -9,8 +9,11 @@
   (re-pinned after pass 89 - the 10 rows that draw a name plate or the name strip moved 1-7 px
   each when the default name became `KONAMI`), and the kana-ink gate green against
   `tools/qa_kana.tsv` (32 shots: 0 hits on 29, and 13-14 collisions on the 3 shots that show the
-  name-entry keyboard - pass 90); smoke ok; `tools/check.py` 382 passed, 11 skipped.
-  Shared package gitlink `82d08d4`. BPS NOT cut/pushed - release needs the user (AGENTS ruling).
+  name-entry keyboard - pass 90); smoke ok; `tools/check.py` 400 passed, 11 skipped.
+  Shared package gitlink `e6a390d` (pass 91: the savestate lookers - `ss_warp`, `ss_save`, `ss_disp`,
+  `ss_obj` - moved into the package and this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py` were
+  deleted; the seam inventory was regenerated, 140 tools / 27 generic-classed / 113 game-bound).
+  BPS NOT cut/pushed - release needs the user (AGENTS ruling).
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
@@ -407,3 +410,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-88-2026-11-29-a-string-is-claimed-once-so-72-other-slots-kept-pointing-at-japanese.md
 - docs/passes/pass-89-2026-11-29-the-saved-card-cpu-row-and-the-name-strip-now-read-konami-rulings-24-26.md
 - docs/passes/pass-90-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero-because-the-en-keyboard-collides.md
+- docs/passes/pass-91-2026-11-29-the-savestate-lookers-move-into-the-package-and-the-seam-inventory-is-refreshed.md
