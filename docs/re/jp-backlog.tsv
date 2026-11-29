@@ -39,7 +39,7 @@ slot	table	jp	verdict
 0x080FD4	080FD0	２	leave:full-width digit
 0x080FD8	080FD0	３	leave:full-width digit
 0x687408	687404	洪秀英	done
-0x687594	687404	０	leave:full-width digit
+0x687594	687404	０	leave:full-width digit (composer 0x34374 mode 0: card komi + save-slot labels)
 0x687598	687404	１	leave:full-width digit
 0x68759C	687404	２	leave:full-width digit
 0x6875A0	687404	３	leave:full-width digit
@@ -49,19 +49,19 @@ slot	table	jp	verdict
 0x6875B0	687404	７	leave:full-width digit
 0x6875B4	687404	８	leave:full-width digit
 0x6875B8	687404	９	leave:full-width digit
-0x6875C0	687404	〇	leave:kanji numeral, consumer not identified
-0x6875C4	687404	一	leave:kanji numeral, consumer not identified
-0x6875C8	687404	二	leave:kanji numeral, consumer not identified
-0x6875CC	687404	三	leave:kanji numeral, consumer not identified
-0x6875D0	687404	四	leave:kanji numeral, consumer not identified
-0x6875D4	687404	五	leave:kanji numeral, consumer not identified
-0x6875D8	687404	六	leave:kanji numeral, consumer not identified
-0x6875DC	687404	七	leave:kanji numeral, consumer not identified
-0x6875E0	687404	八	leave:kanji numeral, consumer not identified
-0x6875E4	687404	九	leave:kanji numeral, consumer not identified
-0x6875EC	687404	十	leave:kanji numeral, consumer not identified
-0x6875F0	687404	百	leave:kanji numeral, consumer not identified
-0x6875F4	687404	千	leave:kanji numeral, consumer not identified
+0x6875C0	687404	〇	leave:kanji zero placeholder, never rendered (komi 0 -> コミなし, digits elsewhere)
+0x6875C4	687404	一	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875C8	687404	二	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875CC	687404	三	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875D0	687404	四	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875D4	687404	五	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875D8	687404	六	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875DC	687404	七	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875E0	687404	八	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875E4	687404	九	shipped:kanji numerals, numeric composer 0x34374 mode 1 (card 九路盤 -> 9 at f7500)
+0x6875EC	687404	十	shipped:tens place of the composer (十三/十九 handicap -> 1 + digit)
+0x6875F0	687404	百	leave:place value, no reachable field reaches 100 (board <=19, komi <=10, slot <=5)
+0x6875F4	687404	千	leave:place value, no reachable field reaches 100 (board <=19, komi <=10, slot <=5)
 0x687788	687404	０	leave:full-width digit
 0x68778C	687404	１	leave:full-width digit
 0x687790	687404	２	leave:full-width digit

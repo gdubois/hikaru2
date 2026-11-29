@@ -142,6 +142,19 @@ BANDS = {
     # 119 px of band puts "File select" in GLYPHS (65 px), centred clear of the disc and the orb.
     0xEDAFC8: {"File select": [(4, 36, 3, 64, 20), (3, 0, 3, 64, 20), (2, 0, 3, 27, 16)],
                "": [(1, 0, 0, 26, 4)]},
+    # The red 「中断」 status badge on a stored free-play game (pass 76, work/gfx/fileselect/
+    # NOTES.md 2): the pair's single 32x16 item is ONLY the glyph layer - the orange plate, the
+    # white hand and the 01 slot number are other OBJs (f7500 OAM rows #1/#11/#13) and the plate's
+    # orange is not even in this sprite's OBJ palette 7 (live row: x24 y65 tile 0x1B0 -> VRAM
+    # 0x13600, whose bytes equal ROM 0xEDC5D8 verbatim). So the face index is 0 = OBJ transparency
+    # (322 of the 512 px, every column of rows 11-15): blank to anything else and an opaque box
+    # lands on the plate. JP ink x0-28 y0-10 of the canvas.
+    # Declared ink, never modal: index 3 red (246,0,65) is the FILL (69 px) while index 1 black is
+    # the OUTLINE (99 px), so modal rules would paint black letters with a red halo - the inverse
+    # of the JP look (the pass-60 lesson again). The copy is OPEN, not QUIT: the badge marks a game
+    # that can be resumed (glossary.md 中断 records-card ruling) and QUIT would collide with the
+    # 中断 SELECT-bar tab in the same table. OPEN is 23 px of the 32 px canvas.
+    0xEDC5A8: {"OPEN": [(0, 0, 0, 32, 16, 0, 3, 1)]},   # HG02 at 0xEDC5A8, HG05 header 0xEDC5C0
     # the rules / support tab row (pass 60): the strip pair bakes the whole pill row - both
     # caps, the arrows, the GO! pill AND the neighbouring tab's katakana - while the standalone
     # word sprites ride on top of it and only partly cover that bake, so painting the words
@@ -164,7 +177,7 @@ BANDS = {
     # capsule plus the baked JP word (ひらがな / カタカナ / 英数字). The g01 blob stage paints only
     # the un-highlighted pills, so the walk state repainted JP 英数字 white-on-bright. Blank the
     # word box to the capsule face 6; the capsule arcs, bevel and cap stay byte-identical, and
-    # the EN A-Z 0-9 label stays only where g01 typeset it (the un-highlighted pill).
+    # all three pill labels are blank in BOTH states (g01 blanks the un-highlighted words too).
     0x8231F0: {"": [(1, 5, 4, 32, 12, 6)]},    # ひらがな pill highlighted
     0x823370: {"": [(1, 5, 4, 32, 12, 6)]},    # カタカナ pill highlighted
     0x8234F0: {"": [(1, 5, 4, 32, 12, 6)]},    # 英数字 pill highlighted (the proven state)

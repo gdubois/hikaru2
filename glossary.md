@@ -85,6 +85,7 @@ here, with the contradiction noted.
 | 終局 | END / GAME | 16 px | SELECT-bar tab, stacked (0x4F5B80) - v0.3 text says `End`, the drawn tab needs the noun | "ENDG", "OVER" |
 | 投了 | GIVE / UP | 16 px | SELECT-bar tab, stacked (0x4F5B00) - v0.3 prose uses "resign", the tab reads plainer at 3 px caps | "RESIGN" (fits neither line), "QUIT" |
 | 中断 | PA / USE | 16 px | SELECT-bar tab, stacked (0x4F5A80) - matches v0.3 `Pause` | "BRK", "SAVE" |
+| 中断 (records card badge) | OPEN | 32 px | the red status badge on a free-play records/match card (`0xEDC5C0` HG02 pair, 32x16 OBJ tile `0x1B0`) marks a game that was interrupted and can be resumed (`中断データから再開します` = resume from the interrupt data) - Go-record idiom, fits the 32 px canvas | "QUIT" (reads as an action, not a status; conflicts with the tab ruling above), "ABANDONED"/"SUSPENDED" (no room) |
 | 待った | UN / DO | 16 px | SELECT-bar tab, stacked (0x4F5A00) | "TAKE", "MULLIGAN" |
 | 初手 | SET / UP | 16 px | SELECT-bar tab, stacked (0x4F5980) - free render of "first move"; the cell is inverted (white plate) | "1ST", "FIRST" |
 | bar words (パス 終局 投了 中断 待った 初手) | PASS / END / RESIGN / PAUSE / UNDO / FIRST | 112 px | in-match SELECT-bar word strips, six 0x380 blocks at 0x4F5D4C+0x380k - one line, no stacking needed | "PS", "KIFU" |

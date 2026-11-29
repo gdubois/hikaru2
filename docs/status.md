@@ -1,16 +1,17 @@
 # Status
 
-## Resume here (2026-11-28, after pass 79)
+## Resume here (2026-11-29, after passes 76-77)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `954944e67921cc645addf028c03336166deadcc6`
-  (27 gfx stages); battery green on all 22 tour rows vs `tools/qa_baseline.tsv`; smoke ok;
-  `tools/check.py` green. Shared package gitlink `a63c609` (rule 16/17 copy-rule wording; pushed
-  `origin/main`). BPS NOT cut/pushed - release needs the user (AGENTS ruling).
-- **The build is stale for text**: `954944e6…` predates every 2026-11-28 overlay row (default
-  name HIKARU, the W/L/D counters, the copy-compliance edits). Coordinator step when the live
-  text agents land: `build.py` -> `tools/qa_shots.py` battery -> `smoke.py` -> re-pin
-  `tests/test_slots.py`'s overlay hash.
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `ccd0ad304942fa4f7774ce68213cdf01517f9750`
+  (28 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
+  `tests/test_slots.py`); battery green on all **23** tour rows against the re-pinned
+  `tools/qa_baseline.tsv` (8 explained footprint moves: the `HIKARU` default name, the A-Z
+  keyboard, Western-order rankrec names, longer dialogue lines); smoke ok; `tools/check.py`
+  green. Shared package gitlink `a63c609` (rule 16/17 copy-rule wording; pushed `origin/main`).
+  BPS NOT cut/pushed - release needs the user (AGENTS ruling).
+- **One open bug found by the new battery row**: the file-select card draws no player/opponent
+  names in English (Open bugs; `CardName` slice owns it).
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
@@ -152,6 +153,9 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
+- **Live (2026-11-29)**: agent `CardName` - the file-select card's blank name rows (Open bugs):
+  root-cause it at f7500, prove the fix on `work/gfx/p80/scratch.gba`, report the stage rows.
+  Passes 76-77 (badge stage, pill blanking, battery re-pin, numeral composer) are committed.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
   + `--dump palette` writing a full 1024 B with the shim resolved from cwd). Seam re-measured:
@@ -185,6 +189,12 @@ EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the docume
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 ## Open bugs
+- **The file-select card draws no names in English** (`freeplay_quit.txt` f7500,
+  `work/qa/shots/freeplay_badge_pair.png`): JP `進藤ヒカル ● 0 / コナミ ○ 0`, EN blank with the
+  stone markers and both `0` scores intact, so the default player/opponent name never reaches the
+  card. Pass 75's `HIKARU` default renders on the rank-records panel, so the card reads a different
+  buffer (the match/save name fields - the `e02` name chain in `docs/text-index.tsv`, 12 B each in
+  JP). `CardName` owns the root cause; what to call the CPU row (JP `コナミ`) is the user's copy call.
 - RESOLVED (2026-11-27, TRANSLATION-RULES 1+2 applied): the name slots in `text/EN/slots.tsv`
   (table 6873E4) are Western order - `Hikaru Shindou`, `Yoshitaka Waya`, `Yuta Fukui`, `Asami Nase`,
   `Kosuke Ochi`, `Akira Touya` (all <=14 glyphs) - and the two that cannot fit take ladder rung 2:

@@ -17,6 +17,7 @@ stayed and why (inventory `docs/re/seam.tsv`).
 ## Build / release
 - `check_rom.py` - verify `rom.sha1` before anything else (called by `build.py`)
 - `build.py` (repo root) - identity build for now: check the dump, copy the base ROM, apply `GFX_STAGES` (empty tuple until the first graphics pass)
+- `gfx_scratch.py` - replay build.py's pipeline onto a scratch ROM under `work/` (textins overlay, then every registered stage TSV with the same drift assert, stage list read from `tools/audit.py:gfx_stages`) so a live subagent can prove a stage without running `build.py` or touching `build/`: `gfx_scratch.py OUT.gba [--en DIR]`
 - `bps.py` - make/apply/verify BPS patches
 - `check.py` - run tests + lint (what `tools/hooks/pre-commit` runs)
 - `smoke.py` - boot a ROM in Mesen and smoke it, with `DOTNET_ROOT` set to the vendored `tools/dotnet`
@@ -54,6 +55,9 @@ stayed and why (inventory `docs/re/seam.tsv`).
 - `sweep2tsv.py` - mgba_sweep log -> atlasmap TSV
 - `vramfind.py` - do a screen's VRAM tile blocks exist verbatim in ROM?
 - `vramtiles.py` - every OBJ-VRAM tile -> every ROM offset matching it
+- `gfx_pixeltile.py` - a screen pixel box -> the VRAM 4bpp tile that paints it -> the ROM range, with no PPU config (the register probe reads junk on some screens); reports the OBJ/BG join and the tile's tile-index
+- `gfx_shotfind.py` - invert a shot by colour class: every tile window in a VRAM dump whose decoded pixels equal a colour the glyph owns (the yellow card `9`, the badge red). Strict rules can also reject the right tile when a neighbour shares the colour - 0 hits is not proof of absence (`work/gfx/fileselect/NOTES.md` §1)
+- `gfx_tilefind.py` - which 4bpp tile content matches this screen box, colour-bijection rule; same caveat as `gfx_shotfind.py`
 - `gfx_present.py` - ROM canvas ranges x frame VRAM dumps -> which canvases are live in which frame, and the VRAM address they land at. Stands in for `vramtilewatch.py --sig`, which chunky->planar-converts its signature and so misses art that is already planar in ROM.
 - `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (GBATEK bit maps, cross-checked by `regscan.py` enable-bit toggles)
 - `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame, GBATEK bit maps. End-of-frame values, and the `io.u16` and bus-address views can disagree by a bit, so a snapshot cannot attribute art - use `regscan.py`.
@@ -75,6 +79,8 @@ stayed and why (inventory `docs/re/seam.tsv`).
 - `vramsum.py` - summarize `vramfind.py` output: how many VRAM blocks have exactly one ROM address (a verbatim copy) and which ROM ranges they cluster in.
 - `lzmatch.py` - the VRAM blocks absent from the ROM image, looked for in the `gbagfx.py lz` corpus: answers "stored compressed" vs "composed at run time".
 - `txtmap.py` - text architecture of a dump: SJIS run banks, delimiting (gap histogram, NUL before/after), 4-byte pointer slots at run starts, and the inventory of tables of >= 4 slots (`--tsv`).
+- `ptrscan.py` - every ROM site holding a `0x08000000|offset` pointer into a string range, tagged as part of a pointer run or standing alone (used to find the consumers of the numeral pools, pass 77)
+- `blscan.py` - Thumb `bl` call sites for one target, with the `movs rN,#imm` argument each site passes (capstone; used to map the numeric composer's 22 call sites, pass 77)
 - `freespace.py` - the longest filler-byte caves, per-bank free totals and the tail, before writing new strings anywhere.
 - `hg03.py`, `hg03_sheet.py`, `hg03_dma.py`, `hg03_trace.py`, `hg04.py`, `hg04_sheet.py`, `blobs.py` - the `HG` container family: list, render, DMA-trace, palette banks
 - `gbagfx.py` - LZ scan, tile info, byte search, BG/tile rendering (gba/snes/chunky/1bpp)

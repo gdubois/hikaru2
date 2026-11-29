@@ -36,13 +36,15 @@ import plate_core
 # (stage, English word, box x0 y0 x1 y1 in screen px, face index, ink index, font).
 # The button face is byte 6 (198); byte 5 (148) is the panel grey AROUND the pill, byte 7
 # the JP ink (41), and 1/2/3/4 the pill's cap/bevel shading plus the glyph AA. The box is
-# the measured Japanese ink band inside the button face. An empty word = blank the label
-# only (ruling 13: the keyboard is A-Z only, so the two kana pills are dead affordances -
-# blank chrome reads as decoration; the A-Z 0-9 label stays).
+# the measured Japanese ink band inside the button face. An empty word = blank the label only.
+# All three mode pills are blanked: ruling 23 (2026-11-27) ripped kana entry out, so the Latin
+# grid is the only keypad mode and a mode label on the one live pill names a mode that can never
+# change - blank capsule chrome reads as decoration. (Supersedes "the A-Z 0-9 label stays",
+# the ruling-13 note pass 50 shipped.)
 SPEC = [
     ("pills", "", 121, 117, 150, 123, 6, 7, gfx_font.FONT3),          # blanked pill x116-151
     ("pills", "", 157, 117, 186, 123, 6, 7, gfx_font.FONT3),          # blanked pill x152-187
-    ("pills", "A-Z 0-9", 194, 116, 221, 124, 6, 7, gfx_font.FONT3),   # pill x188-223
+    ("pills", "", 194, 116, 221, 124, 6, 7, gfx_font.FONT3),          # blanked pill x188-223
 ]
 # The three mode buttons are 36-px capsules sharing a 2-px bevel bar, at these screen x
 # origins. Each capsule's two ends are CAP CHROME: on every row the values run

@@ -51,6 +51,9 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "freeplay_menu": ("tools/routes/freeplay_menu.txt", [6300, 6600, 6900], ["800:0x0202A9A8:6"]),
     "freeplay_resign": ("tools/routes/freeplay_resign.txt", [6700, 7000, 7400, 7800], ["800:0x0202A9A8:6"]),
     "freeplay_quit": ("tools/routes/freeplay_quit.txt", [7200, 7500, 8100], ["800:0x0202A9A8:6"]),
+    # the 中断 status badge (HG02 pair 0xEDC5A8 -> OPEN, pass 76) is on screen at f7500, but
+    # the battery compares only a row's last shot, so the badge needs its own row
+    "freeplay_badge": ("tools/routes/freeplay_quit.txt", [7500], ["800:0x0202A9A8:6"]),
     # the stone-collection screens behind マネージメント -> 碁石コレクション (all baked art;
     # the EFFECT EDITOR's 8-cell FX name list is empty on a fresh save - pass-14)
     "collection": ("tools/routes/collection.txt", [2400, 3450, 3600, 5700], []),
