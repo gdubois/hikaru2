@@ -7380,10 +7380,25 @@
 0x0245CC	HIKARU
 0x0254E8	HIKARU
 
-# pass 79b engine-text backlog (docs/re/jp-backlog.tsv): the one row still open.
+# pass 75b engine-text backlog (docs/re/jp-backlog.tsv): the one row still open.
 # 洪秀英 = the Korean insei; the ROM's own reading is ホン・スヨン (0x74924C) and the
 # settled English form is "Suyong Hong" (Western order, rules 2), the same shape as the
-# shipped pool sibling 0x687404 "Toshiro Tsubaki". Glossary row proposed, not added.
-# Every other backlog row this pass reviewed already has an EN row here under the legacy
+# shipped pool sibling 0x687404 "Toshiro Tsubaki". Glossary row added (Characters).
 # short-form address (0x3681C for 0x03681C etc.); the rest are format-only or leave-classes.
 0x687408	Suyong Hong
+# kanji numeral table (pointer block 0x6875C0-0x6875EC) -> Arabic digits: the free-play
+# FILE SELECT record card spells its board size as %s路盤, and %s comes from this table, so
+# the card printed 九 next to the board icon (f7500 of tools/routes/freeplay_quit.txt).
+# shortcut: 十 -> 1 so 十三/十九 compose to "13"/"19" (the only multi-kanji numbers the
+# reachable rows use); revisit if a card ever shows a kanji-10 (10-stone handicap).
+0x6875C0	0
+0x6875C4	1
+0x6875C8	2
+0x6875CC	3
+0x6875D0	4
+0x6875D4	5
+0x6875D8	6
+0x6875DC	7
+0x6875E0	8
+0x6875E4	9
+0x6875EC	1
