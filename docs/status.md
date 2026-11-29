@@ -38,6 +38,34 @@
 
 ## Done
 
+- **Card numerals are engine text, the 中断 badge ships OPEN, the numeral composer is found, 2026-11-29** -
+  entries: `docs/passes/pass-76-2026-11-29-the-card-board-size-numerals-are-engine-text-the-interrupt-badge-is-art.md`,
+  `docs/passes/pass-77-2026-11-29-the-numeral-composer-lives-at-0x34374-the-card-s-name-rows-are-blank.md`.
+  Badge: HG02 carrier `0xEDC5A8` (HG05 header `0xEDC5C0`, run `0xEDC5D8`, one 32x16 item) ->
+  **OPEN**, faces declared from the decoded tiles (body 0 transparency, fill 3 red, edge 1 black -
+  the pass-60 modal rule flips ink/outline), pinned by `tests/test_gfx_fileselect_badge.py`; the
+  name-entry third mode pill is blanked (ruling 23's residual, proven on the built ROM). Composer:
+  numeric composer `0x34374` (Thumb, 22 `bl` sites), mode 0 = `０-９`, mode 1 = kanji - the card's
+  `九路盤`/`５目半`/`データN` labels are its output (marker proof f7500), while `1手` rides the
+  sprintf path (`0x080CD8`, code `0x16F40-0x16FAF`); 14 `docs/re/jp-backlog.tsv` rows re-verdicted
+  with the consumer named; `tools/ptrscan.py` + `tools/blscan.py` promoted. Build `ccd0ad30…`,
+  battery 23/23, smoke ok.
+- **The engine-text backlog closes at one real row, 2026-11-29** - entry:
+  `docs/passes/pass-75-2026-11-28-the-default-name-ships-as-hikaru-short-form-slot-addresses-bite.md`
+  (§ "Same pass: the engine-text backlog slice"). `docs/re/jp-backlog.tsv` (117 rows): only
+  `0x687408 洪秀英` needed copy -> **Suyong Hong** (VIZ's own spelling, matches the ROM
+  furigana `ホン・スヨン`; glossary row added, pass 21's keep-JP reversed). 12 rows already
+  shipped under legacy short-form addresses; the rest are format-only or documented
+  leave-classes. New route `tools/routes/freeplay_endgame.txt` (the END-GAME family; the
+  `End game? Yes/No` pair is link/2P-only, so `0x011D1C/0x011D20` stay unproven by design).
+- **The card board-size numerals are engine text, 2026-11-29** - entry:
+  `docs/passes/pass-76-2026-11-29-the-card-board-size-numerals-are-engine-text-the-interrupt-badge-is-art.md`.
+  `%s路盤` (`0x02E0A8`) takes `%s` from the kanji-numeral pointer block `0x6875C0-0x6875EC`
+  -> 11 text rows (`9`/`13`/`19`, t05 in `docs/text-index.tsv`); A/B proves 54 px on the
+  card glyph box and 0 px on campaign frames. The red 「中断」 card badge **is** drawn art
+  (HG02 pair `0xEDC5C0`, tile run `0xEDC5D8`, ink 190/190 px reproduced) - copy ruled
+  **OPEN**, stage not painted yet. New: `tools/gfx_scratch.py` (scratch replay of
+  build.py's pipeline), `gfx_pixeltile.py`/`gfx_shotfind.py`/`gfx_tilefind.py`.
 - **Default player name ships as HIKARU; the counter inventory trap, 2026-11-28** - entry:
   `docs/passes/pass-75-2026-11-28-the-default-name-ships-as-hikaru-short-form-slot-addresses-bite.md`.
   Two missed code-pool tables (`0x0245CC`/`0x0254E8` -> `コナミ` at `0x08128C`) extracted, EN =
@@ -291,3 +319,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-73-2026-11-28-rules-value-pills-centred-shipped-copy-compliance-sweep.md
 - docs/passes/pass-74-2026-11-28-the-select-menu-pills-centred-the-words-slide-on-their-x-attrs.md
 - docs/passes/pass-75-2026-11-28-the-default-name-ships-as-hikaru-short-form-slot-addresses-bite.md
+- docs/passes/pass-76-2026-11-29-the-card-board-size-numerals-are-engine-text-the-interrupt-badge-is-art.md
+- docs/passes/pass-77-2026-11-29-the-numeral-composer-lives-at-0x34374-the-card-s-name-rows-are-blank.md
