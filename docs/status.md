@@ -1,30 +1,27 @@
 # Status
 
-## Resume here (2026-11-29, after pass 91)
+## Resume here (2026-11-29, after pass 98)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `41914e06aac407c9f82707d368905be8a1904e9a`
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `697c8d7da0ce6cda3929c920b562221784dd2a36`
   (31 gfx stages + the engine stages + the text overlay, 7382 rows pinned by
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
-  (re-pinned after pass 89 - the 10 rows that draw a name plate or the name strip moved 1-7 px
-  each when the default name became `KONAMI`), and the kana-ink gate green against
-  `tools/qa_kana.tsv` (32 shots: 0 hits on 29, and 13-14 collisions on the 3 shots that show the
-  name-entry keyboard - pass 90); smoke ok; `tools/check.py` 400 passed, 11 skipped.
-  Shared package gitlink `bc90bc3` (pass 91 moved the savestate lookers - `ss_warp`, `ss_save`, `ss_disp`,
-  `ss_obj` - moved into the package and this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py` were
-  deleted; the seam inventory was regenerated, 140 tools / 27 generic-classed / 113 game-bound).
-  BPS NOT cut/pushed - release needs the user (AGENTS ruling).
-- **What is left, in dispatch order** (full detail in `## Next` below):
-  1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
-     build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
-  2. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
-     `gfx_hg05plate` SPEC rows;
+  (re-pinned after passes 96-97: five rows moved, every bounding box unchanged -
+  `menu`/`menu_warp`/`freeplay_quit` 2918 px, `mgmt` 3191, `freeplay_menu` 5155), and the kana-ink
+  gate green against `tools/qa_kana.tsv` (32 shots, unchanged); smoke ok; `tools/check.py`
+  412 passed, 11 skipped. Shared package gitlink `bc90bc3`.
+- **Release artifacts cut and self-verified, NOT published** (AGENTS ruling - the user says so):
+  `dist/Hikaru-no-Go-2-English.bps` 356,271 B (`base crc32 04129A22 -> result crc32 12477BBA`),
+  `dist/README.md` result SHA-1 pointed at the build above, and `dist/notes-v0.2-alpha.md` drafted
+  as the release notes for the next release (over `v0.1-alpha`). Game 1's side is cut too:
+  `../hikaru/dist/hikago_en_gfx_addendum.bps` 219,553 B, result crc32 `4C011C16`.
+- **What is left, in dispatch order**:
+  1. the user playtest is the real gate for both games - every parked row (cards, names, dialogue
+     tone) waits on what the playtest crosses;
+  2. publish `v0.2-alpha` with the BPS and `dist/notes-v0.2-alpha.md` on the user's word;
   3. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
-  Closed since: pass 88's 72 JP rows, and the copy call that was waiting on the user - the default
-  player name is now `KONAMI` (ruling 24), the word the saved-card CPU row and the name strip read.
-  Ruling 26 closes the campaign-plate shot pairs: no route-building pass, the playtest crosses them.
-  Pass 90 wires the kana hunt into the battery: pinned per-shot hit counts, not a zero gate - the
-  EN name-entry keyboard collides with the 8x8 kana-fragment templates by construction.
+  Closed since pass 91: the two-line scene cards (passes 93-95), the rules-menu centring and the
+  title-bar ink (passes 96-97), and the rule-16 audit of every redrawn label surface in this game.
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
@@ -436,3 +433,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-95-2026-11-29-the-last-japanese-scene-card-letters-itself-game-room-re-wraps-to-two-lines.md
 - docs/passes/pass-96-2026-11-29-the-rules-menu-words-centre-on-the-engine-capsule-not-the-lettering-canvas.md
 - docs/passes/pass-97-2026-11-29-the-management-title-bar-letters-dark-one-declared-ink-index-both-menus.md
+- docs/passes/pass-98-2026-11-29-the-release-chain-battery-re-pin-bps-re-cut-both-roms-handed-to-the-user.md
