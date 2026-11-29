@@ -261,14 +261,15 @@ def rec_pass(rom, claimed, pads):
 
 def cluster_recs(recs):
     """Group accepted (slot, str_off) by holder-address proximity (REC_GAP)."""
-    out, cur = [], [recs[0]]
+    out, cur = [], recs[:1]          # a patched ROM accepts no rec slots: the SJIS
     for r in recs[1:]:
         if r[0] - cur[-1][0] <= REC_GAP:
             cur.append(r)
         else:
             out.append(cur)
             cur = [r]
-    out.append(cur)
+    if cur:                          # gate rejects the Latin strings, so this is empty
+        out.append(cur)
     return out
 
 def texty_str(rom, t):

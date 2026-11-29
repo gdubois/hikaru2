@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 86)
+## Resume here (2026-11-29, after pass 87)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `4a3ed845e0b5c268bb360c6aaf89c7d19ea5574b`
@@ -8,7 +8,7 @@
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
   (rows `freeplay_counters`, `freeplay_nigiri`; re-pinned after pass 86 - only the `champion`
   row moved, 2700 -> 2705 px, the blanked card px); smoke ok;
-  `tools/check.py` green. Shared package gitlink `e5df442`. BPS NOT cut/pushed - release needs
+  `tools/check.py` green. Shared package gitlink `82d08d4`. BPS NOT cut/pushed - release needs
   the user (AGENTS ruling).
 - **One copy call waiting on the user** (slots-only, no code): the saved-card CPU row reads `HIKARU`
   where JP has `コナミ` (the default player name, ruling 18, `text/EN/slots.tsv` pass-75 block). Pass 83
@@ -17,12 +17,16 @@
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
-  2. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
+  2. **21 JP text rows survive the EN overlay** (pass 87 hunt; row addresses + strings in
+     `docs/re/kana-hunt.md` §3): the Suyong introduction + `A plan with↓スヨン` (both overrides kept
+     the JP name), the three un-translated warp-room labels, the four tsumego feedback strings in
+     two tutorial streams, the `２－２４`/`２－２５` lesson headers and six `２－６` title rows;
+  3. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
      `gfx_hg05plate` SPEC rows;
-  3. prove the campaign plates on screen: the name table's `Sai` / `Toshiro` / `Suyong` entries are
+  4. prove the campaign plates on screen: the name table's `Sai` / `Toshiro` / `Suyong` entries are
      fixed statically (pass 84) but no proven route reaches a campaign match - the campaign routes
      stop at the tutorial board (pass 14), so those three plates have no shot pair yet;
-  4. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
+  5. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
@@ -271,6 +275,14 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    `patches/gfx_mode_cards.tsv`; pass 69's "needs pad-tile clone + engine DMA wiring" estimate was
    wrong, no engine work was needed.
    (`smoke.py` first-flag-is-ROM-path: **paid** 2026-11-28, game 1 `a102447`.)
+4. **21 leftover JP text rows** (pass 87 hunt; every row address in `docs/re/kana-hunt.md` §3) -
+   slots whose post-overlay bytes still decode as Japanese: the Suyong introduction `0x74924C` and
+   `A plan with↓スヨン` `0x6D7B50` (both EN overrides kept the JP name; the glossary name is
+   `Suyong Hong`), the three warp-room labels `0x75C608/0C/10`, the four tsumego feedback strings
+   in two tutorial streams (`0x774DF8..`, `0x775A58..`), the `２－２４`/`２－２５` lesson headers
+   (`0x775864`, `0x77602C`) and six `２－６` title rows (`0x7BEC74..`). slots-only fix; the
+   lesson/feedback rows are provable on `campaign_tutorial.txt` and the story-line warp recipe
+   (`docs/re/ramwp.md`).
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
@@ -389,3 +401,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-84-2026-11-29-the-name-table-character-entries-take-rung-2-under-the-plate-cap.md
 - docs/passes/pass-85-2026-11-29-the-user-states-unwrap-the-newest-is-one-pill-behind-and-game-1-s-plates-clip-instead-of-blanking.md
 - docs/passes/pass-86-2026-11-29-the-jp-glyph-tails-in-the-campaign-pad-tiles-are-blanked-five-pixels-two-tiles.md
+- docs/passes/pass-87-2026-11-29-the-exhaustive-kana-hunt-clears-the-screens-but-finds-21-jp-text-rows.md

@@ -52,6 +52,7 @@ tools/hgbank.py	offset
 tools/hgmap.py	offset,rom-name
 tools/hgptrscan.py	offset
 tools/hunt.py	offset,rom-name
+tools/kanahunt.py	offset
 tools/layers.py	generic
 tools/lzmatch.py	offset
 tools/mesen_qa.py	rom-name

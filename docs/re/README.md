@@ -11,6 +11,11 @@ Everything here describes **this** dump: `rom/Hikaru no Go 2 (Japan).gba`, SHA-1
 - `text.md` - text architecture: SJIS, NUL-separated pools, the `0x81AB` line break, where the banks live, what the pointers look like, free space.
 - `text-tables.tsv` - the 101 pointer tables of >= 4 slots (from `tools/txtmap.py`), one row each: table range, slot count, target span, first string.
 - `graphics.md` - container families (HG03/HG04 parse unchanged here, HG02/HG05/HG06 do not), LZ77 facts, and the first DMA-to-VRAM proof (name-entry atlas at `0xF447D0`).
+- `kana-atlas.md` - where this cart's kana/kanji *bitmaps* live (HG04 carriers, no SJIS-indexed
+  font), the keyboard panel's SJIS -> cell tables, and what `tools/kanahunt.py` feeds the shared
+  `kana_ink.py` shape hunt.
+- `kana-hunt.md` - the exhaustive JP hunt report: shot/ROM/text totals, what was deliberate, what
+  is a fragment collision, and the 21 leftover text rows it found.
 - `seam.tsv` + `tool-seam.md` - this repo's tool layer measured against the shared package: the
   `coupling.py --tsv` inventory rows and the per-tool stay verdicts (`generic` is a filter, not a
   verdict; pass 46 moved both out of the package README).
