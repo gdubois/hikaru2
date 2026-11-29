@@ -1,0 +1,50 @@
+# Pill / menu rectangles for tools/shared/tools/pillalign.py (rule 16 audit, pass 96).
+# Boxes are NOT eyeballed: each row is the screen rect of one HG02/HG05 plate pair (or one
+# BG-map label box) as drawn at that frame — computed by tools/pillboxes.py, which reads the
+# pair's own VRAM write slots (HG02 record item index * 32 bytes), finds the OBJ entries that
+# paint those slots in the frame's OAM dump (verified against the pair's ROM bytes), and unions
+# their screen rects. `ink` is the letter colour as it appears in that shot (the plate pair's
+# modal ink index mapped through the frame palette, checked against the shot's colour histogram
+# for both sides). The JP column in the pass-96 entry uses the SAME rows: JP draws the same
+# plate rects (art unchanged), sometimes with different palette indices — the inks below are
+# present in both shots.
+# frame map: which route/frame each row was shot at (mgba_run.py --route <route>.txt --shot F):
+#   menu f2000          main mode menu (title -> Mode select), pairs F71B30/F717E0/F71490/F71140
+#   mgmt f2000          Management submenu (parent + sub-column), pairs F71140/F72300/F71E80/F720C0/F725D0
+#   options f2000       Options panel rows, pairs EE219C/EE235C/EE26AC
+#   collection f3000    Collection browser tabs, pairs EE572C/EE59FC/EE5C3C
+#   freeplay f13400     Free game file select, pairs 8692D0/869560/8697F0
+#   champion f1900      Champion file select, pairs 8692D0/869560
+#   survival_game f8000 in-game pause menu (10 pills), pair B736CC
+#   rankrec f2450       rank-records panel label column, gfx_rankrec_panel.tsv map EDDF98 boxes
+mm_Campaign	pill	123	39	96	16	393939
+mm_Freegame	pill	132	63	96	16	393939
+mm_Survival	pill	130	87	96	16	292929
+mm_Management	pill	123	111	96	16	525252
+gt_Management	pill	123	39	96	16	525252
+gt_Collection	pill	136	63	80	16	292929
+gt_Records	pill	160	87	64	16	525252
+gt_Games	pill	160	111	64	16	525252
+gt_Options	pill	160	135	64	16	292929
+op_Rename	pill	95	56	48	16	296394
+op_Erasedata	pill	79	87	96	16	296394
+op_Keysetup	pill	91	117	56	16	296394
+cb_Collection	pill	84	56	80	16	214A73
+cb_Etiquette	pill	90	87	64	16	214A73
+cb_Trade	pill	97	118	48	16	214A73
+fs_Newgame	pill	87	56	72	16	392900
+fs_Load	pill	87	86	72	16	392900
+fs_Linkgame	pill	87	116	72	16	FF9400
+ch_Newgame	pill	88	66	72	16	392900
+ch_Load	pill	86	105	72	16	392900
+pm_Endgame	pill	16	12	56	16	FF9400
+pm_Undo	pill	100	9	40	16	422900
+pm_Resign	pill	28	33	32	16	422900
+pm_Review	pill	104	35	32	16	422900
+pm_Pass	pill	26	56	32	16	422900
+pm_Score	pill	92	57	56	16	422900
+pm_Hint	pill	103	80	40	16	422900
+pm_Pause	pill	28	81	32	16	FF9400
+pm_Options	pill	12	106	64	16	422900
+pm_Support	pill	96	106	48	16	422900
+rr_labels	menu	3	30	74	75	000000
