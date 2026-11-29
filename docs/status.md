@@ -10,7 +10,7 @@
   each when the default name became `KONAMI`), and the kana-ink gate green against
   `tools/qa_kana.tsv` (32 shots: 0 hits on 29, and 13-14 collisions on the 3 shots that show the
   name-entry keyboard - pass 90); smoke ok; `tools/check.py` 400 passed, 11 skipped.
-  Shared package gitlink `2843359` (pass 91 moved the savestate lookers - `ss_warp`, `ss_save`, `ss_disp`,
+  Shared package gitlink `bc90bc3` (pass 91 moved the savestate lookers - `ss_warp`, `ss_save`, `ss_disp`,
   `ss_obj` - moved into the package and this repo's `mgba_state.py`, `ss_disp.py`, `ss_obj.py` were
   deleted; the seam inventory was regenerated, 140 tools / 27 generic-classed / 113 game-bound).
   BPS NOT cut/pushed - release needs the user (AGENTS ruling).
