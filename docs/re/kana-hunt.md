@@ -118,3 +118,24 @@ spelling (`Suyong`, `Suyong Hong`). `tests/test_jptwin.py` pins the state: 0 rep
   `docs/re/kana-atlas.md` carry that as the `shortcut:` note.
 - HG05 tab strips (`0x829D50`, `0x82ABB0`) are not addressable — that family does not parse here —
   so any JP baked into HG05 art is invisible to this hunt.
+
+## 6. Re-run on the pass-88 build (`23eed3ac`, 2026-11-29)
+
+`python3 -X utf8 tools/kanahunt.py` — 1,194 templates (257 SJIS-labelled).
+
+**Shot mode**: 32 targets (26 battery `_en` shots + the `work/qa/ss0` state renders +
+`build/*.ss0`) — 601 hits, 41 SJIS-class + 560 `*`-only (battery alone: 26 targets, 594).
+All 41 SJIS-class hits sit in the name-entry keyboard columns (`x` = 152 / 184 / 232) and the boot
+splash; the `confirm_dialog` row draws that same panel under its dialog, so its hits are the
+`name_entry` hits. `work/qa/p88/cd_full.png` (the whole f1010 frame) reads
+`Name: HIKARU-kun. Is that OK?` with no kana drawn — every one of the 41 is an alphanumeric
+keycap whose 8×8 window has the same 4-class layout as a kana fragment (§5 limit 1). **0 kana.**
+
+**Rom mode**: the same 3 `*` hits in repainted payloads as §4 — `0xEC7120` (record `0xEC6FD0`,
+tile 5) and `0xEDED38` / `0xEDF3F8` (record `0xEDE0E8`, tiles 49 / 76). Byte-comparing JP vs EN
+at the tile: `0xEC7120` and `0xEDED38` are **unchanged** JP tiles the English repaint left in
+place, `0xEDF3F8` differs in 5 bytes = a shape collision on repainted art. The two survivors are
+cells of the rank-records panel and the `0xEC6FD0` plate; no battery row draws them
+(`rankrec`/`collection` shots read clean), so they stay as §4 says.
+
+The 72-slot repoint moved no screen ink and no tile: both halves reproduce §4 exactly.
