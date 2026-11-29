@@ -248,8 +248,10 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Live (2026-11-29)**: `GameRoomCard2` lettering card `0x990138` by re-wrap (decisions.md 27) through
-  the `BANDS` path, proven by `force_scene_card.py --row 15 --card 5` at f3050/f3100. Nothing else here.
+- **Live (2026-11-29)**: `PillMenuAudit2` - the rule-16 pill/menu audit (Next 5): `docs/qa/pillboxes.tsv`
+  built from the plate stages, `pillalign` over every redrawn pill and vertical menu, JP vs EN side by side.
+- **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
+  `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
   + `--dump palette` writing a full 1024 B with the shim resolved from cwd). Seam re-measured:
@@ -270,10 +272,11 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    `0x842xxx` + OBJ overlays, shared everywhere). Closing needs the tile-CLONE engine stage
    (clone chrome tiles to free VRAM + map-cell rewrite, the pass-61 `atlas_clone` cost sheet) -
    dispatch only as an engine slice, not a plate pass.
-2. **Two-line scene cards** - `0x9908B8` shipped in pass 94 (screen-proved by `force_scene_card.py
-   --row 15 --card 6` at f3050/f3100; the band grammar is `BANDS` in `gfx_hg05plate`, not `SPEC`).
-   `0x990138` in progress: `GAME ROOM` misses its 48 px line-2 band by 5 px, ruled a re-wrap to
-   `GAME`/`ROOM` (decisions.md 27), no engine move.
+2. **Two-line scene cards** - **closed** (passes 94-95, 2026-11-29): `0x9908B8` letters through `BANDS`
+   (one box per item-line), `0x990138` after `GAME ROOM` missed its 48 px line-2 band by 5 px and was
+   re-wrapped to `GAME`/`ROOM` (decisions.md 27). Both screen-proved by `tools/force_scene_card.py`
+   (`--row 15 --card 6` / `--card 5`) at f3050-3100 on `campaign_tutorial.txt`; mechanism in
+   `docs/re/cards-990138.md`.
 3. Small debts: the 13-byte save-format name clip (Open bugs). Closed by pass 86: the stray JP px
    on the campaign card - **5 px in the pad tiles of two card-label records** (HG04 `0x99F950` tile 15,
    HG04 `0x99FBE8` tile 12), cleared by SPEC's wider BLANK box plus one hand row in
