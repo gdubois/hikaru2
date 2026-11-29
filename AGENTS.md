@@ -20,6 +20,8 @@ Hard limit of 2 subagents at a time.
   `docs/re/text-tables.tsv` + a record pass + an inline script-stream pass -> `text/` (one TSV per
   table/stream + `text/CONTROL.md`); 7,380 slots / 6,945 strings; reassemble is byte-exact on
   **213/213 streams**, coverage reports 0 unaccounted pad bytes, both pinned in `tests/test_textex.py`.
+  `coverage` is pad accounting, not a leftover report - slots still pointing at Japanese come
+  from `tools/jptwin.py --emit` (a string is claimed once, so other slots reaching it stay JP).
   Encoding cp932 (plain `shift_jis` raises on `0x8740/41`); slots are plain `0x08000000|offset`
   repoints - 89.7 % of the inline strings have zero in-place headroom, so English goes to the
   `0xFB4488` tail (310,136 B, ~10 % slack for the whole corpus); the record + inline passes folded

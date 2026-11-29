@@ -21,9 +21,9 @@ def test_overlay_parse_snapshot():
     grammar - a comment rule, the tab split, a stripped space - changes this."""
     rows = read_slots(SLOTS)
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
-    assert len(rows) == 7310
+    assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "fea67abed354e1f2013238b35e36c6a75a88afd445ba786137d8e5759b533962"  # 2026-11-29: name table Sai/Toshiro/Suyong -> rung 2 (pass 84)
+        "f403d8642044ba4419f238c86ec32c5bc804eede0da47596111bc2d88bcc3380"  # 2026-11-29: pass-88 twin repoints + Suyong Hong (tools/jptwin.py)
 
 
 

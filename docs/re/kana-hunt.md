@@ -86,6 +86,17 @@ the two Suyong name strings have no screenshot proof either way: **defect, reach
 (no battery shot names those rooms or that character; the route set in `docs/decisions.md` does not
 reach them in the shots taken).
 
+**Closed by pass 88.** The 21 rows are not 21 misses: the complete set of slots left
+pointing at Japanese is **72** (this hunt grouped by string, so it under-counted rows).
+Root cause, from `tools/textex.py`: the table and `rec` passes claim each *string* once, so
+a second slot that reaches the same JP string is skipped by `rec_pass` ("target is an
+unclaimed string") and never becomes a row - the overlay repoints one slot, every other
+slot still aims at the JP original. `tools/jptwin.py` enumerates both classes: model slots
+with no `text/EN/slots.tsv` row (**0** - the model itself is complete) and ROM slots no
+TSV owns (**72**). All 72 took the twin's bytes; the two Suyong rows took the glossary
+spelling (`Suyong`, `Suyong Hong`). `tests/test_jptwin.py` pins the state: 0 repoints left,
+5 sanctioned keeps (`LOW_KEEP` bullets + the two name-entry keyboard keys).
+
 ## 4. Totals
 
 | class | count |

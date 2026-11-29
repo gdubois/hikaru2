@@ -1,13 +1,13 @@
 # Status
 
-## Resume here (2026-11-29, after pass 87)
+## Resume here (2026-11-29, after pass 88)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `4a3ed845e0b5c268bb360c6aaf89c7d19ea5574b`
-  (31 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `23eed3ac4a29835e7052de3d37e3bbe39edadb47`
+  (31 gfx stages + the engine stages + the text overlay, 7382 rows pinned by
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
-  (rows `freeplay_counters`, `freeplay_nigiri`; re-pinned after pass 86 - only the `champion`
-  row moved, 2700 -> 2705 px, the blanked card px); smoke ok;
+  (re-pinned after pass 88 - only `campaign_story` moved, 2290 -> 2293 px: a repointed line
+  earlier in the scene changes the typewriter's state at the pinned frame); smoke ok;
   `tools/check.py` green. Shared package gitlink `82d08d4`. BPS NOT cut/pushed - release needs
   the user (AGENTS ruling).
 - **One copy call waiting on the user** (slots-only, no code): the saved-card CPU row reads `HIKARU`
@@ -17,16 +17,14 @@
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
-  2. **21 JP text rows survive the EN overlay** (pass 87 hunt; row addresses + strings in
-     `docs/re/kana-hunt.md` §3): the Suyong introduction + `A plan with↓スヨン` (both overrides kept
-     the JP name), the three un-translated warp-room labels, the four tsumego feedback strings in
-     two tutorial streams, the `２－２４`/`２－２５` lesson headers and six `２－６` title rows;
+  2. prove the campaign plates on screen: the name table's `Sai` / `Toshiro` / `Suyong` entries
+     are fixed statically (pass 84) but no proven route reaches a campaign match - the campaign
+     routes stop at the tutorial board (pass 14), so those three plates have no shot pair yet;
   3. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
      `gfx_hg05plate` SPEC rows;
-  4. prove the campaign plates on screen: the name table's `Sai` / `Toshiro` / `Suyong` entries are
-     fixed statically (pass 84) but no proven route reaches a campaign match - the campaign routes
-     stop at the tutorial board (pass 14), so those three plates have no shot pair yet;
-  5. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
+  4. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
+  Closed since: the 21 JP rows pass 87 flagged - the complete set was **72** slots, all repointed
+  to their twin's English by `tools/jptwin.py` (pinned by `tests/test_jptwin.py`).
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
@@ -56,6 +54,9 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **A string is claimed once, so 72 other slots kept pointing at Japanese, 2026-11-29** - entry:
+  `docs/passes/pass-88-2026-11-29-a-string-is-claimed-once-so-72-other-slots-kept-pointing-at-japanese.md`.
+  The last JP text rows are gone: `tools/jptwin.py` + `tests/test_jptwin.py` now pin it.
 - **The user's four `.ss0` states unwrap and the newest is one pill behind; game 1's plates clip rather
   than blank, 2026-11-29** - entry:
   `docs/passes/pass-85-2026-11-29-the-user-states-unwrap-the-newest-is-one-pill-behind-and-game-1-s-plates-clip-instead-of-blanking.md`.
@@ -402,3 +403,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-85-2026-11-29-the-user-states-unwrap-the-newest-is-one-pill-behind-and-game-1-s-plates-clip-instead-of-blanking.md
 - docs/passes/pass-86-2026-11-29-the-jp-glyph-tails-in-the-campaign-pad-tiles-are-blanked-five-pixels-two-tiles.md
 - docs/passes/pass-87-2026-11-29-the-exhaustive-kana-hunt-clears-the-screens-but-finds-21-jp-text-rows.md
+- docs/passes/pass-88-2026-11-29-a-string-is-claimed-once-so-72-other-slots-kept-pointing-at-japanese.md
