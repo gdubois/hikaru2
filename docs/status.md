@@ -299,20 +299,21 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    JP/EN numbers. `ATTR_DX[0xB736CC]` -3 per word puts the ten rules pills back on their capsules,
    the Management submenu shares JP's **right** edge (`Collection +9`, `Games +6`), and
    `test_select_menu_words_centred_on_their_pills` now counts visible ink - pass 74's ✓ was an
-   over-counting artifact. The main-menu MANAGEMENT bar's white-on-light lettering is filed below
-   (palette plumbing, not centring).
+   over-counting artifact. The main-menu MANAGEMENT bar's white-on-light lettering it filed below
+   is closed at pass 97 - one declared ink index, not palette plumbing.
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 ## Open bugs
-- The MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu as well as the Management
-  submenu) letters **white** `FFFFFF` against that bar's near-white face at the main menu, where
-  JP's katakana there reads dark `292929`; on the submenu JP's ink is white too, so the ink index
-  resolves per screen palette. Found by the pass-96 audit (`work/gfx/p96/menu/{en,jp}/f002000.png`);
-  the fix is letting one stage letter with a screen-specific palette, which is colour plumbing
-  outside rule 16.
+- RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
+  and as the Management submenu's title) lettered **white** `FFFFFF` on that bar's own `E7E7E7` face
+  (1.24:1) because its JP katakana are a white body (index 15, 141 px) inside a dark outline (4 and
+  3, 269 px) and the modal-ink rule picked the body. The ink is now **declared**: OBJ index 4 =
+  `393939` - the index JP's outline prints, 9.34:1 on the same face - and bank 12 is byte-identical
+  at both screens with the pair loaded once, so no per-screen colour plumbing was needed. Shots
+  `work/gfx/p97/{menu,mgmt}/{en,jp}/f002000.png`, pairs `pair_f2000.png`.
 - RESOLVED (2026-11-29, pass 80): the file-select card drew no names in English. The card composer
   `0x080358A4` fills its fields from the layout-free whole-block copy of the match record kept at
   `0x0202A064`, and still indexed the pre-pass-32 name slots (`sb+0x74`/`sb+0x80` = record
@@ -434,3 +435,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-94-2026-11-29-the-band-path-letters-the-two-line-ki-in-card-and-5-px-holds-the-other.md
 - docs/passes/pass-95-2026-11-29-the-last-japanese-scene-card-letters-itself-game-room-re-wraps-to-two-lines.md
 - docs/passes/pass-96-2026-11-29-the-rules-menu-words-centre-on-the-engine-capsule-not-the-lettering-canvas.md
+- docs/passes/pass-97-2026-11-29-the-management-title-bar-letters-dark-one-declared-ink-index-both-menus.md

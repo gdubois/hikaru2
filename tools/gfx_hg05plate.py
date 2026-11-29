@@ -403,6 +403,17 @@ SPEC.update({pair: {word: idxs} for pair, (word, idxs) in VALUES.items()})
 # pill. Every record here carries index 10, so the caps are black on every pill.
 INK = {pair: 10 for pair in VALUES}
 
+# The main-menu MANAGEMENT bar (pass 97): its JP katakana are white (index 15) inside a dark
+# outline (4 / 3), and マネージメントモード is the family's only record where the white body
+# wins the count (141 px against 138 px of index 4), so modal ink painted the letters flat
+# white - FFFFFF on the bar's E7E7E7 face, 1.24:1 - while its three siblings modal dark
+# (0xF71B30 4, 0xF717E0 4, 0xF71490 3) and read. These label OBJs render through OBJ palette
+# 12 (per-pixel match of the tile indices against the f2000 shot; attr2 bits 10-11 read 0, so
+# the bank pillboxes.py reads from OAM is not the effective one), where 4 = 393939. That bank
+# is byte-identical at the main menu and the Management submenu and the pair is loaded once for
+# both, so one declared index settles both screens - no per-screen palette work.
+INK[0xF71140] = 4
+
 # The campaign scene-transition cards (pass 71, work/gfx/sweep/CARDS.md): 16 standalone
 # HG02+HG05 OBJ pairs in one bank (0x98ECF8-0x992E48), all loading into the same strip
 # slots 0x380-0x3BF (OBJ VRAM 0x17000); 2 ship via gfx_campaign_titles' carriers (pass 58).

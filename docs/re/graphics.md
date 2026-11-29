@@ -143,6 +143,14 @@ verbatim, which is why the `0x08007FC0` trace is 32-byte DMA3 units. All that is
 - A run of `length` bytes is `length/32` consecutive 4bpp planar 8x8 tiles, landing at OBJ VRAM
   `0x10000 + (tile index + k)*32`. Item ranges pack with no gaps (tile indices are allocated
   back-to-back: `0xF54AF0` = 2+8+8+8 tiles at `0x250,0x252,0x25A,0x262`).
+- **Do not take the OBJ palette bank from the third word.** For the menu label pairs its bits
+  10-11 (the 4bpp bank field) read 0 while bits 12-15 read `0xC`, and the glyphs actually resolve
+  through OBJ bank **12**: the plate nibbles match the shot pixels only under that bank (index 3 =
+  292929, 4 = 393939, 15 = FFFFFF - `work/gfx/p97/{menu,mgmt}/*/f002000_{vram,palette,oam}.bin`,
+  pass 97). Bank 12 is byte-identical at the main menu and the Management submenu, so one declared
+  ink index covers both screens. `tools/pillboxes.py`'s `ink_index` reads bits 10-11, so its
+  plate-ink guess is wrong for these pairs and falls back to the shot colour; that table's rows are
+  shot-verified, which is what keeps it honest.
 
 Byte-exact against the committed f4400 VRAM dump `work/g2recon/tv.bin` (pinned in
 `tests/test_hg05.py`, reproducible with `hg05.py ROM decode OFF --vram work/g2recon/tv.bin`):

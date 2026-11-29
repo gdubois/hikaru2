@@ -85,6 +85,21 @@ def test_shipped_stages_still_match_the_spec():
             f"pair {pair:#x}: regenerate its patches/*.tsv from SPEC (tools/gfx_hg05plate.py)")
 
 
+def test_menu_mode_bars_letter_dark_on_their_light_face():
+    """Pass 97: the four main-menu mode bars sit on a near-white pill face (E7E7E7), so their ink
+    must be one of the dark OBJ-palette-12 indices JP's own katakana use - 4 = 393939, 3 = 292929,
+    measured byte-identical at the main menu and the Management submenu (one OBJ palette, the pair
+    loaded once). MANAGEMENT's katakana are white (15) inside a dark outline and the white body
+    wins the modal count, so modal ink lettered it flat white: 1.24:1 against that face. The INK
+    table declares 4 for it; the other three bars reach dark indices modally on their own."""
+    for pair in (0xF71B30, 0xF717E0, 0xF71490, 0xF71140):
+        rom = bytearray(BASE)
+        gp.repaint(rom, pair)
+        lo, hi = run_window(pair)
+        idx = {v >> s & 15 for v in rom[lo:hi] for s in (0, 4)}
+        assert idx <= {0, 3, 4}, f"pair {pair:#x}: light ink on a light bar: {sorted(idx)}"
+
+
 def test_band_word_splits_across_items_and_shared_copies_agree():
     """BANDS-per-item (pass 35): 対局用's word spans its 32x16 + 16x16 items - ink must
     reach the right columns of the 32x16 item AND the left columns of the 16x16 one, and
