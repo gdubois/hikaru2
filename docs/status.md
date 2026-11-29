@@ -3,6 +3,8 @@
 ## Resume here (2026-11-29, after pass 98)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
+  Rebased 2026-11-29 onto the user's GitHub `README.md` edit, so pass-entry SHAs shifted - another clone
+  needs `git fetch && git reset --hard origin/master`.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `697c8d7da0ce6cda3929c920b562221784dd2a36`
   (31 gfx stages + the engine stages + the text overlay, 7382 rows pinned by
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
