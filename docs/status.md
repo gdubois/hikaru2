@@ -1,25 +1,27 @@
 # Status
 
-## Resume here (2026-11-29, after pass 89)
+## Resume here (2026-11-29, after pass 90)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `41914e06aac407c9f82707d368905be8a1904e9a`
   (31 gfx stages + the engine stages + the text overlay, 7382 rows pinned by
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
   (re-pinned after pass 89 - the 10 rows that draw a name plate or the name strip moved 1-7 px
-  each when the default name became `KONAMI`); smoke ok; `tools/check.py` 382 passed, 11 skipped.
+  each when the default name became `KONAMI`), and the kana-ink gate green against
+  `tools/qa_kana.tsv` (32 shots: 0 hits on 29, and 13-14 collisions on the 3 shots that show the
+  name-entry keyboard - pass 90); smoke ok; `tools/check.py` 382 passed, 11 skipped.
   Shared package gitlink `82d08d4`. BPS NOT cut/pushed - release needs the user (AGENTS ruling).
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
-  2. wire `tools/kanahunt.py` into `tools/qa_shots.py`: the kana hunt is a manual probe in both
-     repos today, the battery does not run it (pass 89's correction);
-  3. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
+  2. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
      `gfx_hg05plate` SPEC rows;
-  4. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
+  3. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
   Closed since: pass 88's 72 JP rows, and the copy call that was waiting on the user - the default
   player name is now `KONAMI` (ruling 24), the word the saved-card CPU row and the name strip read.
   Ruling 26 closes the campaign-plate shot pairs: no route-building pass, the playtest crosses them.
+  Pass 90 wires the kana hunt into the battery: pinned per-shot hit counts, not a zero gate - the
+  EN name-entry keyboard collides with the 8x8 kana-fragment templates by construction.
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
@@ -404,3 +406,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-87-2026-11-29-the-exhaustive-kana-hunt-clears-the-screens-but-finds-21-jp-text-rows.md
 - docs/passes/pass-88-2026-11-29-a-string-is-claimed-once-so-72-other-slots-kept-pointing-at-japanese.md
 - docs/passes/pass-89-2026-11-29-the-saved-card-cpu-row-and-the-name-strip-now-read-konami-rulings-24-26.md
+- docs/passes/pass-90-2026-11-29-the-kana-ink-gate-is-pinned-counts-not-zero-because-the-en-keyboard-collides.md

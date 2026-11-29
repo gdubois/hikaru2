@@ -84,11 +84,15 @@ def main():
     ap.add_argument("--classes", default="4")      # shot: 3 matches 2-class screen chrome
     ap.add_argument("--rom-classes", default="3")  # rom: 3 finds the whole-glyph pool tiles
     ap.add_argument("--shots", nargs="*")
-    ap.add_argument("--roms", nargs="*", help="rom-mode targets (default: JP cart + EN build)")
+    ap.add_argument("--labelled", action="store_true",
+                    help="drop the `*` shape pool: only SJIS-labelled kana windows "
+                         "(the pool collides with ordinary Latin/chrome tiles, so it is a "
+                         "triage tool, not a gate)")
     a = ap.parse_args()
     rom = open(JP, "rb").read()
     rows = map_rows(rom)
-    os.makedirs(OUT, exist_ok=True)
+    if a.labelled:
+        rows = [r for r in rows if not r.startswith("*")]
     open(MAP, "w", encoding="utf-8").write("\n".join(rows) + "\n")
     print(f"map: {MAP}  {len(rows)} templates "
           f"({sum(1 for r in rows if r[0] != '*')} SJIS-labelled)")
@@ -103,6 +107,7 @@ def main():
                         if f.endswith(".png") and "_x2" not in f)
         shots += sorted(f"build/{f}" for f in os.listdir(os.path.join(ROOT, "build"))
                         if f.endswith(".ss0"))
+    counts = {}
     for mode in (("shot", "rom") if a.only is None else (a.only,)):
         cls = a.classes if mode == "shot" else a.rom_classes
         if mode == "shot":
@@ -115,7 +120,16 @@ def main():
             cmd = [sys.executable, "-X", "utf8", KANA_INK, mode, JP, "--map", MAP,
                    "--classes", cls, "--fmt", "raw8", *extra, target]
             print("\n$ " + " ".join(cmd[3:]))
-            subprocess.run(cmd, cwd=ROOT, check=False)
+            out = subprocess.run(cmd, cwd=ROOT, check=False, capture_output=True,
+                                 text=True, encoding="utf-8").stdout
+            print(out.rstrip())
+            if mode == "shot":
+                # one machine-readable row per shot; `qa_shots.py` pins these counts, because
+                # the EN name-entry keyboard legitimately collides with kana fragments and a
+                # blanket zero gate cannot say that - a *changed* count can.
+                counts[os.path.relpath(target, ROOT)] = int(out.rsplit("hits:", 1)[1])
+    for path, n in sorted(counts.items()):
+        print("kana\t%s\t%d" % (path, n))
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ JP = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
 EN = os.path.join(ROOT, "build", "Hikaru no Go 2 (English).gba")
 OUT = os.path.join(ROOT, "work", "qa", "shots")
 BASE = os.path.join(TOOLS, "qa_baseline.tsv")
+KANA = os.path.join(TOOLS, "qa_kana.tsv")
 COLS = ("screen", "frame", "diff_px", "x0", "x1", "y0", "y1")
 
 
@@ -135,6 +136,41 @@ def main():
     if os.path.exists(side) and open(side).read().strip() != start[EN]:
         sys.exit("%s is not the image build.py recorded in %s (%s): rebuild before reading "
                  "these rows" % (EN, side, open(side).read().strip()[:12]))
+    # Drawn JP text is a build bug, not baseline drift, so the kana-ink hunt runs over the
+    # shots this battery just wrote (pass 89). The SJIS-labelled kana windows are the signal -
+    # the `*` shape pool collides with ordinary Latin and chrome tiles, so it stays a triage
+    # tool. Even the labelled set collides on the EN name-entry keyboard (the templates are
+    # 8x8 fragments of 12x12 glyphs), so the gate is the pinned per-shot hit count, exactly
+    # like the pixel diffs above: a new shot, a vanished shot or a changed count fails.
+    hunt = subprocess.run([sys.executable, "-X", "utf8", os.path.join(TOOLS, "kanahunt.py"),
+                           "--only", "shot", "--labelled"], capture_output=True, text=True,
+                          encoding="utf-8")
+    run = dict((ln.split("\t")[1], int(ln.split("\t")[2]))
+               for ln in hunt.stdout.splitlines() if ln.startswith("kana\t"))
+    if not run:
+        sys.exit("the kana hunt printed no counts:\n%s" % hunt.stdout[-500:])
+    base = {}
+    if os.path.exists(KANA):
+        for ln in open(KANA, encoding="utf-8").read().splitlines():
+            path, n = ln.split("\t")
+            base[path] = int(n)
+    if update or not base:
+        open(KANA, "w", encoding="utf-8").write(
+            "".join("%s\t%d\n" % kv for kv in sorted(run.items())))
+        print("kana: %d shots pinned -> %s" % (len(run), KANA))
+    else:
+        bad = ["%s %s -> %d" % (p, base.get(p, "new"), run[p])
+               for p in sorted(run) if base.get(p) != run[p]]
+        bad += ["%s is no longer scanned" % p for p in sorted(base) if p not in run]
+        if bad:
+            for ln in hunt.stdout.splitlines():
+                if ln.startswith("shot\t"):
+                    print("  " + ln)
+        for line in bad:
+            print("KANA MISMATCH  %s" % line)
+        if bad:
+            sys.exit("%d kana-count mismatches vs %s" % (len(bad), KANA))
+        print("kana: %d shots, counts match %s" % (len(run), KANA))
     if update:
         old = load_baseline() if os.path.exists(BASE) else []
         save_baseline(rows)
