@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-11-29, after pass 84)
+## Resume here (2026-11-29, after pass 85)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
   Build `build/Hikaru no Go 2 (English).gba` sha1 `f906c208d1bd5c481d3151518a309f5021e7329b`
@@ -31,6 +31,17 @@
   plate is as much a failure as JP ink: the name composer indexes a 10-row spec table with
   `cells = ceil(bytes/2)`, so an over-long name draws nothing at all, silently - the JP cart never
   shows the symptom.
+- **`build/*.ss0` are the user's mGBA 0.11 GUI save states** (a screenshot PNG with the state glued in
+  a `gbAs` chunk), not plain screenshots and not the raw stream `mgba_run --state` wants: unwrap with
+  `tools/shared/tools/ss_png2raw.py IN.ss0 -o OUT.raw.ss0`, then `mgba_run ROM --state OUT.raw.ss0`.
+  Triage of the newest (`freeplay.ss0`, 2026-11-28; `work/qa/ss0/freeplay.raw.ss0`): a live free-play
+  match, panel names `Asami Mase` / `BOB` both rendering, one JP element - the nigiri parity pill
+  `奇数` - which pass 82 already fixed: `ODD` is proven **cold** on the current build
+  (`work/qa/ss0/pill_now.png` from the `freeplay_nigiri` row). The state's own re-render still shows
+  `奇数` because states freeze VRAM, not ROM (paid gotcha) - never treat a state shot as build proof.
+  The other three states (2026-11-26) are triaged in pass 54. `tools/qa_tour.py` has no state branch
+  (pass 06 deleted game 1's), so no tour row comes from these; the screen is covered by the
+  `freeplay_game` / `freeplay_nigiri` rows.
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
   standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
   `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
@@ -42,6 +53,9 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **The user's four `.ss0` states unwrap and the newest is one pill behind; game 1's plates clip rather
+  than blank, 2026-11-29** - entry:
+  `docs/passes/pass-85-2026-11-29-the-user-states-unwrap-the-newest-is-one-pill-behind-and-game-1-s-plates-clip-instead-of-blanking.md`.
 
 - **The name table's character entries fit the plate cap, 2026-11-29** - entry:
   `docs/passes/pass-84-2026-11-29-the-name-table-character-entries-take-rung-2-under-the-plate-cap.md`.
@@ -370,3 +384,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-82-2026-11-29-the-nigiri-pill-ships-odd-and-the-cart-holds-no-even-variant.md
 - docs/passes/pass-83-2026-11-29-a-name-past-10-characters-blanks-the-plate-the-roster-names-take-rung-2.md
 - docs/passes/pass-84-2026-11-29-the-name-table-character-entries-take-rung-2-under-the-plate-cap.md
+- docs/passes/pass-85-2026-11-29-the-user-states-unwrap-the-newest-is-one-pill-behind-and-game-1-s-plates-clip-instead-of-blanking.md
