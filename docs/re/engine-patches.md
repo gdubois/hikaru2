@@ -293,3 +293,55 @@ poked-cursor diagnostic path fails the test and advances (see pass 49 residuals)
 f5250/f6000 and campaign_tutorial f17800/f20300/f25140 change because those routes' A presses now spend
 on pages - expected, the whole-string semantics are unchanged and the press count becomes
 ceil(records/64). Proof shots `work/paging/gates/m_cold_rline.png`, `m_cold_room.png`.
+
+## pass 83 (shipped as a slots-only copy call, no engine stage): the name plates read a 10-row
+## plate-spec table — a name past **10 characters** indexes past it and the plate draws nothing.
+**Symptom.** In-match HUD top plate (human) blank in EN at f5000/f6200 (and the options panel, result
+panel: same composer); bottom plate (CPU) draws `HIKARU`. JP draws both (進藤ヒカル / コナミ).
+Pass 32's "no proven screen draws those names" ground for leaving hop 1 of the `e02`/`e03` chain
+unpatched is **falsified** by `work/qa/shots/freeplay_menu_pair.png` + `freeplay_game_pair.png`.
+**Not a chain hop.** The name reaches the plate: at f2672 (HUD compose) `dmawp` catches the layout call
+with `r7 = 0x02020948` (the 12-byte name mirror), `r5 = 10` (byte length of 進藤ヒカル); a read
+watchpoint on `0x020200F0` (struct 0x020200A0+0x50, the post-pass-32 human slot) never fires per frame —
+the composer lays the string out once into the plate object (`0x0202FFB4`-family slots, 248 B each,
+wiped by `0x0804303A`/`0x0800A4CC`). EN and JP reach the same code with the same field pointers.
+**The shared hop is the plate-spec table `0x086C2F00`.** Rows are 16 B = 8 u16
+`[x][y][cells][1][px][px][tile][0]`, ten rows used: `row = 2*(cells-1)+plate`
+(plate 0 = top/human, 1 = bottom/CPU), `cells = ceil(bytes/2)`:
+JP rows 0..4 top x = 188,179,174,172,168 at y=69; rows 5..9 bottom, same x at y=149.
+Proof (scratch `work/gfx/p82/hudname/probex/`, one in-place row `0x086C2F50 x 174 -> 150`): the CPU
+name's ink moved 174..216 -> 150..192, bbox `(150,149)-(204,159)`, nothing else on f6200 changed; the JP
+top row pointer `0x086C2F80` (= row 8, 5 cells) was live in r7 at pc `0x0800A4D4`, lr `0x08040BB3`.
+Byte-length sweep on EN (poke `0x0202A9A8` = name length at f800): 4/6/10 B draw at ink 173/174/168
+(rows 3/5/9) ✓ formula; 12 B and 14 B draw **nothing** — they need rows 10..13, which hold the
+neighbouring block (`0,0,0,0,2588,0,2589,0` / `2431,0,0,0,0,0,0,0,2590,...` at `0x086C2FA0+`) →
+`cells = 0` → zero glyphs, silently. field[4] is unused (`0x086C2F54+2` 10 -> 6: 0 px diff).
+**Field fit.** The plate bar is BG art, identical JP/EN, x=168..220 (53 px, 5 cols × 11 px) — it is
+*not* drawn from the spec row (the x=150 probe drew the name outside a bar that did not move), and the
+table's widest row is cells 5 = 50 px, so the field caps at **10 Latin glyphs** (5 px each; JP
+進藤ヒカル = 5 glyphs = 50-53 px ink). Shipped copy `Hikaru Shindou` = 14 glyphs → 4 over. Short forms
+that fit: `Hikaru` (6), `Shindou` (7), `Hikaru S.` (9), `H. Shindou` (10). `text/EN/slots.tsv` not
+touched — copy call for the user. Widening right is blocked: the score circle sits at x≈224-240.
+**Stage shapes for the coordinator (neither verified, hence no `patches/code_*.tsv`):**
+(a) extend the table: `0x086C2F00` is referenced as a literal by 7 config records — `0x086C2390`,
+`0x086C23D4`, `0x086C2424`, `0x086D0BC4`, `0x086D0C14`, `0x086F664C`, `0x086F69A8`; repointing all 7 to
+a byte-identical copy + 4 new rows (cells 6,7 × 2 plates, 64 B) in a cave is the one-place fix for every
+plate the composer draws, and needs no code edit — untested: an equality compare against `0x086C2F00`
+somewhere would break it, and the new rows' art is capped by the 53-px bar anyway.
+(b) clamp `cells` to 5 at the index site — site not pinned: the row pointer is formed in the function
+whose `bl 0x0800A4CC` is at `0x08040BB0` (prologue ≈`0x08040B96`); the per-glyph run splitter below it
+(`0x08040DF0`-`0x08040F60`, run cap `cmp r1,#0x2f` at `0x08040EC2`, entry array indexed `r8+4+4*count`)
+is *not* the index site. ROM read watchpoints never fire on `0x086C2F50`-family addresses (mgba traps
+RAM only), so pin it by disassembling `0x08040B96`-`0x08040DF0`.
+**Battery for a future stage**: `tools/routes/freeplay_game.txt` f5000/f6200, `freeplay_options.txt`
+f7900, `freeplay_resign.txt` (EN drifts off the result panel by f7800 — find the shared panel frame),
+diffed vs JP and vs the previous EN frame; probes and shots kept in `work/gfx/p82/hudname/`.
+**Resolution (pass 83, shipped, no code).** The cap is the engine's, JP included (its own name-entry
+save clip is 13 B, so a 7-kana JP name blanks the same way) - widening the plate is not needed to make
+English read. `text/EN/slots.tsv` table-6873E4 rows are now measured against the cap: `Hikaru` (6),
+`Yoshitaka` (9), `Kosuke` (6), `Akira` (5) take ladder rung 2 (TRANSLATION-RULES 1); `Yuta Fukui`,
+`Asami Nase`, `Tatsuhiko`, `Sumikoro` already fitted. Proof pairs `work/gfx/p83/hudname/`: f5000/f6200
+HUD top plate blank -> `Hikaru` beside JP 進藤ヒカル; f7500 card row `HIkaru` (clipped mid-glyph) ->
+`Hikaru`. Shapes (a)/(b) above stay the route if a longer rendering is ever wanted; the 53-px BG bar
+caps either one at 10 glyphs. Shots for the probe itself are in `work/gfx/p82/hudname/` (the probe ran
+under the pill's pass number).

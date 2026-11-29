@@ -1,30 +1,35 @@
 # Status
 
-## Resume here (2026-11-29, after pass 80)
+## Resume here (2026-11-29, after pass 83)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `4a50a68573f43a05566c62d8b8840eb4ca9b5488`
-  (29 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
-  `tests/test_slots.py`); battery green on all **24** tour rows against `tools/qa_baseline.tsv`
-  (new row `freeplay_options`; the file-select card's name rows draw again); smoke ok;
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `1a9a95879f68fb04794690ea829e36a8fc97a391`
+  (31 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
+  `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
+  (new rows `freeplay_counters`, `freeplay_nigiri`, every row re-pinned after the pass-83 name fix); smoke ok;
   `tools/check.py` green. Shared package gitlink `a63c609`. BPS NOT cut/pushed - release needs
   the user (AGENTS ruling).
-- **Two copy calls waiting on the user** (both slots-only, no code): the card's CPU row reads
-  `HIKARU` where JP has `コナミ`, and that row pixel-fits ~6 glyphs, so `Hikaru Shindou` draws
-  `HIkaru` (the whole string is in the field).
+- **One copy call waiting on the user** (slots-only, no code): the saved-card CPU row reads `HIKARU`
+  where JP has `コナミ` (the default player name, ruling 18, `text/EN/slots.tsv` pass-75 block). Pass 83
+  closed the other one: the name-plate composer draws **nothing** past 10 characters, so four
+  over-long roster names take ladder rung 2 - `Hikaru`, `Yoshitaka`, `Kosuke`, `Akira` (glossary `max`).
 - **What is left, in dispatch order** (full detail in `## Next` below):
   1. the user playtest is the real gate for both games - game 1 v0.3 addendum, game 2 this
      build; every parked row (cards, names, dialogue tone) waits on what the playtest crosses;
-  2. engine-sized doors only, no plate work queued: the VS-counter tile-clone stage
-     (pass 70 map, `atlas_clone` cost sheet);
-  3. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
+  2. the two-line scene cards `0x990138` need one live Ki-in-transition frame, then two
      `gfx_hg05plate` SPEC rows;
+  3. the plate-cap sweep: every name the composer draws must be 10 characters or fewer - campaign and
+     survival plates fed from pool `0x687404` (`Toshiro Tsubaki` 15, `Suyong Hong` 11) would read blank
+     today (the pass-83 cap);
   4. small debts: one stray JP px at campaign-card x7 (pass 69), the 13-byte save-format
      name clip (Open bugs, save-migration change, not a stage).
-- **Fresh-session gotcha** (paid by pass 74): HG02 label-record items are
+- **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
-  from screenshot pixel scans (pill borders and highlight inks wreck naive scans).
+  from screenshot pixel scans (pill borders and highlight inks wreck naive scans). And a **blank**
+  plate is as much a failure as JP ink: the name composer indexes a 10-row spec table with
+  `cells = ceil(bytes/2)`, so an over-long name draws nothing at all, silently - the JP cart never
+  shows the symptom.
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
   standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
   `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
@@ -37,6 +42,27 @@
 
 ## Done
 
+- **Name plates stop going blank, 2026-11-29** - entry:
+  `docs/passes/pass-83-2026-11-29-a-name-past-10-characters-blanks-the-plate-the-roster-names-take-rung-2.md`.
+  The one composer behind the HUD, options panel, result panel and saved-card name rows indexes a
+  10-row plate-spec table (`row = 2*(cells-1)+plate`, `cells = ceil(bytes/2)`, `0x086C2F00`): past **10
+  characters** it resolves to a neighbouring block with `cells = 0` and the plate draws nothing. Four
+  shipped roster names (table 6873E4) were over it, so the human name was blank on every match screen
+  and clipped on the card; `text/EN/slots.tsv` now carries ladder rung 2 (`Hikaru`, `Yoshitaka`,
+  `Kosuke`, `Akira`), the rung the glossary already recorded for `Sumikoro`. Slots-only, hash pin in
+  `tests/test_slots.py` moved. Proof pairs `work/gfx/p83/hudname/` (f5000/f6200/f7500 EN vs JP).
+- **The VS counters ship W / D, and the nigiri pill ships ODD, 2026-11-29** - entries:
+  `docs/passes/pass-81-2026-11-29-the-vs-board-counters-ship-w-d-the-letter-box-is-14-px.md`,
+  `docs/passes/pass-82-2026-11-29-the-nigiri-pill-ships-odd-and-the-cart-holds-no-even-variant.md`.
+  Counters: HG02+HG05 pairs `0x841148`/`0x841A58`/`0x842368` -> `patches/gfx_vscounters.tsv`
+  (5 rows) via `gfx_hg05plate`, whose `repaint_band` now applies per band (that is what keeps
+  the shipped `0xEDAFC8` File-select stage byte-identical); `W`/`D` is the user ruling
+  (`docs/decisions.md` 16 - the 14 px band takes no full word, `WIN` clips its outline). Pill:
+  8 raw 4bpp OBJ tiles (`0xB6D29C-0xB6D4BC`, OBJ palette 14) with
+  frame + 奇数 baked together -> `patches/gfx_matchpill.tsv` (8 rows, interior x12-35 y141-151
+  only); the cart holds **no** 偶数 variant (whole-ROM look-alike search + three timing shifts
+  all byte-identical), so ODD closes the screen. Tests `test_gfx_vscounters.py`,
+  `test_gfx_matchpill.py`; new battery row `freeplay_nigiri` (f3550).
 - **The in-match options panel opens, and the saved card names its players again, 2026-11-29** -
   entry: `docs/passes/pass-80-2026-11-29-the-in-match-options-panel-opens-and-the-saved-card-names-its-players-again.md`.
   Route `tools/routes/freeplay_options.txt` (SELECT -> down x4 -> A f7402, settled f7650/f7900); the
@@ -331,3 +357,6 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-76-2026-11-29-the-card-board-size-numerals-are-engine-text-the-interrupt-badge-is-art.md
 - docs/passes/pass-77-2026-11-29-the-numeral-composer-lives-at-0x34374-the-card-s-name-rows-are-blank.md
 - docs/passes/pass-80-2026-11-29-the-in-match-options-panel-opens-and-the-saved-card-names-its-players-again.md
+- docs/passes/pass-81-2026-11-29-the-vs-board-counters-ship-w-d-the-letter-box-is-14-px.md
+- docs/passes/pass-82-2026-11-29-the-nigiri-pill-ships-odd-and-the-cart-holds-no-even-variant.md
+- docs/passes/pass-83-2026-11-29-a-name-past-10-characters-blanks-the-plate-the-roster-names-take-rung-2.md

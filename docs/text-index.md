@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (21)
+## painted (23)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -28,6 +28,8 @@ g21 | mode-entry cards: campaign card label (the free-play/survival cards alread
 g22 | name entry: the three mode-pill HIGHLIGHT capsules (keyboard cursor on the pill row) | OBJ tile art | HG02+HG05 pairs 0x8231F0 / 0x823370 / 0x8234F0 (body runs 0x823270 / 0x8233F0 / 0x823570) | ひらがな カタカナ 英数字 | (blank) - the un-highlighted pills are blanked to the face too (g01, ruling 23) | capsule face 6; the JP ink indices 13/14/15 are erased to 6 and every other pixel of the run stays byte-identical | 32x16 body item per pair (item 1); word box local x5-31, y4-11; the 8x16 right cap (item 0) untouched | patches/gfx_nameentry_pillwalk.tsv | * | painted
 g23 | campaign story: the 14 remaining scene-transition place cards (2 shipped as g15) | OBJ tile art | HG02+HG05 pairs 0x98ECF8 0x98F1E8 0x98F6D8 0x98FC48 0x991518 0x9917E8 0x9919A8 0x991B68 0x992078 0x9924D8 0x9927A8 0x992C08 | 日本棋院1Fロビー 5F記者室 6F天元の間 6F大広間 伊角の部屋 森下の家 越智の邸 碁会所 ハンバーガーショップ スケート場 囲碁フェスティバル 繁華街 | KI-IN 1F LOBBY / 5F PRESS ROOM / 6F TENGEN ROOM / 6F HALL / SUMIKORO ROOM / MORISHITA / OCHI HOME / GO PARLOR / BURGER SHOP / SKATING RINK / GO FESTIVAL / DOWNTOWN | OBJ pal2, white ink 15 declared - same as the two live cards (g15) | cards load into strip slots 0x380-0x3BF (OBJ VRAM 0x17000); canvases measured from the JP ink rows (work/gfx/sweep/CARDS.md) | patches/gfx_campaign_cards.tsv | * | painted
 g24 | free-play file select: the interrupt status badge on a saved card | OBJ tile art | HG02 carrier 0xEDC5A8, HG05 header 0xEDC5C0, run 0xEDC5D8 (one 32x16 item) | 中断 | OPEN | faces declared from the decoded tiles, not inferred: body 0 (OBJ transparency), fill 3 (red), edge 1 (black); the modal rule flips ink and outline (pass 60) | 32x16 canvas, word run x0-31 y2-12; the card art and the hand cursor untouched | patches/gfx_fileselect_badge.tsv | 0xEDC5D8+0x100 | painted
+g25 | free-play opponent-select board: the win/draw counter labels beside each player and on the score pill | BG tile art | HG02+HG05 label pairs 0x841148 / 0x841A58 / 0x842368 | 0 勝 / 0 分 | 0 W / 0 D | ink 1 white on the plate body; the score digit beside each label is engine text, untouched | 14 px label band, diff bbox (66,75)-(224,90) at f1900 | patches/gfx_vscounters.tsv | 0x841198+0x40,0x841258+0x800,0x841AA8+0x40,0x841B68+0x800,0x8423F8+0x100 | painted
+g26 | free-play match: the nigiri parity pill during the black/white animation (f3300-f3750) | OBJ tile art | raw 4bpp tiles blitted verbatim into OBJ VRAM 0x17300, no container | 奇数 | ODD | OBJ pal 14 (0x3C0): ink 1 white, body 6 pill green, antialias 2/4/5 | pill ring x10-38 y139-153; repainted interior x12-35 y141-151 | patches/gfx_matchpill.tsv | 0xB6D29C+0x80,0xB6D45C+0x80 | painted
 
 ## shipped (11)
 

@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7310
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "e80041e36abb9575eaf739619d98d4e70d2b6794f9876a2467e9225e74ca70c8"  # 2026-11-29: board-size numerals 九/十三/十九 -> 9/13/19 (pass 76)
+        "7bfce5c59e9112817f34aeade2b1b285b8c7c9d780bf6057fcbaa6b4b11b3744"  # 2026-11-29: roster names -> rung 2, 10-char plate cap (pass 83)
 
 
 def test_values_keep_their_own_spaces():

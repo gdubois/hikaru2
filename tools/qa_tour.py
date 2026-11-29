@@ -48,6 +48,11 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     # inside フリー対局: the match itself (its setup screens, the start dialogue, the live
     # goban), the SELECT action menu, resign (投了) and interrupt (中断) back out of a match
     "freeplay_game": ("tools/routes/freeplay_game.txt", [1900, 2350, 2600, 2800, 3100, 4700, 5000, 5450, 6200], ["800:0x0202A9A8:6"]),
+    # the VS-board W / D counter labels (pass 81) live on the opponent-select board only
+    "freeplay_counters": ("tools/routes/freeplay_game.txt", [1900], ["800:0x0202A9A8:6"]),
+    # the nigiri parity pill (奇数 -> ODD, pass 82) is on screen only inside the black/white
+    # animation, so it needs a row of its own ending at f3550
+    "freeplay_nigiri": ("tools/routes/freeplay_game.txt", [3550], ["800:0x0202A9A8:6"]),
     "freeplay_menu": ("tools/routes/freeplay_menu.txt", [6300, 6600, 6900], ["800:0x0202A9A8:6"]),
     "freeplay_resign": ("tools/routes/freeplay_resign.txt", [6700, 7000, 7400, 7800], ["800:0x0202A9A8:6"]),
     "freeplay_quit": ("tools/routes/freeplay_quit.txt", [7200, 7500, 8100], ["800:0x0202A9A8:6"]),

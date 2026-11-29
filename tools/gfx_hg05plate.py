@@ -209,6 +209,27 @@ BANDS = {
     # `VALUES` below (pass 65). Pass 60 parked them on a wrong reading of the OAM shapes;
     # the f2722 full-run attribution (work/gfx/p65/attr2.py) shows each value's pair streams
     # exactly the two pieces it declares, the wide OBJ left and the narrow OBJ right.
+    # The free-play VS-board counters (pass 81): live on the opponent-select board f1900 and
+    # the match-mode board f2350 only - `gfx_pairscreen` finds these three pairs streaming on
+    # both frames and on no other dumped frame (the in-match HUD f5000, the rules panel f2600
+    # and the survival ladder f4900 stream other records). Each box bakes its label GLYPH; the
+    # score digit beside it is engine-drawn (no digit art anywhere in these runs). Measured on
+    # the decoded canvases: 勝 = x66-78 y75-88 in the left box (0x841148, fill body 3) and the
+    # same ink at x212-224 in the right box (0x841A58, body 6); 分 = x130-143 y79-90 in the
+    # middle pill (0x842368 item 1, body 5). All three OBJs ride pal bank 0 (live OAM f1900):
+    # core 1 white, outline the grey shades 12-15, so fill/edge are declared (a modal read of
+    # an ink-heavy box picks an outline shade as the fill). The glyph straddles the box's
+    # 64x64 body item and its 8x16 right cap, and the cap's OBJ sits one row lower (y77 vs
+    # y75) - the two shared boxes are therefore the 12 rows both items cover (y77-88) and the
+    # glyph's top two rows go to a separate empty-word band, else the letter shears by a row.
+    # Copy: W / D, the letters the shipped rankrec engine row already uses
+    # (`W%2d L%2d D%2d`, text/EN/slots.tsv 0x2DC8C) - the 13x12 px slot cannot hold WINS /
+    # DRAWS, so a full word means moving the label engine-side (copy call for the user).
+    0x841148: {"":  [(2, 54, 30, 64, 32, 3)],
+               "W": [(2, 54, 32, 64, 44, 3, 1, 14), (0, 0, 0, 4, 12, 3, 1, 14)]},
+    0x841A58: {"":  [(2, 54, 30, 64, 32, 6)],
+               "W": [(2, 54, 32, 64, 44, 6, 1, 14), (0, 0, 0, 4, 12, 6, 1, 14)]},
+    0x842368: {"D": [(1, 13, 2, 28, 14, 5, 1, 14)]},
 }
 
 # The rules / support pill-row value words (pass 65): one HG02+HG05 pair per value; the
@@ -512,8 +533,12 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
                 atlas = atlas_codec.enc(tile)
                 for b in range(32):
                     changed[off + t * 32 + b] = atlas[b]
-    for a, v in changed.items():
-        rom[a] = v
+        # Apply each band before the next one decodes its tiles: a pair can declare a word
+        # plus an empty-word band covering glyph rows the word's own boxes cannot reach (the
+        # VS counters' cap sprite sits a row below the box body it completes), and a band
+        # re-encodes whole tiles - re-decoding the JP art would undo the earlier band.
+        for a, v in changed.items():
+            rom[a] = v
     return runs, changed
 
 def repaint_toggles(rom: bytearray, pair: int) -> tuple[list, dict]:

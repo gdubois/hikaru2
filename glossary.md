@@ -21,9 +21,9 @@ here, with the contradiction noted.
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 佐為 | Sai | - | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
-| ヒカル | Hikaru | - | title character; 進藤ヒカル = Hikaru Shindou (Western order, rules 2) | |
+| ヒカル | Hikaru | name plates (table 6873E4): `Hikaru` - rules-1 rung 2, the plate composer blanks past 10 characters (pass 83) | title character; 進藤ヒカル = Hikaru Shindou (Western order, rules 2) | |
 | あかり | Akari | - | 藤崎あかり - Akari Fujisaki; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
-| アキラ | Akira | - | 塔矢アキラ - Akira Touya | |
+| アキラ | Akira | name plates: `Akira` (rung 2 - `Akira Touya` is 11) | 塔矢アキラ - Akira Touya | |
 | 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
 | 塔矢 | Touya | - | Akira Touya; his father 塔矢行洋 is Kogyo Touya, the Meijin | "Toya" |
 | 名人 | Meijin | - | title used as a name for Kogyo Touya | |
@@ -35,11 +35,11 @@ here, with the contradiction noted.
 | 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
 | 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
 | イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
-| 和谷義高 | Yoshitaka Waya | - | insei; name table 6873E4, schedule rows 6D7B30/... | |
+| 和谷義高 | Yoshitaka Waya | name plates: `Yoshitaka` (rung 2 - `Yoshitaka Waya` is 14) | insei; name table 6873E4, schedule rows 6D7B30/... | |
 | 伊角慎一郎 | Shinichiro Sumikoro | rank rows: first name only (`Sumikoro`, rules-1 ladder rung 2 - the 72 px field cannot hold either full form) | insei, Morishita-sensei's pupil (table 6B7450); name table 6873E4, schedule 6D7B34/6D7B58 | |
 | 福井雄太 | Yuta Fukui | - | boy insei (child voice, tables 6B2EB0/6BBD10); name table 6873E4 | |
 | 奈瀬明日美 | Asami Nase | - | girl insei, aims at pro (tables 6B37F0/6BC440); name table 6873E4 | |
-| 越智康介 | Kosuke Ochi | - | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
+| 越智康介 | Kosuke Ochi | name plates: `Kosuke` (rung 2 - `Kosuke Ochi` is 11) | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
 | 門脇龍彦 | Tatsuhiko Kadowaki | - | insei shihan (院生師範), ex student triple crown (table 6B53F0); name table 6873E4 | |
 | 椿俊郎 | Toshiro Tsubaki | - | pool 0x687404 (batch 1), schedule row 6D7B4C | "Toshirou" |
 | 森下 | Morishita | - | pro; 森下師匠 = Morishita-sensei (0x6B7464/78), 森下家 = Morishita's (0x6D7B60) | |

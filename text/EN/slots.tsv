@@ -69,15 +69,17 @@
 0x682B44	ENDING
 0x682B48	EPILOGUE
 
-# player names (table 6873E4) - Western order (TRANSLATION-RULES 2); rank rows render 14 glyphs,
-# longer names take ladder rung 2, first name only (TRANSLATION-RULES 1)
-0x6873E4	Hikaru Shindou
-0x6873E8	Yoshitaka Waya
+# player names (table 6873E4) - Western order (TRANSLATION-RULES 2). The name-plate composer
+# indexes a 10-row spec table by cells = ceil(bytes/2), so a plate draws nothing past **10
+# characters** (docs/re/engine-patches.md, pass-83 probe); every name here is measured against
+# that cap, over-long ones take ladder rung 2, first name only (TRANSLATION-RULES 1).
+0x6873E4	Hikaru
+0x6873E8	Yoshitaka
 0x6873EC	Sumikoro
 0x6873F0	Yuta Fukui
 0x6873F4	Asami Nase
-0x6873F8	Kosuke Ochi
-0x6873FC	Akira Touya
+0x6873F8	Kosuke
+0x6873FC	Akira
 0x687400	Tatsuhiko
 
 # same pool, the slots outside the table (staff credits stay Japanese,
