@@ -291,10 +291,17 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    (`0x775864`, `0x77602C`) and six `２－６` title rows (`0x7BEC74..`). slots-only fix; the
    lesson/feedback rows are provable on `campaign_tutorial.txt` and the story-line warp recipe
    (`docs/re/ramwp.md`).
-5. **Rule-16 pill/menu audit** (game 2): the checker is in the package (`tools/shared/tools/pillalign.py`,
-   gitlink `bc90bc3`) - needs this repo's `docs/qa/pillboxes.tsv` derived from the plate stages (VRAM range
-   + BG map position, never eyeballed; run one table against the JP shot too), then fix every offender.
-   Game 1's equivalent is running as its pass 80; share its table lessons.
+5. **Rule-16 pill/menu audit** (game 2, pass 96): table built - `tools/pillboxes.py` derives each rect
+   from the plate pair's HG02 item runs -> VRAM slots -> that frame's OAM (byte-verified), and
+   `docs/qa/pillboxes.tsv` holds 31 rows with JP+EN shots under `work/gfx/p96/` (commit `c461243`).
+   Measured offenders, fix in flight: **all ten pause/rules pills sit 3 px right of the capsule centre**
+   (`ATTR_DX[0xB736CC]` -3 per word, and `test_select_menu_words_centred_on_their_pills` must stop
+   counting the canvas's zero-padded columns as ink - its ✓ is an over-counting artifact); the
+   **Management submenu column is ragged** (EN 204/211/205/211 against JP's right edge 213/210/211 -
+   rule 16 reads as right-edge alignment here, `Collection +9`, `Games +6`). The shipped TSVs carry the
+   attr bytes, so regenerate `patches/gfx_matchbars.tsv` + `patches/gfx_mgmt_bars.tsv`, not just the
+   composer. `mm_Management`/`gt_Management` and `rr_labels` are measurement exceptions (pill art and
+   panel rules share the ink colour) - narrow the ink set or document with both numbers.
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
