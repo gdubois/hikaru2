@@ -49,3 +49,26 @@ Reddit user (r/trimui thread, 2026-04, distributed by Google-Drive request acces
 source, no licence, nothing to build on. Game 1's remaining scope was graphics *only* because the open
 source hikago v0.3 patch supplies the text; game 2 would be extraction + translation + graphics,
 phases 1-9.
+
+## Name plates: the 10-character cap does not carry over (2026-11-29, after pass 84)
+
+Game 2's name plates resolve their box through a 10-row, right-anchored plate-spec table at
+`0x086C2F00` indexed `2*(cells-1)+plate`; past cells 5 (`>10` bytes) the index walks off the end into a
+`cells = 0` block and **nothing is drawn** (`docs/passes/pass-83-*.md`, `pass-84-*.md`).
+
+Game 1's Name/Rank row behaves differently: it is **left-anchored** at a fixed x193 whatever the length
+(`../../../hikaru/docs/re/text.md`, `../../../hikaru/docs/re/freeplay-panel.md`), and past 5 cells the
+content **clips** rather than vanishing - byte probes in `../../../hikaru/docs/passes/pass-36-*.md`
+(`/ RankX` and `  Rank` truncate after cell 5, `/Rank` draws whole). No plate-spec table has ever been
+located in game 1, and its engine's index arithmetic for that row is not the game-2 site.
+
+Live re-check on game 1's current build (`crt_record.txt` f13000, shot in
+`../../../hikaru/work/qa/g1name/`): the card reads `Name A A /Rank` - the `A A` is the code-generated
+default name, so that card never draws a roster name on a fresh save. Game 1's three long English
+names exist only in its **pending** queue (`../../../hikaru/text/untranslated.tsv:18-20`:
+`Akira Touya` 11 B, `Akari Fujisaki` 14 B, `Hikaru Shindou` 14 B for slots `0x67CA8/0x67CD8/0x67CE4`,
+pointer literals `0x08144B1C/0x08144B0C/0x08144B08`); `text/script.tsv` has no row for those slots, so
+no applied stage writes them and **the shipped patch shows no blank or clipped name plate**. If those
+queue rows ever ship, run them through rules-1 rung 2 first: the expected symptom in game 1 is
+clipping, not blanking, and the kifu-gallery screen that would display them needs the save-present
+route variant pass 50 says is missing.
