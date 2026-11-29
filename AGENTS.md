@@ -46,7 +46,7 @@ Hard limit of 2 subagents at a time.
   (`tools/shared/tools/tests/` green, coding standards followed), committed in the submodule AND pushed
   to `origin/main` so the game-1 translation benefits; then bump the submodule pointer here.
 - Max 2 subagents running at once; queue further slices in `docs/status.md` and dispatch as slots free.
-- A live subagent never runs `build.py`, never writes `build/`, never runs `tools/qa_shots.py` - it proves its work on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`) and on-screen shots through `mgba_run.py`. The coordinator owns the build, the battery, smoke and the BPS.
+- A live subagent never runs `build.py`, never writes `build/`, never runs `tools/qa_shots.py` - it proves its work on a scratch ROM (`--scratch work/gfx/pNN/scratch.gba`) and on-screen shots through `mgba_run.py`. The coordinator owns the build, the battery, smoke and the BPS. A **stage-TSV change** needs the coordinator to run `build.py` from the subagent's worktree *before* it commits - the stage-row gate reads the built ROM, so a fresh `new` byte fails until then: the subagent pings `agent://Main` "commit point", waits, then commits code + TSV + tests + entry as one green commit.
 - Keep analysis code: anything reusable goes into `tools/` and gets committed; never delete a probe once it answered a question.
 
 ## Status
