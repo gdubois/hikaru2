@@ -247,6 +247,22 @@ BANDS = {
                "EXAM ROOM":       [(4, 0, 17, 32, 32, 0, 15, 15),
                                    (3, 0, 17, 32, 32, 0, 15, 15),
                                    (2, 0, 17, 32, 32, 0, 15, 15)]},
+    # The other two-line Ki-in card, 0x990138 (日本棋院 囲碁研修センター / 対局場 - table
+    # row 5, docs/re/cards-990138.md). Same band maths: line 1 (ink rows 0-13) spans the whole
+    # 176 px group, line 2 (rows 18-31) sits only under item 3 (32x32) + item 2 (16x32) = a
+    # 48 px band, and "GAME ROOM" is 53 px at the house caps - 5 px over it. So line 2 is
+    # re-WRAPPED, not shrunk: GAME on rows 17-23, ROOM on rows 24-30, each centred in the same
+    # band (23 px of 48). The ROOM box reaches row 31 so the JP glyph feet there are erased;
+    # an 8-row box still centres its 7-row caps on 24-30. 対局場 = "game room" is the shipped
+    # wording (text/EN 0x75CB58 "All into the game room"), the same line-2 reading as
+    # 0x9908B8's "EXAM ROOM". body/fill/edge as for that card: the glyphs ride the shared
+    # HG03 plate (0 = OBJ transparency) in the family's white 15, no JP outline, so
+    # edge == fill.
+    0x990138: {"KI-IN GO CENTER": [(5, 0, 0, 32, 16, 0, 15, 15), (4, 0, 0, 32, 16, 0, 15, 15),
+                                   (3, 0, 0, 32, 16, 0, 15, 15), (2, 0, 0, 16, 16, 0, 15, 15),
+                                   (1, 0, 0, 32, 16, 0, 15, 15), (0, 0, 0, 32, 16, 0, 15, 15)],
+               "GAME":            [(3, 0, 17, 32, 24, 0, 15, 15), (2, 0, 17, 16, 24, 0, 15, 15)],
+               "ROOM":            [(3, 0, 24, 32, 32, 0, 15, 15), (2, 0, 24, 16, 32, 0, 15, 15)]},
 }
 
 # The rules / support pill-row value words (pass 65): one HG02+HG05 pair per value; the
@@ -385,11 +401,10 @@ INK = {pair: 10 for pair in VALUES}
 # and the shots confirmed plate, palette and centring, so each word stays grounded in shipped
 # schedule rows / glossary.md and its fit in the measured JP canvas. MORISHITA's card is 48 px:
 # "HOME" does not fit, the bare surname is the itinerary reading.
-# The two-line composites need BANDS, not SPEC (one box per line): 0x9908B8 ships above.
-# 0x990138 stays Japanese - its second line 対局場 is three chars on one 32x32 + one 16x32
-# item, a 48 px band, and "GAME ROOM" (text/EN 0x75CB58 "All into the game room") needs 53 px
-# at the house 5x7 caps: 5 px short. Lettering it is an engine-side OBJ move or a smaller font
-# - a layout call, not a plate pass (docs/re/cards-990138.md).
+# The two-line composites go through BANDS, not SPEC (one box per (item, line)): 0x9908B8 and
+# 0x990138 both ship there - the second with its 対局場 line re-wrapped GAME / ROOM, because
+# "GAME ROOM" is 5 px wider than its 48 px line-2 band at the house 5x7 caps
+# (docs/re/cards-990138.md, pass 95).
 SPEC.update({
     0x98ECF8: {"KI-IN 1F LOBBY":       [4, 3, 2, 1, 0]},   # 日本棋院 1F ロビー
     0x98F1E8: {"KI-IN 5F PRESS ROOM":  [4, 3, 2, 1, 0]},   # 日本棋院 5F 記者室

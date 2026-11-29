@@ -417,3 +417,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-91-2026-11-29-the-savestate-lookers-move-into-the-package-and-the-seam-inventory-is-refreshed.md
 - docs/passes/pass-93-2026-11-29-the-scene-card-table-at-0x7d6a88-is-the-selector-so-the-two-line-ki-in-card-is-on-screen.md
 - docs/passes/pass-94-2026-11-29-the-band-path-letters-the-two-line-ki-in-card-and-5-px-holds-the-other.md
+- docs/passes/pass-95-2026-11-29-the-last-japanese-scene-card-letters-itself-game-room-re-wraps-to-two-lines.md
