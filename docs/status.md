@@ -10,16 +10,17 @@
   `menu`/`menu_warp`/`freeplay_quit` 2918 px, `mgmt` 3191, `freeplay_menu` 5155), and the kana-ink
   gate green against `tools/qa_kana.tsv` (32 shots, unchanged); smoke ok; `tools/check.py`
   412 passed, 11 skipped. Shared package gitlink `bc90bc3`.
-- **Release artifacts cut and self-verified, NOT published** (AGENTS ruling - the user says so):
-  `dist/Hikaru-no-Go-2-English.bps` 356,271 B (`base crc32 04129A22 -> result crc32 12477BBA`),
-  `dist/README.md` result SHA-1 pointed at the build above, and `dist/notes-v0.2-alpha.md` drafted
-  as the release notes for the next release (over `v0.1-alpha`). Game 1's side is cut too:
-  `../hikaru/dist/hikago_en_gfx_addendum.bps` 219,553 B, result crc32 `4C011C16`.
+- **Published 2026-11-29** (user's go-ahead): GitHub release **`v0.2`** (Latest, a real release - not a
+  pre-release; the user's call on the number, deliberately 0.x) with the asset
+  `dist/Hikaru-no-Go-2-English.bps` 356,271 B (base crc32 `04129A22` -> result crc32 `12477BBA`) and
+  `dist/notes-v0.2-alpha.md` as its body. `v0.1-alpha` stays up as the old pre-release. Game 1's side:
+  `../hikaru/dist/hikago_en_gfx_addendum.bps` **69,484 B**, result crc32 `389798CF`, tag
+  `v0.4.2-gfx-addendum` (the 219,553 B figure pass 98 recorded here was the wrong-base cut - see
+  `../hikaru/docs/status.md` "Addendum base trap"). No ROM image uploaded to either repo.
 - **What is left, in dispatch order**:
   1. the user playtest is the real gate for both games - every parked row (cards, names, dialogue
      tone) waits on what the playtest crosses;
-  2. publish `v0.2-alpha` with the BPS and `dist/notes-v0.2-alpha.md` on the user's word;
-  3. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
+  2. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
   Closed since pass 91: the two-line scene cards (passes 93-95), the rules-menu centring and the
   title-bar ink (passes 96-97), and the rule-16 audit of every redrawn label surface in this game.
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
@@ -434,3 +435,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-96-2026-11-29-the-rules-menu-words-centre-on-the-engine-capsule-not-the-lettering-canvas.md
 - docs/passes/pass-97-2026-11-29-the-management-title-bar-letters-dark-one-declared-ink-index-both-menus.md
 - docs/passes/pass-98-2026-11-29-the-release-chain-battery-re-pin-bps-re-cut-both-roms-handed-to-the-user.md
+- docs/passes/pass-99-2026-11-29-the-shipped-shape-is-a-real-release-not-a-pre-release.md
