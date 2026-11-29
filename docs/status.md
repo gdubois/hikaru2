@@ -1,13 +1,13 @@
 # Status
 
-## Resume here (2026-11-29, after pass 85)
+## Resume here (2026-11-29, after pass 86)
 - **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
   `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `f906c208d1bd5c481d3151518a309f5021e7329b`
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `4a3ed845e0b5c268bb360c6aaf89c7d19ea5574b`
   (31 gfx stages + the engine stages + the text overlay, 7310 rows pinned by
   `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
-  (rows `freeplay_counters`, `freeplay_nigiri`; re-pinned after the pass-83 name fix, pass-84
-  subset 7/7); smoke ok;
+  (rows `freeplay_counters`, `freeplay_nigiri`; re-pinned after pass 86 - only the `champion`
+  row moved, 2700 -> 2705 px, the blanked card px); smoke ok;
   `tools/check.py` green. Shared package gitlink `e5df442`. BPS NOT cut/pushed - release needs
   the user (AGENTS ruling).
 - **One copy call waiting on the user** (slots-only, no code): the saved-card CPU row reads `HIKARU`
@@ -22,8 +22,7 @@
   3. prove the campaign plates on screen: the name table's `Sai` / `Toshiro` / `Suyong` entries are
      fixed statically (pass 84) but no proven route reaches a campaign match - the campaign routes
      stop at the tutorial board (pass 14), so those three plates have no shot pair yet;
-  4. small debts: one stray JP px at campaign-card x7 (pass 69), the 13-byte save-format
-     name clip (Open bugs, save-migration change, not a stage).
+  4. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
@@ -266,8 +265,12 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
 2. **Two-line scene cards** `0x990138` (KI-IN GO CENTER + GAME ROOM / EXAM ROOM) - shipped
    nowhere: mixed-height band alignment is derived only. When the playtest crosses a Ki-in
    transition, `objmap --runs` at the card frame pins it; then two `gfx_hg05plate` SPEC rows.
-3. Small debts: the one stray JP px at campaign-card x7 (needs pad-tile clone + engine DMA
-   wiring, pass 69). (`smoke.py` first-flag-is-ROM-path: **paid** 2026-11-28, game 1 `a102447`.)
+3. Small debts: the 13-byte save-format name clip (Open bugs). Closed by pass 86: the stray JP px
+   on the campaign card - **5 px in the pad tiles of two card-label records** (HG04 `0x99F950` tile 15,
+   HG04 `0x99FBE8` tile 12), cleared by SPEC's wider BLANK box plus one hand row in
+   `patches/gfx_mode_cards.tsv`; pass 69's "needs pad-tile clone + engine DMA wiring" estimate was
+   wrong, no engine work was needed.
+   (`smoke.py` first-flag-is-ROM-path: **paid** 2026-11-28, game 1 `a102447`.)
 Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjudication (done,
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
@@ -385,3 +388,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-83-2026-11-29-a-name-past-10-characters-blanks-the-plate-the-roster-names-take-rung-2.md
 - docs/passes/pass-84-2026-11-29-the-name-table-character-entries-take-rung-2-under-the-plate-cap.md
 - docs/passes/pass-85-2026-11-29-the-user-states-unwrap-the-newest-is-one-pill-behind-and-game-1-s-plates-clip-instead-of-blanking.md
+- docs/passes/pass-86-2026-11-29-the-jp-glyph-tails-in-the-campaign-pad-tiles-are-blanked-five-pixels-two-tiles.md

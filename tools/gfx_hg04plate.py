@@ -117,10 +117,13 @@ SPEC = {
     # head and every cell after it rides one shared blank block (45 cells there). Two of the three
     # were already painted above (0x82596C Free game, 0xE8CDF0 Survival - one record is both the
     # card label and the corner tag); only the campaign card was missed. JP ink measured
-    # 7,3-64,13: the label owns cells 1-7 of both rows (blocks 1-7 top, 8-15 bottom); cell 0's
-    # block is also the blank 44 other cells ride, so the box starts at x8 and one stray JP px
-    # at x7 stays (pass-59's shared-block limit). body 12, ink 1 with the JP AA ramp 8-11 blanked.
-    0x99F8C8: [("Campaign", 8, 0, 64, 16, 12, 1, 1)],
+    # 7,3-64,13: the label owns cells 1-7 of both rows (blocks 1-7 top, 15-8 bottom - this
+    # record's tile order runs right-to-left on the second row); cell 0's block of row 0 is also
+    # the blank block 44 other cells ride, so the WORD box starts at x8. The JP label's stroke
+    # tails reach plate x0-7 of the second row (cell (0,8), atlas tile 15, a block of its own),
+    # so the BLANK box (9th field) covers x0-63 of both rows and clears them (pass 86).
+    # body 12, ink 1 with the JP AA ramp 8-11 blanked.
+    0x99F8C8: [("Campaign", 8, 0, 64, 16, 12, 1, 1, (0, 0, 64, 16))],
 
 }
 # (scale, font) tried in order; the first that fits the box wins
