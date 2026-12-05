@@ -2,8 +2,16 @@
 # Translation-repo pre-commit hook (translate-retro-game skill).
 # Install: cp <skill>/scripts/hooks/pre-commit tools/hooks/, commit it, git config core.hooksPath tools/hooks; then set CHECK to this repo's one-command
 # check (tests + text lint). Keep it under ~60 s: put slow emulator/build tests behind a marker and leave them out.
-CHECK='python3 -X utf8 tools/check.py'
-PY=$(command -v python3 || command -v python)   # Linux: no bare python; Windows clones: python may be the only name
+# The full gate (tools/check.py) imports the Linux mGBA bindings, so on Windows it
+# must run under WSL: there the bare `python3` is the Microsoft Store stub ("Python
+# was not found") and bare `python` lacks the bindings. Resolve a python that really
+# works - prefer WSL python3 when native python3 is a stub or absent, else the native one.
+if command -v wsl >/dev/null 2>&1 && ! python3 -c "pass" >/dev/null 2>&1; then
+    PY="wsl python3"
+else
+    PY="$(command -v python3 || command -v python)"   # Linux: no bare python; Windows clones: python may be the only name
+fi
+CHECK="$PY -X utf8 tools/check.py"
 
 files=$(git diff --cached --name-only --diff-filter=AM)
 
@@ -16,7 +24,7 @@ fi
 # NUL bytes or stray raw control characters in source = a heredoc escape got mangled.
 src=$(printf '%s\n' "$files" | grep -E '\.(py|lua|asm|s|inc)$')
 if [ -n "$src" ]; then
-  "${PY:-python3}" -X utf8 -c "
+  ${PY:-python3} -X utf8 -c "
 import sys
 bad = [f for f in sys.argv[1:] if b'\x00' in open(f, 'rb').read()]
 sys.exit('pre-commit: NUL byte in ' + ', '.join(bad) + ' (mangled escape?)' if bad else 0)
