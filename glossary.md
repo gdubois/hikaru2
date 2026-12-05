@@ -123,7 +123,7 @@ here, with the contradiction noted.
 | 打ち欠き | uchi-oki | - | the throw-in that makes the fake eye (0x7C1000); no game-1 wording exists | |
 | サバキ | sabaki | - | 0x777BB0 - settling with light shape; no game-1 wording | |
 | 味 | aji | - | 0x777BB4 (味が残っている = bad aji remains) | "taste" |
-| 黒／白 (analysis lines) | B / W | per-line budget | game 1's tutorial notation in the problem-course and life-and-death analysis (1W, 2B, "W2 captures"); move labels B1/W2, point labels A-D | "Black"/"White" in the budget-tight analysis boxes |
+| 黒／白 (analysis lines) | Black / White | per-line budget | pass-100: a standalone go-colour B/W expands to Black/White wherever the rewrapped line still fits its JP-proxy budget; move labels (B1/W2), point labels (A-D), digit-adjacent 1W/2B and %-adjacent rank counters stay bare, and a budget-tight line keeps the bare form | bare `B`/`W` for a standalone colour ref that would fit, or `Black`/`White` on a move/point label or past the budget |
 | 玄武 / 青竜 / 朱雀 / 白虎 / 麒麟 (pool) | Genbu / Seiryu / Suzaku / Byakko / Kirin | 4 JP cols, unmeasured | the same five in the label pool 0x6879A8-0x6879B8, beside the 石 versions - same romanisation as the BG effect names above | translated animal names |
 | 雷神 / 風神 / 秀策 (stone labels) | Raijin / Fujin / Jussaku | 6 JP cols, unmeasured | stone pool 0x687B68-0x687B70 - 秀策 is Ku Jussaku (Honinbo Jusa), the historical player | "Jusa", "Jusaku", "Thunder God" |
 | 石 labels (pool 0x687A98-0x687B74) | one word, 石 dropped | JP col, unmeasured | the stone pool lists each stone by effect/theme; every label carries 石 in JP, so EN is the bare word (炎石 Fire, 竹石 Bamboo, 鳴門石 Naruto); the JP's leading spaces are kept when the word still fits the JP field, trimmed when it does not | "Fire Stone", "X Stone" |

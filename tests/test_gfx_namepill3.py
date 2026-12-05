@@ -3,11 +3,13 @@
 The g01 blob stage shipped the name-entry pill row as blank / blank / "A-Z 0-9" - ruling 13
 (pass 50) kept the live mode's label on purpose. Ruling 23 ripped kana entry out of the keypad, so
 the Latin grid is the only mode there is and a label on the single live pill advertises a mode the
-engine can never switch to (decision 23, tools/gfx_kbddefault.py e05). The stage now blanks all
-three capsule words: the third pill's JP word (blob tiles 0x814280-0x814343 and 0x814640-0x814703,
-screen x188-223 y112-127) is cleared to the capsule face 6, no English glyphs are typeset, and every
-byte outside the three capsules' attributed tiles - the capsule caps, the shared 2-px bevel bar, the
-OK bar, the A-Z keyboard grid - stays byte-identical to the base ROM.
+engine can never switch to (decision 23, tools/gfx_kbddefault.py e05). This stage blanks the third
+pill's JP word (blob tiles 0x814280-0x814343 and 0x814640-0x814703, screen x188-223 y112-127) to the
+capsule face 6, no English glyphs are typeset. Pass 100 (ruling 23, bug 1) goes further: the two dead
+kana capsules (HIRA x116-151, KATA x152-187) blank to the panel grey 5 outright so they draw nothing
+(the engine lock in patches/code_kanaoff.tsv makes them unselectable). Every byte outside the three
+capsules' attributed tiles - the OK bar, the A-Z keyboard grid, the rest of the mode-2 blob - stays
+byte-identical to the base ROM.
 
 Shot proof: work/gfx/pill3/proof (name_entry f1015 un-highlighted before/after; r_pillwalk
 f1150/f1850 walked onto the pill row). Highlighted capsules are g22's stage, unchanged here.
@@ -50,25 +52,37 @@ def built(tmp_path_factory):
     return open(out, "rb").read()
 
 
-def test_stage_rows_are_anchor_size_and_face_only():
-    """Anchor + size of the pill stage, and the blanking contract: every row writes the capsule
-    face and nothing else - no English glyph is typeset, so no ink-index byte appears."""
+def test_stage_rows_write_panel_grey_or_face_never_ink():
+    """Pass 100 (ruling 23, bug 1): the pill stage now does two jobs - the two dead kana
+    capsules blank to the panel grey 5 (REMOVE; they must draw nothing) and the A-Z label
+    blanks to the capsule face 6. Every row writes one of those two values, never the glyph
+    ink 7, so no English word is typeset into the pill row."""
     rows = list(gfxpatch.rows(TSV))
-    BASE_VALS = {1, 4, 5, 7}   # JP ink, glyph AA, cap shading at a face-span edge
-    assert all(new == bytes([FACE]) and old[0] in BASE_VALS
-               for _, old, new in rows), "a pill row wrote something but the capsule face"
+    assert all(new in (bytes([5]), bytes([FACE])) for _, old, new in rows), \
+        "a pill row wrote something but panel grey 5 (kana) or face 6 (A-Z)"
+    assert any(new == bytes([5]) for _, old, new in rows), \
+        "no kana capsule row blanks to panel grey - the pass-100 REMOVE is missing"
+    assert any(new == bytes([FACE]) for _, old, new in rows), \
+        "no A-Z row blanks to the capsule face"
 
 
 def test_writes_stay_inside_the_three_capsule_tiles(built):
-    """Caps/bevel byte-identical: only pixels on the pill-strip tiles may move, so the
-    capsule ends, the shared bevel bar, the OK bar and the keyboard grid are untouched."""
-    strip = {off for off, (x, y) in nb.load_map(
-        os.path.join(HERE, "..", "tools", "nameentry_tiles.txt")).items()
-        if 116 <= x < 224 and 112 <= y < 128}
+    """Pass 100 (ruling 23, bug 1): the kana capsules now blank to panel grey, so the pill
+    stage moves more bytes than the old label-blanking did - but still only inside the three
+    capsules' tiles. Tile origins are floored to the 8px grid, so the strip starts at origin
+    x112: the tile holding the HIRA capsule's left cap (screen x116-119) has origin x112. The
+    panel beside that cap (x112-115) must stay byte-identical - REMOVE starts at x116 - so this
+    also checks at pixel granularity that nothing left of x116 moved."""
+    tiles = nb.load_map(os.path.join(HERE, "..", "tools", "nameentry_tiles.txt"))
+    strip = {off for off, (x, y) in tiles.items() if 112 <= x < 224 and 112 <= y < 128}
     moved = [a for a in range(len(BASE)) if BASE[a] != built[a]]
     assert moved, "the pill stage painted nothing"
     assert all(any(off <= a < off + 64 for off in strip) for a in moved), \
         "the pill stage wrote outside the three capsules"
+    off2px = {off + dy * 8 + dx: (x + dx, y + dy)
+              for off, (x, y) in tiles.items() for dy in range(8) for dx in range(8)}
+    left = [a for a in moved if a in off2px and off2px[a][0] < 116]
+    assert not left, f"the pill stage wrote into the panel left of the capsules: {left[:4]}"
 
 
 def test_third_pill_word_is_gone(built):

@@ -57,13 +57,15 @@ INLINE_SURFACES = (
 # panel is 104 px inside = 17 cells (header centred, result words and move count
 # right-aligned to x=102; work/res28 JP f7800 dark-pixel map), the in-match purple
 # panel is 84x52 px = 14 cells (pass 11). Everywhere else the JP column count stays
-# the budget.
+# the budget. One named-table field joins the list: the name-plate table, whose
+# plate draws a fixed 10 characters no matter what its JP proxy measures (pass-83).
 LOW_HI = 0x0FFFFF
 LOW_FIELDS = (
     (0x00EA04, 0x00EA04, 17),      # result-screen header (フリー対局)
     (0x016EEC, 0x016EEC, 17),      # result-screen move count (%4s手完)
     (0x017020, 0x017184, 17),      # result words (黒 / 中押し勝ち / ───)
     (0x011D9C, 0x012364, 14),      # in-match score / review / hint panel
+    (0x6873E4, 0x687400, 10),      # name plates (6873E4 table): pass-83 probe, plate draws at most 10 chars
 )
 
 
@@ -81,7 +83,11 @@ def surface(slot):
 
 
 def lowfield(slot):
-    """Measured cell width of the low-band field a slot feeds, or None."""
+    """Measured cell width of the fixed field a slot feeds, or None.
+
+    Covers the low-band (< 0x100000) code-literal streams and the name-plate
+    table (pass-83: a plate draws at most 10 characters).
+    """
     for lo, hi, cells in LOW_FIELDS:
         if lo <= slot <= hi:
             return cells

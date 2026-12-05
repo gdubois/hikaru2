@@ -1,0 +1,85 @@
+# e08 (pass 100 bug 1): the two kana mode pills (HIRAGANA x116-151, KATAKANA x152-187 on
+# the name-entry pill row) were still selectable. Two independent vectors, both ramwp-proven
+# on the JP base with tools/routes/name_entry_mash.txt (watchpoints on the scene block
+# 0x0202A9A8 +0x20 zone / +0x22 char-table selector):
+#   (1) the row-5 walk quantizes cols 7-14 onto the three pills (right from 6 -> 7, right
+#       from 7-9 -> 11, left from 14 -> 11, ...) so the cursor stops on - and highlights -
+#       the kana capsules, and A there flips the table (0x08036EB4 zone1 -> hiragana,
+#       0x08036EC0 zone2 -> katakana);
+#   (2) SELECT cycles the table 2->0->1->2 wherever the cursor is (strh table+1 @0x08036DF0,
+#       wrap @0x08036DFA, zone snap @0x08036E10), with no pill row involved at all.
+# Rulings 13/23 killed kana input; e05 (code_kbddefault.tsv) only moved the defaults. These
+# five walk/SELECT bytes (Layer B) and the four data repoints appended below (Layer A)
+# lock the name-entry mode to alphanumeric for the whole session:
+#   - walk rewrite: row-5 stops become 0-6 and 14 only. Right from 6 jumps to 14 (the A-Z
+#     pill), left from 14 jumps to 6, left from 6 steps to 5, right from 14 wraps to 0.
+#     Cols 7-13 are never a stop, so the cursor can never halt on (or highlight) a kana
+#     capsule, and the zone armer (0x08036D0E-0x08036D20) can then only see col <= 6 (skip,
+#     zone 0) or 14 (zone 3): the zone-1/zone-2 A handlers (0x08036EAC/0x08036EB8) become
+#     unreachable and are left as dead code rather than patched.
+#   - SELECT inert: the bit test yields 0, so the whole cycle block is skipped.
+# The only writers of the mode variable left afterwards are the init block (e05 above:
+# table = 2 at boot) and the zone-3 A handler (0x08036ECE: table = 2) - the mode cannot
+# leave alphanumeric. The zone-4 handler (0x08036ED2, name validation) and the composer
+# (0x08036F7E, reads the table) do not write it (disassembly + watchpoints).
+# Sites (file offsets decimal = CPU addr - 0x08000000; all 2-byte immediates; old hex is the
+# base ROM byte, which is also the post-e05 state - no other stage touches 0x08036Bxx-Exx;
+# code_storypaging/code_rankname/code_namechain/code_cardname/code_honorific offsets are
+# disjoint):
+224226	062a	052a
+# 0x08036BE2 cmp r2,#6 -> cmp r2,#5: row-5 quantized entry; col 6 now quantizes too, so
+# right-from-6 takes the quantized path to the A-Z pill instead of stepping onto col 7
+224260	0b20	0e20
+# 0x08036C04 movs r0,#0xb -> movs r0,#0xe: right from col 6-9 -> col 14 (A-Z pill); the
+# HIRAGANA pill (col 7) and KATAKANA pill (col 11) stops are skipped
+224276	0b20	0620
+# 0x08036C14 movs r0,#0xb -> movs r0,#6: left from col >11 (only 14 remains) -> 6, skips
+# both kana pills
+224288	0620	0520
+# 0x08036C20 movs r0,#6 -> movs r0,#5: left from col 6 steps to 5 (grid), not stuck at 6
+224736	0420	0020
+# 0x08036DE0 movs r0,#4 -> movs r0,#0: SELECT bit test yields 0 -> beq 0x08036E80 always
+# taken -> the table-cycle block 0x08036DEC-0x08036E72 is dead: SELECT can no longer move
+# the mode off alphanumeric (r4 = 0 flows into the A dispatch exactly as when no SELECT)
+#
+# LAYER A - data-only neutralisation (game-1 two-layer playbook; every offset below is
+# disjoint from the five Layer B bytes above and from every other code_*.tsv, so stage
+# order does not matter). Layer B stops the mode variable from ever BECOMING non-alnum;
+# Layer A makes a non-alnum value harmless even if something still stores one (a debug
+# poke, a future code path), by repointing the two DATA selectors at the alphanumeric
+# table / body so any stray mode types latin AND paints the alnum panel:
+#   (1) composer char-table pools (composer 0x08036F7E): the dispatch reads mode @+0x22
+#       and branches mode 0 -> 0x08036F96, mode 1 -> 0x08036FB8, mode 2 -> 0x08036FE4;
+#       each branch computes code = col(+0x1e) + row(+0x1f)*15, r1 = code*2, then
+#       `ldr r2,[pc]` loads ONE table pointer and fetches SJIS via bl 0x0803A460. The
+#       branch->pool map is 1:1: mode 0 (hiragana) -> pool 0x08036FB4 = 0x086880B4,
+#       mode 1 (katakana) -> pool 0x08036FE0 = 0x08688178, mode 2 (alnum) -> pool
+#       0x0803707C = 0x0868823C. A ROM-wide little-endian u32 scan shows each char table
+#       referenced EXACTLY ONCE (0x086880B4 only @0x36FB4, 0x08688178 only @0x36FE0,
+#       0x0868823C only @0x3707C) - there is no pointer array and no other consumer; the
+#       composer literal pools are the sole references. Repointing the two kana pools at
+#       0x0868823C makes every branch read the alnum table, so modes 0/1 insert fullwidth
+#       latin (0x8260+) and the kana tables are orphaned (ZERO references post-patch). The
+#       index math is byte-identical across the three branches, so this is exactly the
+#       access pattern mode 2 already performs - no new overflow, no code touched.
+#   (2) art-object F9 jump table: the name-entry art object (table 0x086FB610) falls into
+#       an F9 switch at 0x086FB6E4 (`F9 0005 03`, switch on setup field 5 @0x0202C2C6)
+#       whose 3-pointer table @0x086FB6E8 dispatches field5 0/1/2 to the per-panel bodies
+#       0x086FB6F8/718/738 (e05 proved field5=2 -> alnum body: its set(5,2) @0x086FB6AC
+#       paints the alnum panel + dark alnum pill). A u32 scan shows each body referenced
+#       ONLY by its own slot, and the three bodies are identical except a mode word, so
+#       repointing slots 0/1 at body 2 (alnum) is data-only and makes a stray field5=0/1
+#       paint the alnum panel instead of a kana panel. Layer B already pins field5=2;
+#       this is the data-only backstop ruling 23 asks for ("kana pills ... not spawned/
+#       repainted").
+# Sites (file offsets decimal = CPU addr - 0x08000000; all 4-byte little-endian pointers;
+# old hex verified byte-exact in the base ROM; disjoint from every code_*.tsv incl. e05
+# @0x6FB6AC and from the kana tables' own addresses):
+225204	b4806808	3c826808
+# 0x08036FB4 composer pool: hiragana table 0x086880B4 -> alnum table 0x0868823C (mode 0 types latin)
+225248	78816808	3c826808
+# 0x08036FE0 composer pool: katakana table 0x08688178 -> alnum table 0x0868823C (mode 1 types latin)
+7321320	f8b66f08	38b76f08
+# 0x086FB6E8 F9 jump-table slot 0: hiragana-panel body 0x086FB6F8 -> alnum body 0x086FB738
+7321324	18b76f08	38b76f08
+# 0x086FB6EC F9 jump-table slot 1: katakana-panel body 0x086FB718 -> alnum body 0x086FB738

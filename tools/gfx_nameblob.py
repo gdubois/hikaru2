@@ -55,6 +55,13 @@ SPEC = [
 # the span, and every chrome row above and below it, stays byte-identical.
 PILL_X = (116, 152, 188)
 PILL_W = 36
+# Ruling 23 (pass-100 bug 1): the two kana mode pills must be IMPOSSIBLE to select AND draw
+# zero pixels. The engine patch (patches/code_kanaoff.tsv) makes them unselectable; this blanks
+# their capsule chrome outright. REMOVE = (x0, y0, x1, y1, fill) screen-px rects, x1/y1 exclusive;
+# fill 5 = the panel grey the capsules sit on, so a blanked capsule reads as bare panel. The kana
+# capsules (HIRA x116-151, KATA x152-187) span x116-187; the A-Z capsule x188-223 is NOT listed
+# here and stays byte-identical.
+REMOVE = [(116, 112, 188, 128, 5)]
 
 CELL = re.compile(r"^([0-9A-Fa-f]{6}) \+0x40\s+(\d+) px x\[(\d+),(\d+)\] y\[(\d+),(\d+)\]")
 
@@ -129,6 +136,19 @@ def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> No
                     rom[px2rom[px, py]] = ink
         print(f"{word:<9} box {x1 - x0}x{y1 - y0} at ({x0},{y0}) -> "
               f"{gw * len(word)}x{gh} px at ({gx},{gy})", flush=True)
+    # Ruling 23 / pass-100 bug 1: the HIRAGANA/KATAKANA capsules are not merely label-blanked -
+    # the leftover empty capsule chrome must draw ZERO pixels. Blank the two kana capsules' whole
+    # band to the panel grey so they blend into the panel: x116-187 (HIRA x116-151 + KATA
+    # x152-187) x y112-127, fill index 5 (RGB 148). Runs after the SPEC loop so it overwrites the
+    # kana label clears. The A-Z capsule (x188-223) is left byte-identical - engine patch e06 plus
+    # this blank keep the alphanumeric panel the only mode. x1/y1 are exclusive.
+    if stage == "pills":
+        for x0, y0, x1, y1, fill in REMOVE:
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    off = px2rom.get((x, y))
+                    if off is not None:
+                        rom[off] = fill
 
 
 def main():

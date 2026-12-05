@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "d78e3feb73adb490b384d6b3d905c027702dfdf1897e8ddcd7f6038b5d8a23f6"  # 2026-11-29: default name KONAMI (ruling 24)
+        "7a461c16a9b0307b3a40228d72cec345fd368db72ba1002a5d723bf9b2d89b63"  # 2026-12-05: pass-100 W/B expansion + wrap fixes (788 lines)
 
 
 

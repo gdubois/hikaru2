@@ -3,9 +3,9 @@ through tools/shared/tools/plate_core (pass 37). Pins the stage round-trip like 
 tools: repainting the base ROM's `pills` stage and writing the changed bytes through the
 core must reproduce the shipped `patches/gfx_nameentry_pills.tsv` rows byte-for-byte, and
 the validation must raise before painting: a box the sweep map does not attribute to one
-tile (carrier slack), and a declared face index the blob no longer shows. The stage's write set is confined to
-each capsule row's face span, so the pill cap/bevel chrome stays byte-identical (playtest
-bug 2 fix, pass 50)."""
+tile (carrier slack), and a declared face index the blob no longer shows. Pass 100 (ruling 23,
+bug 1) blanks the two dead kana capsules (x116-187) to the panel grey, so the write set is the
+kana band plus each live capsule's face span; the A-Z cap/bevel chrome stays byte-identical."""
 import os
 import sys
 
@@ -40,11 +40,12 @@ def test_stage_round_trips_through_the_core(tmp_path):
         gfxpatch.rows(os.path.join(ROOT, "patches", "gfx_nameentry_pills.tsv")))
 
 
-def test_mode_pill_labels_all_blanked():
-    """Ruling 23 (2026-11-27) supersedes the ruling-13 kept label: the Latin grid is the only
-    keypad mode, so all three mode-pill labels blank to the capsule face and the stage sets no
-    ink anywhere in the pill row. Every face pixel of every capsule row reads face 6 after the
-    repaint, which is also what keeps the caps/bevel byte-identical."""
+def test_kana_capsules_draw_nothing_and_azure_kept():
+    """Pass 100 (ruling 23, bug 1) goes beyond blanking the labels: the HIRAGANA/KATAKANA
+    pills are dead (alnum is the only mode), so their leftover empty capsules must draw ZERO
+    pixels - the whole kana band x116-187 y112-127 blanks to the panel grey (index 5) the
+    capsules sit on. The A-Z capsule (x188-223) is kept as an empty face-6 capsule, and the
+    stage still types no glyph ink (7) anywhere in the pill row."""
     rom = bytearray(BASE)
     tiles = nb.load_map(MAP)
     nb.repaint(rom, tiles, "pills")
@@ -52,15 +53,21 @@ def test_mode_pill_labels_all_blanked():
               for off, (x, y) in tiles.items() for dx in range(8) for dy in range(8)}
     assert not [(x, y) for (x, y), off in px2rom.items() if rom[off] == 7 and BASE[off] != 7], \
         "the stage typeset glyphs into the pill row"
-    for ox in nb.PILL_X:
-        for y in range(112, 128):
-            if any((ox + r, y) not in px2rom for r in range(nb.PILL_W)):
-                continue                                    # row not attributed to one tile
-            span = nb.face_span(BASE, px2rom, ox, y, 6)      # base capsule geometry
-            if span is None:
-                continue                                    # rim row: no face pixel to clear
-            left = [(x, y) for x in range(span[0], span[1] + 1) if rom[px2rom[(x, y)]] != 6]
-            assert not left, f"pill x{ox} row y{y} face span left {left[:4]}"
+    # The kana band (HIRA x116-151 + KATA x152-187) draws nothing: every attributed pixel of
+    # x116-187 y112-127 reads panel grey 5, and the band is fully attributed (no gaps).
+    kana = [(x, y) for x in range(116, 188) for y in range(112, 128) if (x, y) in px2rom]
+    assert len(kana) == 72 * 16, "the kana band is not fully attributed to tiles"
+    bad = [(x, y) for (x, y) in kana if rom[px2rom[(x, y)]] != 5]
+    assert not bad, f"kana capsule pixels not blanked to panel grey: {bad[:4]}"
+    # The A-Z capsule is kept: its base face span still reads face 6 on every row after repaint.
+    for y in range(112, 128):
+        if any((188 + r, y) not in px2rom for r in range(nb.PILL_W)):
+            continue
+        span = nb.face_span(BASE, px2rom, 188, y, 6)          # base capsule geometry
+        if span is None:
+            continue                                          # rim row: no face pixel
+        left = [(x, y) for x in range(span[0], span[1] + 1) if rom[px2rom[(x, y)]] != 6]
+        assert not left, f"A-Z pill row y{y} face span left {left[:4]}"
 
 
 def test_unknown_stage_paints_nothing():

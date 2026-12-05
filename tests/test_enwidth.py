@@ -102,3 +102,24 @@ def test_low_band_result_words_within_budget():
     # swallows the fragment that follows it on screen
     en = {r[0]: r[2] for r in rows}
     assert en[0x017058] == "B " and en[0x01705C] == "+Res"
+
+
+def test_nameplate_band_is_ten_cells():
+    """pass-100: the name-plate table (0x6873E4..0x687400) feeds the plate
+    composer, which draws at most 10 characters no matter what the JP proxy
+    measures (pass-83). Pinned so a LOW_FIELDS edit cannot silently drop or
+    widen the band."""
+    for slot in (0x6873E4, 0x6873E8, 0x687400):
+        assert enwidth.lowfield(slot) == 10, hex(slot)
+
+
+def test_whole_corpus_within_budget():
+    """pass-100: every overlaid slot in both audit modes - the W/B expansion and
+    wrap fixes left the whole EN overlay inside its field budgets, agreeing with
+    the `enwidth.py --en text/EN/slots.tsv` (and `--inline`) CLI gate."""
+    en_path = os.path.join(ROOT, "text", "EN", "slots.tsv")
+    text_dir = os.path.join(ROOT, "text")
+    for inline in (False, True):
+        bad = [r for r in enwidth.audit(text_dir, en_path, inline=inline) if r[3]]
+        assert not bad, "inline=%s: %s" % (
+            inline, "\n".join("0x%06X %s" % (s, p) for s, _, _, p in bad))

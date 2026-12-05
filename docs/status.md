@@ -1,52 +1,49 @@
 # Status
 
-## Resume here (2026-11-29, after pass 98)
-- **State**: HEAD = the commit that last rewrote this block (`git log -1 --format=%H` on
-  `master`, pushed to `github.com/gdubois/hikaru2`); current while `git status --porcelain` is empty.
-  Rebased 2026-11-29 onto the user's GitHub `README.md` edit, so pass-entry SHAs shifted - another clone
-  needs `git fetch && git reset --hard origin/master`.
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `697c8d7da0ce6cda3929c920b562221784dd2a36`
-  (31 gfx stages + the engine stages + the text overlay, 7382 rows pinned by
-  `tests/test_slots.py`); battery green on all **26** tour rows against `tools/qa_baseline.tsv`
-  (re-pinned after passes 96-97: five rows moved, every bounding box unchanged -
-  `menu`/`menu_warp`/`freeplay_quit` 2918 px, `mgmt` 3191, `freeplay_menu` 5155), and the kana-ink
-  gate green against `tools/qa_kana.tsv` (32 shots, unchanged); smoke ok; `tools/check.py`
-  412 passed, 11 skipped. Shared package gitlink `bc90bc3`.
-- **Published 2026-11-29** (user's go-ahead): GitHub release **`v0.2`** (Latest, a real release - not a
-  pre-release; the user's call on the number, deliberately 0.x) with the asset
-  `dist/Hikaru-no-Go-2-English.bps` 356,271 B (base crc32 `04129A22` -> result crc32 `12477BBA`) and
-  `dist/notes-v0.2-alpha.md` as its body. `v0.1-alpha` stays up as the old pre-release. Game 1's side:
-  `../hikaru/dist/hikago_en_gfx_addendum.bps` **69,484 B**, result crc32 `389798CF`, tag
-  `v0.4.2-gfx-addendum` (the 219,553 B figure pass 98 recorded here was the wrong-base cut - see
-  `../hikaru/docs/status.md` "Addendum base trap"). No ROM image uploaded to either repo.
-- **What is left, in dispatch order**:
-  1. the user playtest is the real gate for both games - every parked row (cards, names, dialogue
-     tone) waits on what the playtest crosses;
-  2. small debt: the 13-byte save-format name clip (Open bugs, save-migration change, not a stage).
-  Closed since pass 91: the two-line scene cards (passes 93-95), the rules-menu centring and the
-  title-bar ink (passes 96-97), and the rule-16 audit of every redrawn label surface in this game.
+## Resume here (2026-12-05, pass 100 complete)
+- **State**: HEAD = the pass-100 commit that last rewrote this block (not pushed - the user's call).
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `7b02c5d0a50e1749adf13d685e6c84d05e08f3c9`.
+  Battery green: baseline **26/26** re-pinned + kana gate 32 shots matching (`tools/qa_shots.py`, WSL).
+  Boot proven on mGBA: cold-boot `title.txt` to f4600 is pixel-identical to the battery's `title_en.png`
+  (0 px vs JP). Full gate `wsl python3 -X utf8 tools/check.py` = **420 passed / 12 skipped**.
+  Shared package gitlink `d8469da` (pushed to `origin/main`).
+- **Pass 100 delivered (user playtest round 2) - four fixes**: (1) name-entry kana pills made
+  unselectable + undrawn - engine lock **e08** (`patches/code_kanaoff.tsv`) + capsule removal
+  (`tools/gfx_nameblob.py`); ramwp-proven on the built ROM (selector `0x0202A9CA` + field `0x0202C2C6`
+  locked to alnum=2 across 1706 frames of SELECT-cycle/walk mashing; a second SELECT-cycle vector at
+  gate `0x08036DE0` found + nopped); the A-Z pill stays as the mode indicator (user may reject).
+  (2) `White`/`Black` for `W`/`B` wherever the line budget allows (decision 28; protected keeps recorded
+  in the pass notes). (3) 0 over-budget slots in both modes (`tools/enwidth.py`); no mid-word cuts.
+  (4) reasonless `↓` line breaks removed (rewrapped per surface width). DialogueWrap edited 788 lines of
+  `text/EN/slots.tsv`; the battery moved exactly 4 screens (name_entry x2, freeplay_menu, freeplay_resign)
+  and was re-pinned. Submodule: 3 commits pushed (`d8468e9`, `a31c0ac`, `d8469da`). Findings: the
+  pass-100 doc; engine map `docs/re/name-entry.md`; e08 `docs/re/engine-patches.md`; wrap geometry
+  `docs/re/text.md`.
+- **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
+  non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
+  bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
+  battery (LD_PRELOAD shim + subprocess mgba_run), and the full `tools/check.py` gate (`test_mgba_state.py`).
+  `-X utf8` for Japanese output. **The Mesen smoke is a Linux-only AppImage** (`tools/mesen/Mesen.exe` is a
+  symlink to `squashfs-root/AppRun`); Windows `CreateProcess` on it fails `WinError 216`, so `tools/smoke.py`
+  cannot run on this host - boot is proven on mGBA instead (battery boot+title rows, or a standalone
+  `mgba_run --route tools/routes/title.txt --shot 4600`). The model has no vision: visual proof is numeric
+  (pixel diffs, color counts, bboxes).
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
-  from screenshot pixel scans (pill borders and highlight inks wreck naive scans). And a **blank**
-  plate is as much a failure as JP ink: the name composer indexes a 10-row spec table with
-  `cells = ceil(bytes/2)`, so an over-long name draws nothing at all, silently - the JP cart never
-  shows the symptom.
-- **`build/*.ss0` are the user's mGBA 0.11 GUI save states** (a screenshot PNG with the state glued in
-  a `gbAs` chunk), not plain screenshots and not the raw stream `mgba_run --state` wants: unwrap with
-  `tools/shared/tools/ss_png2raw.py IN.ss0 -o OUT.raw.ss0`, then `mgba_run ROM --state OUT.raw.ss0`.
-  Triage of the newest (`freeplay.ss0`, 2026-11-28; `work/qa/ss0/freeplay.raw.ss0`): a live free-play
-  match, panel names `Asami Mase` / `BOB` both rendering, one JP element - the nigiri parity pill
-  `奇数` - which pass 82 already fixed: `ODD` is proven **cold** on the current build
-  (`work/qa/ss0/pill_now.png` from the `freeplay_nigiri` row). The state's own re-render still shows
-  `奇数` because states freeze VRAM, not ROM (paid gotcha) - never treat a state shot as build proof.
-  The other three states (2026-11-26) are triaged in pass 54. `tools/qa_tour.py` has no state branch
-  (pass 06 deleted game 1's), so no tour row comes from these; the screen is covered by the
-  `freeplay_game` / `freeplay_nigiri` rows.
+  from screenshot pixel scans (pill borders and highlight inks wreck naive scans). And a
+  **blank** plate is as much a failure as JP ink: the name composer indexes a 10-row
+  spec table with `cells = ceil(bytes/2)`, so an over-long name draws nothing at all,
+  silently - the JP cart never shows the symptom.
+- **`build/*.ss0` are the user's mGBA 0.11 GUI save states** (a screenshot PNG with the state
+  glued in a `gbAs` chunk), not plain screenshots and not the raw stream `mgba_run --state` wants:
+  unwrap with `tools/shared/tools/ss_png2raw.py IN.ss0 -o OUT.raw.ss0`, then
+  `mgba_run ROM --state OUT.raw.ss0`. `tools/qa_tour.py` has no state branch, so no tour row comes
+  from these; the screens are covered by the `freeplay_game` / `freeplay_nigiri` rows. State shots
+  freeze VRAM, never treat one as build proof.
 - **Docs discipline**: pass recaps lived in this block until it hit 300 lines; pass 68 trims it to
-  standing state - every trimmed recap ends in its `docs/passes/` entry (the two removed
-  `nothing is patched` / `proven at seeding` bullets predated the whole gfx/text program and were
-  false). Keep this block short; rewrite it at every session end.
+  standing state - every trimmed recap ends in its `docs/passes/` entry. Keep this block short;
+  rewrite it at every session end.
 - **Settled, don't re-derive**: dump kinship `docs/re/kinship-with-game1.md`; text pools/tables/free
   space (pass 01, `docs/re/text.md`); dialogue width budgets (passes 11/18); the proven route set
   (AGENTS.md + every `tools/routes/` header); the small-font rule: a derived glyph table gets a
@@ -438,3 +435,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-97-2026-11-29-the-management-title-bar-letters-dark-one-declared-ink-index-both-menus.md
 - docs/passes/pass-98-2026-11-29-the-release-chain-battery-re-pin-bps-re-cut-both-roms-handed-to-the-user.md
 - docs/passes/pass-99-2026-11-29-the-shipped-shape-is-a-real-release-not-a-pre-release.md
+- docs/passes/pass-100-2026-12-05-playtest-round-2-name-entry-pills-and-dialogue-wrap.md

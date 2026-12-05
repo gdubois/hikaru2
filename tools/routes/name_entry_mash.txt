@@ -1,0 +1,65 @@
+# name_entry_mash: cold boot -> name entry -> exercise every mode-switch input path.
+# Boot prefix identical to name_entry.txt (proven frame map: A f240, A f302, START f364,
+# START f606 10f hold, START f706 10f hold; screen by f830; settled f1015).
+# +384 idle -> settled at f1400 (scene 0x0202A9A8: phase 1, col 0, row 0, zone 0, table 2 EN).
+# Mash (2f taps, 16f gaps, first tap f1400). The pill row is entered via UP: the first
+# vertical press from phase 1 jumps to row 6 col 2, and UP at row 0 col 2 would instead
+# bounce back to phase 1 (the 0x36C98 special case), so DOWN is never used here.
+#   up        -> phase 2 grid, row 6 col 2
+#   select x3 -> table cycles 2->0->1->2 (EN), grid redraws each press (kana vector #2)
+#   select x3 -> JP base: table cycles 2->0->1->2, grid redraws each press (kana vector #2);
+#                patched EN: SELECT is inert, the taps are pure stress
+#   right x5  -> col 3,4,5,6,7; col 7 arms zone 1 (HIRAGANA highlight x116-152)
+#   a         -> A dispatch zone 1: table <- 0 (kana vector #1)
+#   right     -> col 11, zone 2 (KATAKANA highlight x152-188)
+#   a         -> zone 2: table <- 1
+#   right     -> col 14, zone 3 (alnum pill x188-223)
+#   a         -> zone 3: table <- 2
+#   up        -> row 4; handler at 0x371B4 resets zone <- 0
+#   a         -> composer (zone 0)
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+384 -
+2 up
+16 -
+2 select
+16 -
+2 select
+16 -
+2 select
+16 -
+2 up
+16 -
+2 right
+16 -
+2 right
+16 -
+2 right
+16 -
+2 right
+16 -
+2 right
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -
+2 up
+16 -
+2 a
+16 -

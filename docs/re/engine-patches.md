@@ -345,3 +345,34 @@ HUD top plate blank -> `Hikaru` beside JP 進藤ヒカル; f7500 card row `HIkar
 `Hikaru`. Shapes (a)/(b) above stay the route if a longer rendering is ever wanted; the 53-px BG bar
 caps either one at 10 glyphs. Shots for the probe itself are in `work/gfx/p82/hudname/` (the probe ran
 under the pill's pass number).
+
+## `patches/code_kanaoff.tsv` - e08: the name-entry kana pills go away for good - two-layer engine lock + capsule removal (pass 100)
+**Symptom** (user playtest 2026-12-05, complaint 1): the HIRAGANA/KATAKANA mode pills are still
+selectable and the leftover empty capsules are still drawn. Rulings 13 + 23 had killed kana
+*input* and pass 50/68 blanked the pill *labels*, but the capsules themselves are still painted
+and the A-press handlers still select them - ruling 23's "not drawn / cannot switch" was half-done.
+**Two exploit vectors** (both ramwp-measured on the JP base under `tools/routes/name_entry_mash.txt`,
+1706 frames mashing A/SELECT/d-pad; full engine map in `docs/re/name-entry.md`):
+1. the row-5 walk quantizes cols 7-14 onto the three pills, so the cursor stops on - and highlights -
+   the kana capsules, and A there flips the char table (zone-1 handler -> hiragana, zone-2 -> katakana);
+2. SELECT cycles the table 2->0->1->2 wherever the cursor is (`0x08036DEC-0x36E72`), no pill row involved.
+**The lock** - 9 in-place rows, per-site rationale in the TSV header:
+- **Layer B** (5 halfwords): row-5 walk stops become cols 0-6 and 14 only (right from 6 jumps to 14,
+  the A-Z pill; left from 14 to 6; left from 6 steps to 5), so cols 7-13 are never a stop and the
+  zone-1/zone-2 A handlers become unreachable (left as dead code, not patched); the SELECT gate
+  `0x08036DE0` is nopped (`movs r0,#4` -> `#0`), killing the cycle block.
+- **Layer A** (4 words, data-only backstop, game-1's two-layer playbook): composer pools 0/1 ->
+  alnum table `0x0868823C`; F9 jump slots 0/1 -> alnum body `0x086FB738`. A stray non-alnum mode
+  value (debug poke, future path) then still types latin AND paints the alnum panel.
+**Art removal**: `tools/gfx_nameblob.py` carries `REMOVE = [(116, 112, 188, 128, 5)]` (x1/y1
+exclusive; fill = panel grey 5) applied after the SPEC label-blank loop; the regenerated
+`patches/gfx_nameentry_pills.tsv` moves 1101 bytes - 989 in the kana band (x116-187, y112-127 ->
+value 5), 112 in A-Z (the pre-existing SPEC face-blank, not new), ZERO overreach (0 bytes at x<116,
+x>=224 or outside y112-127). The kana band is 1152/1152 px uniform grey 5 (JP source: 10 colors).
+The A-Z capsule (x188-223) is kept - it is the sole remaining mode indicator.
+**Proof**: ramwp watchpoints `--range 0x0202A9CA:2:2` + `--addr 0x0202C2C6` on the mash route - each
+mode word written EXACTLY ONCE, f=1580, old=2 new=2 (a no-op); the selector cannot leave alnum.
+ROM-wide u32 pointer scan after the patch: hiragana 0 refs, katakana 0 refs, alnum 3 (pinned by
+`tests/test_code_kanaoff.py::test_no_kana_table_references_survive`). Non-tautology: the pre-pass-100
+stage writes grey 5 zero times, so the updated `test_gfx_namepill3.py` assertion fails against it
+(`work/gfx/p100/oldcontract.py`).

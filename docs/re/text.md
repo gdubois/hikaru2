@@ -273,3 +273,25 @@ f4795 has one glyph (「筒」), f4835 the whole line; the scratch reads `TSUTS`
 (`work/inline/typewriter*/`). Bubble box budget measured off those frames: text area
 x ~= 24..205 (178 px), JP glyph advance 11 px (~16 full-width cells a line), ASCII
 advance ~6.8 px (~26 half-width cells).
+
+## Surface geometry and the wrap rule (pass 100)
+
+Measured off a diagnostic build (`work/qa/p100/diag.gba`, three slots each set to ONE long line) and
+the layout buffer. **Layout buffer `0x0202FA78`**: records are (glyph u16, layout u16 = (Y<<8)|X),
+6 px/char advance, +13 px per rendered line; `work/surv/laytext.py` concatenates across the down-arrow
+(a display artifact - exact lines need the (Y,X) records, grouped by Y).
+
+The engine **WRAPS mid-word** at the measured widths - it does not drop at the lengths tested (37/41/35
+cells), so the enwidth docstring's "silently drops an over-long string" applies only beyond a box's
+max rendered lines (drop is presumably past that; menu box = 2 lines => >36 cells at risk):
+- **speech bubble** 138x36 px: wraps at **18 chars/line** ("All right, I'll ta|k..."), keeps all text,
+  drew a 3rd line (Y 0x3F->0x4C->0x59).
+- **bottom dialogue box** 204x58 px: wraps at **30 chars/line**, 2nd line Y+13.
+- **menu description box** 146x28 px: wraps at **18 chars/line**, all 35 cells laid out on 2 lines
+  (confirms the pass-14 slots.tsv comment: 18 EN cells/line, 2 lines shown; JP itself relies on this
+  wrap, JP 36 cols > 18).
+
+Craft rule for EN copy: one line <= the JP proxy's columns (the enwidth gate) AND <= the measured box
+width (screen truth). For the menu box the intersection - audit-clean AND never cutting a word - is
+**one line <= 18 cells**; descriptions get terse, meaning preserved. The reasonless-break class (EN
+breaking where JP broke, with room to spare) is fixed by rewrapping at spaces to these widths.

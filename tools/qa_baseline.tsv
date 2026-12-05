@@ -1,8 +1,8 @@
 screen	frame	diff_px	x0	x1	y0	y1
 boot	330	0	0	0	0	0
 title	4600	0	0	0	0	0
-name_entry	1015	4194	15	226	25	138
-name_entry_female	1060	4224	15	226	25	138
+name_entry	1015	5034	15	226	25	138
+name_entry_female	1060	5064	15	226	25	138
 survival_course	4600	4135	2	183	4	156
 survival_game	10000	1186	24	140	59	128
 campaign_story	4720	2310	24	237	93	153
@@ -18,8 +18,8 @@ server	2200	2314	8	172	4	119
 freeplay_game	6200	573	168	217	69	158
 freeplay_counters	1900	3836	1	224	3	156
 freeplay_nigiri	3550	694	12	217	69	158
-freeplay_menu	6900	5155	4	217	11	158
-freeplay_resign	7800	22691	0	239	3	159
+freeplay_menu	6900	5092	4	217	11	158
+freeplay_resign	7800	22745	0	239	3	159
 freeplay_quit	8100	2918	123	212	39	123
 freeplay_badge	7500	3411	0	171	3	157
 freeplay_options	7900	2820	1	208	3	64
