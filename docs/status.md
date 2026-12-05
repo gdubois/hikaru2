@@ -245,15 +245,19 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Live (2026-11-29)**: `PillMenuAudit2` - the rule-16 pill/menu audit (Next 5): `docs/qa/pillboxes.tsv`
-  built from the plate stages, `pillalign` over every redrawn pill and vertical menu, JP vs EN side by side.
+- **Nothing in flight (2026-12-05)**: pass-100's playtest-round-2 fixes are committed locally
+  (`2d51c8c` hook fix + `4034cf8` pass 100), NOT pushed (the user's call); build `7b02c5d0…` is the
+  round-3 playtest image. `dist/` still carries the published **v0.2** artifacts (BPS -> `697c8d7d…`,
+  GitHub release `v0.2`, 2026-11-29) - re-cut only when the user says release. The rule-16 audit
+  closed at passes 96-97 (Next 5).
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
   25 tools at `tools/shared/tools/<name>.py` (runtime re-proved here: `hg03.py list`, and `mgba_run.py`
   + `--dump palette` writing a full 1024 B with the shim resolved from cwd). Seam re-measured:
   hikaru2 109 tools / 17 generic stayed; AGENTS.md command paths already name them; the moved/stayed
-  inventory is in `tools/shared/README.md`. Nothing pushed anywhere (user's say-so needed).
+  inventory is in `tools/shared/README.md`. (The "nothing pushed" state ended 2026-11-29: submodule
+  pushes + the v0.2 release; see Resume here.)
 - Proven cold routes now: `title.txt`, `name_entry.txt`, `menu.txt` (main menu),
   `confirm_dialog.txt` (name-entry confirm dialog), `mgmt.txt` (Management submenu),
   `rankrec.txt` (成績管理), `options.txt` (オプション, incl. the KEY CONFIG screen),
@@ -264,11 +268,11 @@
   `freeplay_quit.txt` (中断 -> save -> ファイルセレクト -> main menu).
 
 ## Next
-The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded):
-1. **VS-counter labels** - attribution is DONE (pass 70 map: BG chrome tiles `0x841xxx`/
-   `0x842xxx` + OBJ overlays, shared everywhere). Closing needs the tile-CLONE engine stage
-   (clone chrome tiles to free VRAM + map-cell rewrite, the pass-61 `atlas_clone` cost sheet) -
-   dispatch only as an engine slice, not a plate pass.
+The standing plan (rewritten 2026-11-28, pass 69) is **closed** - every item below landed or was
+ruled out; the remaining loop is user playtest corrections plus the release decision:
+1. **VS-counter labels** - **closed** by pass 81 + ruling 16: the 14 px band ships `W`/`D`
+   (`patches/gfx_vscounters.tsv` via `gfx_hg05plate`'s per-band repaint). The pass-70 tile-CLONE
+   engine slice is moot unless the user later wants full words there.
 2. **Two-line scene cards** - **closed** (passes 94-95, 2026-11-29): `0x9908B8` letters through `BANDS`
    (one box per item-line), `0x990138` after `GAME ROOM` missed its 48 px line-2 band by 5 px and was
    re-wrapped to `GAME`/`ROOM` (decisions.md 27). Both screen-proved by `tools/force_scene_card.py`
@@ -280,14 +284,10 @@ The standing plan (rewritten 2026-11-28, pass 69 - pass 62's list is superseded)
    `patches/gfx_mode_cards.tsv`; pass 69's "needs pad-tile clone + engine DMA wiring" estimate was
    wrong, no engine work was needed.
    (`smoke.py` first-flag-is-ROM-path: **paid** 2026-11-28, game 1 `a102447`.)
-4. **21 leftover JP text rows** (pass 87 hunt; every row address in `docs/re/kana-hunt.md` §3) -
-   slots whose post-overlay bytes still decode as Japanese: the Suyong introduction `0x74924C` and
-   `A plan with↓スヨン` `0x6D7B50` (both EN overrides kept the JP name; the glossary name is
-   `Suyong Hong`), the three warp-room labels `0x75C608/0C/10`, the four tsumego feedback strings
-   in two tutorial streams (`0x774DF8..`, `0x775A58..`), the `２－２４`/`２－２５` lesson headers
-   (`0x775864`, `0x77602C`) and six `２－６` title rows (`0x7BEC74..`). slots-only fix; the
-   lesson/feedback rows are provable on `campaign_tutorial.txt` and the story-line warp recipe
-   (`docs/re/ramwp.md`).
+4. **21 leftover JP text rows** (pass 87 hunt; addresses in `docs/re/kana-hunt.md` §3) - **closed**
+   by pass 88: the claim-once rule had left 72 slots pointing at Japanese (a superset of the 21);
+   `tools/jptwin.py` + `tests/test_jptwin.py` fixed and pin every slot, and pass 89's hunt re-run
+   found 0 fix candidates here and in game 1. Pinned inside the green 420-test gate.
 5. **Rule-16 pill/menu audit** (game 2) - **closed** (pass 96, 2026-11-29): `tools/pillboxes.py`
    derives every rect from the plate pair's HG02 item runs -> VRAM slots -> that frame's OAM
    (byte-verified); `tools/pillcapsules.py` measures the pause panel's engine capsules (interiors
@@ -302,6 +302,10 @@ Closed since pass 62: campaign label pools (**disproven** - pass 69), 4bpp adjud
 passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translation queue (7,296
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
+
+Release decision pending on the user: push `2d51c8c` + `4034cf8`, then cut v0.3 (re-cut the BPS,
+repoint `dist/README.md`'s result SHA-1 off `697c8d7d…`, draft release notes). Round-3 playtest
+runs on `build/Hikaru no Go 2 (English).gba` (`7b02c5d0…`) meanwhile.
 
 ## Open bugs
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
