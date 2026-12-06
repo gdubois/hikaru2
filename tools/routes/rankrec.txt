@@ -3,6 +3,7 @@
 # 0勝/0敗/0分 rows, right panel 通算成績 / チャンピオン達成度 / 問題達成度 (engine text),
 # bottom HIKARU no GO2 band. Menu: down*3 enters マネージメントモード, then from the
 # 碁石コレクション default, down*1 to 成績管理, A.
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -13,12 +14,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 down
 60 -

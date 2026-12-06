@@ -17,6 +17,7 @@
 #   u16 glyph + u16 position records at 0x0202FFB8 - see docs/re/ramwp.md.
 # NOTE: no poke skips the course row - 0x0202C2C0 / 0x0202C2C4 / 0x0202D004 all diff on the
 # down-press but poking them before the A changes nothing (the field is written at the press).
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -27,12 +28,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 down
 60 -

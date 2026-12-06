@@ -14,6 +14,7 @@
 #         draws the 6F7320 asset names); it is EMPTY because a fresh SRAM has collected
 #         nothing, and no key puts a name there (L/R, B+L/R, A+L/R, START, the D-pad all
 #         probed - work/tut/p17-p20). The name rows only draw for collected FX.
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -24,12 +25,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 down
 60 -

@@ -1,24 +1,20 @@
 # Status
 
-## Resume here (2026-12-05, pass 100 complete)
-- **State**: HEAD = the pass-100 commit that last rewrote this block (not pushed - the user's call).
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `7b02c5d0a50e1749adf13d685e6c84d05e08f3c9`.
-  Battery green: baseline **26/26** re-pinned + kana gate 32 shots matching (`tools/qa_shots.py`, WSL).
-  Boot proven on mGBA: cold-boot `title.txt` to f4600 is pixel-identical to the battery's `title_en.png`
-  (0 px vs JP). Full gate `wsl python3 -X utf8 tools/check.py` = **420 passed / 12 skipped**.
-  Shared package gitlink `d8469da` (pushed to `origin/main`).
-- **Pass 100 delivered (user playtest round 2) - four fixes**: (1) name-entry kana pills made
-  unselectable + undrawn - engine lock **e08** (`patches/code_kanaoff.tsv`) + capsule removal
-  (`tools/gfx_nameblob.py`); ramwp-proven on the built ROM (selector `0x0202A9CA` + field `0x0202C2C6`
-  locked to alnum=2 across 1706 frames of SELECT-cycle/walk mashing; a second SELECT-cycle vector at
-  gate `0x08036DE0` found + nopped); the A-Z pill stays as the mode indicator (user may reject).
-  (2) `White`/`Black` for `W`/`B` wherever the line budget allows (decision 28; protected keeps recorded
-  in the pass notes). (3) 0 over-budget slots in both modes (`tools/enwidth.py`); no mid-word cuts.
-  (4) reasonless `↓` line breaks removed (rewrapped per surface width). DialogueWrap edited 788 lines of
-  `text/EN/slots.tsv`; the battery moved exactly 4 screens (name_entry x2, freeplay_menu, freeplay_resign)
-  and was re-pinned. Submodule: 3 commits pushed (`d8468e9`, `a31c0ac`, `d8469da`). Findings: the
-  pass-100 doc; engine map `docs/re/name-entry.md`; e08 `docs/re/engine-patches.md`; wrap geometry
-  `docs/re/text.md`.
+## Resume here (2026-12-06, pass 101 complete)
+- **State**: HEAD = the pass-101 commit that last rewrote this block (not pushed - the user's call).
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `29358577e3d352ba27be965e95e9136bcb1e094c` (the
+  blanked default-name shape). Battery green: baseline **25/25** re-pinned + kana gate 32 shots
+  matching (`tools/qa_shots.py`, WSL). Full gate `wsl python3 -X utf8 tools/check.py` green. Shared
+  package gitlink `d8469da` (pushed to `origin/main`).
+- **Pass 101 delivered (ruling 29) - the default player name ships blank**: both name slots
+  (`0x0245CC` name-entry strip, `0x0254E8` saved-card CPU row) keep empty-value rows in
+  `text/EN/slots.tsv` (first empty-value precedent; trailing tab mandatory), so the row-count pin
+  stays 7382 and only the sha256 moves (`tests/test_slots.py` -> `3747b262…`). Ruling 29 reverses
+  ruling 24/pass-89's `KONAMI` default; `Hikaru` is ruled out (protagonist NPC, never a name).
+  Publisher branding (boot splash, `© 2002 KONAMI`, title ©) stays. QA: confirm_dialog battery row
+  deleted (blank name fails z4 @ `0x08036ED2`; route file kept, RE docs cite it), survival_game ->
+  f7200 goban, campaign_tutorial -> f4000 pre-divergence. Causation traced: every battery divergence
+  was translation/route-driven, never the name. Findings: the pass-101 doc; `docs/decisions.md` 29.
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -51,6 +47,12 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **The default player name ships blank in both slots; ruling 29 reverses ruling 24, 2026-12-06** -
+  entry: `docs/passes/pass-101-2026-12-06-the-default-player-name-is-blank-in-both-slots-ruling-29-reverses-ruling-24.md`.
+  Both name slots (`0x0245CC` name-entry strip, `0x0254E8` saved-card CPU row) keep empty-value rows
+  (first empty-value precedent; trailing tab mandatory), row-count pin stays 7382 / only sha256 moves
+  (`3747b262…`). Build `29358577…`, battery re-pinned 25/25 + kana green; confirm_dialog row deleted
+  (blank name fails z4 @ `0x08036ED2`), survival_game -> f7200 goban, campaign_tutorial -> f4000.
 - **The default name reads `KONAMI`; rulings 24-26 close three open calls, 2026-11-29** - entry:
   `docs/passes/pass-89-2026-11-29-the-saved-card-cpu-row-and-the-name-strip-now-read-konami-rulings-24-26.md`.
   Build `41914e06…`, the 10 name-plate battery rows re-pinned, 26/26 green, smoke ok, kana hunt
@@ -245,11 +247,11 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Nothing in flight (2026-12-05)**: pass-100's playtest-round-2 fixes are committed locally
-  (`2d51c8c` hook fix + `4034cf8` pass 100), NOT pushed (the user's call); build `7b02c5d0…` is the
-  round-3 playtest image. `dist/` still carries the published **v0.2** artifacts (BPS -> `697c8d7d…`,
-  GitHub release `v0.2`, 2026-11-29) - re-cut only when the user says release. The rule-16 audit
-  closed at passes 96-97 (Next 5).
+- **Nothing in flight (2026-12-06)**: pass-101 (ruling 29 - default name blank in both slots) is
+  committed locally, NOT pushed (the user's call); build `29358577…` is the blanked shipped shape.
+  The round-3 playtest image `7b02c5d0…` is KONAMI-era and stale - re-cut from the blanked build
+  before the next user round. `dist/` still carries the published **v0.2** artifacts (BPS ->
+  `697c8d7d…`, GitHub release `v0.2`, 2026-11-29) - re-cut only when the user says release.
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
@@ -440,3 +442,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-98-2026-11-29-the-release-chain-battery-re-pin-bps-re-cut-both-roms-handed-to-the-user.md
 - docs/passes/pass-99-2026-11-29-the-shipped-shape-is-a-real-release-not-a-pre-release.md
 - docs/passes/pass-100-2026-12-05-playtest-round-2-name-entry-pills-and-dialogue-wrap.md
+- docs/passes/pass-101-2026-12-06-the-default-player-name-is-blank-in-both-slots-ruling-29-reverses-ruling-24.md

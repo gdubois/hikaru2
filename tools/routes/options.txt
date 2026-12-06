@@ -3,6 +3,7 @@
 # キー配置 (KEY CONFIG - reassignable controls; relevant for route keys later). Bottom engine line
 # `性別・名前の変更` + HIKARU no GO2 band; banner is the 4bpp HG04 `EE124C` family.
 # Same prefix as rankrec.txt; after the submenu opens (A on マネージメントモード), down*3 then A.
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -13,12 +14,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 down
 60 -

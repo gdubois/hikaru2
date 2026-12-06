@@ -7377,13 +7377,17 @@
 0x035C7C	White +%s.5
 0x043544	0 1 2 3 4 5 6 7 8 9 0
 
-# pass 75: the default player name (ruling 18 - Latin name; the name itself is
-# ruled KONAMI by ruling 24, 2026-11-29 - the JP cart's default is コナミ, so the
-# card CPU row and the name strip now read the same word JP shows). Slots
-# 0x0245CC/0x0254E8 are code-pool pointers to the string at 0x08128C, newly
-# extracted as two 1-slot tables.
-0x0245CC	KONAMI
-0x0254E8	KONAMI
+# pass 101 (ruling 29, 2026-12-05): the default player name is BLANK - this reverses
+# ruling 24 (KONAMI). The JP default コナミ is a trademark, so the name-entry field
+# starts empty (the player types their own name) and the saved-card CPU row goes blank
+# with it. No replacement name: Hikaru is the protagonist NPC, ruled out by the user.
+# Both slots keep their row with an EMPTY value (the line is the slot address plus a
+# trailing tab), so the overlay row count is unchanged; textins repoints each slot to a
+# 1-byte NUL - an empty string the card composer already renders without crashing
+# (pass 80). 0x0245CC = the name-entry strip, 0x0254E8 = the saved-card CPU row; both
+# are code-pool pointers to the string at 0x08128C.
+0x0245CC	
+0x0254E8	
 
 # pass 75b engine-text backlog (docs/re/jp-backlog.tsv): the one row still open.
 # 洪秀英 = the Korean insei; the ROM's own reading is ホン・スヨン (0x74924C) and the

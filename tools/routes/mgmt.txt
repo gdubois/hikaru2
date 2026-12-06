@@ -1,4 +1,5 @@
 # mgmt: cold boot -> main menu -> Management submenu (マネージメントモード highlighted, list of 碁石コレクション/成績管理/棋譜管理/オプション). Proven 2026-11-25 (shot f2100); needs a fresh SRAM (no save) for the default layout.
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -9,12 +10,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 down
 60 -

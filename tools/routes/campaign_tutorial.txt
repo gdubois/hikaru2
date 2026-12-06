@@ -15,6 +15,7 @@
 # and tutorial commentary streams (blue bubble + purple bubble + lesson labels) have no
 # slot strings, so they stay Japanese in the EN build. The parlour / 問題コース choice
 # lists (75C600/75C618/75C640) and the analysis tables (75D120+) are NOT on this stretch.
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -25,12 +26,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 a
 1600 -

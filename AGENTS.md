@@ -37,6 +37,7 @@ Hard limit of 2 subagents at a time.
 - Translation copy rules: `tools/shared/TRANSLATION-RULES.md` (**FINAL 14-rule set, binding**, both games, shipped strings included; decisions.md 20/21/22).
 
 ## Rulings
+- NEVER waste tokens on filler interjections - `Hmm`/`hmm` and the like are forbidden in reasoning and replies; they convey nothing. Open with the fact, the decision, or the next action.
 - Edit source files only with the file-edit tool; probe scripts read/analyse, never sed/heredoc rewrites.
 - Names/terms follow the game-1 v0.3 English names in `glossary.md`; honorifics kept; Western name order and the fitting ladder per the shared rules file (decisions.md 20).
 - Graphics text is in scope, all of it redrawn to English; the title logo and decorative background kanji stay Japanese (carried from game 1 ruling 8 - re-confirm with the user before the first title pass).

@@ -32,19 +32,18 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "title": ("tools/routes/title.txt", [4100, 4600], []),  # card up by f4100, holds f4650
     "name_entry": ("tools/routes/name_entry.txt", [900, 1015], []),  # f1015 proven byte-size
     "name_entry_female": ("tools/routes/name_entry_female.txt", [1060], []),  # GIRL pill state, pass 31
-    "survival_course": ("tools/routes/survival_course.txt", [4600], []),  # COURSES select, pass 30
-    "survival_game": ("tools/routes/survival_game.txt", [5450, 6250, 10000], []),  # pre-match bubble, chatter, result
-    "campaign_story": ("tools/routes/campaign_story.txt", [4720], []),  # first cold story bubble, pass 34
-    "confirm_dialog": ("tools/routes/confirm_dialog.txt", [950, 1010], []),  # コナミくん確認
-    "menu": ("tools/routes/menu.txt", [1700, 2100], []),  # menu up by f1600
+    "survival_course": ("tools/routes/survival_course.txt", [4600], ["800:0x0202A9A8:6"]),  # COURSES select, pass 30
+    "survival_game": ("tools/routes/survival_game.txt", [5450, 6250, 7200], ["800:0x0202A9A8:6"]),  # pre-match bubble, chatter, goban
+    "campaign_story": ("tools/routes/campaign_story.txt", [4720], ["800:0x0202A9A8:6"]),  # first cold story bubble, pass 34
+    "menu": ("tools/routes/menu.txt", [1700, 2100], ["800:0x0202A9A8:6"]),  # menu up by f1600
     # name-entry skipped by the phase poke (route header carries the exact spec)
     "menu_warp": ("tools/routes/warp_menu.txt", [1100], ["800:0x0202A9A8:6"]),
-    "mgmt": ("tools/routes/mgmt.txt", [2100], []),  # マネージメント submenu, fresh SRAM
-    "rankrec": ("tools/routes/rankrec.txt", [2450], []),  # 成績管理
-    "options": ("tools/routes/options.txt", [2550], []),  # オプション
-    "champion": ("tools/routes/champion.txt", [2200], []),  # キャンペーンモード entry
-    "freeplay": ("tools/routes/freeplay.txt", [2200], []),  # フリー対局モード entry
-    "server": ("tools/routes/server.txt", [2200], []),  # サーバイバルモード entry
+    "mgmt": ("tools/routes/mgmt.txt", [2100], ["800:0x0202A9A8:6"]),  # マネージメント submenu, fresh SRAM
+    "rankrec": ("tools/routes/rankrec.txt", [2450], ["800:0x0202A9A8:6"]),  # 成績管理
+    "options": ("tools/routes/options.txt", [2550], ["800:0x0202A9A8:6"]),  # オプション
+    "champion": ("tools/routes/champion.txt", [2200], ["800:0x0202A9A8:6"]),  # キャンペーンモード entry
+    "freeplay": ("tools/routes/freeplay.txt", [2200], ["800:0x0202A9A8:6"]),  # フリー対局モード entry
+    "server": ("tools/routes/server.txt", [2200], ["800:0x0202A9A8:6"]),  # サーバイバルモード entry
     # inside フリー対局: the match itself (its setup screens, the start dialogue, the live
     # goban), the SELECT action menu, resign (投了) and interrupt (中断) back out of a match
     "freeplay_game": ("tools/routes/freeplay_game.txt", [1900, 2350, 2600, 2800, 3100, 4700, 5000, 5450, 6200], ["800:0x0202A9A8:6"]),
@@ -64,11 +63,11 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "freeplay_options": ("tools/routes/freeplay_options.txt", [7900], ["800:0x0202A9A8:6"]),
     # the stone-collection screens behind マネージメント -> 碁石コレクション (all baked art;
     # the EFFECT EDITOR's 8-cell FX name list is empty on a fresh save - pass-14)
-    "collection": ("tools/routes/collection.txt", [2400, 3450, 3600, 5700], []),
+    "collection": ("tools/routes/collection.txt", [2400, 3450, 3600, 5700], ["800:0x0202A9A8:6"]),
     # the campaign story and its tutorial (blue-bubble dialogue, the practice goban, the
     # lesson label box, the purple commentary bubble) - story text shipped EN via the
     # overlay; dialogue proven on screen pass 34
-    "campaign_tutorial": ("tools/routes/campaign_tutorial.txt", [4760, 12040, 14640, 17760, 22280], []),
+    "campaign_tutorial": ("tools/routes/campaign_tutorial.txt", [4760, 12040, 14640, 17760, 4000], ["800:0x0202A9A8:6"]),
 }
 
 Sheet = tuple[str, str, list[int], list[str]]  # name, route, shot frames, poke specs

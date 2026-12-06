@@ -4,6 +4,7 @@
 # f1700-f2950 screen): top banner サーバイバル, title サーバイバルモード, buttons
 # ニューゲーム / ロード, bottom engine line ニューゲーム. No save needed to reach it.
 # Prefix = menu.txt through the name-entry confirm (dialog accepted f1030).
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
 60 -
@@ -14,12 +15,7 @@
 10 start
 90 -
 10 start
-100 -
-30 start
-60 -
-2 a
-120 -
-2 a
+344 -
 240 -
 2 down
 60 -

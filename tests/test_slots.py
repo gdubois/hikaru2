@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "7a461c16a9b0307b3a40228d72cec345fd368db72ba1002a5d723bf9b2d89b63"  # 2026-12-05: pass-100 W/B expansion + wrap fixes (788 lines)
+        "3747b26235907546ca91b01e05a1a6bce8139f4384a2a32dab000b18dd1d97f3"  # 2026-12-05: pass-101 default player names blanked (ruling 29 reverses 24); both name slots keep their rows, values empty
 
 
 
