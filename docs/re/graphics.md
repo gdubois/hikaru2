@@ -435,6 +435,35 @@ proof `work/gfx/g35` (browser f5600, effect editor f5700 - the same plate/pairs)
 x[143,216] y[24,76] (FOR PLAY 623 px x[164,211] y[24,39], EQUIP 297 px x[143,174] y[42,53],
 GENBU SET 562 px x[156,216] y[64,76]); no other row moves. See docs/passes/pass-35-*.md.
 
+## gfx_canvas: the authoring + verification primitives (pass 102)
+
+`tools/shared/tools/gfx_canvas.py` (package, game-agnostic; pure stdlib plus the shared
+`plate_core`/`gbagfx` neighbours) is the font/text/line layer the repainters preview through: an
+indexed-pixel `Canvas` (`px[y][x]`, 0 = background) plus `line`/`draw_line` (Bresenham, both ends
+inclusive), `place_text` (typeset a word at canvas coords, return its extent) and `font_sheet` (a whole
+font as a contact sheet, optionally to a palette PNG). It answers "what would this lettering look
+like" as an image **before** any ROM byte moves - the canvas is the proof, the `patches/*.tsv` stages
+stay the product. Before pass 102 there was no specimen renderer, no screen-coords placer and no line
+rasterizer; nothing here opens a ROM.
+
+The decision worth pinning: **`place_text` scales uniformly.** It composes `plate_core.grid(word,
+scale, font)` - the house rasterizer (ink pixels, letter advance, horizontal widening) - with a
+**vertical row repeat**, so `scale` grows a glyph in both axes (`"AB"` at scale 2 is `22 x 14`).
+`plate_core.grid` alone is the **width-only** plate convention the shipped banners paint (7 rows of
+2x-wide cells, pinned by `test_grid_fit_falls_back_by_declared_style_order` in
+`tests/test_plate_core.py`, pass 23 as shipped), so `place_text` deliberately does not reuse it bare;
+it agrees with `font_sheet` (each glyph pixel a `scale x scale` block) and `plate_core.fit`'s `gh*scale`
+height reservation instead. Drop the vertical repeat and `scale=2` ships stretched banner text where a
+uniform glyph was meant.
+
+Compose it with a repainter by rendering the same `gfx_font` face at the same scale onto a `Canvas`:
+the PNG is what the painted plate will look like, and the ink count (every `#` becomes `scale^2` ink)
+is the assertion the typesetting is right before it goes into a stage TSV. `blit` stamps only truthy
+cells and clips at the edges, so erase by blanking the box first - the blank-then-typeset order the
+repainters already use. Render a specimen:
+
+    python3 -c "import sys, os; sys.path.insert(0, 'tools/shared/tools'); os.makedirs('work', exist_ok=True); import gfx_canvas, gfx_font; gfx_canvas.font_sheet(gfx_font.GLYPHS, 2, path='work/sheet.png')"
+
 ## Still open
 
 - the HG02+HG05 **composition** rule: the tile format and VRAM placement are decoded (section above),

@@ -1,20 +1,17 @@
 # Status
 
-## Resume here (2026-12-06, pass 101 complete)
-- **State**: HEAD = the pass-101 commit that last rewrote this block (not pushed - the user's call).
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `29358577e3d352ba27be965e95e9136bcb1e094c` (the
-  blanked default-name shape). Battery green: baseline **25/25** re-pinned + kana gate 32 shots
-  matching (`tools/qa_shots.py`, WSL). Full gate `wsl python3 -X utf8 tools/check.py` green. Shared
-  package gitlink `d8469da` (pushed to `origin/main`).
-- **Pass 101 delivered (ruling 29) - the default player name ships blank**: both name slots
-  (`0x0245CC` name-entry strip, `0x0254E8` saved-card CPU row) keep empty-value rows in
-  `text/EN/slots.tsv` (first empty-value precedent; trailing tab mandatory), so the row-count pin
-  stays 7382 and only the sha256 moves (`tests/test_slots.py` -> `3747b262…`). Ruling 29 reverses
-  ruling 24/pass-89's `KONAMI` default; `Hikaru` is ruled out (protagonist NPC, never a name).
-  Publisher branding (boot splash, `© 2002 KONAMI`, title ©) stays. QA: confirm_dialog battery row
-  deleted (blank name fails z4 @ `0x08036ED2`; route file kept, RE docs cite it), survival_game ->
-  f7200 goban, campaign_tutorial -> f4000 pre-divergence. Causation traced: every battery divergence
-  was translation/route-driven, never the name. Findings: the pass-101 doc; `docs/decisions.md` 29.
+## Resume here (2026-12-06, pass 102 complete)
+- **State**: HEAD = the pass-102 commit that last rewrote this block (not pushed - the user's call).
+  Build `build/Hikaru no Go 2 (English).gba` sha1 `29358577e3d352ba27be965e95e9136bcb1e094c`
+  (unchanged - pass 102 is tooling only, no ROM bytes move). Battery still green: baseline **25/25** +
+  kana gate 32 shots (`tools/qa_shots.py`, WSL). Full gate `wsl python3 -X utf8 tools/check.py`
+  green. Shared package gitlink `76bb919` (pushed to `origin/main`).
+- **Pass 102 delivered (Directive 2) - gfx_canvas, the font/text/line authoring + verification
+  primitives**: `tools/shared/tools/gfx_canvas.py` in the shared package - `Canvas` (indexed-pixel
+  buffer), Bresenham `line`/`draw_line`, `place_text` (uniform scale over `plate_core.grid`) and
+  `font_sheet` preview + ink-count a repaint as an image before any byte moves. Submodule `76bb919`
+  pushed, pointer bumped; hikaru2 commit local, NOT pushed. Findings: the pass-102 doc +
+  `docs/re/graphics.md`.
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -47,6 +44,12 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **gfx_canvas - the font/text/line authoring + verification primitives, 2026-12-06** - entry:
+  `docs/passes/pass-102-2026-12-06-gfx-canvas-font-specimen-text-placer-and-line-rasterizer-to-preview-a-repaint-before-any-byte-moves.md`.
+  `tools/shared/tools/gfx_canvas.py` in the shared package (submodule `76bb919`, pushed): `Canvas`,
+  Bresenham `line`/`draw_line`, `place_text` (uniform scale over `plate_core.grid`) and `font_sheet`
+  preview + ink-count a repaint as an image before any byte moves; 10 tests, shared suite 120 green.
+  Build unchanged `29358577…` (tooling only).
 - **The default player name ships blank in both slots; ruling 29 reverses ruling 24, 2026-12-06** -
   entry: `docs/passes/pass-101-2026-12-06-the-default-player-name-is-blank-in-both-slots-ruling-29-reverses-ruling-24.md`.
   Both name slots (`0x0245CC` name-entry strip, `0x0254E8` saved-card CPU row) keep empty-value rows
@@ -247,11 +250,13 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Nothing in flight (2026-12-06)**: pass-101 (ruling 29 - default name blank in both slots) is
-  committed locally, NOT pushed (the user's call); build `29358577…` is the blanked shipped shape.
-  The round-3 playtest image `7b02c5d0…` is KONAMI-era and stale - re-cut from the blanked build
-  before the next user round. `dist/` still carries the published **v0.2** artifacts (BPS ->
-  `697c8d7d…`, GitHub release `v0.2`, 2026-11-29) - re-cut only when the user says release.
+- **Nothing in flight (2026-12-06)**: pass-102 (gfx_canvas - the font/text/line authoring primitives
+  in the shared package, submodule `76bb919` pushed + pointer bumped) is committed locally, NOT
+  pushed (the user's call), on top of pass-101 (also unpushed); build `29358577…` is unchanged
+  (tooling only, no ROM bytes move). The round-3 playtest image `7b02c5d0…` is KONAMI-era and stale -
+  re-cut from the blanked build before the next user round. `dist/` still carries the published
+  **v0.2** artifacts (BPS -> `697c8d7d…`, GitHub release `v0.2`, 2026-11-29) - re-cut only when the
+  user says release.
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
@@ -443,3 +448,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-99-2026-11-29-the-shipped-shape-is-a-real-release-not-a-pre-release.md
 - docs/passes/pass-100-2026-12-05-playtest-round-2-name-entry-pills-and-dialogue-wrap.md
 - docs/passes/pass-101-2026-12-06-the-default-player-name-is-blank-in-both-slots-ruling-29-reverses-ruling-24.md
+- docs/passes/pass-102-2026-12-06-gfx-canvas-font-specimen-text-placer-and-line-rasterizer-to-preview-a-repaint-before-any-byte-moves.md

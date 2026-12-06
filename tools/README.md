@@ -115,6 +115,7 @@ stayed and why (inventory `docs/re/seam.tsv`).
 - `gfx_hg05plate.py` - repaint label words shipped as HG02+HG05 OBJ pairs (SPEC whole-item bars, TOGGLES pills, BANDS chrome strips incl. per-item boxes for mixed-height pairs)
 - `gfx_hg04plate.py` - repaint words baked into HG01+HG04 BG plates with block-budget boxes (shared atlas blocks stay byte-identical)
 - `tools/shared/tools/plate_core.py` - the shared core of the three live repainters: blank/typeset (plate, bar and pill-advance rules), modal ink, table-membership / carrier-slack / shared-block validation, and the run-merged stage-TSV writer (pass 37; in the package since pass 42)
+- `tools/shared/tools/gfx_canvas.py` - the authoring + verification primitives (pass 102): `Canvas` (indexed-pixel buffer; `set`/`blit` clip, `save_png` via `gbagfx.write_pal_png`), `line`/`draw_line` (Bresenham), `place_text` (typeset a word at canvas coords, returns its extent) and `font_sheet` (a whole-font specimen at any scale/charset, PNG-out). `place_text` scales **uniformly** - `plate_core.grid` plus a vertical row repeat, so `scale=2` is `22 x 14` for `"AB"` - where `plate_core.grid` alone is the width-only plate convention; it previews and counts a repaint as an image before any byte moves.
 - `gfx_nameblob.py` - repaint the words baked into the name-entry mode-2 bitmap blob (`--map tools/nameentry_tiles.txt --stage pills`)
 - `gfx_marquee.py` - the name-entry marquee band
 - `gfx_tabs.py` - SELECT-bar tab caps; `gfx_tabsheet.py` renders the JP source blocks
