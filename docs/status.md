@@ -1,11 +1,18 @@
 # Status
 
-## Resume here (2026-12-07, pass 103 complete)
-- **State**: HEAD = the pass-103 commit (pushed to `origin/master`). Build
+## Resume here (2026-12-07, pass 104 complete)
+- **State**: HEAD = the pass-104 docs commit (pushed to `origin/master`); the shipped build is the
+  pass-103 commit `5382c8b…`, which tag `v0.3` points at. Build
   `build/Hikaru no Go 2 (English).gba` sha1 `9fddd0d6c0b5f879b8d3790dfb907e14c5c7bfd9`. Battery
   green: baseline **25/25** + kana gate **34 shots** (`tools/qa_shots.py`, WSL). Full gate
   `wsl python3 -X utf8 tools/check.py` green (430 passed / 12 skipped). Shared package gitlink
-  `76bb919` (pushed to `origin/main`). Release **v0.3** cut (`dist/`).
+  `76bb919` (pushed to `origin/main`).
+- **v0.3 PUBLISHED (2026-12-07, pass 104)**: GitHub release `v0.3` (Latest, not prerelease) at
+  https://github.com/gdubois/hikaru2/releases/tag/v0.3 - body = `dist/notes-v0.3.md` verbatim,
+  single asset `Hikaru-no-Go-2-English.bps` (357,887 B, sha256 `7e857cbc…`, API digest matches),
+  no ROM image (pass-99 convention). Cut via the GitHub REST API (no `gh` on this host; token
+  from `git credential fill`, never printed). Trap: the api.github.com asset endpoint 404s for
+  this token - upload via the release's `upload_url` host (`uploads.github.com`).
 - **Pass 103 closed three playtest bugs (round 3)**: the name-entry mode pill is gone and not
   selectable (bug 1, ruling 23 completed - `patches/code_kanaoff.tsv` + `tools/gfx_nameblob.py`), the
   main-menu words are centred in their pills (bug 2, `gfx_hg05plate.py` `VALUE_DX`), and the story
@@ -44,6 +51,11 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **v0.3 published - the GitHub release carries the BPS and the notes, 2026-12-07** - entry:
+  `docs/passes/pass-104-2026-12-07-v0-3-published-the-github-release-carries-the-bps-and-the-notes.md`.
+  User said publish. Normal release (Latest) mirroring v0.2: tag `v0.3` auto-created at the
+  pass-103 build commit `5382c8b…`, body = `dist/notes-v0.3.md`, asset BPS 357,887 B (sha256
+  `7e857cbc…`, API-verified), no ROM image. `dist/` now carries the published v0.3 set.
 - **Three playtest bugs closed - the name-entry pill, the menu centring and the story wrap,
   2026-12-07** - entry:
   `docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md`.
@@ -261,13 +273,10 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Nothing in flight (2026-12-06)**: pass-102 (gfx_canvas - the font/text/line authoring primitives
-  in the shared package, submodule `76bb919` pushed + pointer bumped) is committed locally, NOT
-  pushed (the user's call), on top of pass-101 (also unpushed); build `29358577…` is unchanged
-  (tooling only, no ROM bytes move). The round-3 playtest image `7b02c5d0…` is KONAMI-era and stale -
-  re-cut from the blanked build before the next user round. `dist/` still carries the published
-  **v0.2** artifacts (BPS -> `697c8d7d…`, GitHub release `v0.2`, 2026-11-29) - re-cut only when the
-  user says release.
+- **Nothing in flight (2026-12-07)**: v0.3 is published (pass 104) and everything is pushed -
+  `origin/master` = the pass-104 docs commit, tag `v0.3` = the pass-103 build commit `5382c8b…`.
+  `dist/` carries the published v0.3 set: `Hikaru-no-Go-2-English.bps` (357,887 B -> result sha1
+  `9fddd0d6…`), `README.md`, `notes-v0.3.md`. Next user action: playtest v0.3.
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
@@ -287,7 +296,7 @@
 
 ## Next
 The standing plan (rewritten 2026-11-28, pass 69) is **closed** - every item below landed or was
-ruled out; the remaining loop is user playtest corrections plus the release decision:
+ruled out; the remaining loop is user playtest corrections (v0.3 published 2026-12-07, pass 104):
 1. **VS-counter labels** - **closed** by pass 81 + ruling 16: the 14 px band ships `W`/`D`
    (`patches/gfx_vscounters.tsv` via `gfx_hg05plate`'s per-band repaint). The pass-70 tile-CLONE
    engine slice is moot unless the user later wants full words there.
@@ -461,3 +470,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-101-2026-12-06-the-default-player-name-is-blank-in-both-slots-ruling-29-reverses-ruling-24.md
 - docs/passes/pass-102-2026-12-06-gfx-canvas-font-specimen-text-placer-and-line-rasterizer-to-preview-a-repaint-before-any-byte-moves.md
 - docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md
+- docs/passes/pass-104-2026-12-07-v0-3-published-the-github-release-carries-the-bps-and-the-notes.md
