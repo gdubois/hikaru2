@@ -6,7 +6,7 @@ selectable - the cursor could walk onto one and A could switch the grid to hirag
 katakana. This stage finishes ruling 23 in two layers, both in-place edits of the base ROM:
 
   Layer B (5 halfwords, 0x36BE2..0x36DE0) - the mode-2 name grid's row-5 column walk stops
-    short of the kana pills: the column bound drops 6->5, the right edge moves 11->14 and the
+    short of the kana pills: the column bound drops 6->5, the right edge moves 11->0 and the
     left edge 11->6 then 6->5, and the SELECT block that used to re-enter mode 1 is nopped,
     so no button combination reaches the kana panels any more.
   Layer A (4 words, 0x36FB4/0x36FE0 + the F9 jump table 0x6FB6E8/0x6FB6EC) - the composer's
@@ -74,7 +74,7 @@ def test_composer_and_f9_tables_repoint_to_alnum():
 
 def test_cursor_walk_stops_short_of_the_kana_pills():
     rom = patched(KANAOFF)
-    for at, want in ((0x36BE2, 0x2A05), (0x36C04, 0x200E), (0x36C14, 0x2006),
+    for at, want in ((0x36BE2, 0x2A05), (0x36C04, 0x2000), (0x36C14, 0x2006),
                      (0x36C20, 0x2005), (0x36DE0, 0x2000)):
         assert struct.unpack_from("<H", rom, at)[0] == want, f"{at:#x}"
 

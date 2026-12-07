@@ -11,12 +11,11 @@
 # Rulings 13/23 killed kana input; e05 (code_kbddefault.tsv) only moved the defaults. These
 # five walk/SELECT bytes (Layer B) and the four data repoints appended below (Layer A)
 # lock the name-entry mode to alphanumeric for the whole session:
-#   - walk rewrite: row-5 stops become 0-6 and 14 only. Right from 6 jumps to 14 (the A-Z
-#     pill), left from 14 jumps to 6, left from 6 steps to 5, right from 14 wraps to 0.
-#     Cols 7-13 are never a stop, so the cursor can never halt on (or highlight) a kana
-#     capsule, and the zone armer (0x08036D0E-0x08036D20) can then only see col <= 6 (skip,
-#     zone 0) or 14 (zone 3): the zone-1/zone-2 A handlers (0x08036EAC/0x08036EB8) become
-#     unreachable and are left as dead code rather than patched.
+#   - walk rewrite: row-5 stops become 0-6 only (pass-103 removed the A-Z pill too, so the
+#     cursor can never reach any capsule). Right from 6 wraps to 0, left from 6 steps to 5.
+#     Cols 7-14 are never a stop, and the zone armer (0x08036D0E-0x08036D20) can then only
+#     see col <= 6 (skip, zone 0): the zone-1/2/3 A handlers (0x08036EAC/0x08036EB8/0x08036EC4)
+#     become unreachable and are left as dead code rather than patched.
 #   - SELECT inert: the bit test yields 0, so the whole cycle block is skipped.
 # The only writers of the mode variable left afterwards are the init block (e05 above:
 # table = 2 at boot) and the zone-3 A handler (0x08036ECE: table = 2) - the mode cannot
@@ -29,9 +28,11 @@
 224226	062a	052a
 # 0x08036BE2 cmp r2,#6 -> cmp r2,#5: row-5 quantized entry; col 6 now quantizes too, so
 # right-from-6 takes the quantized path to the A-Z pill instead of stepping onto col 7
-224260	0b20	0e20
-# 0x08036C04 movs r0,#0xb -> movs r0,#0xe: right from col 6-9 -> col 14 (A-Z pill); the
-# HIRAGANA pill (col 7) and KATAKANA pill (col 11) stops are skipped
+224260	0b20	0020
+# 0x08036C04 movs r0,#0xb -> movs r0,#0: right from col 6-9 wraps to col 0. (pass-100 set this
+# to #0xe = col 14, the A-Z pill; pass-103 removes that pill too, so col 14 is no longer a stop
+# and the cursor can never reach the A-Z capsule. Left-from-14 (0x08036C14) and the col 10-11
+# fallthrough (0x08036C00) become unreachable and stay as dead code, per the pass-100 precedent.)
 224276	0b20	0620
 # 0x08036C14 movs r0,#0xb -> movs r0,#6: left from col >11 (only 14 remains) -> 6, skips
 # both kana pills

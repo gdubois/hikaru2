@@ -35,9 +35,9 @@ def test_no_duplicate_slots():
 
 
 def test_inline_stream_surfaces_fit_their_boxes():
-    """pass-18 story/commentary bubble = 26 cells a line, lesson label box = 10
+    """pass-103 story/commentary bubble = 30 cells a line, lesson label box = 10
     cells; slots outside the script-stream range keep the JP-line proxy."""
-    assert enwidth.surface(0x702E48) == (26, None)   # story bubble
+    assert enwidth.surface(0x702E48) == (30, None)   # story bubble
     assert enwidth.surface(0x7A774C) == (10, None)   # in-stream lesson title
     assert enwidth.surface(0x750B50) == (10, 3)      # label-table row
     assert enwidth.surface(0x1BAD0) == (None, None)  # low-ROM code literal

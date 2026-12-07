@@ -303,6 +303,13 @@ BANDS = {
 VALUE_DX = {
     0x835048:  7,   # 九路盤  -> 9X9
     0x838068:  6,   # 5目半   -> 5.5
+    # main-menu pills (pass 103): the canvas centres the word but sits right of the visible
+    # pill (pill centre x=168); dx slides each word back onto it. Measured ink centres were
+    # 170/179/177/170 -> 168. Every word stays >=10 px inside the canvas after the shift.
+    0xF71B30: -2,   # Campaign    ink was 2 px right of pill centre
+    0xF717E0: -11,  # Free game   ink was 11 px right
+    0xF71490: -9,   # Survival    ink was 9 px right
+    0xF71140: -2,   # Management  ink was 2 px right
 }
 VALUES = {
     # board size (五路盤 is not in the freeplay ring; it shows on the course setups)

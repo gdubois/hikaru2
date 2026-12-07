@@ -26,15 +26,17 @@ from slots import read_slots
 
 BREAK = "↓"  # 0x81AB line break
 
-# Pass-18 inline script-stream surfaces, measured on screen. Story bubbles (the
-# scene dialogue) take 26 half-width cells a line and the box GROWS with the
-# wrapped line count - three lines render fine (scratch f4950). The lesson-screen
-# bubbles - Sai's purple, Hikaru's yellow, the problem-course briefing - take 22
-# and the engine breaks an over-long line MID-WORD, so English must break at a
-# space there. The lesson label box (label table 0x750B50-0x750BA0 and the
-# in-stream title rows) is fixed: ~67 px inside = 10 cells a line, at most three
-# lines. Text types out glyph by glyph: a shot taken mid-typing is no overflow.
-INLINE_CELLS = 26
+# Pass-18 inline script-stream surfaces, re-measured on screen in pass 103. Story
+# bubbles (the scene dialogue) take 30 half-width cells a line: the text area runs
+# x=24..204 = 180 px at 6 px/cell, and the box GROWS with the wrapped line count
+# (three lines render fine, scratch f4950). Pass-18's 26 was a misread - the engine
+# wraps the story bubble at 30, so English may use the full width. The lesson-screen
+# bubbles - Sai's purple, Hikaru's yellow - take 22 and the engine breaks an over-long
+# line MID-WORD, so English must break at a space there. The lesson label box (label
+# table 0x750B50-0x750BA0 and the in-stream title rows) is fixed: ~67 px inside = 10
+# cells a line, at most three lines. Text types out glyph by glyph: a shot taken
+# mid-typing is no overflow.
+INLINE_CELLS = 30
 INLINE_LO, INLINE_HI = 0x700000, 0x7DFFFF
 INLINE_SURFACES = (
     (0x6DF5CC, 0x6DFEE8, 26, None),      # problem-course briefing (same bubble)
@@ -47,7 +49,6 @@ INLINE_SURFACES = (
     (0x7A8AA4, 0x7A8AA4, 10, 2),         # lesson 1-3 title (in-stream copy)
     (0x7A8FB4, 0x7A8FC8, 10, None),
     (0x7A9608, 0x7A961C, 10, None),
-    (0x6DF5CC, 0x6DFEE8, 22, None),      # problem-course briefing bubble
     (0x7A5844, 0x7A9FFF, 22, None),      # lesson-screen bubbles (Sai / Hikaru)
 )
 

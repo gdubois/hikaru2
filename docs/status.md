@@ -1,17 +1,17 @@
 # Status
 
-## Resume here (2026-12-06, pass 102 complete)
-- **State**: HEAD = the pass-102 commit that last rewrote this block (not pushed - the user's call).
-  Build `build/Hikaru no Go 2 (English).gba` sha1 `29358577e3d352ba27be965e95e9136bcb1e094c`
-  (unchanged - pass 102 is tooling only, no ROM bytes move). Battery still green: baseline **25/25** +
-  kana gate 32 shots (`tools/qa_shots.py`, WSL). Full gate `wsl python3 -X utf8 tools/check.py`
-  green. Shared package gitlink `76bb919` (pushed to `origin/main`).
-- **Pass 102 delivered (Directive 2) - gfx_canvas, the font/text/line authoring + verification
-  primitives**: `tools/shared/tools/gfx_canvas.py` in the shared package - `Canvas` (indexed-pixel
-  buffer), Bresenham `line`/`draw_line`, `place_text` (uniform scale over `plate_core.grid`) and
-  `font_sheet` preview + ink-count a repaint as an image before any byte moves. Submodule `76bb919`
-  pushed, pointer bumped; hikaru2 commit local, NOT pushed. Findings: the pass-102 doc +
-  `docs/re/graphics.md`.
+## Resume here (2026-12-07, pass 103 complete)
+- **State**: HEAD = the pass-103 commit (pushed to `origin/master`). Build
+  `build/Hikaru no Go 2 (English).gba` sha1 `9fddd0d6c0b5f879b8d3790dfb907e14c5c7bfd9`. Battery
+  green: baseline **25/25** + kana gate **34 shots** (`tools/qa_shots.py`, WSL). Full gate
+  `wsl python3 -X utf8 tools/check.py` green (430 passed / 12 skipped). Shared package gitlink
+  `76bb919` (pushed to `origin/main`). Release **v0.3** cut (`dist/`).
+- **Pass 103 closed three playtest bugs (round 3)**: the name-entry mode pill is gone and not
+  selectable (bug 1, ruling 23 completed - `patches/code_kanaoff.tsv` + `tools/gfx_nameblob.py`), the
+  main-menu words are centred in their pills (bug 2, `gfx_hg05plate.py` `VALUE_DX`), and the story
+  bubbles rewrap to the true 30-cell budget so Tsutsui's line no longer breaks early (bug 3,
+  `tools/enwidth.py` `INLINE_CELLS=30` + 913-slot Tier-A rewrap). Entry:
+  `docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md`.
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -44,6 +44,17 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **Three playtest bugs closed - the name-entry pill, the menu centring and the story wrap,
+  2026-12-07** - entry:
+  `docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md`.
+  Bug 1: the selectable name-entry mode pill is removed and made unreachable (`patches/code_kanaoff.tsv`
+  `0x08036C04` + `tools/gfx_nameblob.py`, stage `gfx_nameentry_pills.tsv` regenerated) - ruling 23
+  completed. Bug 2: the four menu words centre on the engine capsule (`gfx_hg05plate.py` `VALUE_DX`,
+  `gfx_menu_bars.tsv` regenerated; ink centroids cx=168.0). Bug 3: story bubbles rewrap to the true
+  30-cell budget (`tools/enwidth.py` `INLINE_CELLS=30`, 913-slot Tier-A rewrap in `text/EN/slots.tsv`;
+  Tsutsui's line reads `Sorry for the weak opponents.` on line 1, byte-proven). Three name-order
+  compliance flips. Build `9fddd0d6…`; battery re-pinned 25/25 + kana 34; full gate 430 passed /
+  12 skipped; v0.3 cut.
 - **gfx_canvas - the font/text/line authoring + verification primitives, 2026-12-06** - entry:
   `docs/passes/pass-102-2026-12-06-gfx-canvas-font-specimen-text-placer-and-line-rasterizer-to-preview-a-repaint-before-any-byte-moves.md`.
   `tools/shared/tools/gfx_canvas.py` in the shared package (submodule `76bb919`, pushed): `Canvas`,
@@ -449,3 +460,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-100-2026-12-05-playtest-round-2-name-entry-pills-and-dialogue-wrap.md
 - docs/passes/pass-101-2026-12-06-the-default-player-name-is-blank-in-both-slots-ruling-29-reverses-ruling-24.md
 - docs/passes/pass-102-2026-12-06-gfx-canvas-font-specimen-text-placer-and-line-rasterizer-to-preview-a-repaint-before-any-byte-moves.md
+- docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md

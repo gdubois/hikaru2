@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "3747b26235907546ca91b01e05a1a6bce8139f4384a2a32dab000b18dd1d97f3"  # 2026-12-05: pass-101 default player names blanked (ruling 29 reverses 24); both name slots keep their rows, values empty
+        "109984b165e20f93a029b0860001c0f2dd205550e65ce26f39b79bf712a51771"  # 2026-12-07: pass-103 - 913 Tier-A story-bubble slots rewrapped to the 30-cell budget (bug #3 premature line breaks); the rewrap un-split 3 JP-order names, flipped to Western (Akira Touya, Hikaru Shindou, Asami Nase) for the compliance gate; row count + grammar unchanged
 
 
 
