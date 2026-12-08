@@ -1,10 +1,10 @@
 # Status
 
-## Resume here (2026-12-08, pass 106 - v0.4 is published)
+## Resume here (2026-12-08, pass 107 - v0.4 is published)
 - **State**: v0.4 is **published** and public - GitHub release `v0.4` (id 473456733) is Latest,
   the body is `dist/notes-v0.4.md` verbatim, the single asset is `Hikaru-no-Go-2-English.bps`
   (353,704 B, sha256 `14efe0d1…`), and tag `v0.4` sits on the pass-105 build commit `8a3a977…`.
-  Everything is pushed: `origin/master` = the pass-106 docs commit. The v0.4 ship ran clean:
+  Everything is pushed: `origin/master` = the pass-107 commit. The v0.4 ship ran clean:
   rebuild idempotent (`build/Hikaru no Go 2 (English).gba` sha1 `662414d8…`, 32 gfx stages),
   battery 25/25 + the kana gate green over 39 shots, Mesen smoke boots clean, full gate 511 / 12.
 - **v0.4 = round 4's name rules** (entries: pass 105 the text work, pass 106 the release): rule 18
