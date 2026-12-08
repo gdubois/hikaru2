@@ -1,24 +1,24 @@
 # Status
 
-## Resume here (2026-12-07, pass 104 complete)
-- **State**: HEAD = the pass-104 docs commit (pushed to `origin/master`); the shipped build is the
-  pass-103 commit `5382c8b…`, which tag `v0.3` points at. Build
-  `build/Hikaru no Go 2 (English).gba` sha1 `9fddd0d6c0b5f879b8d3790dfb907e14c5c7bfd9`. Battery
-  green: baseline **25/25** + kana gate **34 shots** (`tools/qa_shots.py`, WSL). Full gate
-  `wsl python3 -X utf8 tools/check.py` green (430 passed / 12 skipped). Shared package gitlink
-  `76bb919` (pushed to `origin/main`).
-- **v0.3 PUBLISHED (2026-12-07, pass 104)**: GitHub release `v0.3` (Latest, not prerelease) at
-  https://github.com/gdubois/hikaru2/releases/tag/v0.3 - body = `dist/notes-v0.3.md` verbatim,
-  single asset `Hikaru-no-Go-2-English.bps` (357,887 B, sha256 `7e857cbc…`, API digest matches),
-  no ROM image (pass-99 convention). Cut via the GitHub REST API (no `gh` on this host; token
-  from `git credential fill`, never printed). Trap: the api.github.com asset endpoint 404s for
-  this token - upload via the release's `upload_url` host (`uploads.github.com`).
-- **Pass 103 closed three playtest bugs (round 3)**: the name-entry mode pill is gone and not
-  selectable (bug 1, ruling 23 completed - `patches/code_kanaoff.tsv` + `tools/gfx_nameblob.py`), the
-  main-menu words are centred in their pills (bug 2, `gfx_hg05plate.py` `VALUE_DX`), and the story
-  bubbles rewrap to the true 30-cell budget so Tsutsui's line no longer breaks early (bug 3,
-  `tools/enwidth.py` `INLINE_CELLS=30` + 913-slot Tier-A rewrap). Entry:
-  `docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md`.
+## Resume here (2026-12-08, pass 105 complete - v0.4 ship pending)
+- **State**: round 4 (pass 105) is applied and the full gate is green; the v0.4 ship (on-device
+  verify, rebuild, battery, smoke, BPS, release) is the remaining work. Build
+  `build/Hikaru no Go 2 (English).gba` sha1 `662414d8…` (32 gfx stages) - slots.tsv is final, so the
+  ship-phase rebuild is idempotent. Shared package gitlink pushed to `origin/main`.
+- **Round 4 = the name rules land** (entry:
+  `docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md`):
+  rule 18 renders the player as you/your, never their name (71 CONVERT + 28 KEEP); rule 19 gives
+  third parties given names (65 main + 13 rec converted, 2 Iijima kept); the bare family names
+  triaged (KEEP 17 / CONVERT 109 + 13 overflow re-fixes). `text/EN/slots.tsv` is final: 7382
+  entries, 326,301 B, blob `8b9f9f00…89859`, enwidth audit bad=0 in both modes.
+- **Gate-billing fix (ruling 33)**: `test_whole_corpus_within_budget` now gates at
+  `NAME_TOKEN_COLS=8`, the billing the enwidth CLI mirrors. The old `name_cols=0` false-positived
+  the rule-18 pronoun lines (the EN carries no ①, the JP-line budget still billed it at 0). Full
+  gate `wsl python3 -X utf8 tools/check.py`: **511 passed / 12 skipped**.
+- **Ship next**: on-device verify rankrec + a story line (layout buffer `0x0202FA78` <= 64), then
+  rebuild + battery (`tools/qa_shots.py`; `--update-baseline` if diff footprints moved) + smoke +
+  BPS re-cut + `dist/notes-v0.4.md`, then the v0.4 release (Latest, asset = BPS only, tag at the
+  build commit).
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -51,6 +51,13 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **Round 4 applied the name rules - the player is you, third parties take given names, and the
+  bare family names triage, 2026-12-08** - entry:
+  `docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md`.
+  Rule 18: 71 CONVERT + 28 KEEP of 99. Rule 19: 65 main + 13 rec converted, 2 Iijima kept. Bare
+  family names: KEEP 17 / CONVERT 109 + 13 overflow re-fixes. slots.tsv final (7382 entries,
+  326,301 B, blob `8b9f9f00…`). Width gate corrected to `NAME_TOKEN_COLS=8` (ruling 33). Gate:
+  511 passed / 12 skipped.
 - **v0.3 published - the GitHub release carries the BPS and the notes, 2026-12-07** - entry:
   `docs/passes/pass-104-2026-12-07-v0-3-published-the-github-release-carries-the-bps-and-the-notes.md`.
   User said publish. Normal release (Latest) mirroring v0.2: tag `v0.3` auto-created at the
@@ -471,3 +478,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-102-2026-12-06-gfx-canvas-font-specimen-text-placer-and-line-rasterizer-to-preview-a-repaint-before-any-byte-moves.md
 - docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md
 - docs/passes/pass-104-2026-12-07-v0-3-published-the-github-release-carries-the-bps-and-the-notes.md
+- docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md

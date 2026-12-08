@@ -13,7 +13,10 @@ ASCII and count verbatim. Every line whose EN exceeds its JP budget is printed.
 --inline switches to the pass-16 script-stream surfaces (story bubble, purple
 commentary bubble, lesson label box), where the JP column count is NOT the
 budget - those boxes wrap by measured pixel width, so each line must fit the
-surface's own cell count instead.
+surface's own cell count instead. The same streams carry a second, harder
+budget: the printer's layout buffer holds 64 glyph records per string and
+wraps past that, overwriting the string's own head (round-4 savestates) -
+every inline string is audited against RECORD_CAP as well.
 
 Optional LO-HI (hex, slot or string offset) restricts the audit to one block.
 """
@@ -38,6 +41,32 @@ BREAK = "↓"  # 0x81AB line break
 # mid-typing is no overflow.
 INLINE_CELLS = 30
 INLINE_LO, INLINE_HI = 0x700000, 0x7DFFFF
+# Name tokens expand at render time. ① (U+2460) is the saved player name, ②
+# (U+2461) the gender honorific ("-kun"/"-san"). On disk each is a single cp932
+# code point (0x8740/0x8741, 2 columns), but the engine substitutes the name and
+# honorific on screen. v0.3 billed them at the literal 2 and passed
+# "Maybe ①② feels the same." (0x702BC4), which renders 32 columns with a
+# 3-fullwidth-char name and breaks the story bubble. ② is a fixed 4 half-width
+# cells (layout-buffer confirmed: a 3-fullwidth-char name + "-kun" = 6 + 4 = 10).
+# ① is the player name, so its width is variable: NAME_TOKEN_COLS is a
+# conservative 4-fullwidth-char assumption (the 13-byte clip holds up to 6
+# fullwidth chars = 12 columns, but 4 is a realistic conservative max that
+# over-charges the observed 3-char name, so the audit errs toward flagging).
+# Pass --name-cols 0 for the shipped blank-default state (ruling 29),
+# --name-cols 12 for the 6-fullwidth worst case.
+NAME_TOKEN_COLS = 8
+HONORIFIC_TOKEN_COLS = 4
+NAME_TOKEN = "\u2460"
+HONORIFIC_TOKEN = "\u2461"
+
+# The printer's layout buffer (0x0202FA78; round-4 savestate decode) holds
+# 4-byte records - cp932 glyph u16 + layout u16 - and wraps at 64: a string
+# whose glyphs outnumber the buffer overwrites its own head mid-render
+# (0x702BC4 = 70 records garbled the shindo/ukun states; 0x702B48 = 74
+# records, no tokens, garbled with any name). RECORD_CAP is that hard total;
+# the per-line cell budget is the other half of the fit.
+RECORD_CAP = 64
+
 INLINE_SURFACES = (
     (0x6DF5CC, 0x6DFEE8, 26, None),      # problem-course briefing (same bubble)
     (0x750B50, 0x750BA0, 10, 3),         # lesson label table
@@ -95,9 +124,16 @@ def lowfield(slot):
     return None
 
 
-def cols(s):
-    """Display columns of one line: cp932 byte length per char (1 or 2)."""
-    return sum(len(ch.encode("cp932")) for ch in s)
+def cols(s, name_cols=NAME_TOKEN_COLS):
+    """Display columns of one line: cp932 byte length per char (1 or 2), except
+    the name tokens ①②, which the engine expands on screen - ① bills name_cols
+    cells (the assumed player-name width), ② bills HONORIFIC_TOKEN_COLS. See the
+    NAME_TOKEN_COLS note above for the billing assumption."""
+    return sum(
+        name_cols if ch == NAME_TOKEN else
+        HONORIFIC_TOKEN_COLS if ch == HONORIFIC_TOKEN else
+        len(ch.encode("cp932"))
+        for ch in s)
 
 
 def lines(s):
@@ -105,7 +141,25 @@ def lines(s):
     return s.split(BREAK)
 
 
-def audit(text_dir, en_path, lo=None, hi=None, inline=False):
+def records(s, name_cols=NAME_TOKEN_COLS):
+    """Glyph records one string consumes in the printer's layout buffer.
+
+    ① bills name_cols/2 fullwidth records (the assumed player name), ② bills
+    HONORIFIC_TOKEN_COLS records (the EN overlay's "-kun"/"-san" render one
+    record per half-width char; the JP くん/さん would bill 2 fullwidth),
+    ↓ bills 0 (it advances the layout word, not the buffer), and every other
+    glyph bills 1 - fullwidth or half-width alike.
+    """
+    return sum(
+        name_cols // 2 if ch == NAME_TOKEN else
+        HONORIFIC_TOKEN_COLS if ch == HONORIFIC_TOKEN else
+        0 if ch == BREAK else
+        1
+        for ch in s)
+
+
+def audit(text_dir, en_path, lo=None, hi=None, inline=False,
+         name_cols=NAME_TOKEN_COLS):
     """[(slot, jp, en, problems)] for every overlaid slot in the block."""
     jp_of, inline_of = {}, {}
     for path in sorted(glob.glob(os.path.join(text_dir, "*.tsv"))):
@@ -143,11 +197,15 @@ def audit(text_dir, en_path, lo=None, hi=None, inline=False):
                 continue
             el = lines(en)
             for i, e in enumerate(el):
-                if cols(e) > cells:
+                if cols(e, name_cols) > cells:
                     problems.append(
-                        f"line {i + 1}: {cells}-cell box -> {cols(e)} cols")
+                        f"line {i + 1}: {cells}-cell box -> {cols(e, name_cols)} cols")
             if maxlines is not None and len(el) > maxlines:
                 problems.append(f"line count {len(el)} > {maxlines} in the box")
+            rec = records(en, name_cols)
+            if rec > RECORD_CAP:
+                problems.append(
+                    f"{rec} glyph records > {RECORD_CAP}-record layout buffer")
             out.append((slot, inline_of[slot], en, problems))
             continue
         if jp is None:
@@ -158,11 +216,11 @@ def audit(text_dir, en_path, lo=None, hi=None, inline=False):
             problems.append(f"line count {len(jl)} -> {len(el)}")
         cells = lowfield(slot)
         for i, e in enumerate(el):
-            budget = cols(jl[i]) if i < len(jl) else 0
+            budget = cols(jl[i], name_cols) if i < len(jl) else 0
             if cells is not None:
                 budget = max(budget, cells)
-            if cols(e) > budget:
-                problems.append(f"line {i + 1}: {budget}-cell field -> EN {cols(e)}")
+            if cols(e, name_cols) > budget:
+                problems.append(f"line {i + 1}: {budget}-cell field -> EN {cols(e, name_cols)}")
         out.append((slot, jp, en, problems))
     return out
 
@@ -174,13 +232,16 @@ def main():
     ap.add_argument("block", nargs="?", help="hex range LO-HI (e.g. 6B26A0-6DE454)")
     ap.add_argument("--inline", action="store_true",
                     help="audit the inline stream surfaces by box cell count")
+    ap.add_argument("--name-cols", type=int, default=NAME_TOKEN_COLS,
+                    help="assumed ① player-name width in cells "
+                         "(0 = blank default, 8 = conservative, 12 = worst case)")
     a = ap.parse_args()
     lo = hi = None
     if a.block:
         s, e = a.block.split("-")
         lo, hi = int(s, 16), int(e, 16)
     bad = 0
-    for slot, jp, en, problems in audit(a.text, a.en, lo, hi, a.inline):
+    for slot, jp, en, problems in audit(a.text, a.en, lo, hi, a.inline, a.name_cols):
         if problems:
             bad += 1
             print(f"0x{slot:06X} JP={jp!r} EN={en!r}")

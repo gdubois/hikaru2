@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "109984b165e20f93a029b0860001c0f2dd205550e65ce26f39b79bf712a51771"  # 2026-12-07: pass-103 - 913 Tier-A story-bubble slots rewrapped to the 30-cell budget (bug #3 premature line breaks); the rewrap un-split 3 JP-order names, flipped to Western (Akira Touya, Hikaru Shindou, Asami Nase) for the compliance gate; row count + grammar unchanged
+        "8b9f9f00c09a3e3428857f77ecd3d91ca27b650a0e26f1fad9eb3606bd789859"  # 2026-12-08: pass-105 - bare-family-name pass (rule 19): 109 dialogue/vocative third-party family-name slots -> given name (Waya->Yoshitaka, Ochi->Kosuke, Nase->Asami, etc.), 9 re-broken + 4 shortened to clear the 30-col/64-record caps; 17 bare family names KEPT (stone tablets, plan-menu/roster UI labels, "Meijin Touya" title form, real-name reveal, game-by-players naming). On top of the rule-18 audit + rule-19 rec-bucket closure; row count + grammar unchanged
 
 
 

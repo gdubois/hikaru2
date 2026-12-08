@@ -34,7 +34,7 @@ Hard limit of 2 subagents at a time.
   atlas/palette pairing rule is in it, pass 03).
 - Two-dump analysis: `docs/re/kinship-with-game1.md`. Status: `docs/status.md`. Decisions: `docs/decisions.md`. RE index: `docs/re/README.md`. Method: `docs/re/method.md`. Tool map: `tools/README.md`. Traps already paid for: `docs/skill-gotchas.md`. Fonts/licences: `docs/fonts.md`. Standards: `docs/coding-standards.md` (read at review); graphics-copy review pass: `docs/reviewer-brief.md`.
 - Glossary: `glossary.md` (the game dictionary), seeded from game 1; 31 of its terms are confirmed present in this ROM.
-- Translation copy rules: `tools/shared/TRANSLATION-RULES.md` (**FINAL 14-rule set, binding**, both games, shipped strings included; decisions.md 20/21/22).
+- Translation copy rules: `tools/shared/TRANSLATION-RULES.md` (**FINAL 19-rule set, binding**, both games, shipped strings included; decisions.md 20/21/22).
 
 ## Rulings
 - NEVER waste tokens on filler interjections - `Hmm`/`hmm` and the like are forbidden in reasoning and replies; they convey nothing. Open with the fact, the decision, or the next action.
