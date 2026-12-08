@@ -52,6 +52,13 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **jp_backlog detection fixed - it was always reporting zero, now scans every kind and reads raw
+  Unicode, 2026-12-08** - entry:
+  `docs/passes/pass-107-2026-12-08-jp-backlog-detection-was-always-zero-it-now-scans-every-kind-and-reads-raw-unicode.md`.
+  The inventory tool had printed 0 slots twice over - a `ptr`/`rec` kind filter dropped all 5,944
+  `inline` slots, and a `unicode_escape` round-trip mangled raw Japanese below U+3000. The fix scans
+  every kind (pad rows self-exclude) and tests the raw Unicode column directly: the true backlog is
+  41 slots, every one already ACCEPTED in `docs/re/jp-backlog.tsv`. Gate 512 passed / 12 skipped.
 - **v0.4 published - the release carries the BPS and the notes, 2026-12-08** - entry:
   `docs/passes/pass-106-2026-12-08-v0-4-published-the-github-release-carries-the-bps-and-the-notes.md`.
   The v0.4 ship ran clean (rebuild idempotent `662414d8…`, battery 25/25 + kana gate green over 39
@@ -486,3 +493,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-104-2026-12-07-v0-3-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md
 - docs/passes/pass-106-2026-12-08-v0-4-published-the-github-release-carries-the-bps-and-the-notes.md
+- docs/passes/pass-107-2026-12-08-jp-backlog-detection-was-always-zero-it-now-scans-every-kind-and-reads-raw-unicode.md

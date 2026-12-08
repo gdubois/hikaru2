@@ -27,10 +27,9 @@ def jp_slots(textdir):
                 if line.startswith("#") or line.startswith("kind"):
                     continue
                 c = line.rstrip("\n").split("\t")
-                if len(c) < 5 or c[0] not in ("ptr", "rec") or not c[1]:
+                if len(c) < 5 or not c[1]:
                     continue
-                jp = c[4].encode().decode("unicode_escape")
-                if not any(ord(ch) >= 0x3000 for ch in jp):
+                if not any(ord(ch) >= 0x3000 for ch in c[4]):
                     continue  # ASCII, or pictograph/digit literals only
                 out.setdefault(int(c[1], 16), (table, c[4]))
     return out
