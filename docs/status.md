@@ -1,24 +1,25 @@
 # Status
 
-## Resume here (2026-12-08, pass 105 complete - v0.4 ship pending)
-- **State**: round 4 (pass 105) is applied and the full gate is green; the v0.4 ship (on-device
-  verify, rebuild, battery, smoke, BPS, release) is the remaining work. Build
-  `build/Hikaru no Go 2 (English).gba` sha1 `662414d8…` (32 gfx stages) - slots.tsv is final, so the
-  ship-phase rebuild is idempotent. Shared package gitlink pushed to `origin/main`.
-- **Round 4 = the name rules land** (entry:
-  `docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md`):
-  rule 18 renders the player as you/your, never their name (71 CONVERT + 28 KEEP); rule 19 gives
-  third parties given names (65 main + 13 rec converted, 2 Iijima kept); the bare family names
-  triaged (KEEP 17 / CONVERT 109 + 13 overflow re-fixes). `text/EN/slots.tsv` is final: 7382
-  entries, 326,301 B, blob `8b9f9f00…89859`, enwidth audit bad=0 in both modes.
-- **Gate-billing fix (ruling 33)**: `test_whole_corpus_within_budget` now gates at
-  `NAME_TOKEN_COLS=8`, the billing the enwidth CLI mirrors. The old `name_cols=0` false-positived
-  the rule-18 pronoun lines (the EN carries no ①, the JP-line budget still billed it at 0). Full
-  gate `wsl python3 -X utf8 tools/check.py`: **511 passed / 12 skipped**.
-- **Ship next**: on-device verify rankrec + a story line (layout buffer `0x0202FA78` <= 64), then
-  rebuild + battery (`tools/qa_shots.py`; `--update-baseline` if diff footprints moved) + smoke +
-  BPS re-cut + `dist/notes-v0.4.md`, then the v0.4 release (Latest, asset = BPS only, tag at the
-  build commit).
+## Resume here (2026-12-08, pass 106 - v0.4 is published)
+- **State**: v0.4 is **published** and public - GitHub release `v0.4` (id 473456733) is Latest,
+  the body is `dist/notes-v0.4.md` verbatim, the single asset is `Hikaru-no-Go-2-English.bps`
+  (353,704 B, sha256 `14efe0d1…`), and tag `v0.4` sits on the pass-105 build commit `8a3a977…`.
+  Everything is pushed: `origin/master` = the pass-106 docs commit. The v0.4 ship ran clean:
+  rebuild idempotent (`build/Hikaru no Go 2 (English).gba` sha1 `662414d8…`, 32 gfx stages),
+  battery 25/25 + the kana gate green over 39 shots, Mesen smoke boots clean, full gate 511 / 12.
+- **v0.4 = round 4's name rules** (entries: pass 105 the text work, pass 106 the release): rule 18
+  renders the player as you/your, never their name (71 CONVERT + 28 KEEP); rule 19 gives third
+  parties given names (65 main + 13 rec converted, 2 Iijima kept); the bare family names triaged
+  (KEEP 17 / CONVERT 109 + 13 overflow re-fixes). `text/EN/slots.tsv` is final: 7382 entries,
+  326,301 B, blob `8b9f9f00…89859`, enwidth audit bad=0 in both modes. On device the rule-18
+  rewrite is proven: story slot `0x702EF0` renders in the engine's own layout buffer (`0x0202FA78`)
+  with the player as "you".
+- **Gate-billing fix (ruling 33)**: `test_whole_corpus_within_budget` gates at
+  `NAME_TOKEN_COLS=8`, the billing the enwidth CLI mirrors (the old `name_cols=0` false-positived
+  the rule-18 pronoun lines). Full gate `wsl python3 -X utf8 tools/check.py`: **511 passed / 12
+  skipped**.
+- **Next user action**: playtest v0.4. The loop is user playtest corrections (the standing plan is
+  closed - see `## Next`).
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -51,6 +52,12 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **v0.4 published - the release carries the BPS and the notes, 2026-12-08** - entry:
+  `docs/passes/pass-106-2026-12-08-v0-4-published-the-github-release-carries-the-bps-and-the-notes.md`.
+  The v0.4 ship ran clean (rebuild idempotent `662414d8…`, battery 25/25 + kana gate green over 39
+  shots, Mesen smoke boots clean, gate 511/12) and GitHub release `v0.4` (id 473456733) is Latest:
+  body = `dist/notes-v0.4.md` verbatim, single asset `Hikaru-no-Go-2-English.bps` (353,704 B,
+  sha256 `14efe0d1…`), tag `v0.4` at the pass-105 build commit `8a3a977…`.
 - **Round 4 applied the name rules - the player is you, third parties take given names, and the
   bare family names triage, 2026-12-08** - entry:
   `docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md`.
@@ -280,10 +287,10 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Nothing in flight (2026-12-07)**: v0.3 is published (pass 104) and everything is pushed -
-  `origin/master` = the pass-104 docs commit, tag `v0.3` = the pass-103 build commit `5382c8b…`.
-  `dist/` carries the published v0.3 set: `Hikaru-no-Go-2-English.bps` (357,887 B -> result sha1
-  `9fddd0d6…`), `README.md`, `notes-v0.3.md`. Next user action: playtest v0.3.
+- **Nothing in flight (2026-12-08)**: v0.4 is published (pass 106) and everything is pushed -
+  `origin/master` = the pass-106 docs commit, tag `v0.4` = the pass-105 build commit `8a3a977…`.
+  `dist/` carries the published v0.4 set: `Hikaru-no-Go-2-English.bps` (353,704 B -> result sha1
+  `662414d8…`), `README.md`, `notes-v0.4.md`. Next user action: playtest v0.4.
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
@@ -303,7 +310,7 @@
 
 ## Next
 The standing plan (rewritten 2026-11-28, pass 69) is **closed** - every item below landed or was
-ruled out; the remaining loop is user playtest corrections (v0.3 published 2026-12-07, pass 104):
+ruled out; the remaining loop is user playtest corrections (v0.4 published 2026-12-08, pass 106):
 1. **VS-counter labels** - **closed** by pass 81 + ruling 16: the 14 px band ships `W`/`D`
    (`patches/gfx_vscounters.tsv` via `gfx_hg05plate`'s per-band repaint). The pass-70 tile-CLONE
    engine slice is moot unless the user later wants full words there.
@@ -337,9 +344,8 @@ passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translatio
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
-Release decision pending on the user: push `2d51c8c` + `4034cf8`, then cut v0.3 (re-cut the BPS,
-repoint `dist/README.md`'s result SHA-1 off `697c8d7d…`, draft release notes). Round-3 playtest
-runs on `build/Hikaru no Go 2 (English).gba` (`7b02c5d0…`) meanwhile.
+Releases are cut on the user's say-so and tracked in Resume here + Done: v0.4 is published
+(2026-12-08, pass 106). The loop is user playtest corrections.
 
 ## Open bugs
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
@@ -479,3 +485,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-103-2026-12-07-playtest-round-3-the-name-entry-pill-is-gone-the-menu-words-centre-and-the-story-bubbles-fit.md
 - docs/passes/pass-104-2026-12-07-v0-3-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md
+- docs/passes/pass-106-2026-12-08-v0-4-published-the-github-release-carries-the-bps-and-the-notes.md
