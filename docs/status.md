@@ -1,33 +1,35 @@
 # Status
 
-## Resume here (2026-12-09, post-audit: pre-release audit CLEAN - v0.5 release prep is the live task)
-- **State**: the pre-release audit is COMPLETE and clean (below). Pass 109 is committed, the gate is
-  green, and the RC `build/Hikaru no Go 2 (English).gba` is built + verified. **Nothing is published**
-  - v0.4 is the published release and `dist/` carries the v0.4 set; v0.5 awaits the user's final go.
-  The committed `docs/re/jp-backlog.tsv` is refreshed from the verdict-complete live backlog (43 rows,
-  0 `copy`, byte-identical to `work/jpcheck.tsv`).
-- **Pre-release audit (DONE 2026-12-09)**: (a) `tools/jptwin.py` -> `ready == 0`, miss == the 5
-  sanctioned keeps (matches `tests/test_jptwin.py`); the 7 live `copy` rows are triaged and their
-  verdicts recorded in `docs/re/jp-backlog.tsv` - KONAMI `0x0245CC`/`0x0254E8` and honorific frags
-  `0x687428`/`0x68742C` ship blank (rulings 29/34, empty-value EN rows); full-width-space
-  `0x031BE8`/`0x0357E0`/`0x03733C` are invisible whitespace (leave); the kana hunt is CLOSED (pass 88:
-  the real set was 72 slots, all repointed, pinned by `tests/test_jptwin.py`). (b) `tools/enwidth.py`
-  exits 0 (0 over-budget slots), `tools/textex.py coverage` reports unaccounted == 0, the pass-108
-  spot-check is confirmed (7382 rows; `0x7A7430` reads `White`; problem-course `0x778934` keeps short
-  B; honorific + KONAMI slots empty), and the overlay blob reproduces `6eb57dee...3b71a` exactly via
-  `read_slots`. No tool proved unreliable; nothing to fix.
-- **Pass 109 (done)**: name-entry OK-pill clipping fix (mode-pill grey box y1 128 -> 126); regression
-  guard in tests/test_gfx_nameblob.py; battery re-pinned (name_entry 5126, name_entry_female 5128).
-  Entry in docs/passes/.
+## Resume here (2026-12-09: v0.5 release prep COMPLETE - awaiting the user's go to publish)
+- **State**: v0.5 is built, gated, and every release artifact is cut + verified. **Nothing is published** -
+  v0.4 is the live GitHub release; v0.5 and any push await the user's final go. The repo is committed
+  through the pre-release audit (`0741c4b`); the only uncommitted work is this status refresh.
+- **Release artifacts (all verified 2026-12-09)**: build `build/Hikaru no Go 2 (English).gba` sha1
+  `db22f86ad6e438276d9e9eaf31e9acceb997679c` (rebuild idempotent, 32 gfx stages); BPS
+  `dist/Hikaru-no-Go-2-English.bps` 354,191 B, sha256 `d558d31b...c359` (re-cut, self-verifying: base
+  crc32 `04129A22` -> result crc32 `AF903AD2` = the build's); notes `dist/notes-v0.5.md` +
+  `dist/README.md` written (result SHA, honorifics-dropped note, pass count). `dist/` is gitignored -
+  these are release artifacts, not repo files. Gate 512 passed / 12 skipped; battery 25/25 + kana gate
+  green over 43 shots; boot proven on mGBA (battery boot+title rows).
+- **v0.5 scope (`git diff v0.4..HEAD` = passes 107-109)**: 108 go-colour W/B -> White/Black (614 slots;
+  problem-course reverts to short, quantity forms + `0x7A7430` are deliberate deviations) + honorifics
+  dropped (215 slots) + KONAMI blank kept; 109 name-entry OK-pill clipping fixed; 107 jp_backlog tool
+  fix (internal). The notes cover 108+109, the player-facing changes.
+- **Pre-release audit (DONE 2026-12-09, clean)**: `tools/jptwin.py` ready == 0 (miss == the 5 sanctioned
+  keeps); `tools/enwidth.py` exits 0; `textex.py coverage` unaccounted == 0; the overlay blob reproduces
+  `6eb57dee...3b71a` via `read_slots`. Full detail in commit `0741c4b`. Nothing to fix.
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
-  (Qwen4, `input: [text, image]`) as `modelRoles.vision`; a fresh omp session loads the catalog and
-  image queries work. Do NOT re-edit models.yml/config.yml.
-- **Next task - Release v0.5** (the only thing left): rebuild (`python -X utf8 build.py`), full gate
-  (`wsl python3 -X utf8 tools/check.py`), mGBA smoke boot + the screen battery (kana gate 0), cut the
-  BPS, write `dist/notes-v0.5.md` (verify `git diff v0.4..HEAD` first). **Never publish (GitHub
-  release / tag `v0.5`) without the user's final go - the scope grew past pass 108.**
+  (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
+- **Next - publish v0.5, ON THE USER'S GO** (mirror pass 106): write the v0.5 `docs/passes/` entry + its
+  status list line, refresh this block, commit, push (user's say-so), then cut the GitHub release via the
+  REST API (body = `dist/notes-v0.5.md`, single asset `Hikaru-no-Go-2-English.bps`, tag `v0.5` at the
+  build commit, not a pre-release). **Never publish without the user's final go - the scope grew past
+  pass 108.**
+- **Flagged, not done**: the tracked root `README.md` is stale (still "Alpha 1 (2026-11-28)", the alpha
+  patch hash, a Known-issues list that passes 17/71/77/81/95/103 all closed). It is NOT part of the
+  per-release workflow (pass 106 refreshed only `dist/README.md`); left for the user to call on.
 - **Standing constraints**: text is FINAL in `text/EN/slots.tsv` (7382 rows, blob `6eb57dee...3b71a`) -
-  do not touch. Last committed work is pass 109 (this commit; unpushed). Full gate
+  do not touch. The repo is committed through the audit + this refresh (all unpushed). Full gate
   `wsl python3 -X utf8 tools/check.py`.
 
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
