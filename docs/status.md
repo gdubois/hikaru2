@@ -1,35 +1,31 @@
 # Status
 
-## Resume here (2026-12-09, post-pass-109: OK-pill fix landed; pre-release audit + v0.5 pending)
-- **State**: pass 109 (name-entry OK-pill clipping fix) is committed and the gate is green; the RC
-  `build/Hikaru no Go 2 (English).gba` is built + verified. **Nothing is published** - v0.4 is the
-  published release and `dist/` carries the v0.4 set. The pre-release audit and the v0.5 release are
-  still ahead.
-- **Pass 109 (done)**: the mode-pill grey box (`REMOVE` in tools/gfx_nameblob.py) had y1=128
-  (exclusive) and overreached two rows into the OK button's top outline (screen y126-127), clipping
-  it. y1 -> 126 fixes it; regression guard in tests/test_gfx_nameblob.py; battery re-pinned
-  (name_entry 5334->5126, name_entry_female 5336->5128). Entry:
-  docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md.
-  The OBJ hypothesis from the old In-progress note is superseded - the clip is mode-2 blob overpaint,
-  no OBJ change.
+## Resume here (2026-12-09, post-audit: pre-release audit CLEAN - v0.5 release prep is the live task)
+- **State**: the pre-release audit is COMPLETE and clean (below). Pass 109 is committed, the gate is
+  green, and the RC `build/Hikaru no Go 2 (English).gba` is built + verified. **Nothing is published**
+  - v0.4 is the published release and `dist/` carries the v0.4 set; v0.5 awaits the user's final go.
+  The committed `docs/re/jp-backlog.tsv` is refreshed from the verdict-complete live backlog (43 rows,
+  0 `copy`, byte-identical to `work/jpcheck.tsv`).
+- **Pre-release audit (DONE 2026-12-09)**: (a) `tools/jptwin.py` -> `ready == 0`, miss == the 5
+  sanctioned keeps (matches `tests/test_jptwin.py`); the 7 live `copy` rows are triaged and their
+  verdicts recorded in `docs/re/jp-backlog.tsv` - KONAMI `0x0245CC`/`0x0254E8` and honorific frags
+  `0x687428`/`0x68742C` ship blank (rulings 29/34, empty-value EN rows); full-width-space
+  `0x031BE8`/`0x0357E0`/`0x03733C` are invisible whitespace (leave); the kana hunt is CLOSED (pass 88:
+  the real set was 72 slots, all repointed, pinned by `tests/test_jptwin.py`). (b) `tools/enwidth.py`
+  exits 0 (0 over-budget slots), `tools/textex.py coverage` reports unaccounted == 0, the pass-108
+  spot-check is confirmed (7382 rows; `0x7A7430` reads `White`; problem-course `0x778934` keeps short
+  B; honorific + KONAMI slots empty), and the overlay blob reproduces `6eb57dee...3b71a` exactly via
+  `read_slots`. No tool proved unreliable; nothing to fix.
+- **Pass 109 (done)**: name-entry OK-pill clipping fix (mode-pill grey box y1 128 -> 126); regression
+  guard in tests/test_gfx_nameblob.py; battery re-pinned (name_entry 5126, name_entry_female 5128).
+  Entry in docs/passes/.
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`; a fresh omp session loads the catalog and
   image queries work. Do NOT re-edit models.yml/config.yml.
-- **Task list (priority order)**:
-  1. **Pre-release audit** (the user's release condition): (a) verify the detection tooling would have
-     caught **all** remaining Japanese text **and images** - run `python -X utf8 tools/jptwin.py`
-     (expect `ready == []`, miss set == the 5 sanctioned keeps, matching `tests/test_jptwin.py`),
-     triage the 7 live `copy` rows in `work/jpcheck.tsv` (listed in In progress), and note the kana
-     hunt is CLOSED (pass 88: the "21 jp-text rows" undercounted - the real set was 72 slots, all
-     repointed, pinned by tests/test_jptwin.py); (b) re-check all English text - `tools/enwidth.py`
-     exit 0, `tools/textex.py coverage`, spot-check the pass-108 changes. Fix and commit any tool that
-     proves unreliable (standing order: document as you go).
-  2. **Release v0.5** - only after the audit is clean: rebuild (`python -X utf8 build.py`), full gate,
-     mGBA smoke boot, cut the BPS, write `dist/notes-v0.5.md` (verify `git diff v0.4..HEAD` first),
-     GitHub release, tag `v0.5`. **Never publish without the user's final go - the scope grew past
-     pass 108.**
-  3. **Tidy-up debts** (do as you go, not a gate): decide with the user whether to refresh the stale
-     committed `docs/re/jp-backlog.tsv` from `work/jpcheck.tsv`.
+- **Next task - Release v0.5** (the only thing left): rebuild (`python -X utf8 build.py`), full gate
+  (`wsl python3 -X utf8 tools/check.py`), mGBA smoke boot + the screen battery (kana gate 0), cut the
+  BPS, write `dist/notes-v0.5.md` (verify `git diff v0.4..HEAD` first). **Never publish (GitHub
+  release / tag `v0.5`) without the user's final go - the scope grew past pass 108.**
 - **Standing constraints**: text is FINAL in `text/EN/slots.tsv` (7382 rows, blob `6eb57dee...3b71a`) -
   do not touch. Last committed work is pass 109 (this commit; unpushed). Full gate
   `wsl python3 -X utf8 tools/check.py`.
