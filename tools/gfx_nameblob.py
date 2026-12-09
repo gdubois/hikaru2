@@ -63,7 +63,12 @@ PILL_W = 36
 # x152-187, A-Z x188-225). The A-Z capsule's rounded right edge reaches x225 (measured at
 # y119 on the pass-103 f1015 capture), so x1=226 covers it without clipping the grid column
 # (x226-235) or the permanent right border (x236-239), which stay byte-identical.
-REMOVE = [(116, 112, 226, 128, 5)]
+# Vertically the capsules occupy y112-125 (top bevel y112-113, face y114-124, bottom bevel
+# y125); the OK button's top outline starts at y126, so y1=126 (exclusive) blanks the pills
+# and stops short of the OK button. Pass 109 (playtest round 4): y1 was 128, overreaching
+# 2px into the OK top and clipping the un-selected OK pill - the engine's highlight record
+# redraws the top only when the cursor sits on it ("not fully rendered unless selected").
+REMOVE = [(116, 112, 226, 126, 5)]
 
 CELL = re.compile(r"^([0-9A-Fa-f]{6}) \+0x40\s+(\d+) px x\[(\d+),(\d+)\] y\[(\d+),(\d+)\]")
 
@@ -141,7 +146,7 @@ def repaint(rom: bytearray, tiles: dict[int, tuple[int, int]], stage: str) -> No
     # Ruling 23 / pass-100 bug 1 (extended pass-103): the mode capsules are not merely
     # label-blanked - the leftover empty capsule chrome must draw ZERO pixels. Blank all three
     # capsules' whole band to the panel grey so they blend into the panel: x116-225 (HIRA
-    # x116-151 + KATA x152-187 + A-Z x188-225) x y112-127, fill index 5 (RGB 148). Runs after
+    # x116-151 + KATA x152-187 + A-Z x188-225) x y112-125, fill index 5 (RGB 148). Runs after
     # the SPEC loop so it overwrites the kana label clears. The A-Z capsule's rounded right edge
     # reaches x225, so x1=226 covers it; the grid column (x226-235) and right border (x236-239)
     # are left byte-identical. x1/y1 are exclusive.

@@ -364,12 +364,13 @@ and the A-press handlers still select them - ruling 23's "not drawn / cannot swi
 - **Layer A** (4 words, data-only backstop, game-1's two-layer playbook): composer pools 0/1 ->
   alnum table `0x0868823C`; F9 jump slots 0/1 -> alnum body `0x086FB738`. A stray non-alnum mode
   value (debug poke, future path) then still types latin AND paints the alnum panel.
-**Art removal**: `tools/gfx_nameblob.py` carries `REMOVE = [(116, 112, 188, 128, 5)]` (x1/y1
+**Art removal**: `tools/gfx_nameblob.py` carries `REMOVE = [(116, 112, 226, 126, 5)]` (x1/y1
 exclusive; fill = panel grey 5) applied after the SPEC label-blank loop; the regenerated
-`patches/gfx_nameentry_pills.tsv` moves 1101 bytes - 989 in the kana band (x116-187, y112-127 ->
-value 5), 112 in A-Z (the pre-existing SPEC face-blank, not new), ZERO overreach (0 bytes at x<116,
-x>=224 or outside y112-127). The kana band is 1152/1152 px uniform grey 5 (JP source: 10 colors).
-The A-Z capsule (x188-223) is kept - it is the sole remaining mode indicator.
+`patches/gfx_nameentry_pills.tsv` moves 1319 bytes - the full three-capsule band x116-225,
+y112-125 -> value 5 (pass 103 widened x1 188 -> 226; pass 109 pulled y1 128 -> 126, the capsule
+row's true bottom - the OK button's top outline starts at y126, so the old y1=128 clipped the
+un-selected OK pill). ZERO overreach: 0 bytes at x<116, x>=226 or outside y112-125. All three
+capsules (HIRA x116-151, KATA x152-187, A-Z x188-225) blank to panel grey 5 and draw nothing.
 **Proof**: ramwp watchpoints `--range 0x0202A9CA:2:2` + `--addr 0x0202C2C6` on the mash route - each
 mode word written EXACTLY ONCE, f=1580, old=2 new=2 (a no-op); the selector cannot leave alnum.
 ROM-wide u32 pointer scan after the patch: hiragana 0 refs, katakana 0 refs, alnum 3 (pinned by

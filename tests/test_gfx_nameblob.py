@@ -43,9 +43,11 @@ def test_stage_round_trips_through_the_core(tmp_path):
 def test_all_three_capsules_draw_nothing():
     """Passes 100 + 103 (ruling 23, bug 1) go beyond blanking the labels: all three mode pills
     are dead (alnum is the only mode, and pass 103 removed the A-Z pill from the walk too), so
-    their leftover capsules must draw ZERO pixels - the whole pill row x116-225 y112-127 blanks
+    their leftover capsules must draw ZERO pixels - the whole pill row x116-225 y112-125 blanks
     to the panel grey (index 5) the capsules sit on, the band is fully attributed (no gaps), and
-    the stage still types no glyph ink (7) anywhere in the pill row."""
+    the stage still types no glyph ink (7) anywhere in the pill row. Pass 109 (playtest round 4):
+    the grey box stops at the pill row - it must NOT reach the OK button's top outline at
+    y126-127, which y1=128 clipped ("not fully rendered unless selected")."""
     rom = bytearray(BASE)
     tiles = nb.load_map(MAP)
     nb.repaint(rom, tiles, "pills")
@@ -54,11 +56,18 @@ def test_all_three_capsules_draw_nothing():
     assert not [(x, y) for (x, y), off in px2rom.items() if rom[off] == 7 and BASE[off] != 7], \
         "the stage typeset glyphs into the pill row"
     # The whole pill row (HIRA x116-151 + KATA x152-187 + A-Z x188-225) draws nothing: every
-    # attributed pixel of x116-225 y112-127 reads panel grey 5, and the band is fully attributed.
-    band = [(x, y) for x in range(116, 226) for y in range(112, 128) if (x, y) in px2rom]
-    assert len(band) == 110 * 16, "the pill row is not fully attributed to tiles"
+    # attributed pixel of x116-225 y112-125 reads panel grey 5, and the band is fully attributed.
+    band = [(x, y) for x in range(116, 226) for y in range(112, 126) if (x, y) in px2rom]
+    assert len(band) == 110 * 14, "the pill row is not fully attributed to tiles"
     bad = [(x, y) for (x, y) in band if rom[px2rom[(x, y)]] != 5]
     assert not bad, f"capsule pixels not blanked to panel grey: {bad[:4]}"
+    # Pass 109 regression: the grey box is exactly the pill row. The OK button's top outline
+    # (y126-127) must stay byte-identical to the base ROM - y1=128 overreached into it, so the
+    # un-selected OK pill drew without its top edge (the engine's highlight record only redraws
+    # the top when the cursor sits on the pill row).
+    ok_top = [(x, y) for x in range(116, 226) for y in range(126, 128) if (x, y) in px2rom]
+    clipped = [(x, y) for (x, y) in ok_top if rom[px2rom[(x, y)]] != BASE[px2rom[(x, y)]]]
+    assert not clipped, f"the grey box clips the OK button's top outline: {clipped[:4]}"
 
 
 def test_unknown_stage_paints_nothing():

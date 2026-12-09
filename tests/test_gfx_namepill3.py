@@ -6,7 +6,7 @@ the Latin grid is the only mode there is and a label on the single live pill adv
  engine can never switch to (decision 23, tools/gfx_kbddefault.py e05). Pass 100 (ruling 23, bug 1)
  blanked the third pill's JP word to the capsule face 6 and the two dead kana capsules (HIRA
  x116-151, KATA x152-187) to the panel grey 5 outright. Pass 103 goes further: the A-Z pill was
- removed from the walk too, so its whole capsule (screen x188-225 y112-127, blob tiles
+ removed from the walk too, so its whole capsule (screen x188-225 y112-125, blob tiles
  0x814280-0x814343 and 0x814640-0x814703) blanks to the panel grey 5 as well and draws nothing.
  Every byte outside the three capsules' attributed tiles - the OK bar, the A-Z keyboard grid, the
  rest of the mode-2 blob - stays byte-identical to the base ROM.

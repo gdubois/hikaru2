@@ -74,12 +74,13 @@ patch: hiragana 0, katakana 0, alnum 3 (u32 scan; pinned by
 ## Proof (pass 100, numeric - no vision)
 - ramwp watchpoints `--range 0x0202A9CA:2:2` + `--addr 0x0202C2C6` on the 1706-frame mash route:
   each written EXACTLY ONCE, f=1580, old=2 new=2 (a no-op).
-- Graphics: `tools/gfx_nameblob.py` carries `REMOVE = [(116, 112, 188, 128, 5)]` (x1/y1 exclusive;
-  fill = panel grey 5) applied after the SPEC label-blank loop. The regenerated stage moves 1101
-  bytes: 989 in the kana band (x116-187, y112-127 -> value 5), 112 in A-Z (the pre-existing SPEC
-  face-blank). ZERO overreach: 0 moved bytes at x<116, 0 at x>=224, 0 outside y112-127
-  (`work/gfx/p100/stripcheck.py`). Kana band 1152/1152 px uniform value 5 (JP source: 10 colors),
-  all attributed to bg_28 (0 missing), so `test_gfx_nameblob.py`'s `len(kana)==72*16` assert is safe.
+- Graphics: `tools/gfx_nameblob.py` carries `REMOVE = [(116, 112, 226, 126, 5)]` (x1/y1 exclusive;
+  fill = panel grey 5) applied after the SPEC label-blank loop. The regenerated stage moves 1319
+  bytes across the three-capsule band x116-225, y112-125 (pass 103 widened x1 188 -> 226; pass 109
+  pulled y1 128 -> 126 - the capsule row's true bottom, since the OK button's top outline starts at
+  y126 and the old y1=128 clipped the un-selected OK pill). ZERO overreach: 0 moved bytes at
+  x<116, 0 at x>=226, 0 outside y112-125. All three capsules blank to uniform value 5, all
+  attributed to tiles (0 missing), so `test_gfx_nameblob.py`'s band assert is safe.
 - Non-tautology: the pre-pass-100 stage (261 rows) writes grey 5 ZERO times, so the updated
   `test_gfx_namepill3.py` assertion fails against it (`work/gfx/p100/oldcontract.py`).
 

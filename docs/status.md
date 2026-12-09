@@ -1,20 +1,39 @@
 # Status
 
-## Resume here (2026-12-09, pass 108 - text FINAL, RC built, NOT published)
-- **State**: pass 108's text pass is complete and the gate is green, but NOTHING is published -
-  release intent awaits the user. `text/EN/slots.tsv` is FINAL at 7382 slots (blob `6eb57dee…3b71a`);
-  build `062e6a29…` (16,777,216 B), overlay in the `0xFB4488` tail. Full gate
-  `wsl python3 -X utf8 tools/check.py`: **512 passed / 12 skipped**.
-- **What pass 108 shipped** (entry: `docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md`):
-  go colours are proper nouns (rule 22/decision 35) - 614 slots W/B -> White/Black; 50 problem-course
-  slots reverted to short B/W (decision 36); quantity forms + both W's at `0x7A7430` are deliberate
-  deviations. Honorifics dropped (decision 34, rule 7 inverted) - 215 slots, every `-san`/`-kun`/`-chan`/
-  `-sensei`/`-sama` gone, `san-san` (the 3-3 point) kept. KONAMI default name blanked (decision 29).
-  Shared rule set pushed to tools/shared (`dc43fe3`).
-- **Battery**: re-pinned - 2 pixel rows moved (`campaign_story` 2289->1687, `campaign_tutorial`
-  1337->1264, story-text drift, both 0 kana); 4 bug-evidence `build/*.ss0` states newly pinned at 0
-  kana (kana gate runs BEFORE the pixel gate in `qa_shots.py`). jp_backlog 43 (all benign/ACCEPTED).
-- **Next user action**: confirm release intent (BPS + publish). The loop is user playtest corrections.
+## Resume here (2026-12-09, post-pass-109: OK-pill fix landed; pre-release audit + v0.5 pending)
+- **State**: pass 109 (name-entry OK-pill clipping fix) is committed and the gate is green; the RC
+  `build/Hikaru no Go 2 (English).gba` is built + verified. **Nothing is published** - v0.4 is the
+  published release and `dist/` carries the v0.4 set. The pre-release audit and the v0.5 release are
+  still ahead.
+- **Pass 109 (done)**: the mode-pill grey box (`REMOVE` in tools/gfx_nameblob.py) had y1=128
+  (exclusive) and overreached two rows into the OK button's top outline (screen y126-127), clipping
+  it. y1 -> 126 fixes it; regression guard in tests/test_gfx_nameblob.py; battery re-pinned
+  (name_entry 5334->5126, name_entry_female 5336->5128). Entry:
+  docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md.
+  The OBJ hypothesis from the old In-progress note is superseded - the clip is mode-2 blob overpaint,
+  no OBJ change.
+- **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
+  (Qwen4, `input: [text, image]`) as `modelRoles.vision`; a fresh omp session loads the catalog and
+  image queries work. Do NOT re-edit models.yml/config.yml.
+- **Task list (priority order)**:
+  1. **Pre-release audit** (the user's release condition): (a) verify the detection tooling would have
+     caught **all** remaining Japanese text **and images** - run `python -X utf8 tools/jptwin.py`
+     (expect `ready == []`, miss set == the 5 sanctioned keeps, matching `tests/test_jptwin.py`),
+     triage the 7 live `copy` rows in `work/jpcheck.tsv` (listed in In progress), and note the kana
+     hunt is CLOSED (pass 88: the "21 jp-text rows" undercounted - the real set was 72 slots, all
+     repointed, pinned by tests/test_jptwin.py); (b) re-check all English text - `tools/enwidth.py`
+     exit 0, `tools/textex.py coverage`, spot-check the pass-108 changes. Fix and commit any tool that
+     proves unreliable (standing order: document as you go).
+  2. **Release v0.5** - only after the audit is clean: rebuild (`python -X utf8 build.py`), full gate,
+     mGBA smoke boot, cut the BPS, write `dist/notes-v0.5.md` (verify `git diff v0.4..HEAD` first),
+     GitHub release, tag `v0.5`. **Never publish without the user's final go - the scope grew past
+     pass 108.**
+  3. **Tidy-up debts** (do as you go, not a gate): decide with the user whether to refresh the stale
+     committed `docs/re/jp-backlog.tsv` from `work/jpcheck.tsv`.
+- **Standing constraints**: text is FINAL in `text/EN/slots.tsv` (7382 rows, blob `6eb57dee...3b71a`) -
+  do not touch. Last committed work is pass 109 (this commit; unpushed). Full gate
+  `wsl python3 -X utf8 tools/check.py`.
+
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -47,6 +66,15 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **Name-entry OK-pill clipping fixed, 2026-12-09** - entry:
+  `docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md`.
+  Playtest round 4, user: the 'OK' pill "not fully rendered unless selected ... gray box slightly too
+  big." The mode-pill grey box (`REMOVE`, tools/gfx_nameblob.py) had y1=128 (exclusive) and
+  overpainted the OK button's top outline (screen y126-127, base blob art) two rows past the capsule
+  row (y112-125). y1 -> 126: the 208 stage rows painting y126-127 grey drop (moved bytes 1527 ->
+  1319), the OK top is byte-identical to base again (regression guard in test_gfx_nameblob.py).
+  Battery re-pinned: name_entry 5334 -> 5126, name_entry_female 5336 -> 5128 (-208 = dropped rows),
+  other 24 of 26 rows unchanged. Gate 512 passed / 12 skipped. NOT published - audit + v0.5 pending.
 - **go-colour W reads White, honorifics drop, story rows re-pin, 2026-12-09** - entry:
   `docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md`.
   Playtest-feedback text pass: rule 22 (decision 35) expands 614 slots W/B -> White/Black (50
@@ -296,11 +324,13 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Pass 108 RC built, NOT published (2026-12-09)**: the text pass is complete, the gate is green
-  (512/12) and the battery is re-pinned; the RC `build/Hikaru no Go 2 (English).gba` sha1
-  `062e6a29…` is built + verified but **NOT published** - release intent (BPS + GitHub) awaits the
-  user. v0.4 remains the published release; `dist/` still carries the v0.4 set. Next user action:
-  confirm release intent or playtest the RC.
+- **7 live `copy` rows to triage** (`work/jpcheck.tsv`, the fresh 43-row JP backlog; the committed
+  `docs/re/jp-backlog.tsv` is stale history - ~30 rows already resolved). Live histogram: 7 `copy`
+  (untriaged), 22 `leave:full-width digits`, 3 `noop-format`, rest `leave:` variants. The 7 `copy`:
+  `0x0245CC`/`0x0254E8` `コナミ` (default name, blanked per ruling 29), `0x031BE8`/`0x0357E0`/`0x03733C`
+  (full-width-space only), `0x687428` `くん` / `0x68742C` `さん` (honorifics dropped per ruling 34).
+  All appear benign; verdicts still owed. See Resume here task 2.
+
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
@@ -355,7 +385,8 @@ EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the docume
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 Releases are cut on the user's say-so and tracked in Resume here + Done: v0.4 is published
-(2026-12-08, pass 106). The loop is user playtest corrections.
+(2026-12-08, pass 106). **The current loop is the Resume-here task list** (OK-pill bug fix ->
+pre-release audit -> v0.5 release), not generic playtest corrections.
 
 ## Open bugs
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
@@ -498,3 +529,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-106-2026-12-08-v0-4-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-107-2026-12-08-jp-backlog-detection-was-always-zero-it-now-scans-every-kind-and-reads-raw-unicode.md
 - docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md
+- docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md
