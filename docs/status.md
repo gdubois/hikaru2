@@ -1,25 +1,20 @@
 # Status
 
-## Resume here (2026-12-08, pass 107 - v0.4 is published)
-- **State**: v0.4 is **published** and public - GitHub release `v0.4` (id 473456733) is Latest,
-  the body is `dist/notes-v0.4.md` verbatim, the single asset is `Hikaru-no-Go-2-English.bps`
-  (353,704 B, sha256 `14efe0d1…`), and tag `v0.4` sits on the pass-105 build commit `8a3a977…`.
-  Everything is pushed: `origin/master` = the pass-107 commit. The v0.4 ship ran clean:
-  rebuild idempotent (`build/Hikaru no Go 2 (English).gba` sha1 `662414d8…`, 32 gfx stages),
-  battery 25/25 + the kana gate green over 39 shots, Mesen smoke boots clean, full gate 511 / 12.
-- **v0.4 = round 4's name rules** (entries: pass 105 the text work, pass 106 the release): rule 18
-  renders the player as you/your, never their name (71 CONVERT + 28 KEEP); rule 19 gives third
-  parties given names (65 main + 13 rec converted, 2 Iijima kept); the bare family names triaged
-  (KEEP 17 / CONVERT 109 + 13 overflow re-fixes). `text/EN/slots.tsv` is final: 7382 entries,
-  326,301 B, blob `8b9f9f00…89859`, enwidth audit bad=0 in both modes. On device the rule-18
-  rewrite is proven: story slot `0x702EF0` renders in the engine's own layout buffer (`0x0202FA78`)
-  with the player as "you".
-- **Gate-billing fix (ruling 33)**: `test_whole_corpus_within_budget` gates at
-  `NAME_TOKEN_COLS=8`, the billing the enwidth CLI mirrors (the old `name_cols=0` false-positived
-  the rule-18 pronoun lines). Full gate `wsl python3 -X utf8 tools/check.py`: **511 passed / 12
-  skipped**.
-- **Next user action**: playtest v0.4. The loop is user playtest corrections (the standing plan is
-  closed - see `## Next`).
+## Resume here (2026-12-09, pass 108 - text FINAL, RC built, NOT published)
+- **State**: pass 108's text pass is complete and the gate is green, but NOTHING is published -
+  release intent awaits the user. `text/EN/slots.tsv` is FINAL at 7382 slots (blob `6eb57dee…3b71a`);
+  build `062e6a29…` (16,777,216 B), overlay in the `0xFB4488` tail. Full gate
+  `wsl python3 -X utf8 tools/check.py`: **512 passed / 12 skipped**.
+- **What pass 108 shipped** (entry: `docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md`):
+  go colours are proper nouns (rule 22/decision 35) - 614 slots W/B -> White/Black; 50 problem-course
+  slots reverted to short B/W (decision 36); quantity forms + both W's at `0x7A7430` are deliberate
+  deviations. Honorifics dropped (decision 34, rule 7 inverted) - 215 slots, every `-san`/`-kun`/`-chan`/
+  `-sensei`/`-sama` gone, `san-san` (the 3-3 point) kept. KONAMI default name blanked (decision 29).
+  Shared rule set pushed to tools/shared (`dc43fe3`).
+- **Battery**: re-pinned - 2 pixel rows moved (`campaign_story` 2289->1687, `campaign_tutorial`
+  1337->1264, story-text drift, both 0 kana); 4 bug-evidence `build/*.ss0` states newly pinned at 0
+  kana (kana gate runs BEFORE the pixel gate in `qa_shots.py`). jp_backlog 43 (all benign/ACCEPTED).
+- **Next user action**: confirm release intent (BPS + publish). The loop is user playtest corrections.
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
   bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
@@ -52,6 +47,13 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **go-colour W reads White, honorifics drop, story rows re-pin, 2026-12-09** - entry:
+  `docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md`.
+  Playtest-feedback text pass: rule 22 (decision 35) expands 614 slots W/B -> White/Black (50
+  problem-course slots revert to short B/W per decision 36; quantity forms + `0x7A7430` are deliberate
+  deviations); decision 34 drops honorifics from 215 slots (rule 7 inverted, `san-san` the 3-3 point
+  kept); KONAMI blanked (decision 29). Battery re-pinned (campaign story drift + 4 bug-evidence .ss0 at
+  0 kana). Gate 512 passed / 12 skipped. NOT published - release intent awaits the user.
 - **jp_backlog detection fixed - it was always reporting zero, now scans every kind and reads raw
   Unicode, 2026-12-08** - entry:
   `docs/passes/pass-107-2026-12-08-jp-backlog-detection-was-always-zero-it-now-scans-every-kind-and-reads-raw-unicode.md`.
@@ -294,10 +296,11 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **Nothing in flight (2026-12-08)**: v0.4 is published (pass 106) and everything is pushed -
-  `origin/master` = the pass-106 docs commit, tag `v0.4` = the pass-105 build commit `8a3a977…`.
-  `dist/` carries the published v0.4 set: `Hikaru-no-Go-2-English.bps` (353,704 B -> result sha1
-  `662414d8…`), `README.md`, `notes-v0.4.md`. Next user action: playtest v0.4.
+- **Pass 108 RC built, NOT published (2026-12-09)**: the text pass is complete, the gate is green
+  (512/12) and the battery is re-pinned; the RC `build/Hikaru no Go 2 (English).gba` sha1
+  `062e6a29…` is built + verified but **NOT published** - release intent (BPS + GitHub) awaits the
+  user. v0.4 remains the published release; `dist/` still carries the v0.4 set. Next user action:
+  confirm release intent or playtest the RC.
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
 - **Extraction pass complete** (both repos + submodule, gates green: hikaru 118/5, hikaru2 57/12).
@@ -494,3 +497,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-105-2026-12-08-playtest-round-4-the-player-is-you-third-parties-take-given-names-and-the-bare-family-names-triage.md
 - docs/passes/pass-106-2026-12-08-v0-4-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-107-2026-12-08-jp-backlog-detection-was-always-zero-it-now-scans-every-kind-and-reads-raw-unicode.md
+- docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md

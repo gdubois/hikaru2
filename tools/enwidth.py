@@ -96,6 +96,7 @@ LOW_FIELDS = (
     (0x017020, 0x017184, 17),      # result words (黒 / 中押し勝ち / ───)
     (0x011D9C, 0x012364, 14),      # in-match score / review / hint panel
     (0x6873E4, 0x687400, 10),      # name plates (6873E4 table): pass-83 probe, plate draws at most 10 chars
+    (0x6DF4E4, 0x6DF4E8, 10),      # problem-course who-wins pills (黒/白 -> Black/White, decision 35): the answer field holds its sibling 'Tie (draw)' (6DF4EC, 10 cells), so the 2-cell single-kanji JP proxy under-counts
 )
 
 

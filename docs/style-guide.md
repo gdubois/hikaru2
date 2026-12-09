@@ -54,6 +54,16 @@ the pixel width of the box. Where full words cannot fit, use the short form and 
 - `0x2DC8C` family: **`W%2d L%2d D%2d` / `W%2d L%2d` / `D%2d`** - the no-abbreviation ruling
   cannot be met in a 14-column engine field. A wider field is a layout pass, not a copy fix;
   logged as an open item.
+- Problem-course (tsumego) analysis lines, slots `0x778934`-`0x77FE20` (50, pass 108): **short
+  `B`/`W` with move notation (`W2`, `B1`, `W 4`)** - the surface is written in short move
+  notation and the narrow analysis lines cannot hold `Black`/`White` without overflowing, so
+  the rule-22 expansion is reverted here to match the notation. A wider analysis box is a
+  layout pass, not a copy fix.
+- Rule 22's other sanctioned short forms (so a wider box can undo them): move notation (`B1`,
+  `W2`), board point labels (`A, B or C`), and tight result/counter fields carrying a sprintf
+  token (`B %s`, `W%4d`, `B:%4d m`). Bare `B`/`W` that are not colours - the score family
+  above, blood type (`B type`), quiz answer pills (JP source is full-width `Ｂ`) - also stay
+  short. None can hold `Black`/`White`.
 
 ## Terms this batch added (proposals for `glossary.md`; the controller owns that file)
 

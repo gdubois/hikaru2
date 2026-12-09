@@ -7,7 +7,7 @@ inherited from that patch (decisions.md #2). 31 of these strings were confirmed 
 here, with the contradiction noted.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: **kept** (-san, -sensei, -kun). Name order: **Western** (given first, `Hikaru Shindou`) per `tools/shared/TRANSLATION-RULES.md` 2 (decisions.md #20, supersedes #3/#4; shipped strings flip on next touch).
+- Honorifics: **dropped** (rule 7 reversed 2026-12-09, user - render `Hikaru`, never `Hikaru-kun`/`Hikaru-san`; the relationship rides on register and word choice, rule 12). Name order: **Western** (given first, `Hikaru Shindou`) per `tools/shared/TRANSLATION-RULES.md` 2 (decisions.md #20, supersedes #3/#4; shipped strings flip on next touch).
 - Romanisation source: **game 1's v0.3 English script** - this game has no patch of its own (decisions.md #2).
 - Credits / decorative kanji: **stay Japanese as shipped** (decisions.md #11 and #19).
 - Register / flavour: follow v0.3 wording; it is the source of every term below that v0.3 already translated.
@@ -22,7 +22,7 @@ here, with the contradiction noted.
 |---|---|---|---|---|
 | 佐為 | Sai | name table 6873E4: `Sai` (rung 2 - `Fujiwara no Sai` is 15 and blanks the plate, pass 84) | the ghost; 309 dialogue lines, the biggest voice in the game | "Sa-i", "Fujiwara" |
 | ヒカル | Hikaru | name plates (table 6873E4): `Hikaru` - rules-1 rung 2, the plate composer blanks past 10 characters (pass 83) | title character; 進藤ヒカル = Hikaru Shindou (Western order, rules 2) | |
-| あかり | Akari | - | 藤崎あかり - Akari Fujisaki; `Akari-chan` keeps the honorific (style ruling) | bare "Fujisaki" in menus (the name field holds the player name) |
+| あかり | Akari | - | 藤崎あかり - Akari Fujisaki; the honorific is dropped (rule 7), so just `Akari` | bare "Fujisaki" in menus (the name field holds the player name) |
 | アキラ | Akira | name plates: `Akira` (rung 2 - `Akira Touya` is 11) | 塔矢アキラ - Akira Touya | |
 | 進藤 | Shindou | - | Hikaru's family name; the title-screen brush kanji stays JP (decisions.md #8) | "Shindo", "Shindoh" |
 | 塔矢 | Touya | - | Akira Touya; his father 塔矢行洋 is Kogyo Touya, the Meijin | "Toya" |
@@ -34,24 +34,24 @@ here, with the contradiction noted.
 | 岸本 | Kishimoto | - | Touya's secretary; also the opponent name on record screens | |
 | 平八 | Heihachi | - | 進藤平八 - Hikaru's father | |
 | 市河 | Ishikawa | - | one dialogue line (docs/re/hikago/hikago.xml speaker tag) | |
-| イノウエ | Inoue-san | - | one-off opponent of Heihachi, from Kutsuwa | |
+| イノウエ | Inoue | - | one-off opponent of Heihachi, from Kutsuwa; the honorific is dropped (rule 7) | |
 | 和谷義高 | Yoshitaka Waya | name plates: `Yoshitaka` (rung 2 - `Yoshitaka Waya` is 14) | insei; name table 6873E4, schedule rows 6D7B30/... | |
-| 伊角慎一郎 | Shinichiro Sumikoro | rank rows: first name only (`Sumikoro`, rules-1 ladder rung 2 - the 72 px field cannot hold either full form) | insei, Morishita-sensei's pupil (table 6B7450); name table 6873E4, schedule 6D7B34/6D7B58 | |
+| 伊角慎一郎 | Shinichiro Sumikoro | rank rows: first name only (`Sumikoro`, rules-1 ladder rung 2 - the 72 px field cannot hold either full form) | insei, Morishita's pupil (table 6B7450); name table 6873E4, schedule 6D7B34/6D7B58 | |
 | 福井雄太 | Yuta Fukui | - | boy insei (child voice, tables 6B2EB0/6BBD10); name table 6873E4 | |
 | 奈瀬明日美 | Asami Nase | - | girl insei, aims at pro (tables 6B37F0/6BC440); name table 6873E4 | |
 | 越智康介 | Kosuke Ochi | name plates: `Kosuke` (rung 2 - `Kosuke Ochi` is 11) | child pro (tables 6B4260/6B8320); name table 6873E4; 0x6D7B64 = "the Ochi home" | |
 | 門脇龍彦 | Tatsuhiko Kadowaki | - | insei shihan (院生師範), ex student triple crown (table 6B53F0); name table 6873E4 | |
 | 椿俊郎 | Toshiro Tsubaki | name plates: `Toshiro` (rung 2 - 15 chars blanks the plate, pass 84) | pool 0x687404 (batch 1), schedule row 6D7B4C | "Toshirou" |
-| 森下 | Morishita | - | pro; 森下師匠 = Morishita-sensei (0x6B7464/78), 森下家 = Morishita's (0x6D7B60) | |
+| 森下 | Morishita | - | pro; 森下師匠 renders as just `Morishita` - the honorific is dropped (rule 7), the master relationship rides on register (0x6B7464/78); 森下家 = Morishita's (0x6D7B60) | |
 | フク | Fuku | - | nickname in the schedule row 6D7B38 ("A plan with Fuku") - kept as heard | |
 | 本田敏則 | Toshinori Honda | - | game-2-only: staff credit, label pool 0x687404 (0x687418) - romanised by the batch-3c controller ruling, which overrides credits-stay-JP (decisions.md #11); the field is unmeasured, see pass 21 | no ROM furigana - unverified |
 | 冴木光二 | Koji Saeki | - | game-2-only: staff credit (0x68741C) | "Saeki Kouji" |
 | 飯島良 | Ryo Iijima | - | game-2-only: staff credit (0x687420) | "Ryou" |
 | 真柴充 | Mitsuru Makishiba | - | game-2-only: staff credit (0x687424) | 充 = "Mitsuru" unverified |
-| 本田さん | Honda-san | - | game-2-only: a pro-exam finals candidate in the story streams (0x757CA4/0x757CBC) - no furigana, reading unverified; distinct from the staff credit 本田敏則 above | "Honda" as a first name |
+| 本田さん | Honda | - | game-2-only: a pro-exam finals candidate in the story streams (0x757CA4/0x757CBC) - the JP さん is dropped (rule 7); no furigana, reading unverified; distinct from the staff credit 本田敏則 above | "Honda" as a first name |
 | 冴木 | Saeki | - | game-2-only: a 4-dan at the Ki-in in the study-group block (0x72A270 "おい、冴木。", 0x72A2C0 "彼は冴木四段" - male); same surname as the staff credit 冴木光二 above, which stays romanised | assuming the credit and the player are one person |
-| しげ子 | Shigeko | - | game-2-only: Morishita's eldest daughter (0x72BA50 "森下家の長女のしげ子", 0x72BBDC, 0x72DCC8 しげ子ちゃん) | dropping the -chan on しげ子ちゃん |
-| 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん = Ogata-san, 緒方先生 = Ogata-sensei | no ROM furigana - unverified (the manga's 緒方精次 = Seiji Ogata) |
+| しげ子 | Shigeko | - | game-2-only: Morishita's eldest daughter (0x72BA50 "森下家の長女のしげ子", 0x72BBDC, 0x72DCC8 しげ子ちゃん - the -chan is dropped, rule 7) | |
+| 緒方 | Ogata | - | game-2-only: the 9-dan top pro (緒方九段) who lectures in the Go lectures and sets up the Festival challenge (streams 746290/7447C8); 緒方さん/緒方先生 render as just `Ogata` (honorifics dropped, rule 7) | no ROM furigana - unverified (the manga's 緒方精次 = Seiji Ogata) |
 | 芦原弘幸 | Hiroyuki Ashihara | - | game-2-only: the 4-dan lecturer named in the Go-lecture corner (0x746360 「芦原弘幸四段」); a real pro's name, romanised as the manga prints it | no ROM furigana - unverified |
 | 虎次郎 | Torajiro | - | game-2-only: Sai's first host, named in the farewell block (`0x724988` "私にその身を貸し与えた虎次郎", 140 years ago); the childhood name of the historical Honinbo Shusaku, whom Sai possessed | "Gocharo", "Kojuro" | no ROM furigana - the ordinary kun reading; mark verified against the g1 patch if 虎次郎 ever surfaces there |
 | 洪秀英 | Suyong Hong | name plates: `Suyong` (rung 2 - 11 chars blanks the plate, pass 84) | game-2-only: the Korean insei in the name/label pool `0x687404` (slot `0x687408`), the sibling of 椿俊郎 above; VIZ's English edition prints exactly "Suyong Hong" (Vol. 9 blurb), and that is Western order (rules 2) over the ROM furigana ホン・スヨン (`0x74924C`). Pass 21 left it JP; pass 75 reversed that | "Hon Suyong" (the Japanese reading in Japanese order), "Hong Su-yeong" (the Korean romanisation - not what the licensed edition uses) |
@@ -123,7 +123,7 @@ here, with the contradiction noted.
 | 打ち欠き | uchi-oki | - | the throw-in that makes the fake eye (0x7C1000); no game-1 wording exists | |
 | サバキ | sabaki | - | 0x777BB0 - settling with light shape; no game-1 wording | |
 | 味 | aji | - | 0x777BB4 (味が残っている = bad aji remains) | "taste" |
-| 黒／白 (analysis lines) | Black / White | per-line budget | pass-100: a standalone go-colour B/W expands to Black/White wherever the rewrapped line still fits its JP-proxy budget; move labels (B1/W2), point labels (A-D), digit-adjacent 1W/2B and %-adjacent rank counters stay bare, and a budget-tight line keeps the bare form | bare `B`/`W` for a standalone colour ref that would fit, or `Black`/`White` on a move/point label or past the budget |
+| 黒／白 (analysis lines) | Black / White | per-line budget | rule 22 (2026-12-09, pass-100): the player colors are proper nouns - a standalone go-colour B/W expands to Black/White wherever the rewrapped line still fits its JP-proxy budget; move labels (B1/W2), point labels (A-D), digit-adjacent 1W/2B and %-adjacent rank counters stay bare, and a budget-tight line keeps the bare form (style-guide) | bare `B`/`W` for a standalone colour ref that would fit, or `Black`/`White` on a move/point label or past the budget |
 | 玄武 / 青竜 / 朱雀 / 白虎 / 麒麟 (pool) | Genbu / Seiryu / Suzaku / Byakko / Kirin | 4 JP cols, unmeasured | the same five in the label pool 0x6879A8-0x6879B8, beside the 石 versions - same romanisation as the BG effect names above | translated animal names |
 | 雷神 / 風神 / 秀策 (stone labels) | Raijin / Fujin / Jussaku | 6 JP cols, unmeasured | stone pool 0x687B68-0x687B70 - 秀策 is Ku Jussaku (Honinbo Jusa), the historical player | "Jusa", "Jusaku", "Thunder God" |
 | 石 labels (pool 0x687A98-0x687B74) | one word, 石 dropped | JP col, unmeasured | the stone pool lists each stone by effect/theme; every label carries 石 in JP, so EN is the bare word (炎石 Fire, 竹石 Bamboo, 鳴門石 Naruto); the JP's leading spaces are kept when the word still fits the JP field, trimmed when it does not | "Fire Stone", "X Stone" |
@@ -133,7 +133,7 @@ here, with the contradiction noted.
 | 持碁 | tie (draw) | 26-cell box | the who-wins quiz's third answer (`同じ(持碁)` 0x7AAD60) - the shipped lesson-quiz wording reused, not a new one | "draw" on its own |
 | コウダテ | kou-date | 22-cell lesson box | the ko threat (0x7B0EC8); the lesson glosses it as making the rival answer | bare "ko threat" - the lesson teaches the term |
 | 研修日 | insei practice day | 26-cell bubble | the insei's weekly practice day (0x7449A0/0x745304); not the mode label 研修手合い = practice game | "training day" |
-| 地 (technique narration) | ground | 22-cell lesson box | the lesson/problem-course boxes say B/W ground, as shipped (0x7BEEC0, 0x7C0620, 0x77E2C0); the shipped quiz feedback lines keep "territory" ("This becomes B territory.") | forcing one wording on both surfaces |
+| 地 (technique narration) | ground / territory / land | per surface | the lesson/problem-course boxes say `ground`, as shipped (0x7BEEC0, 0x7C0620, 0x77E2C0); the shipped quiz feedback lines keep `territory` ("This becomes B territory."); match feedback uses `land` ("shrank White land") - each surface keeps its own wording | forcing one wording on every surface; a blanket territory->land swap |
 | ゲタ (lesson 2-4) | net | 10-cell title / 22-cell lesson box | game 1's shipped lesson term (g1 "4-2.Net", "capture this stone with net") - the in-stream title `2-4↓Net` and the body rows follow it; the plan-table label `2-4. Net` (0x750B80) already shipped | "geta" in English copy (the JP katakana is the Go term for the net) |
 | 外来 | outsider | 26-cell story bubble | pro-exam wording: a candidate who is not an insei (`0x71264C` "院生以外の受験生を、外来っていうんだよ") | "foreigner" |
 | 中押し勝ち (result line) | `B +Res` / `W +Res` | 2 + 4 cells | the match-result line is TWO fragments - the colour word (0x017020/0x017058/0x0170AC `黒`) then the win word (0x01705C `中押し勝ち`); game 1's `%s +Res` (0x67b94) wording, the space carried by the colour fragment | "wins by resignation" (no room), `Res` alone |

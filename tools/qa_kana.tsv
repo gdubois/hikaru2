@@ -3,12 +3,16 @@ build/freeplay.ss0	0
 build/line feed 2.ss0	0
 build/line feed error.ss0	0
 build/line issue.ss0	0
+build/line_feed_overflow.ss0	0
 build/main menu.ss0	0
 build/more_jap.ss0	0
 build/more_jap2.ss0	0
 build/new window error.ss0	0
 build/shindo.ss0	0
+build/truncated_text.ss0	0
 build/u-kun.ss0	0
+build/w_instead_of_white.ss0	0
+build/w_instead_of_white_2_new_line.ss0	0
 work/qa/shots/boot_en.png	0
 work/qa/shots/campaign_story_en.png	0
 work/qa/shots/campaign_tutorial_en.png	0

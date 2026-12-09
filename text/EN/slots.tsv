@@ -14,10 +14,10 @@
 
 # confirm dialog (name entry): question string + the honorific it sprintfs in
 0x3681C	Name: %s%s.↓Is that OK?
-0x6880AC	-kun
-0x6880B0	-san
-0x687428	-kun
-0x68742C	-san
+0x6880AC	
+0x6880B0	
+0x687428	
+0x68742C	
 
 # はい / いいえ button copies - every pair the engine ships (docs/re/text.md
 # "Batch gotchas": each dialog carries its own copy, so every pair gets one)
@@ -479,12 +479,12 @@
 0x6B7458	Go easy, I beg you.
 0x6B745C	That was a fine game.↓You can grow even more.
 0x6B7460	Thank you very much.
-0x6B7464	Phew.↓Morishita-sensei won't↓yell today.
+0x6B7464	Phew.↓Morishita won't↓yell today.
 0x6B7468	Yeah, try harder now.↓Play me again if that's OK.
 0x6B746C	Just a bit more.↓I still won't go easy next.
 0x6B7470	Yes, splendid indeed.
 0x6B7474	Hm? You can go on.↓Feeling unwell, hm?
-0x6B7478	Oh gosh.↓Morishita-sensei↓will chew me out...
+0x6B7478	Oh gosh.↓Morishita↓will chew me out...
 0x6B747C	I have lost.↓I must keep on training.
 0x6B7480	I lost!↓① is strong
 0x6B7484	What a shock.↓You've gotten↓so strong! Amazing!
@@ -583,7 +583,7 @@
 0x6BBD24	Now I feel safe.
 0x6BBD28	Hehe,↓nice shape I made!
 0x6BBD2C	Almost at↓the goal!
-0x6BBD30	Aww,↓①②↓so grabby!
+0x6BBD30	Aww,↓①↓so grabby!
 0x6BBD34	Yay!↓I took a whole pile!
 0x6BBD38	Oh no, I slipped
 0x6BBD3C	Here I go,↓ya!
@@ -880,109 +880,109 @@
 0x6F74CC	Suzaku FX
 0x6F74D0	Genbu FX
 0x6F74D4	Kirin FX
-0x75D120	No W stones captured.
-0x75D124	Captured 1W stone.
-0x75D128	A small loss, but↓captured a big W group.
-0x75D12C	Captured a big W group.
-0x75D8A0	No W stones captured.
+0x75D120	No White stones taken.
+0x75D124	Took 1 White stone.
+0x75D128	A small loss, but↓took a big White group.
+0x75D12C	Took a big White group.
+0x75D8A0	No White stones taken.
 0x75D8A4	Failed, but↓a good move existed.
 0x75D8A8	Failed, but↓so close now!
 0x75D8AC	Failed, but↓one step away.
-0x75D8B0	Captured a big W group.
-0x75DFF0	No W stones captured.
-0x75DFF4	Captured 1W stone.
-0x75DFF8	Captured half of the W.
-0x75DFFC	You took W stones and↓made a big B area.
-0x75E000	Took W stones,↓made big B territory.
-0x75E460	No W stones captured.
-0x75E464	Captured 1W stone.
-0x75E468	Took 1W stone,↓shrank W territory.
-0x75E46C	Captured a big W group.
-0x75F3A0	No W stones captured.
+0x75D8B0	Took a big White group.
+0x75DFF0	No White stones taken.
+0x75DFF4	Took 1 White stone.
+0x75DFF8	Took half of the White.
+0x75DFFC	Took White stones for↓a big Black area.
+0x75E000	Took White,↓made big Black territory
+0x75E460	No White stones taken.
+0x75E464	Took 1 White stone.
+0x75E468	Took 1 White,↓shrank White land.
+0x75E46C	Took a big White group.
+0x75F3A0	No White stones taken.
 0x75F3A4	Failed, but↓one more step.
-0x75F3A8	You took W stones and↓made a big B area.
-0x75F3AC	Took W stones,↓made big B territory.
-0x760770	B stones cut,↓and then captured.
-0x760774	W territory↓shrank a bit.
+0x75F3A8	Took White stones for↓a big Black area.
+0x75F3AC	Took White,↓made big Black territory
+0x760770	Black stones↓cut, then captured.
+0x760774	White land↓shrank a bit.
 0x760778	Failed, but↓a good move existed.
 0x76077C	Half of them connected.
-0x760780	The B stones connected well.
-0x760E20	B stones cut,↓and then captured.
-0x760E24	B territory grew some,↓but the B stones died.
+0x760780	Black stones connected well.
+0x760E20	Black stones↓cut, then captured.
+0x760E24	Black territory grew,↓but the Black stones died.
 0x760E28	No connection, but the Black stones lived.
 0x760E2C	It became a kou.
-0x760E30	The B stones connected well.
+0x760E30	Black stones connected well.
 0x762000	The Black stones got cut.
 0x762004	Failed, but↓a good move existed.
 0x762008	Failed, but↓a bit closer.
 0x76200C	It became a kou.
-0x762010	The B stones connected well.
+0x762010	Black stones connected well.
 0x763640	The White stones connected.
 0x763644	Failed, but↓a bit closer.
 0x763648	Failed, but↓one step away.
 0x76364C	You cut off the White.
 0x764040	The White stones connected.
-0x764044	W territory was hit,↓but the W was not cut off.
+0x764044	White land was hit,↓but White was not cut off.
 0x764048	Failed, but↓a few White stones taken.
-0x76404C	The W was cut off, but↓the W on the right lived.
-0x764050	The W was cut off↓and captured.
+0x76404C	White was cut off, but↓the White on the right lived.
+0x764050	The White was cut↓off and captured.
 0x764A00	The White stones connected fully.
-0x764A04	Captured 1W stone.
-0x764A08	A few W stones taken,↓failed,↓but one step away.
+0x764A04	Took 1 White stone.
+0x764A08	A few White stones↓taken,↓failed, but close.
 0x764A0C	You took a few White stones.
-0x764A10	The W was cut off↓and captured.
+0x764A10	The White was cut↓off and captured.
 0x764E00	All the White stones connected.
-0x764E04	Captured 1W stone.
-0x764E08	The W was cut off, but↓it lived.
-0x764E0C	The W was cut off, but↓it turned into a kou.
-0x764E10	The W was cut off↓and captured.
+0x764E04	Took 1 White stone.
+0x764E08	The White was cut off,↓but it lived.
+0x764E0C	The White was cut off,↓but it turned into a kou.
+0x764E10	The White was cut↓off and captured.
 0x765490	The White stones connected fully.
 0x765494	Failed, but↓one more step.
 0x765498	You took a few White stones.
 0x76549C	It became a kou.
-0x7654A0	The W was cut off↓and captured.
+0x7654A0	The White was cut↓off and captured.
 0x7661E0	The White stones connected fully.
 0x7661E4	White territory shrank some.
-0x7661E8	W territory was hit,↓but W connected its main group.
-0x7661EC	B lost some territory, but a big W group fell.
-0x7661F0	The W was cut off↓and captured.
+0x7661E8	White land was hit,↓but White linked its main group.
+0x7661EC	Black lost land, but a big White group fell.
+0x7661F0	The White was cut↓off and captured.
 0x768D10	The move had little effect.
-0x768D14	No stones were taken,↓W territory was hit.
-0x768D18	Took 1W stone↓and broke into W.
-0x768D1C	Took 1W stone↓and much W land broken.
+0x768D14	No stones taken,↓White land was hit.
+0x768D18	Took 1 White and↓broke into White.
+0x768D1C	Took 1 White and↓much White land broken.
 0x768D20	You made a kou of it.
-0x768D24	Captured a big W group.
+0x768D24	Took a big White group.
 0x769C60	Black could not connect.
 0x769C64	The top side was invaded.
-0x769C68	No connection was made,↓B area grew solid.
-0x769C6C	Half of B got captured.
-0x769C70	Half of B was caught in a kou.
+0x769C68	No connection made,↓Black grew solid.
+0x769C6C	Half of Black got taken.
+0x769C70	Half of Black caught in a kou.
 0x769C74	It became a kou.
-0x769C78	The top B stones connected.
+0x769C78	Top Black stones connected.
 0x76B400	Black could not connect.
 0x76B404	It turned into a kou.
-0x76B408	B territory shrank a little.
+0x76B408	Black land shrank a little.
 0x76B40C	It became a kou.
-0x76B410	The top B stones connected.
+0x76B410	Top Black stones connected.
 0x76B414	The top Black connected correctly.
 0x76C0D0	The White territory grew large.
-0x76C0D4	W territory shrank a little.
-0x76C0D8	A few W stones were taken.
+0x76C0D4	White land shrank a little.
+0x76C0D8	A few White stones taken.
 0x76C0DC	A stylish move, but a failure here.
-0x76C0E0	Took W stones,↓and shrank W territory.
+0x76C0E0	Took White,↓and shrank White land.
 0x76C0E4	Failed, but↓one step away.
-0x76C0E8	You took W stones,↓W land fell a lot.
+0x76C0E8	Took White stones,↓land fell a lot.
 0x76C0EC	It became a kou.
 0x76C0F0	Black connected safely and badly damaged White ground.
 0x76CFE0	A big White territory appeared.
 0x76CFE4	Half of it turned into a kou.
-0x76CFE8	W territory shrank some.
+0x76CFE8	White land shrank some.
 0x76CFEC	It became a kou.
-0x76CFF0	B was linked up,↓and W land shrank a lot.
+0x76CFF0	Black linked up,↓White land shrank a lot.
 0x76DB40	The White stones connected.
 0x76DB44	It became a kou.
 0x76DB48	You cut off the White.
-0x76DB4C	The right W stones got cut.
+0x76DB4C	Right White stones got cut.
 0x76E970	The White stones connected fully.
 0x76E974	Failed, but↓one step away.
 0x76E978	It became a kou.
@@ -990,17 +990,17 @@
 0x76F070	The White stones connected.
 0x76F074	Failed, but↓one step away.
 0x76F078	A small White group was cut.
-0x76F07C	A big W group was cut off.
-0x76FE40	W connected, so↓the top side is big W land.
+0x76F07C	A big White group cut off.
+0x76FE40	White connected,↓so the top is big White land.
 0x76FE44	Failed, but↓a kou arose just too late.
 0x76FE48	It became a kou.
-0x76FE4C	The W was cut off, but↓it cost a little.
+0x76FE4C	White was cut off, but↓it cost a little.
 0x76FE50	You cut off the White.
 0x770740	The Black stones died.
 0x770744	Half the Black stones are in a kou.
-0x770748	B failed to live, but it was one step away.
+0x770748	Black failed to live, but was close.
 0x77074C	It became a kou.
-0x770750	Half the B stones lived.
+0x770750	Half the Black lived.
 0x770754	A fine life, but↓gote loses some points.
 0x770758	A fine life in sente.
 0x771600	The White stones lived.
@@ -1010,25 +1010,25 @@
 0x771CC0	Black stones could not live.
 0x771CC4	The Black stones did not live, but a fair move.
 0x771CC8	The Black stones did not live, but a fine move.
-0x771CCC	The B stones did not live, but one step away.
-0x771CD0	B was able to live in the corner.
+0x771CCC	Black stones did not live, but close.
+0x771CD0	Black could live in the corner.
 0x772EA0	You could not shrink White territory much.
 0x772EA4	A little yose.
 0x772EA8	A lot of yose.
-0x772EAC	W territory badly cut.
+0x772EAC	White land badly cut.
 0x7736F0	Black territory lost a great deal.
-0x7736F4	W got deep into the B area.
+0x7736F4	White got deep into Black area.
 0x7736F8	Quite a loose move.
 0x7736FC	A little loose.
 0x773700	A fair way to block.
 0x773704	Blocked quite well.
 0x773708	A good block, but↓Black territory shrank a little.
-0x77370C	The W invasion was stopped.
+0x77370C	White invasion was stopped.
 0x774460	White territory was hardly reduced at all.
 0x774464	White land shrank a bit.
 0x774468	Little yose, in gote.
-0x77446C	W territory shrank fairly.
-0x774470	W territory shrank.
+0x77446C	White land shrank fairly.
+0x774470	White land shrank.
 0x774474	Huge White cuts, still in sente.
 0x774D20	2-24↓Yose it out↓to the end.↓No komi, no↓prisoners
 0x774D24	One move left. Where↓do you play next?
@@ -1055,17 +1055,17 @@
 0x7759B0	It's a draw.
 0x7759B4	Black wins by 1 moku.
 0x7760D0	Now the Black stones die.
-0x7760D4	W ground was cut.
-0x7760D8	W ground was cut very well.
-0x7760DC	A perfect cut into W.
+0x7760D4	White ground cut.
+0x7760D8	White ground cut well.
+0x7760DC	Perfect cut into White.
 0x7769B0	The Black stones got cut off.
 0x7769B4	The left side got cut off.
 0x7769B8	A kou arises, but↓it is hard.
 0x7769BC	Half is a kou.
-0x7769C0	Half the B stones were taken.
-0x7769C4	You captured the W stones.
-0x7769C8	Taking the W,↓the B got connected.
-0x777180	The top-right B territory shrank badly.
+0x7769C0	Half the Black stones taken.
+0x7769C4	You took the White stones.
+0x7769C8	Took White,↓Black got connected.
+0x777180	Top-right Black territory shrank badly.
 0x777184	It was defended a little.
 0x777188	It was defended, but↓a weakness remains.
 0x77718C	It was defended, but↓it grew smaller.
@@ -1075,19 +1075,19 @@
 0x77719C	A big Black corner was secured.
 0x777BB0	Black's sabaki failed.
 0x777BB4	Black lived, but↓bad aji remains.
-0x777BB8	B lived, but↓it hardened the W ground.
+0x777BB8	Black lived, but↓it hardened White ground.
 0x777BBC	Sabaki by giving up the corner.
 0x777BC0	Black lived big in the corner.
-0x7781A0	The B stones were trapped.
+0x7781A0	Black stones were trapped.
 0x7781A4	One step short, Black was sealed.
-0x7781A8	The W fence gave way.
-0x7781AC	The W fence was broken well.
+0x7781A8	White fence gave way.
+0x7781AC	White fence was broken well.
 0x778930	First: the↓big empty↓corner.
 0x778934	Guard the B↓territory on↓the right.
-0x778938	Defend the B↓territory? Or↓cut into W?
+0x778938	Defend the↓Black↓territory?↓Or cut into↓White?
 0x77893C	Look closely↓at the top B↓stones.
 0x778940	One move to↓the end.↓Where do you↓play next?
-0x778944	Solid, but W↓plays 2 and↓pulls↓ahead.
+0x778944	Solid, but↓White plays↓2 and pulls↓ahead.
 0x778948	Playing here↓fails. W 2,↓then W 4↓seals B in.
 0x77894C	W2 and W4↓cut the side↓off: B is↓worse.
 0x778950	B1 is solid↓but needless↓B connects↓anyway
@@ -1100,12 +1100,12 @@
 0x779600	After the↓corners: the↓sides.
 0x779604	Look closely↓at the Black↓stones below
 0x779608	Where should↓B make it↓firm? Center,↓or top-right
-0x77960C	Defend the B↓area, or press↓the W?
+0x77960C	Defend the↓Black area, or↓press the↓White?
 0x779610	One move to↓the end.↓Where do you↓play next?
-0x779614	B1 makes the↓B land firm,↓but it grows↓no more.
+0x779614	B1 makes the↓Black land↓firm, but it↓grows no↓more.
 0x779618	W2 plays and↓B is left↓back.
 0x77961C	After W2, B1↓is caught in↓a ladder.
-0x779620	W2 and W4↓take the B↓stones below
+0x779620	W2 and W4↓take the↓Black stones↓below
 0x779624	If the one B↓center stone↓is cut off,↓W territory↓grows too↓much.
 0x779628	B1 is too↓timid. There↓was a harder↓move.
 0x77962C	This defense↓was not due↓yet.
@@ -1113,7 +1113,7 @@
 0x779634	B territory↓lost 1 moku.
 0x779638	B territory↓lost 2 moku.
 0x77A230	W left the↓open corner↓alone.↓How should B↓play?
-0x77A234	Fight so the↓bottom right↓B stones are↓not cut off.
+0x77A234	Fight so the↓bottom right↓Black stones↓are not cut↓off.
 0x77A238	Size up the↓situation on↓both sides.
 0x77A23C	Where is the↓biggest spot↓of all?
 0x77A240	One move to↓the end.↓Where do you↓play next?
@@ -1124,48 +1124,48 @@
 0x77A254	W2 ruins the↓bottom-right↓corner.
 0x77A258	B1 is a dame↓that gains↓nothing.
 0x77A25C	W2 was the↓last yose.
-0x77A260	B1 cost B↓1 moku of↓territory.
-0x77AEE0	Keep the B↓stones you↓drove in↓from being↓shut in.
+0x77A260	B1 cost↓Black 1 moku↓of territory.
+0x77AEE0	Keep the↓Black stones↓you drove in↓from being↓shut in.
 0x77AEE4	Link the B↓bottom right↓with the top↓right corner
 0x77AEE8	Size up the↓situation on↓both sides.
-0x77AEEC	Is the B at↓top-left all↓right?
+0x77AEEC	Is the Black↓at top-left↓all right?
 0x77AEF0	One move to↓the end.↓Where do you↓play next?
-0x77AEF4	W2 shuts the↓B into the↓left side.
+0x77AEF4	W2 shuts the↓Black into↓the left side.
 0x77AEF8	After W2 the↓B stones at↓bottom right↓are isolated
 0x77AEFC	B1 can take↓the △W, but
 0x77AF00	W2 makes it↓double atari↓right away.
 0x77AF04	Either △B↓stone is now↓captured.
 0x77AF08	W2 cuts into↓the top-left↓B territory.
 0x77AF0C	Against B1,↓White plays 2
-0x77AF10	The top-left↓corner beats↓two W stones↓by far.
+0x77AF10	The top-left↓corner beats↓two White↓stones by↓far.
 0x77AF14	B1 goes too↓far.
 0x77AF18	W2 captures↓the B1.
 0x77AF1C	W2 answers;↓B1 is then↓captured.
-0x77BB10	Fight so the↓driven-in B↓is not taken
+0x77BB10	Fight so the↓driven-in↓Black is not↓taken
 0x77BB14	Link the B↓bottom right↓with the top↓right corner
 0x77BB18	How far can↓B grow the↓top side?
 0x77BB1C	A guard here↓is needed.
 0x77BB20	One move to↓the end.↓Where do you↓play next?
 0x77BB24	W2 cut apart↓B1 and △B.
 0x77BB28	If W2 leaves↓△B with no↓move, it fails
-0x77BB2C	W2 has cut↓the B on the↓right off.
+0x77BB2C	W2 has cut↓the Black on↓the right↓off.
 0x77BB30	B1 goes too↓far.
 0x77BB34	B1 does not↓press hard.
-0x77BB38	W2 and W4↓take the B↓at bottom↓left.
+0x77BB38	W2 and W4↓take the↓Black at↓bottom left.
 0x77BB3C	After W2 B1↓is simply↓taken.
 0x77C730	Weigh which↓stones are↓strong; then↓aim big.
-0x77C734	Which move↓guards the B↓top right?
-0x77C738	Which move↓presses hard↓the center W
+0x77C734	Which move↓guards the↓Black top↓right?
+0x77C738	Which move↓presses hard↓the center↓White
 0x77C73C	Size up the↓situation on↓both sides.
 0x77C740	One move to↓the end.↓Where do you↓play next?
 0x77C744	W2 makes the↓△B stones↓weak.
 0x77C748	B1 is not a↓guard at all
 0x77C74C	Once W joins↓up, B can no↓longer↓touch the W.
-0x77C750	W2 captures↓the 2B.
+0x77C750	W2 captures↓the 2 Black.
 0x77C754	B territory↓lost 1 moku.
 0x77C758	B territory↓lost 2 moku.
 0x77D450	W plays next↓to its own↓stone. How↓should B↓answer?
-0x77D454	How do you↓judge the W↓push to △?
+0x77D454	How do you↓judge the↓White push↓to △?
 0x77D458	W plays yose↓now.↓Size up the↓position and↓guard it well.
 0x77D45C	Size up the↓situation on↓both sides.
 0x77D460	One move to↓the end.↓Where do you↓play next?
@@ -1175,25 +1175,25 @@
 0x77D470	W2 lets a↓chance go.
 0x77D474	B1 is risky↓in this case.
 0x77D478	W2 hits the↓weak points↓and Black is↓crushed.
-0x77D47C	W2 cuts deep↓into the B.
+0x77D47C	W2 cuts deep↓into the↓Black.
 0x77D480	B1 neatly↓punishes the↓W's flaw, but
 0x77D484	W2 and W4↓take all of↓the Black.
-0x77D488	W2 captures↓the B stones
+0x77D488	W2 captures↓the Black↓stones
 0x77D48C	B1 is a dame↓that gains↓nothing.
 0x77D490	After W2,
 0x77D494	B3 becomes↓needed: B↓loses 1 moku↓of ground.
 0x77E2A0	See through↓the aim of↓△.
 0x77E2A4	The W force↓at top right↓beats the B↓below.
 0x77E2A8	Does B need↓defense, or↓should B go↓grow more?
-0x77E2AC	Where does B↓play to grow↓its land big
+0x77E2AC	Where does↓Black play↓to grow its↓land big
 0x77E2B0	One move to↓the end.↓Where do you↓play next?
 0x77E2B4	If W2 takes↓the B stones↓the shape is↓bad for B.
-0x77E2B8	If W2 makes↓the top-right↓solid, B is↓short of↓land.
-0x77E2BC	W4 presses↓back, and B↓at top right↓cannot live.
-0x77E2C0	After B1, W2↓and W4 widen↓the W ground
+0x77E2B8	If W2 makes↓the top-right↓solid, Black↓is short of↓land.
+0x77E2BC	W4 presses↓back, and↓Black at top↓right cannot↓live.
+0x77E2C0	After B1, W2↓and W4 widen↓the White↓ground
 0x77E2C4	B1 is not↓needed.
 0x77E2C8	W2 takes the↓left side as↓White land.
-0x77E2CC	Firm, but W2↓widens the W↓ground.
+0x77E2CC	Firm, but W2↓widens the↓White↓ground.
 0x77E2D0	The B1 defense↓lets W2 in.
 0x77E2D4	W2 and W4↓answer B1;↓the B ground↓is broken in
 0x77E2D8	B1 does not↓guard the B↓land at all.
@@ -1222,13 +1222,13 @@
 0x77FDE8	Size up the↓situation on↓both sides.
 0x77FDEC	A chance to↓punish the W↓flaw.
 0x77FDF0	One move to↓the end.↓Where do you↓play next?
-0x77FDF4	W2 cuts the↓top-right B↓off alone.
+0x77FDF4	W2 cuts the↓top-right↓Black off↓alone.
 0x77FDF8	B1 adds no↓B territory.
 0x77FDFC	After B1 is↓taken by W2,↓the cut at A↓remains.
 0x77FE00	B1 overdoes↓it.
 0x77FE04	W2 grabs the↓bottom; the↓corners can↓hardly live.
 0x77FE08	W2 rounds up↓and captures↓all of B.
-0x77FE0C	W2 captures↓the 1B stone
+0x77FE0C	W2 captures↓the 1 Black↓stone
 0x77FE10	W2 defends;↓the chance↓slips away.
 0x77FE14	With B1, A↓is B ground,↓but...
 0x77FE18	After W2, B↓is W ground.
@@ -1237,22 +1237,22 @@
 0x7BECC4	Once two eyes are made, however much you surround them
 0x7BECEC	you cannot capture them at all.
 0x7BED40	With one eye like this, however open the space,
-0x7BED8C	B △ will close in, and
+0x7BED8C	Black △ closes in, and
 0x7BEDB8	finally B1 captures them all.
 0x7BEE10	Isolate the enemy and enclose:
 0x7BEE38	rather than ringing them tightly in,
 0x7BEE60	the key is to deny them two eyes.
-0x7BEEC0	A W stone driven into hard B ground like W1 -
+0x7BEEC0	A White stone in hard Black ground like W1 -
 0x7BEEE8	White can hardly make two eyes there.
 0x7BEF38	Quite right.
-0x7BEF60	W stones like these
+0x7BEF60	These White stones
 0x7BEF88	can be hunted down and captured quite easily.
 0x7BEFC8	But if the stones you chase
 0x7BF01C	hold this much ground - three moku or more -
 0x7BF044	you need the technique to keep them dead.
-0x7BF078	In this shape, if W plays W1 it lives, remember?
+0x7BF078	In this shape, if White plays W1 it lives, right?
 0x7BF0A0	Once that happens, Black can do nothing more to the White.
-0x7BF0D8	So before W lives, the B move that leaves W with one eye is
+0x7BF0D8	So before White lives, the Black move leaving White one eye is
 0x7BF10C	the B1 here: a good move.
 0x7BF134	It plays the middle of 3 moku: a 3-moku nakade.
 0x7BF164	Try it as White and see?
@@ -1263,14 +1263,14 @@
 0x7BF338	Enough for now?
 0x7BF3DC	After the nakade, this White can only ever make one eye here.
 0x7BF404	This White has no other eye, so one eye cannot live.
-0x7BF454	No matter how W plays, it cannot make two eyes.
+0x7BF454	However White plays, it cannot make two eyes.
 0x7BF47C	With the right nakade, that space is only one eye.
 0x7BF4D0	Not only 3 moku -
 0x7BF4F8	with 4 to 6 moku too, some shapes take a nakade.
 0x7BF560	This shape's 4 moku
 0x7BF594	B1 is the nakade.
 0x7BF5E4	So it is a 4-moku nakade.
-0x7BF60C	Even so, W still can make only one eye in here.
+0x7BF60C	Even so, White still can make only one eye here.
 0x7BF65C	Try it as White and see?
 0x7BF6D0	Then B1 plays the 4-moku nakade.
 0x7BF700	Confirm this White cannot make two eyes.
@@ -1282,9 +1282,9 @@
 0x7BF910	The A stones: White has only one eye here.
 0x7BF944	Even after W1,
 0x7BF978	B2: a 3-moku nakade.
-0x7BF9A0	The W at B, C, D
-0x7BF9C8	Surround the 4 moku like this: W already lives.
-0x7BF9FC	The W at B: B3 next,
+0x7BF9A0	The White at B, C, D
+0x7BF9C8	Surround 4 moku like this: White already lives.
+0x7BF9FC	The White at B: B3 next,
 0x7BFA30	W4 answers and Black has no more moves.
 0x7BFA64	The White at C: B5 next,
 0x7BFA98	W6 answers and Black has no more moves.
@@ -1321,15 +1321,15 @@
 0x7C0458	Quite right.
 0x7C04C0	Back to the start,
 0x7C04E8	A looks like an eye, but looks alone
-0x7C0510	in truth it does nothing at all to keep W alive.
+0x7C0510	in truth it does nothing to keep White alive.
 0x7C0538	This is called a fake eye.
-0x7C059C	Say in a game you meet W stones like these.
+0x7C059C	Say in a game you meet such White stones.
 0x7C05C4	How should Hikaru attack them?
 0x7C0620	First, B1 shrinks the White ground.
 0x7C067C	W2 blocks, and B1 is now in atari.
-0x7C06CC	But W has 3 moku left.
-0x7C0700	If W plays A it makes two eyes and lives.
-0x7C0738	B3 is the 3-moku nakade. Now this W has one eye.
+0x7C06CC	But White has 3 moku.
+0x7C0700	If White plays A it makes 2 eyes and lives.
+0x7C0738	B3 is 3-moku nakade. Now this White has one eye.
 0x7C0788	Yes - as expected of Hikaru.
 0x7C07C4	If W4 captures,
 0x7C07F8	B5 blocks, and W4 is in atari.
@@ -1341,17 +1341,17 @@
 0x7C09A0	Play Black: keep these White stones dead.
 0x7C09D0	Take a few, but the main group must stay dead.
 0x7C0A48	No playing there.
-0x7C0AAC	Two eyes - they live. B can never take these W now.
+0x7C0AAC	Two eyes - they live. Black can't take these White.
 0x7C0B00	Try the challenge once more?
 0x7C0B74	Well played.
 0x7C0B9C	Now White has only one eye.
 0x7C0BE0	Practice more?
 0x7C0C5C	Play Black: keep these White stones dead.
 0x7C0CF0	No playing there.
-0x7C0D54	Two eyes - they live. B can never take these W now.
+0x7C0D54	Two eyes - they live. Black can't take these White.
 0x7C0D7C	Go on, check it.
 0x7C0DF4	This is not such a good move.
-0x7C0E1C	W lives without a move, but still
+0x7C0E1C	White lives with no move, but still
 0x7C0E50	play W1 and Black cannot take them now.
 0x7C0E78	Go on, check it.
 0x7C0ED0	Enough for now?
@@ -1359,11 +1359,11 @@
 0x7C0FB0	Well played.
 0x7C0FD8	By letting the Black stones be taken and making the left side
 0x7C1000	is called an uchi-oki.
-0x7C1028	So W has just the right eye.
+0x7C1028	So White has just one eye.
 0x7C106C	Practice more?
 0x7C10E8	Play Black: keep these White stones dead.
 0x7C1170	No playing there.
-0x7C11D4	Two eyes - they live. B can never take these W now.
+0x7C11D4	Two eyes - they live. Black can't take these White.
 0x7C1250	So close↓just one step off.
 0x7C1278	With that, White is now alive.
 0x7C12CC	Try the challenge once more?
@@ -1389,8 +1389,8 @@
 0x6DF4D8	A
 0x6DF4DC	B
 0x6DF4E0	Give up here
-0x6DF4E4	B
-0x6DF4E8	W
+0x6DF4E4	Black
+0x6DF4E8	White
 0x6DF4EC	Tie (draw)
 0x6DFFC0	Yes
 # the FX asset names the collection / EFFECT EDITOR / トレード screens draw for
@@ -1547,41 +1547,41 @@
 0x702B48	Yeah, exams are almost↓done, so I can visit↓again till I graduate.
 0x702B80	Ha ha ha.↓I'm no match for↓you, after all.
 0x702BA4	Come on. Nobody in the↓Go club can give you a real↓game now...
-0x702BC4	Maybe you feel the same.↓Everyone wants a rematch↓with Hikaru-kun.
-0x702BE4	What do you think,↓①②? Why not try the↓insei exam too?
-0x702C20	Akari-san. To keep↓growing, you need a new↓place to play.
+0x702BC4	Maybe you feel the same.↓Everyone wants a rematch↓with Hikaru.
+0x702BE4	What do you think,↓①? Why not try the↓insei exam too?
+0x702C20	Akari. To keep↓growing, you need a new↓place to play.
 0x702C40	Of course, the Go club loses a↓lot by that . . .
-0x702C60	You grew because↓Hikaru-kun was here,↓didn't you?
+0x702C60	You grew because↓Hikaru was here,↓didn't you?
 0x702C80	So I think you should↓become an insei and aim↓still higher.
-0x702CD4	When Hikaru-kun quit, I↓couldn't give him the push↓he needed...
+0x702CD4	When Hikaru quit, I↓couldn't give him the push↓he needed...
 0x702CF4	I'm glad. This time you can↓say what you really want↓to say.
 0x702D14	My last job as club captain, I↓guess. Ha ha.
-0x702D34	Good luck, ①②.
-0x702D68	I know you worry↓about the club, ①②,↓but I say this↓for you.
-0x702D8C	Don't you think Akari-san↓feels the same way?
+0x702D34	Good luck, ①.
+0x702D68	I know you worry↓about the club, ①,↓but I say this↓for you.
+0x702D8C	Don't you think Akari↓feels the same way?
 0x702DAC	That you can't stay in the Go↓club forever.
-0x702E18	Ah, ①②. You're↓early. The others will↓be here soon, too.
-0x702E38	Where's Yuuki-kun . . . ? I↓wonder if he's coming today .↓. .
+0x702E18	Ah, ①. You're↓early. The others will↓be here soon, too.
+0x702E38	Where's Yuuki . . . ? I↓wonder if he's coming today .↓. .
 0x702E50	He hardly comes since Hikaru↓left the Go club.
 0x702E68	It's been a long while since↓Hikaru quit, too.
 0x702E8C	. . . . . . . . . .
 0x702EB0	I wonder how Hikaru is doing.
-0x702ED0	Come to think of it,↓Hikaru brought Yuuki-kun↓and you to the club.
+0x702ED0	Come to think of it,↓Hikaru brought Yuuki↓and you to the club.
 0x702EF0	With both of them gone,↓there's nobody left to play↓you.
-0x702F10	Sorry for weak opponents.↓Kimihiro-san's stuck↓with exams, too...
+0x702F10	Sorry for weak opponents.↓Kimihiro's stuck↓with exams, too...
 0x702F3C	Hello there.
-0x702F78	Kimihiro-san!
+0x702F78	Kimihiro!
 0x702FAC	Are you sure? Coming down to↓the Go club, I mean.
-0x702FE4	No, thank you, Kimihiro-san.↓Well then, play↓against ①②!
-0x70302C	Hey! Kimihiro-san,↓say that and ①②↓will quit the club too!
+0x702FE4	No, thank you, Kimihiro.↓Well then, play↓against ①!
+0x70302C	Hey! Kimihiro,↓say that and ①↓will quit the club too!
 0x703078	. . . . . .
-0x703094	①②, are you going↓to take the insei exam?
+0x703094	①, are you going↓to take the insei exam?
 0x7030D0	. . . I see.
-0x7030F0	Hikaru quit the club to follow↓Akira-kun, after all.
+0x7030F0	Hikaru quit the club to follow↓Akira, after all.
 0x703108	So you will follow↓Hikaru and turn insei.↓...I'm quite envious.
 0x703128	The club will be lonely, but .↓. . all right. Good↓luck.
 0x703160	I'll be cheering for you.
-0x703194	Come on, Kimihiro-san!↓①② said they aren't↓going to take it!
+0x703194	Come on, Kimihiro!↓① said they aren't↓going to take it!
 0x7038E0	. . . . . . . . . .
 0x70390C	Heh, you want to be an insei?↓Good for you! Right, Sai?
 0x70394C	Insei are a big deal.↓Plenty are tougher than↓Kaio's captain.
@@ -1631,8 +1631,8 @@
 0x704F78	Hm?↓An acquaintance?
 0x704FB0	Huh, a Go club, huh.
 0x704FD0	The insei practice starts↓soon, you know.
-0x705088	①②, isn't it.↓I'll show you in now.
-0x7051B8	Hello.↓Ah, you're ①-kun, yes?
+0x705088	①, isn't it.↓I'll show you in now.
+0x7051B8	Hello.↓Ah, you're ①, yes?
 0x7051D0	Let's begin the exam at once,↓then.
 0x705294	. . . Yes.↓You have fair strength.
 0x7052B8	Very well.↓Come here from next month.
@@ -1674,7 +1674,7 @@
 0x7066BC	Right. I made group 1↓this month. Sorry we can't↓play together.
 0x7066DC	You get up to group 1↓fast too, ①.
 0x70670C	Heh heh.↓Well, let's both do our best.
-0x706744	Oh, Shinichiro-san.
+0x706744	Oh, Shinichiro.
 0x706784	Yeah, ①. He's my year.↓He was in a Go club, too.
 0x7067BC	He's played Akira before,↓hasn't he, ①?
 0x7067F4	I think ① won that one.
@@ -1693,10 +1693,10 @@
 0x706B20	Don't rush. Step by step, at↓your own pace.
 0x706BA4	Do your best.
 0x706C18	Good morning, everyone.
-0x706C30	We have a new member today.↓He's ①-kun. Please↓look after him.
+0x706C30	We have a new member today.↓He's ①. Please↓look after him.
 0x706C50	Well then, let's begin.
 0x706C80	Let's look at the games.
-0x706D34	Huh?↓What were you and↓Shinichiro-san up to?
+0x706D34	Huh?↓What were you and↓Shinichiro up to?
 0x706D54	Never mind.↓So how was your first day?
 0x706D64	. . . . . . . . . .
 0x706D9C	Oh, come on.↓Saizaki's great!
@@ -1705,20 +1705,20 @@
 0x706E28	Oh, come on.↓Well, can't be helped.
 0x706E60	Sure, it's your first day.↓Don't let it get to you.
 0x706E90	Well, let's head home!
-0x706EF8	Huh?↓Shinichiro-san - you know him?
+0x706EF8	Huh?↓Shinichiro - you know him?
 0x706F30	I met him at the insei↓exam. He's Hikaru's year,↓right?
 0x706F68	Huh?!↓He beat Akira Touya?
 0x706F88	Again. Is that joke going↓around or something?
 0x706FA8	Akira Touya has gotten↓cheap. Maybe he's a↓different person.
-0x706FC8	So Shinichiro-san came over↓here, curious about him.
+0x706FC8	So Shinichiro came over↓here, curious about him.
 0x707000	Huh.↓And today's result?
 0x707058	Oh, is that so. For a first↓day, that's not bad.
-0x707078	Hey, Shinichiro-san.
+0x707078	Hey, Shinichiro.
 0x7070B0	Well, one day's score doesn't↓show a player's real strength.
 0x7070E8	The hard part starts now,↓anyway. Good luck.
 0x707134	. . . Not much of a player,↓huh.
 0x70714C	Maybe this "Akira Touya" you↓two talk about really is an↓impostor.
-0x70716C	Hey, Shinichiro-san.
+0x70716C	Hey, Shinichiro.
 0x7071A4	There's no room for↓nerves at that level.
 0x7071D4	Well, jokes only so far. Take↓care of yourself.
 0x707248	Hey, how was it today?
@@ -1766,9 +1766,9 @@
 0x7085CC	. . . I really ought to↓do something about this.
 0x7085E8	Listen - next time I↓don't lose, got it!
 0x708624	Cheese, son of a . . .
-0x7086D8	Heh heh, I beat Yoshitaka-kun.↓Ufu, ufu.
+0x7086D8	Heh heh, I beat Yoshitaka.↓Ufu, ufu.
 0x708710	Yeah, Fuku is fine.
-0x708730	Yoshitaka-kun is strong.↓But I still beat him.
+0x708730	Yoshitaka is strong.↓But I still beat him.
 0x708770	Because it's true!
 0x7087A8	Heh heh.↓This is going to be fun.
 0x7087F0	Congratulations!
@@ -1795,11 +1795,11 @@
 0x7097BC	By the way, all this talk↓of losing and frustration -↓what's that?
 0x7097F4	Hmm.↓The old players?
 0x709830	That's for sure.↓Even today's top players -↓could any beat Jaku?
-0x709854	①②, how do you go↓about your daily Go study?
+0x709854	①, how do you go↓about your daily Go study?
 0x709874	Oh!↓First - you don't know my↓name, do you . . .
-0x709894	I'm Asami Nase.↓Nice to meet you. Have you a↓teacher, ①②?
+0x709894	I'm Asami Nase.↓Nice to meet you. Have you a↓teacher, ①?
 0x7098C4	Oh, is that so.
-0x7098FC	Quite right.↓See you, ①②.
+0x7098FC	Quite right.↓See you, ①.
 0x7099BC	Come on Hikaru, sit up! You're↓startling ① too.
 0x7099F4	Last night I played him a↓little too many games, I'm↓afraid.
 0x709A24	Ufu fufu.↓① is beginning to gain↓strength bit by bit . . .
@@ -1811,7 +1811,7 @@
 0x709C6C	Yeah. I've got to play harder↓than ever now.
 0x709C8C	You've gotten stronger,↓I guess - I'm not the↓Go-club kid I was.
 0x709CAC	Hihihi. I can see↓your face when you see↓how strong I am.
-0x709CFC	S-Shinichiro-san.
+0x709CFC	S-Shinichiro.
 0x709D34	Now it's game after game↓- Group 1 full of↓strong ones, no slack.
 0x709D6C	Heh heh heh.
 0x709DA4	All right.↓I can't wait for the next one!
@@ -1834,25 +1834,25 @@
 0x70A984	Hmm, there are still a few↓points you can improve.
 0x70A9A8	Let's see a little more effort↓next time.
 0x70A9CC	That's all for today.↓Take care of yourselves going↓home.
-0x70AA64	①-kun, that game was↓well worth praising.
+0x70AA64	①, that game was↓well worth praising.
 0x70AA88	Next time I'll raise your↓insei rank to 10th.
 0x70AAAC	That's all for today.↓Take care of yourselves going↓home.
 0x70AB54	Hmm. You played well↓too, but the result↓was a pity.
 0x70AB74	Do your best again next time.
 0x70AB94	That's all for today.↓Take care of yourselves going↓home.
-0x70AC2C	①-kun, that game was↓well worth praising.
+0x70AC2C	①, that game was↓well worth praising.
 0x70AC50	From next time, I'll move you↓up to group 1.
 0x70AC6C	I look forward to seeing you↓leap further.
 0x70AC8C	That's all for today.↓Take care of yourselves going↓home.
-0x70AD34	①-kun. You feel it↓yourself, I think...
+0x70AD34	①. You feel it↓yourself, I think...
 0x70AD58	Sadly, with your present↓record the pro exam is↓tough this year.
 0x70AD7C	You'd better set your goal on↓something other than the pro↓exam.
 0x70AD94	Your Go has only just begun.↓Don't rush - grow↓slowly and surely.
 0x70ADB4	This is the start.↓Let's keep at it.
-0x70B298	①②, mornin'!
-0x70B2C8	①②, you're in group↓1 today!
-0x70B308	I wonder what kind of↓Go ①② plays...
-0x70B384	Nice to meet you,↓①②!
+0x70B298	①, mornin'!
+0x70B2C8	①, you're in group↓1 today!
+0x70B308	I wonder what kind of↓Go ① plays...
+0x70B384	Nice to meet you,↓①!
 0x70B3FC	Uh, hi.
 0x70B42C	Oh, is that so.
 0x70B44C	Until recently you looked like↓Hikaru's baggage↓handler.
@@ -1935,14 +1935,14 @@
 0x70D90C	You two are the sort who get↓nervous anyway.
 0x70D93C	Good luck.↓I'll be waiting for you in the↓finals.
 0x70DABC	. . . . . .
-0x70DADC	①-kun. I'm sorry, but↓with today's result you↓drop to group 2.
+0x70DADC	①. I'm sorry, but↓with today's result you↓drop to group 2.
 0x70DAF8	You cannot take the pro exam↓this year.
 0x70DB14	Your Go has only just begun.
 0x70DB2C	Don't rush - grow slowly and↓surely.
 0x70DB4C	This is the start.↓Let's keep at it.
-0x70DC04	①-kun, today's result↓was not very good either.
+0x70DC04	①, today's result↓was not very good either.
 0x70DC2C	. . . . . .
-0x70DC50	①-kun, I'm sorry, but↓from next week you return↓to group 2.
+0x70DC50	①, I'm sorry, but↓from next week you return↓to group 2.
 0x70DC74	The pro exam is probably out↓of reach this year.
 0x70DC94	Your Go has only just begun.
 0x70DCB4	This is the start.↓Let's keep at it.
@@ -1994,7 +1994,7 @@
 0x70FA18	Fufufu.↓Good day to you.
 0x710278	Huh? Yeah.
 0x7102B0	Eh? Right now?
-0x710338	Shinichiro-san, you↓really know things.
+0x710338	Shinichiro, you↓really know things.
 0x710368	I saw it online.↓That rumour's going round.
 0x710388	Oh, ①. See ya!
 0x710414	Huh?↓Yoshitaka, really?
@@ -2075,19 +2075,19 @@
 0x750BA0	3-6.↓Ending the↓Game
 0x7A5844	１－１↓What is Go
 0x7A5870	Go is played on a↓board,↓with Go stones.
-0x7A5898	The stones are black↓and↓white,
-0x7A58EC	and placing them in↓turn,↓black, white, black,
+0x7A5898	The stones are Black↓and↓White,
+0x7A58EC	and placing them in↓turn,↓Black, White, Black,
 0x7A5914	you play the game↓through.
 0x7A5964	Placing a stone is↓called↓"playing" it.
 0x7A59B8	A stone goes on the↓intersection of two↓lines.
 0x7A59E0	No stone may be played↓on↓a line or inside a↓square.
-0x7A5A30	The stronger player,↓the uwate, takes↓white.
-0x7A5A58	That is why black↓always↓plays first.
-0x7A5AA8	Equal players decide↓black and white by↓nigiri.
+0x7A5A30	The stronger player,↓the uwate, takes↓White.
+0x7A5A58	That is why Black↓always↓plays first.
+0x7A5AA8	Equal players decide↓Black and White by↓nigiri.
 0x7A5AF8	When there is a gap in↓strength, a handicap↓like↓this may be used.
-0x7A5B44	Many black stones go↓down↓at the start.
+0x7A5B44	Many Black stones go↓down↓at the start.
 0x7A5B6C	This is called↓"handicap↓stones".
-0x7A5BC8	With a handicap, white↓plays first, as here.
+0x7A5BC8	With a handicap, White↓plays first, as here.
 0x7A5C08	Also, though the board↓is↓not clearly divided↓up,
 0x7A5C30	it has three areas -↓the↓corner, edge and↓centre.
 0x7A5C98	This is the corner,
@@ -2100,24 +2100,24 @@
 0x7A5E60	the upper right↓komoku,↓is here.
 0x7A5EC4	What I want you to↓recall↓now is this:
 0x7A5EEC	1. Use a board and↓stones.
-0x7A5F14	2. Black plays first,↓then black and white↓alternate.
+0x7A5F14	2. Black plays first,↓then Black and White↓alternate.
 0x7A5F3C	3. Play stones on the↓intersections.
 0x7A5F64	That's all.
 0x7A6AB4	１－２↓Surround
 0x7A6AE0	In Go you take a stone↓by↓surrounding its sides.
-0x7A6B34	This W stone △ has↓four sides - up,↓down, left, right.
-0x7A6B84	If black stones come↓onto↓all of them like this,
+0x7A6B34	This White stone △↓has four sides - up,↓down, left, right.
+0x7A6B84	If Black stones come↓onto↓all of them like this,
 0x7A6BD4	you can capture the↓stone.
 0x7A6C28	Those sides are its↓intersections - its↓liberties.
-0x7A6C80	This White stone △ is↓already blocked on↓three sides by black.
-0x7A6CB8	Playing black 1 like↓this↓captures the W stone,↓remember?
+0x7A6C80	This White stone △ is↓already blocked on↓three sides by Black.
+0x7A6CB8	Playing Black 1 like↓this captures the↓White stone, remember?
 0x7A6D34	One more move and it↓is↓taken; that state is↓"atari".
 0x7A6DA0	On the board's edge↓there↓are only three↓directions,
 0x7A6DF8	so three moves take↓the White↓stone here.
 0x7A6E50	And out here,
 0x7A6EAC	two moves are enough.
 0x7A6F00	Now let's practice.
-0x7A6F54	Capture this W stone.↓Use 9 B stones and↓it's correct.
+0x7A6F54	Capture this White↓stone. Use 9 Black↓stones and it's↓correct.
 0x7A6F88	１－２↓Surround↓ ↓ ↓ ↓ДPlay
 0x7A6F9C	１－２↓Surround
 0x7A6FDC	You can't play there.
@@ -2130,22 +2130,22 @@
 0x7A7230	A captured stone is a↓prisoner.
 0x7A7258	Now let's look at how↓to↓protect a stone.
 0x7A72B0	Black has just played↓here.
-0x7A7310	Here the W stone △ is↓in atari, right?
+0x7A7310	Here the White stone↓△ is in atari, right?
 0x7A736C	Correct.
-0x7A73A0	At a time like this,↓white↓plays 1,
-0x7A73D4	and that stops black↓from↓taking the stone.
-0x7A73FC	Now the W stone has↓three↓open sides.
-0x7A7430	This W 1 and the W △↓are↓said to be connected.
+0x7A73A0	At a time like this,↓White↓plays 1,
+0x7A73D4	and that stops Black↓from↓taking the stone.
+0x7A73FC	Now the White stone↓has three open sides.
+0x7A7430	This White 1 and the↓White △ are said to↓be connected.
 0x7A749C	Is that the image?
 0x7A74F8	Correct.
-0x7A752C	Even with black↓chasing,
-0x7A7588	if white keeps↓running,
+0x7A752C	Even with Black↓chasing,
+0x7A7588	if White keeps↓running,
 0x7A75B0	its sides grow, and it↓becomes harder to↓take.
 0x7A760C	However many stones↓are↓joined, never let your↓guard down.
 0x7A7638	But once every side is↓blocked, the stones↓are↓taken.
 0x7A769C	Now let's practice.
-0x7A76F0	Find the W stone in↓atari↓and capture it.
-0x7A7718	Take 8 W stones with↓4 B stones: correct.
+0x7A76F0	Find the White stone↓in atari and capture↓it.
+0x7A7718	Take 8 White stones↓with 4 Black stones:↓correct.
 0x7A774C	１－２↓Surround↓ ↓ ↓ ↓ДPlay
 0x7A7760	１－２↓Surround
 0x7A7798	You can't play there.
@@ -2166,22 +2166,22 @@
 0x7A8AD0	Go lets you place a↓stone↓wherever you like,
 0x7A8AF8	but as the game goes↓on,↓some points become↓illegal plays.
 0x7A8B4C	A shape like this:
-0x7A8B74	A is blocked on every↓side by white from↓the start.
+0x7A8B74	A is blocked on every↓side by White from↓the start.
 0x7A8BA4	On a point like A,↓held from the very↓start,
 0x7A8BCC	you may not place a↓stone.
 0x7A8BF4	This is an "illegal↓play".
 0x7A8C58	Points A and B become↓illegal plays too.
 0x7A8CAC	Illegal plays exist↓for whole groups too.
-0x7A8D04	For instance, if black↓plays 1 in this shape,
-0x7A8D2C	the two B stones have↓no point of their own.
-0x7A8D5C	Again, black 1 is↓illegal↓here.
+0x7A8D04	For instance, if Black↓plays 1 in this shape,
+0x7A8D2C	the two Black stones↓have no point of their↓own.
+0x7A8D5C	Again, Black 1 is↓illegal↓here.
 0x7A8DC0	However many stones↓there↓are,
 0x7A8DE8	you may not play where↓the opponent holds↓every side.
 0x7A8E38	Shapes like this,
 0x7A8EA0	and this one, no good.
 0x7A8F04	A few moves and you'll↓get used to it.
 0x7A8F2C	Now let's practice.
-0x7A8F80	Where may black not↓play?
+0x7A8F80	Where may Black not↓play?
 0x7A8FB4	１－３↓Illegal↓ ↓ ↓ ↓ДPlay
 0x7A8FC8	１－３↓Illegal
 0x7A9000	You can't play there.
@@ -2189,24 +2189,24 @@
 0x7A9090	Well done.
 0x7A90D4	An illegal play is a↓point you may not play↓on;
 0x7A90FC	but as the game goes↓on it↓can become legal.
-0x7A9150	At A, white holds all↓points, so black can't↓play there.
-0x7A91BC	But if a black stone↓comes like this, the W↓△ is in atari.
+0x7A9150	At A, White holds all↓points, so Black can't↓play there.
+0x7A91BC	But if a Black stone↓comes like this, the↓White △ is in atari.
 0x7A91E4	At a time like that .↓. .
-0x7A9220	black 1 may play there↓and↓take the White △.
+0x7A9220	Black 1 may play there↓and↓take the White △.
 0x7A927C	Quite so.
 0x7A92A4	An illegal play is↓legal↓when it captures↓stones.
 0x7A92D0	Only when it captures↓stones may you play an↓illegal point.
 0x7A9324	In a shape like this,↓A is an illegal play.
-0x7A9360	Black 1 will not work:↓point B is open, so↓the W △ lives.
+0x7A9360	Black 1 will not work:↓point B is open, so↓the White △ lives.
 0x7A9388	So whenever you cannot↓capture,
-0x7A93B0	black 1 may not be↓played.
+0x7A93B0	Black 1 may not be↓played.
 0x7A9414	When it captures, you↓may↓play it.
 0x7A943C	The same holds for↓larger↓groups.
 0x7A9488	A is illegal, but . .↓.
-0x7A94E0	once it looks like↓this,↓the W △ can be taken.
-0x7A951C	So black 1 may play↓and↓take the White △.
+0x7A94E0	once it looks like↓this, the White △ can↓be taken.
+0x7A951C	So Black 1 may play↓and↓take the White △.
 0x7A9580	Now let's practice.
-0x7A95D4	Seven △ points: which↓may black play on?
+0x7A95D4	Seven △ points: which↓may Black play on?
 0x7A9608	１－３↓Illegal↓ ↓ ↓ ↓ДPlay
 0x7A961C	１－３↓Illegal
 0x7A9670	That's a little off.
@@ -2217,19 +2217,19 @@
 0x7A97D4	cannot take one of↓your stones.
 0x7A97FC	But when it captures,↓you may play it.
 0x7A9824	Such points are called↓illegal plays.
-0x7808E0	Black and white stones
+0x7808E0	Black and White stones
 0x7808E4	Rook and bishop
 0x7808E8	Dice
 0x78095C	Which tool is used to↓play Go?
 0x7809C0	Go uses stones and a↓goban.
 0x780A80	Point sticks
-0x780A84	Black and white stones
+0x780A84	Black and White stones
 0x780A88	Playing cards
 0x780AFC	Which tool is used to↓play Go?
 0x780B60	Go uses stones and a↓goban.
 0x780C20	Diamond
 0x780C24	Tire
-0x780C28	Black and white stones
+0x780C28	Black and White stones
 0x780C9C	Which tool is used to↓play Go?
 0x780D00	Go uses stones and a↓goban.
 0x780E10	The crossing of lines
@@ -2249,50 +2249,50 @@
 0x7812A8	Reach
 0x781330	What do you call a group↓that one more move would↓capture?
 0x7813AC	A White group like this is↓said to be in atari.
-0x781540	Which of A-C takes the W↓stone in atari?
-0x7815C8	Now the W stones can be↓taken.
+0x781540	Which of A-C takes the White↓stone in atari?
+0x7815C8	Now the White stones can be↓taken.
 0x781620	A is still open, so this↓White△ cannot be taken.
-0x781830	Which of A-C takes the W↓stones?
-0x7818B8	Now the W stones can be↓taken.
+0x781830	Which of A-C takes the White↓stones?
+0x7818B8	Now the White stones can be↓taken.
 0x781910	A is still open, so this↓White△ cannot be taken.
-0x781B60	Which of A-C takes the W↓stones?
-0x781BE8	Now the W stones can be↓taken.
+0x781B60	Which of A-C takes the White↓stones?
+0x781BE8	Now the White stones can be↓taken.
 0x781C40	A is still open, so this↓White△ cannot be taken.
 0x781E90	Which of A-C defends the↓Black stone in atari?
 0x781F18	Now Black is not taken at↓once.
-0x781F70	When W plays W2, the B↓stones are captured.
+0x781F70	When White plays W2, the Black↓stones are captured.
 0x782180	Which of A-C defends the↓Black stone in atari?
 0x782208	Now Black is not taken at↓once.
-0x782260	When W plays W2, the B↓stones are captured.
+0x782260	When White plays W2, the Black↓stones are captured.
 0x782480	Which of A-C defends the↓Black stone in atari?
 0x782508	Now Black is not taken at↓once.
-0x782560	When W plays W2, the B↓stones are captured.
+0x782560	When White plays W2, the Black↓stones are captured.
 0x7827C0	Which of A-C defends the↓Black stone in atari?
 0x782848	Now Black is defended.
-0x7828A0	When W plays W2, the B↓stones are captured.
+0x7828A0	When White plays W2, the Black↓stones are captured.
 0x7828F0	And moves like W2 even↓threaten this Black stone.
-0x782948	When W plays W2, the B↓stones are captured.
-0x782BB0	Which of A-C takes the W↓stone in atari?
-0x782C38	Now the W stones can be↓taken.
-0x782C90	When W defends with W2,↓it cannot be taken.
-0x782EC0	Which of A-C takes the W↓stone in atari?
-0x782F48	Now the W stones can be↓taken.
-0x782FA0	When W defends with W2,↓it cannot be taken.
+0x782948	When White plays W2, the Black↓stones are captured.
+0x782BB0	Which of A-C takes the White↓stone in atari?
+0x782C38	Now the White stones can be↓taken.
+0x782C90	When White defends with W2,↓it cannot be taken.
+0x782EC0	Which of A-C takes the White↓stone in atari?
+0x782F48	Now the White stones can be↓taken.
+0x782FA0	When White defends with W2,↓it cannot be taken.
 0x783220	Where may Black not play↓(an illegal point):↓A, B or C?
-0x7832B4	W△ surrounds it on every↓side and edge, so
+0x7832B4	White△ surrounds it on every↓side and edge, so
 0x7832DC	Black may not play here.
 0x783334	A is still open here, so↓Black may play.
 0x783610	Where may Black not play↓(an illegal point):↓A, B or C?
-0x7836A4	W△ surrounds it on every↓side and edge, so
+0x7836A4	White△ surrounds it on every↓side and edge, so
 0x7836CC	Black may not play here.
 0x783724	A is still open here, so↓Black may play.
-0x783770	Diagonal W stones do not↓count.
+0x783770	Diagonal White stones do not↓count.
 0x783A00	Where may Black not play↓(an illegal point):↓A, B or C?
-0x783A94	W△ surrounds it on every↓side and edge, so
+0x783A94	White△ surrounds it on every↓side and edge, so
 0x783ABC	Black may not play here.
 0x783B14	A is still open here, so↓Black may play.
 0x783DC0	Where may Black not play↓(an illegal point):↓A, B or C?
-0x783E54	W△ surrounds it on every↓side and edge, so
+0x783E54	White△ surrounds it on every↓side and edge, so
 0x783E7C	Black may not play here.
 0x783ED4	A is still open here, so↓Black may play.
 0x784160	Where may Black not play↓(an illegal point):↓A, B or C?
@@ -2302,118 +2302,118 @@
 0x7845A4	Even a whole group may↓not play on if it ends↓fully surrounded.
 0x7845FC	A is still open here, so↓Black may play.
 0x784950	Where may Black not play↓(an illegal point):↓A, B or C?
-0x7849E4	W△ surrounds it on every↓side and edge, so
+0x7849E4	White△ surrounds it on every↓side and edge, so
 0x784A0C	Black may not play here.
-0x784A58	Even when W stones fill↓every side and edge,
-0x784A80	you may play in when the↓play captures W stones.
+0x784A58	Even when White stones fill↓every side and edge,
+0x784A80	you may play in when the↓play captures White stones.
 0x784AD8	A is still open here, so↓Black may play.
 0x784DF0	Where may Black not play↓(an illegal point):↓A, B or C?
-0x784E84	A is still open, so W△↓cannot be taken.
-0x784EAC	So B may not play here.
+0x784E84	A is still open, so White△↓cannot be taken.
+0x784EAC	So Black may not play here.
 0x784EF8	A play here captures the↓White stones, so
 0x784F20	Black may play here.
 0x785200	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78527C	This becomes B territory.
+0x78527C	This becomes Black territory.
 0x7852D0	25 moku in total.
-0x7852FC	This becomes W territory.
+0x7852FC	This becomes White territory.
 0x785350	16 moku in total.
 0x785384	Black wins by 9 moku.
 0x785690	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78570C	This becomes B territory.
+0x78570C	This becomes Black territory.
 0x785760	26 moku in total.
-0x78578C	This becomes W territory.
+0x78578C	This becomes White territory.
 0x7857E0	31 moku in total.
 0x785814	White wins by 5 moku.
 0x785B20	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x785B9C	This becomes B territory.
+0x785B9C	This becomes Black territory.
 0x785BF0	34 moku in total.
-0x785C1C	This becomes W territory.
+0x785C1C	This becomes White territory.
 0x785C70	17 moku in total.
 0x785CA4	Black wins by 17 moku.
 0x785FB0	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78602C	This becomes B territory.
+0x78602C	This becomes Black territory.
 0x786080	12 moku in total.
-0x7860AC	This becomes W territory.
+0x7860AC	This becomes White territory.
 0x786100	23 moku in total.
 0x786134	White wins by 11 moku.
 0x786440	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x7864BC	This becomes B territory.
+0x7864BC	This becomes Black territory.
 0x786510	23 moku in total.
-0x78653C	This becomes W territory.
+0x78653C	This becomes White territory.
 0x786590	26 moku in total.
 0x7865C4	White wins by 3 moku.
 0x7868D0	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78694C	This becomes B territory.
+0x78694C	This becomes Black territory.
 0x7869A0	19 moku in total.
-0x7869CC	This becomes W territory.
+0x7869CC	This becomes White territory.
 0x786A20	19 moku in total.
 0x786A54	The result is a draw.
 0x786D60	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x786DDC	This becomes B territory.
+0x786DDC	This becomes Black territory.
 0x786E30	25 moku in total.
-0x786E5C	This becomes W territory.
+0x786E5C	This becomes White territory.
 0x786EB0	13 moku in total.
 0x786EE4	Black wins by 12 moku.
-0x7871D0	B's turn. Where to play↓to take the W stones↓alive they never are?
-0x787264	Now W has only one eye,↓the one at A.
-0x7872BC	W2 plays, and the W group↓gets its 2 eyes.
-0x787510	B's turn. Where to play↓to take the W stones↓alive they never are?
+0x7871D0	Black's turn. Where to play to↓take White stones before they↓live?
+0x787264	Now White has only one eye,↓the one at A.
+0x7872BC	W2 plays, and the White group↓gets its 2 eyes.
+0x787510	Black's turn. Where to play to↓take White stones before they↓live?
 0x787598	Now White cannot make 2↓eyes.
-0x7875F0	W2 plays, and the W group↓gets its 2 eyes.
-0x787840	B's turn. Where to play↓to take the W stones↓alive they never are?
+0x7875F0	W2 plays, and the White group↓gets its 2 eyes.
+0x787840	Black's turn. Where to play to↓take White stones before they↓live?
 0x7878C8	Now White cannot make 2↓eyes.
-0x787920	W2 plays, and the W group↓gets its 2 eyes.
-0x787B50	B's turn. Where to play↓to take the W stones↓alive they never are?
-0x787BE4	Now W has only one eye,↓the one at A.
-0x787C3C	W2 plays, and the W group↓gets its 2 eyes.
-0x787EE0	B's turn. Where can B↓play to live?
-0x787F74	A and B are 2 eyes, so↓this B lives.
+0x787920	W2 plays, and the White group↓gets its 2 eyes.
+0x787B50	Black's turn. Where to play to↓take White stones before they↓live?
+0x787BE4	Now White has only one eye,↓the one at A.
+0x787C3C	W2 plays, and the White group↓gets its 2 eyes.
+0x787EE0	Black's turn. Where can Black↓play to live?
+0x787F74	A and B are 2 eyes, so↓this Black lives.
 0x787FC0	After B1, 2 eyes cannot↓be made.
 0x787FE8	Someday it will be↓surrounded and captured.
-0x788240	B's turn. Where can B↓play to live?
-0x7882D4	A and B are 2 eyes, so↓this B lives.
+0x788240	Black's turn. Where can Black↓play to live?
+0x7882D4	A and B are 2 eyes, so↓this Black lives.
 0x788320	After B1, 2 eyes cannot↓be made.
 0x788348	Someday it will be↓surrounded and captured.
-0x7885F0	B's turn. Where can B↓play to live?
+0x7885F0	Black's turn. Where can Black↓play to live?
 0x78869C	Against W2, B3 guards the↓eye at A.
 0x7886C4	There is an eye in the↓corner too: Black lives.
 0x78871C	B1 lets W2 play, so 2↓eyes cannot be made.
 0x788744	Someday it will be↓surrounded and captured.
-0x788A00	B's turn. Where can B↓play to live?
-0x788A94	W may play neither A nor↓B.
-0x788ABC	This is an eye too: B has↓2 eyes and lives.
+0x788A00	Black's turn. Where can Black↓play to live?
+0x788A94	White may play neither A nor↓B.
+0x788ABC	This is an eye too: Black has↓2 eyes and lives.
 0x788B14	B1 lets W2 play, so 2↓eyes cannot be made.
 0x788B3C	Someday it will be↓surrounded and captured.
 0x788E18	Black's turn. W1 has just↓taken a Black stone.
-0x788E60	Where may B play: A, B↓or C?
+0x788E60	Where may Black play: A, B↓or C?
 0x788EE8	B2 is a legal play.
 0x788F34	This is a kou: retaking↓it at once is forbidden.
 0x788F80	This is an illegal point↓- do not play here.
 0x789228	Black's turn. W1 has just↓taken a Black stone.
-0x789270	Where may B play: A, B↓or C?
+0x789270	Where may Black play: A, B↓or C?
 0x7892F8	B2 may play, since it↓takes a White stone.
 0x789344	This is a kou: retaking↓it at once is forbidden.
 0x789390	This is an illegal point↓- do not play here.
 0x789678	Black's turn. W1 has just↓taken a Black stone.
-0x7896C0	Where may B play: A, B↓or C?
+0x7896C0	Where may Black play: A, B↓or C?
 0x789748	B2 may play, since it↓takes a White stone.
 0x789794	This is a kou: retaking↓it at once is forbidden.
 0x7897E0	This is an illegal point↓- do not play here.
 0x789AC8	Black's turn. W1 has just↓taken a Black stone.
-0x789B10	Where may B play: A, B↓or C?
+0x789B10	Where may Black play: A, B↓or C?
 0x789B98	B2 may play, since it↓takes a White stone.
 0x789BE4	This is a kou: retaking↓it at once is forbidden.
 0x789C30	This is an illegal point↓- do not play here.
 0x789F08	Black's turn. W1 has just↓taken a Black stone.
-0x789F50	Where may B play: A, B↓or C?
-0x789FE4	B may play neither A nor↓B.
+0x789F50	Where may Black play: A, B↓or C?
+0x789FE4	Black may play neither A nor↓B.
 0x78A030	This is a kou: retaking↓it at once is forbidden.
 0x78A07C	This is an illegal point↓- do not play here.
-0x78A340	B△ and W□ are fighting.↓Where does B play?
-0x78A3C8	The top is a seki: neither↓B nor W should play.
+0x78A340	Black△ and White□ are↓fighting. Where does Black↓play?
+0x78A3C8	The top is a seki: neither↓Black nor White should play.
 0x78A414	If B1 attacks the White↓stones, Black itself falls↓into atari, and
 0x78A448	W2 captures it.
-0x78A770	Attack the top W stones.↓Where does B play?
+0x78A770	Attack the top White stones.↓Where does Black play?
 0x78A7F8	The top is a seki, so the↓White stones live.
 0x78A820	Black had better not play↓here.
 0x78A86C	If B1 attacks the White↓stones, Black itself falls↓into atari, and
@@ -2421,25 +2421,25 @@
 0x78A8D0	In this shape the White↓stones live.
 0x78AB90	The top Black stones are↓attacked. Where does Black↓play?
 0x78AC18	The top is a seki, so the↓Black stones live.
-0x78AC40	B must not add needless↓moves.
+0x78AC40	Black must not add needless↓moves.
 0x78AC8C	If B1 attacks the White↓stones,
-0x78ACC0	the shape ends up taking↓the three W△ stones, and↓B cannot live.
-0x78AFB0	B△ and W□ are fighting.↓Where does B play?
-0x78B038	The top is a seki: neither↓B nor W should play.
+0x78ACC0	the shape takes the three↓White△ stones, and Black↓cannot live.
+0x78AFB0	Black△ and White□ are↓fighting. Where does Black↓play?
+0x78B038	The top is a seki: neither↓Black nor White should play.
 0x78B084	If B1 attacks the White↓stones, Black itself falls↓into atari, and
 0x78B0B8	W2 captures it.
 0x78B104	This move only weakens↓your own stones.
-0x78B12C	No W play is even needed:↓this B group is already↓dead.
-0x78B580	Attack the top W stones.↓Where does B play?
+0x78B12C	No White play is even needed:↓this Black group is already↓dead.
+0x78B580	Attack the top White stones.↓Where does Black play?
 0x78B608	The top is a seki, so the↓White stones live.
 0x78B630	Black had better not play↓here.
 0x78B67C	This move only weakens↓your own stones.
-0x78B6A4	No W play is even needed:↓the B stones are already↓taken, so
-0x78B6CC	W too has lived in a big↓way.
+0x78B6A4	No White play is needed: the↓Black stones are already↓taken, so
+0x78B6CC	White too has lived in a big↓way.
 0x78B718	If B1 attacks the White↓stones, Black itself falls↓into atari, and
 0x78B74C	W2 captures it.
 0x78B77C	In this shape the White↓stones live.
-0x78BAA0	B's turn. Put W△ in↓atari neatly, and
+0x78BAA0	Black's turn. Put White△ in↓atari neatly, and
 0x78BAC8	which one captures: A-C?
 0x78BB5C	B1 ataris first; even↓when W2 runs,
 0x78BBA8	Atari like this drives it↓to the edge and takes↓it.
@@ -2447,7 +2447,7 @@
 0x78BC28	W2 plays and White△↓escapes.
 0x78BC74	B1 does not put White△↓in atari.
 0x78BCA8	W2 plays and defends↓White△.
-0x78C050	B's turn. Put W△ in↓atari neatly, and
+0x78C050	Black's turn. Put White△ in↓atari neatly, and
 0x78C078	which one captures: A-C?
 0x78C10C	B1 ataris first; even↓when W2 runs,
 0x78C158	Atari like this drives it↓to the edge and takes↓it.
@@ -2455,7 +2455,7 @@
 0x78C1D8	W2 plays and White△↓escapes.
 0x78C224	B1 does not put White△↓in atari.
 0x78C258	W2 plays and defends↓White△.
-0x78C590	B's turn. Put W△ in↓atari neatly, and
+0x78C590	Black's turn. Put White△ in↓atari neatly, and
 0x78C5B8	which one captures: A-C?
 0x78C64C	B1 ataris first; even↓when W2 runs,
 0x78C680	It is still in atari, so↓B3 captures.
@@ -2463,7 +2463,7 @@
 0x78C700	W2 plays and White△↓escapes.
 0x78C74C	B1 does not put White△↓in atari.
 0x78C780	W2 plays and defends↓White△.
-0x78CAB0	B's turn. Put W△ in↓atari neatly, and
+0x78CAB0	Black's turn. Put White△ in↓atari neatly, and
 0x78CAD8	which one captures: A-C?
 0x78CB6C	B1 ataris first; even↓when W2 runs,
 0x78CBA0	It is still in atari, so↓B3 captures.
@@ -2471,7 +2471,7 @@
 0x78CC20	W2 plays and White△↓escapes.
 0x78CC6C	B1 does not put White△↓in atari.
 0x78CCA0	W2 plays and defends↓White△.
-0x78CFB0	B's turn. Put W△ in↓atari neatly, and
+0x78CFB0	Black's turn. Put White△ in↓atari neatly, and
 0x78CFD8	which one captures: A-C?
 0x78D06C	B1 ataris first; even↓when W2 runs,
 0x78D0A0	It is still in atari, so↓B3 captures.
@@ -2479,7 +2479,7 @@
 0x78D120	W2 plays and White△↓escapes.
 0x78D16C	B1 starts with atari, then
 0x78D1A0	W2 plays and defends↓White△.
-0x78D4F0	B's turn. Put W△ in↓atari neatly, and
+0x78D4F0	Black's turn. Put White△ in↓atari neatly, and
 0x78D518	which one captures: A-C?
 0x78D5AC	B1 ataris first; even↓when W2 runs,
 0x78D5E0	It is still in atari, so↓B3 captures.
@@ -2487,16 +2487,16 @@
 0x78D660	W2 plays and White△↓escapes.
 0x78D6AC	B1 does not put White△↓in atari.
 0x78D6E0	W2 plays and defends↓White△.
-0x78DA40	B's turn. Put W△ in↓atari neatly, and
+0x78DA40	Black's turn. Put White△ in↓atari neatly, and
 0x78DA68	which one captures: A-C?
 0x78DAFC	B1 ataris first; even↓when W2 runs,
 0x78DB30	It is still in atari, so↓B3 captures.
 0x78DB7C	B1 does not put White△↓in atari.
-0x78DBC8	W2 and W4 run W△ out to↓the right.
+0x78DBC8	W2 and W4 run White△ out to↓the right.
 0x78DC14	B1 starts with atari, then
 0x78DC48	W2 plays and White△↓escapes.
 0x78DC90	B3 gives chase, but W4↓ataris Black□.
-0x78E000	B's turn. Put W△ in↓atari neatly, and
+0x78E000	Black's turn. Put White△ in↓atari neatly, and
 0x78E028	which one captures: A-C?
 0x78E0BC	B1 ataris first; even↓when W2 runs,
 0x78E0F0	It is still in atari, so↓B3 captures.
@@ -2504,80 +2504,80 @@
 0x78E170	W2 plays and White△↓escapes.
 0x78E1BC	B1 does not put White△↓in atari.
 0x78E1F0	W2 plays and defends↓White△.
-0x78E530	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78E530	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x78E5C4	If B1 ataris White△, even↓when W2 runs,
 0x78E610	A ladder like this chases↓it to the edge and takes↓it.
 0x78E65C	B1 starts with atari, then
-0x78E6A4	After W2 and W4 run, B□↓falls into atari.
+0x78E6A4	After W2 and W4 run, Black□↓falls into atari.
 0x78E6F0	B1 does not put White△↓in atari.
 0x78E724	W2 plays and escapes.
-0x78EAD0	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78EAD0	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x78EB64	If B1 ataris White△, even↓when W2 runs,
 0x78EBB0	A ladder like this chases↓it to the edge and takes↓it.
 0x78EBFC	B1 starts with atari, then
 0x78EC30	W2 runs and the chase↓ends there.
 0x78EC7C	B1 does not put White△↓in atari.
 0x78ECB0	W2 plays and escapes.
-0x78F040	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78F040	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x78F0D4	If B1 ataris White△, even↓when W2 runs,
 0x78F120	A ladder like this chases↓it to the edge and takes↓it.
 0x78F16C	B1 starts with atari, then
 0x78F1A0	W2 runs and the chase↓ends there.
 0x78F1EC	B1 does not put White△↓in atari.
 0x78F220	W2 plays and escapes.
-0x78F5B0	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78F5B0	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x78F644	If B1 ataris White△, even↓when W2 runs,
 0x78F690	A ladder like this chases↓it to the edge and takes↓it.
 0x78F6DC	B1 does not put White△↓in atari.
 0x78F728	W2 and W4 play, and the↓White stones escape.
 0x78F774	B1 starts with atari, then
-0x78F7BC	After W2 runs, B□ falls↓into atari.
-0x78FB80	B's turn. Which of A-C↓takes W△ with a ladder?
+0x78F7BC	After W2 runs, Black□ falls↓into atari.
+0x78FB80	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x78FC14	If B1 ataris White△, even↓when W2 runs,
 0x78FC60	A ladder like this chases↓it to the edge and takes↓it.
 0x78FCAC	B1 starts with atari, then
 0x78FCE0	W2 runs and the chase↓ends there.
 0x78FD2C	B1 does not put White△↓in atari.
 0x78FD60	W2 plays and escapes.
-0x790140	B's turn. Which of A-C↓takes W△ with a ladder?
+0x790140	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x7901D4	If B1 ataris White△, even↓when W2 runs,
 0x790220	A ladder like this chases↓it to the edge and takes↓it.
 0x79026C	B1 starts with atari, then
 0x7902B4	When W2 and W4 run, you↓crash into White□.
 0x790300	B1 does not put White△↓in atari.
 0x790334	W2 plays and escapes.
-0x7906F0	B's turn. Which of A-C↓takes W△ with a ladder?
+0x7906F0	Black's turn. Which of A-C↓takes White△ with a ladder?
 0x790784	If B1 ataris White△, even↓when W2 runs,
 0x7907D0	A ladder like this chases↓it to the edge and takes↓it.
 0x79081C	B1 starts with atari, then
 0x790864	When W2 and W4 run, you↓crash into White□.
 0x7908B0	B1 does not put White△↓in atari.
 0x7908E4	W2 plays and escapes.
-0x790C70	B's turn. Which of A-C↓takes W△ with snapback?
+0x790C70	Black's turn. Which of A-C↓takes White△ with snapback?
 0x790D04	B1 plays; even when W2↓takes one Black stone,
 0x790D38	B3 captures a large group.
 0x790D84	The White stone can be put↓in atari, but
 0x790DB8	W2 defends, and there is↓no more play left.
 0x790E10	W2 defends, and there is↓no more play left.
-0x7910E0	B's turn. Which of A-C↓takes W△ with snapback?
+0x7910E0	Black's turn. Which of A-C↓takes White△ with snapback?
 0x791174	B1 plays; even when W2↓takes one Black stone,
 0x7911A8	B3 captures a large group.
 0x7911F4	The White stone can be put↓in atari, but
 0x791228	W2 defends, and there is↓no more play left.
 0x791280	W2 defends, and there is↓no more play left.
-0x791560	B's turn. Which of A-C↓takes W△ with snapback?
+0x791560	Black's turn. Which of A-C↓takes White△ with snapback?
 0x7915F4	B1 plays; even when W2↓takes one Black stone,
 0x791628	B3 captures a large group.
 0x791674	The White stone can be put↓in atari, but
 0x7916A8	W2 defends, and there is↓no more play left.
 0x791700	W2 defends, and there is↓no more play left.
-0x791A10	B's turn. Which of A-C↓takes W△ with snapback?
+0x791A10	Black's turn. Which of A-C↓takes White△ with snapback?
 0x791AA4	B1 plays; even when W2↓takes one Black stone,
 0x791AD8	B3 captures a large group.
 0x791B30	W2 defends, and there is↓no more play left.
 0x791B7C	The White stone can be put↓in atari, but
 0x791BB0	W2 defends, and there is↓no more play left.
-0x791E90	B's turn. Which of A-C↓takes W△ with snapback?
+0x791E90	Black's turn. Which of A-C↓takes White△ with snapback?
 0x791F24	B1 plays; even when W2↓takes one Black stone,
 0x791F58	B3 captures a large group.
 0x791FB0	W2 defends, and there is↓no more play left.
@@ -2591,7 +2591,7 @@
 0x7924C8	W2 defends, and there is↓no more play left.
 0x792810	Black's turn. Which of A-C↓takes White△ by oiotoshi?
 0x7928A4	B1 is captured, but
-0x7928D8	B3 puts two W stones in↓atari.
+0x7928D8	B3 puts two White stones in↓atari.
 0x79290C	Even if W4 defends the↓atari,
 0x792940	The whole group is still↓in atari, so B5 takes it.
 0x79298C	The White stone can be put↓in atari, but
@@ -2622,7 +2622,7 @@
 0x793C90	Black's turn. Which of A-C↓takes White△?
 0x793D3C	Against W2, B3, and
 0x793D88	Against W4, B5 blocks and↓captures the White stones.
-0x793DE0	If W2 runs, the W stones↓cannot be taken.
+0x793DE0	If W2 runs, the White stones↓cannot be taken.
 0x7940E0	Black's turn. Which of A-C↓takes White△?
 0x79418C	Against W2, B3, and
 0x7941D8	Against W4, B5 blocks and↓captures the White stones.
@@ -2631,7 +2631,7 @@
 0x794620	Black's turn. Which of A-C↓takes White△?
 0x7946CC	Against W2, B3, and
 0x794718	Against W4, B5 blocks and↓captures the White stones.
-0x794770	If W2 runs, the W stones↓cannot be taken.
+0x794770	If W2 runs, the White stones↓cannot be taken.
 0x7947BC	The White stone can be put↓in atari, but
 0x794808	W2, W4 and W6 run, and↓the White stones escape.
 0x794B50	Black's turn. Which of A-C↓takes White△?
@@ -2639,103 +2639,103 @@
 0x794C48	Against W4, B5 blocks and↓captures the White stones.
 0x794C94	The White stone can be put↓in atari, but
 0x794CE0	W2 and W4 run away, and↓the White stones escape.
-0x794D38	If W2 runs, the W stones↓cannot be taken.
+0x794D38	If W2 runs, the White stones↓cannot be taken.
 0x7950A0	Black's turn. Which of A-C↓takes White△?
 0x79514C	Against W2, B3, and
 0x795198	Against W4, B5 blocks and↓captures the White stones.
-0x7951F0	If W2 runs, the W stones↓cannot be taken.
+0x7951F0	If W2 runs, the White stones↓cannot be taken.
 0x79523C	The White stone can be put↓in atari, but
 0x795288	W2 and W4 run away, and↓the White stones escape.
 0x7955D0	Black's turn. Which of A-C↓takes White△?
 0x79567C	Against W2, B3, and
 0x7956C8	Against W4, B5 blocks and↓captures the White stones.
-0x795720	If W2 runs, the W stones↓cannot be taken.
+0x795720	If W2 runs, the White stones↓cannot be taken.
 0x795790	W2 and W4 run away, and↓the White stones escape.
 0x795AC0	Black's turn. Which of A-C↓takes White△?
 0x795B6C	Against W2, B3, and
 0x795BB8	Against W4, B5 blocks and↓captures the White stones.
 0x795C04	The White stone can be put↓in atari, but
 0x795C50	W2 and W4 run away, and↓the White stones escape.
-0x796020	B's turn. Which of A-C↓saves the top B stones?
+0x796020	Black's turn. Which of A-C↓saves the top Black stones?
 0x7960B4	B1 ataris White△, and
 0x7960E8	if W2 plays to defend,
 0x79611C	B3 makes A and B into↓eyes.
 0x79614C	Black lives with 2 eyes.
-0x796190	Even if W ignores it, B↓has no room for 2 eyes.
+0x796190	Even if White ignores it,↓Black has no room for 2 eyes.
 0x7961E8	One eye can be made at↓A, but
 0x79621C	If W2 plays, no second↓eye can be made.
 0x796268	B3 meets W4, and Black can↓not even break out.
-0x7965D0	B's turn. Which of A-C↓saves the top B stones?
+0x7965D0	Black's turn. Which of A-C↓saves the top Black stones?
 0x796664	W2 plays to keep A from↓becoming an eye, but
 0x796698	B3 makes eyes of B and C,↓and lives.
 0x7966F0	W2 crowds the space↓down.
 0x796724	Even if B3 widens the↓space,
 0x796758	After W4's 3-moku nakade↓there is only one eye.
 0x7967B0	The space is wide, but↓W2's 5-moku nakade leaves↓only one eye.
-0x796BB0	B's turn. Which of A-C↓saves the top B stones?
+0x796BB0	Black's turn. Which of A-C↓saves the top Black stones?
 0x796C44	Secure the eye at A↓like this; if↓W2 runs through the center,
 0x796C78	B3 captures them all.
 0x796CAC	Even if W4 retakes,
 0x796CE0	B5 makes the 2 eyes.
 0x796D38	If W2 plays, Black△ is in↓atari and A becomes a↓fake eye, so
 0x796D60	2 eyes cannot be made.
-0x796DB8	B1 takes W stones and A↓becomes an eye, but
+0x796DB8	B1 takes White stones and A↓becomes an eye, but
 0x796DEC	W2 uses the uchi-oki↓tesuji.
 0x796E38	W4 is not really needed,↓but
 0x796E60	If W4 plays, Black△ is in↓atari: that eye is fake.
-0x797210	B's turn. Which of A-C↓saves the top B stones?
+0x797210	Black's turn. Which of A-C↓saves the top Black stones?
 0x7972A4	B1 secures the eye at A,↓and
 0x7972D8	even if W2 plays to stop↓the eye at B,
 0x79730C	B3 makes the eye at C.
 0x797364	Even B1's widening fails:↓W2 ends all 2-eye hopes.
-0x7976A0	B's turn. Which of A-C↓saves the top B stones?
-0x797734	B1 widens: now W can only↓attack with W2.
+0x7976A0	Black's turn. Which of A-C↓saves the top Black stones?
+0x797734	B1 widens: now White can only↓attack with W2.
 0x797768	But Black retakes with B3,↓and
-0x7977B4	after W4 and B5, A and B↓become eyes: B lives.
+0x7977B4	after W4 and B5, A and B↓become eyes: Black lives.
 0x79780C	One eye can be made at↓A, but
 0x797840	If W2 plays, no second↓eye can be made.
-0x79788C	Even if W ignores it, B↓has no room for 2 eyes.
-0x797BB0	B's turn. Which of A-C↓saves the top B stones?
-0x797C38	B1 attacks one W stone,↓making that spot an eye.
-0x797C84	Up to B3, A and B become↓eyes: B has 2 eyes.
-0x797CDC	W2 defends; B has no clue↓for a second eye.
+0x79788C	Even if White ignores it,↓Black has no room for 2 eyes.
+0x797BB0	Black's turn. Which of A-C↓saves the top Black stones?
+0x797C38	B1 attacks one White stone,↓making that spot an eye.
+0x797C84	Up to B3, A and B become↓eyes: Black has 2 eyes.
+0x797CDC	W2 defends; Black has no clue↓for a second eye.
 0x797F90	Black's turn. Which of A-C↓takes the White stones?
 0x798024	Now White has only the one↓eye at A.
-0x79804C	The W stones are captured↓and cannot live.
-0x7980A4	If W2 plays, A and B are↓2 eyes: this W lives.
+0x79804C	The White stones are captured↓and cannot live.
+0x7980A4	If W2 plays, A and B are↓2 eyes: this White lives.
 0x798350	Black's turn. Which of A-C↓takes the White stones?
 0x7983E4	Now White has only the one↓eye at A.
-0x79840C	The W stones are captured↓and cannot live.
-0x798464	W2 plays and takes one B↓stone, and
-0x798498	A and B are 2 eyes: this↓W lives.
+0x79840C	The White stones are captured↓and cannot live.
+0x798464	W2 plays and takes one Black↓stone, and
+0x798498	A and B are 2 eyes: this↓White lives.
 0x7987B0	Black's turn. Which of A-C↓takes the White stones?
 0x798844	playing B1 means that when↓B3 fills the dame later,
-0x79886C	the three W△ stones fall↓into atari.
-0x7988A0	B can play in A, so A is↓a fake eye.
+0x79886C	the three White△ stones fall↓into atari.
+0x7988A0	Black can play in A, so A is↓a fake eye.
 0x7988D0	So White has only one eye.
-0x798920	If W2 plays, A and B are↓2 eyes: this W lives.
+0x798920	If W2 plays, A and B are↓2 eyes: this White lives.
 0x798C80	Black's turn. Which of A-C↓takes the White stones?
 0x798D08	B1 is the technique↓called uchi-oki.
 0x798D3C	Even if W2 captures,
-0x798D70	B3 puts W△ in atari, and
-0x798DA4	B can play in A, so A is↓a fake eye.
-0x798DD4	In a real game B may skip↓B3;
-0x798DFC	as it stands this W group↓is not alive.
-0x798E4C	If W2 plays, A and B are↓2 eyes: this W lives.
+0x798D70	B3 puts White△ in atari, and
+0x798DA4	Black can play in A, so A is↓a fake eye.
+0x798DD4	In a real game Black may skip↓B3;
+0x798DFC	as it stands this White group↓is not alive.
+0x798E4C	If W2 plays, A and B are↓2 eyes: this White lives.
 0x799140	Black's turn. Which of A-C↓takes the White stones?
-0x7991C8	A play here keeps W from↓making 2 eyes.
-0x7991F0	The W stones are captured↓and cannot live.
+0x7991C8	A play here keeps White from↓making 2 eyes.
+0x7991F0	The White stones are captured↓and cannot live.
 0x799248	If W2 plays, B1 is taken,↓and
-0x79927C	A and B are 2 eyes: this↓W lives.
+0x79927C	A and B are 2 eyes: this↓White lives.
 0x799550	Black's turn. Which of A-C↓takes the White stones?
-0x7995D8	A play here keeps W from↓making 2 eyes.
-0x799600	The W stones are captured↓and cannot live.
-0x799658	once W2 takes B1, W has 3↓eyes!
-0x7996B0	if W2 plays here, W gets↓3 eyes!
+0x7995D8	A play here keeps White from↓making 2 eyes.
+0x799600	The White stones are captured↓and cannot live.
+0x799658	once W2 takes B1, White has 3↓eyes!
+0x7996B0	if W2 plays here, White gets↓3 eyes!
 0x799930	Black's turn. Which of A-C↓takes the White stones?
-0x7999B8	A play here keeps W from↓making 2 eyes.
-0x7999E0	The W stones are captured↓and cannot live.
-0x799A38	If W2 plays, A and B are↓2 eyes: this W lives.
+0x7999B8	A play here keeps White from↓making 2 eyes.
+0x7999E0	The White stones are captured↓and cannot live.
+0x799A38	If W2 plays, A and B are↓2 eyes: this White lives.
 0x799D00	Black's turn. The next↓move: which of A-C?
 0x799D88	Taking the open corner↓first is the biggest↓point on the board.
 0x799DD4	A big move that makes the↓top into territory, but
@@ -2758,112 +2758,112 @@
 0x79AB30	Guards the lower-right↓corner, but too↓stiff - falls behind.
 0x79ADD0	Black's turn. The next↓move: which of A-C?
 0x79AE7C	B1 and B3 extend firmly,↓and
-0x79AEA4	B connects to the right,↓trapping the top W stones.
+0x79AEA4	Black connects to the right,↓trapping the top White stones.
 0x79AEF0	B1 heads for the center,↓but
 0x79AF3C	a ladder like this↓captures it.
 0x79AFAC	W2's atari leaves Black no↓escape.
 0x79B310	Black's turn. The next↓move: which of A-C?
-0x79B3BC	B's stones connect,↓and they cut apart↓the top and left↓W stones.
+0x79B3BC	Black stones connect, and cut↓apart the top and left White↓stones.
 0x79B414	W2 cuts them.
 0x79B460	After W4, two Black stones↓look isolated on the left.
 0x79B4B8	W2 gets played.
-0x79B504	After W6, three B stones↓look isolated on the left.
-0x79B830	B's turn. Which next move↓escapes the left B↓stones: A, B or C?
-0x79B8B8	B1's one-space jump lets↓the left B group escape.
+0x79B504	After W6, three Black stones↓look isolated on the left.
+0x79B830	Black's turn. Which move↓escapes the left Black stones:↓A, B or C?
+0x79B8B8	B1's one-space jump lets↓the left Black group escape.
 0x79B904	Black's link is solid but↓slow, and
 0x79B938	W2 plays and shuts the↓left Black group in.
 0x79B984	Black's stones are too far↓apart to connect, so
 0x79B9B8	W2 plays and shuts the↓left Black group in.
 0x79BC60	Black's turn. The next↓move: which of A-C?
-0x79BD0C	B territory on the right↓half grows and the W↓territory shrinks.
+0x79BD0C	Right-half Black territory↓grows and White territory↓shrinks.
 0x79BD34	Black is ahead.
 0x79BDA4	Not a bad move, but W2 and↓W4 answer, and the game↓stays unclear.
 0x79BDF0	There is no need to play↓this stiffly.
 0x79BE3C	W2 and W4 widen their↓frame; White is now ahead.
-0x79C170	B's turn. Which of A-C↓keeps the upper-right↓W off the bottom?
-0x79C21C	B1 and B3 drive the fight↓toward the right B group,↓so
-0x79C244	the W stones can be sealed↓in.
+0x79C170	Black's turn. Which of A-C↓keeps upper-right White off↓the bottom?
+0x79C21C	B1 and B3 drive the fight↓toward the right Black group,↓so
+0x79C244	the White stones can be sealed↓in.
 0x79C29C	Black moves too slowly; W2↓runs away easily.
-0x79C2E8	Not a bad move, but W's↓escape road stays open,↓so
+0x79C2E8	Not a bad move, but White's↓escape road stays open,↓so
 0x79C31C	W2 escapes.
-0x79C600	B's turn. Which next move↓escapes the bottom B↓stones: A, B or C?
+0x79C600	Black's turn. Which move↓escapes the bottom Black↓stones: A-C?
 0x79C688	B1 connects while heading↓for the center.
 0x79C6D4	Against W2, B3 pushes into↓the center.
 0x79C72C	B1 crashes into White△.
-0x79C778	Up to W4, B is sealed into↓the bottom.
+0x79C778	Up to W4, Black is sealed into↓the bottom.
 0x79C7E8	It presses a bit too far:↓the link breaks and W4↓cuts.
-0x79CB60	B's turn. Which of A-C↓escapes the upper-right↓B stones?
+0x79CB60	Black's turn. Which of A-C↓escapes the upper-right↓Black stones?
 0x79CBE8	B1 connects while heading↓for the center.
 0x79CC34	Against W2, B3 connects,↓and
 0x79CC80	Against W4, B5 pushes into↓the center.
 0x79CCD8	It presses a bit too far:↓the link breaks and W2↓cuts.
 0x79CD30	B1 crashes into White△.
-0x79CD7C	Up to W4, B is sealed into↓the upper-right corner.
-0x79D0E0	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79CD7C	Up to W4, Black is sealed into↓the upper-right corner.
+0x79D0E0	Black's turn. Which move makes↓top Black territory: A, B or↓C?
 0x79D18C	Against W2, B3 blocks and↓the top becomes Black↓territory.
 0x79D1D8	It has clung to a White↓stone.
 0x79D224	W2's hane, then W4 and↓W6 follow, and
 0x79D24C	The top turns into White↓territory instead.
 0x79D2A4	A sound extension, but W2↓plays and
 0x79D2CC	White territory grows too.
-0x79D5E0	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79D5E0	Black's turn. Which move makes↓top Black territory: A, B or↓C?
 0x79D674	With Black△ there, keep a↓firm link to it and
 0x79D69C	keep White out of the top.
-0x79D70C	Without B△ it would be↓correct; B territory can↓still widen more.
+0x79D70C	Without Black△ it is correct;↓Black territory can still↓widen.
 0x79D758	B1 does not guard the top↓Black territory.
-0x79D78C	B territory shrinks a lot.
-0x79DA50	B's turn. Which next move↓makes the top B territory↓: A, B or C?
-0x79DAE4	B1 blocks, and W cannot↓enter the top B territory.
+0x79D78C	Black territory shrinks a lot.
+0x79DA50	Black's turn. Which move makes↓top Black territory: A, B or↓C?
+0x79DAE4	B1 blocks, and White cannot↓enter the top Black territory.
 0x79DB3C	W2 slips in, and
 0x79DB88	after W4 even B1 is taken.
 0x79DBF8	After B1, W2 breaks in.
-0x79DF20	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79DF20	Black's turn. Which move makes↓top Black territory: A, B or↓C?
 0x79DFCC	Against W2, B3 blocks and↓the top becomes Black↓territory.
 0x79E018	It has clung to a White↓stone.
 0x79E064	W2's hane, then W4 and↓W6 follow, and
 0x79E08C	The top turns into White↓territory instead.
 0x79E0D8	B1 does not guard the top↓Black territory.
-0x79E10C	B territory shrinks a lot.
-0x79E410	B's turn. Which next move↓makes the top B territory↓: A, B or C?
+0x79E10C	Black territory shrinks a lot.
+0x79E410	Black's turn. Which move makes↓top Black territory: A, B or↓C?
 0x79E4BC	Against W2, B3 blocks and↓the top becomes Black↓territory.
 0x79E508	The play leaves a gap.
-0x79E554	W2 starts at B's weakness,↓and the top B territory↓is ravaged.
-0x79E5C4	A sound play, but the B↓territory could widen↓more.
-0x79E890	B's turn. Which next move↓makes the top B territory↓: A, B or C?
-0x79E918	This makes the top into B↓territory.
+0x79E554	W2 hits Black's weakness, and↓the top Black territory is↓ravaged.
+0x79E5C4	A sound play, but the Black↓territory could widen↓more.
+0x79E890	Black's turn. Which move makes↓top Black territory: A, B or↓C?
+0x79E918	This makes the top into Black↓territory.
 0x79E970	If W2 breaks out, the top↓Black territory is broken.
-0x79EBA0	B's turn. Which move↓makes the upper-right↓corner B's territory?
-0x79EC28	This makes the upper-right↓corner into B territory.
-0x79EC80	If W2 breaks out, the↓upper-right B territory↓is broken.
-0x79EEB0	B's turn. Which next move↓makes the upper-left↓corner B territory?
-0x79EF38	B1 blocks and guards the B↓territory.
+0x79EBA0	Black's turn. Which move makes↓upper-right corner Black↓territory?
+0x79EC28	This makes the upper-right↓corner into Black territory.
+0x79EC80	If W2 breaks out, the↓upper-right Black territory↓is broken.
+0x79EEB0	Black's turn. Which move makes↓upper-left corner Black↓territory?
+0x79EF38	B1 blocks and guards the Black↓territory.
 0x79EF84	Against W2, B3 blocks.
 0x79EFDC	Then W2 breaks deep into↓the Black territory.
-0x79F250	B's turn. Which next move↓makes the top B territory↓: A, B or C?
-0x79F2E4	It swallows W△ and makes↓the top largely B↓territory.
-0x79F33C	If W2 plays and links W△,↓the B territory breaks.
-0x79F5D0	B's turn. Which move of↓A-C invades the top W↓territory?
+0x79F250	Black's turn. Which move makes↓top Black territory: A, B or↓C?
+0x79F2E4	It swallows White△ and makes↓the top largely Black↓territory.
+0x79F33C	If W2 plays and links White△,↓the Black territory breaks.
+0x79F5D0	Black's turn. Which move of↓A-C invades the top White↓territory?
 0x79F67C	Play B1 through B3, and
-0x79F6A4	the W stones split↓left from right -↓the W territory is↓broken.
-0x79F6FC	W2 defends and the top W↓territory solidifies.
-0x79F990	B's turn. Which move of↓A-C breaks the↓upper-right W territory?
+0x79F6A4	White stones split left from↓right - White territory is↓broken.
+0x79F6FC	W2 defends and the top White↓territory solidifies.
+0x79F990	Black's turn. Which of A-C↓breaks upper-right White↓territory?
 0x79FA24	Enter with a firm link to↓Black△, and
 0x79FA4C	the White territory can be↓broken.
 0x79FAA4	W2 blocks; B1 cannot live,↓and
 0x79FACC	the upper-right corner↓becomes White territory.
-0x79FDA0	B's turn. Which move of↓A-C shrinks the top W↓territory?
-0x79FE4C	Enter with a firm link to↓B△ and W has no play.
+0x79FDA0	Black's turn. Which move of↓A-C shrinks the top White↓territory?
+0x79FE4C	Enter with a firm link to↓Black△ and White has no play.
 0x79FEBC	W2 cuts the invader from↓home, and the Black stones↓entering die.
 0x79FF08	This move does not shrink↓the White territory.
-0x79FF3C	If W2 plays, the top↓becomes full W territory.
-0x7A0280	B's turn. Which move of↓A-C invades the top W↓territory?
-0x7A0314	Play B1 and the W△ stones↓are taken.
-0x7A0360	Take this stone: the top W↓territory breaks.
-0x7A03B8	W2 plays and takes B△ and↓B1, so
+0x79FF3C	If W2 plays, the top↓becomes full White territory.
+0x7A0280	Black's turn. Which move of↓A-C invades the top White↓territory?
+0x7A0314	Play B1 and the White△ stones↓are taken.
+0x7A0360	Take this stone: the top White↓territory breaks.
+0x7A03B8	W2 plays and takes Black△ and↓B1, so
 0x7A03E0	the White territory can no↓longer be broken.
-0x7A0438	Once W2 guards here, the W↓territory can no longer be↓broken.
+0x7A0438	Once W2 guards here, the White↓territory can no longer be↓broken.
 0x7A0780	Black's turn.
-0x7A07A8	Which of A-C settles↓the border between↓top B and W territory?
+0x7A07A8	Which of A-C settles the top↓Black-White territory border?
 0x7A0854	B1 hanes and B3 connects:↓the hane-connect tesuji↓of the endgame.
 0x7A08AC	If W2 plays, B1 is↓swallowed up.
 0x7A08D4	B1 advanced too far.
@@ -2872,9 +2872,9 @@
 0x7A0C10	Black's turn. Where is the↓next move?
 0x7A0C98	Guard here and the Black↓territory is complete.
 0x7A0CF0	If W2 cuts, Black△ cannot↓escape.
-0x7A0D3C	The top B territory drops↓sharply now.
+0x7A0D3C	The top Black territory drops↓sharply now.
 0x7A0D94	If W1 cuts, Black△ cannot↓escape.
-0x7A0DE0	The top B territory drops↓sharply now.
+0x7A0DE0	The top Black territory drops↓sharply now.
 0x7A1110	Black's turn. The next↓move: which of A-C?
 0x7A11BC	B1 hanes and B3 connects:↓the hane-connect tesuji↓of the endgame.
 0x7A1214	If W2 plays, B1 is↓swallowed up.
@@ -2893,9 +2893,9 @@
 0x7A1B7C	Which of A-C is the next↓move?
 0x7A1C10	Playing B2, even when W3↓cuts,
 0x7A1C44	B4's atari takes W1. W1↓had advanced too far.
-0x7A1C9C	It takes no W stone and↓does not guard the top B↓territory either.
+0x7A1C9C	It takes no White stone and↓guards no top Black territory↓either.
 0x7A1CF4	The top Black territory is↓guarded.
-0x7A1D1C	But the chance to attack W↓hard was missed.
+0x7A1D1C	But the chance to attack White↓hard was missed.
 0x7A2078	Black's turn. W1 has just↓played.
 0x7A20AC	Which of A-C is the next↓move?
 0x7A2134	B2 guards the top Black↓territory.
@@ -2907,12 +2907,12 @@
 0x7A2590	Black's turn. Where is the↓next move?
 0x7A2618	Guard here and the Black↓territory is complete.
 0x7A2670	If W2 cuts, Black△ cannot↓escape.
-0x7A26BC	The top B territory drops↓sharply now.
+0x7A26BC	The top Black territory drops↓sharply now.
 0x7A2714	If W1 cuts, Black△ cannot↓escape.
-0x7A2760	The top B territory drops↓sharply now.
+0x7A2760	The top Black territory drops↓sharply now.
 0x7A2AA0	Black's turn. Where is the↓next move?
-0x7A2B34	B1 is a double atari: W△↓and W□ are both in↓atari at once.
-0x7A2B80	Against W2, B3 captures,↓breaking the W territory.
+0x7A2B34	B1 is a double atari: White△↓and White□ are both in↓atari at once.
+0x7A2B80	Against W2, B3 captures,↓breaking the White territory.
 0x7A2BD8	After B1, W2 connects.
 0x7A2C24	After W4 nothing can be↓done; the chance is gone.
 0x7A2C7C	W1 defends, and the chance↓is gone.
@@ -2922,9 +2922,9 @@
 0x7A3110	Nothing is left to play:↓the game ends here.
 0x7A3154	This place is a "dame".
 0x7A31A0	W2 plays; B3 must answer,↓and
-0x7A31C8	B territory lost 1 moku.
+0x7A31C8	Black territory lost 1 moku.
 0x7A3214	B1's defense is not↓needed.
-0x7A3260	W2 plays, and B territory↓loses 1 moku.
+0x7A3260	W2 plays, and Black territory↓loses 1 moku.
 0x7A32AC	Without B1's defense, B2↓still takes W1.
 0x7A36C0	Black's turn. The game is↓about to end.
 0x7A36E8	Which of A-C is the next↓move?
@@ -2948,29 +2948,29 @@
 0x7A4314	2 Black, 2 White
 0x7A4318	3 Black, 3 White
 0x7A43A0	Game over. How many↓dead stones of each color↓are on the board?
-0x7A444C	The dead stones: the two↓B△ and the two W△.
+0x7A444C	The dead stones: the two↓Black△ and the two White△.
 0x7A4780	1 Black, 1 White
 0x7A4784	1 Black, 6 White
 0x7A4788	10 Black, 6 White
 0x7A4810	Game over. How many↓dead stones of each color↓are on the board?
-0x7A48A8	B△ and W△ are each dead↓stones.
-0x7A4920	W△ is not alive: its eye↓at A is a fake eye.
+0x7A48A8	Black△ and White△ are each↓dead stones.
+0x7A4920	White△ is not alive: its eye↓at A is a fake eye.
 0x7A4948	The lower-left corner is a↓big Black territory.
-0x7A49A0	B△ has an eye at A and an↓eye at B or C, so
+0x7A49A0	Black△ has an eye at A and an↓eye at B or C, so
 0x7A49C8	it has 2 eyes and lives.
 0x7A4E40	Play A to defend
 0x7A4E44	Play Black to defend
 0x7A4E48	End the game now
-0x7A4ED0	B's turn. A position like↓a finished game.
-0x7A4EF8	May B just end the game↓here?
+0x7A4ED0	Black's turn. A position like↓a finished game.
+0x7A4EF8	May Black just end the game↓here?
 0x7A4F80	This shape needs a↓defense.
 0x7A4FB0	Now the game ends.
 0x7A4FF4	B1's defense is not↓needed.
-0x7A5028	If W2 plays here, a double↓atari takes either B△ or↓B□, and
-0x7A5050	The left B territory is↓broken into.
+0x7A5028	If W2 plays here, double atari↓takes either Black△ or↓Black□, and
+0x7A5050	The left Black territory is↓broken into.
 0x7A50A0	Without B1's defense, B2↓still takes W1.
-0x7A50F8	If W1 plays here, a double↓atari takes either B△ or↓B□, and
-0x7A5120	The left B territory is↓broken into.
+0x7A50F8	If W1 plays here, double atari↓takes either Black△ or↓Black□, and
+0x7A5120	The left Black territory is↓broken into.
 
 # entry-screen engine token, must match the painted bars (pass 19 copy)
 0x6CE240	NEW GAME
@@ -3082,9 +3082,9 @@
 0x730D30	Come on, let's go.
 0x730FE4	. . . . . .
 0x731078	Hey, ①.
-0x731098	Did Shinichiro-san tell↓you anything about↓today's game?
-0x7310B8	Shinichiro-san↓lost to Hikaru.
-0x7310D0	When I was watching,↓it was almost a win↓for Shinichiro-san.
+0x731098	Did Shinichiro tell↓you anything about↓today's game?
+0x7310B8	Shinichiro↓lost to Hikaru.
+0x7310D0	When I was watching,↓it was almost a win↓for Shinichiro.
 0x7310F0	But it ended while I↓went to watch↓Yoshitaka's game...
 0x731110	...what on earth↓happened from that position...
 0x7313FC	(ding-dong!)
@@ -3133,7 +3133,7 @@
 0x731D40	I'm grateful. It was↓the start of my way↓back.
 0x731D58	Thank you, really.
 0x7320EC	Hey, ①.
-0x732104	Over there↓Shinichiro-san and Kosuke↓are playing. Let's go watch!
+0x732104	Over there↓Shinichiro and Kosuke↓are playing. Let's go watch!
 0x7322F8	. . . . . . . .
 0x732370	...feels like the first time↓I've seen Yoshitaka's↓face in ages.
 0x7323B4	...①...
@@ -3146,9 +3146,9 @@
 0x7324B8	. . . . . . . .
 0x732504	...I lost.
 0x732574	...I'll clear up.
-0x7325F0	Oh - Shinichiro-san's ahead...
+0x7325F0	Oh - Shinichiro's ahead...
 0x732664	What was the move↓order here?
-0x7326E0	Shinichiro-san is back.
+0x7326E0	Shinichiro is back.
 0x732718	What's that supposed↓to mean.
 0x732790	I watched it. From↓here it went like↓this...
 0x732804	And Black caved right there.
@@ -3237,26 +3237,26 @@
 0x734A3C	Then↓I'll clear up the↓rest.
 0x734B30	Yay, I won!
 0x734B54	Thanks for the game!
-0x7350DC	①-kun, what brings↓you here?
-0x7350FC	Hm?↓Ah, are you asking↓about Yuta-kun?
-0x73511C	Every week after↓practice, Yuta-kun↓stays and studies↓alone.
-0x735134	You have a lot to learn↓from Yuta-kun, ①-kun.
+0x7350DC	①, what brings↓you here?
+0x7350FC	Hm?↓Ah, are you asking↓about Yuta?
+0x73511C	Every week after↓practice, Yuta↓stays and studies↓alone.
+0x735134	You have a lot to learn↓from Yuta, ①.
 0x73517C	Oh my, you've noticed.
-0x73519C	We were just talking↓about Yuta-kun.
-0x7351D4	I said you should↓follow Yuta-kun's example,↓①-kun.
-0x73520C	But Yuta-kun, we↓must close this room↓soon.
+0x73519C	We were just talking↓about Yuta.
+0x7351D4	I said you should↓follow Yuta's example,↓①.
+0x73520C	But Yuta, we↓must close this room↓soon.
 0x73522C	Sorry, but carry it↓on in another room.
 0x73524C	Well then, good luck.
 0x7352D4	Let's see...↓...here goes here,↓and...
 0x7352EC	...if I do this......↓Hmm, no, no...
-0x735320	Oh!　①②!
-0x73537C	What's wrong?　①②.
+0x735320	Oh!　①!
+0x73537C	What's wrong?　①.
 0x7353B4	Huh?　Me?
 0x7353EC	Hee hee.
 0x73541C	Okay!
 0x73545C	Is practice over for today?
 0x73547C	Oh!
-0x735494	①②, I was just↓reviewing today's game with↓①②!
+0x735494	①, I was just↓reviewing today's game with↓①!
 0x7354AC	I learned a lot, so↓I want to play you↓again.
 0x7354CC	You are who I most↓want to play. Please!
 0x735510	Really?　Thank you!
@@ -3275,18 +3275,18 @@
 0x735BA8	Let's play here again↓sometime!
 0x735BC8	We can come here↓anytime.
 0x735BE8	And eat hamburgers↓too. Hee hee.
-0x735C00	Bye-bye, ①②.
+0x735C00	Bye-bye, ①.
 0x735C8C	Hee hee, I won this↓time.
 0x735CAC	Maybe my studying↓paid off a little.
 0x735CCC	Let's play here again↓sometime!
 0x735CEC	We can come here↓anytime.
 0x735D0C	And eat hamburgers↓too. Hee hee.
-0x735D24	Bye-bye, ①②.
-0x735DC4	①②!
+0x735D24	Bye-bye, ①.
+0x735DC4	①!
 0x735DE0	What kind of burger↓should I eat today?↓Fu fu.
 0x735E04	Let's start once I've bought↓the burgers!
 0x735F2C	Hmm.↓I lost again～
-0x735F4C	You're strong, ①②.
+0x735F4C	You're strong, ①.
 0x735F6C	Let's play here again↓sometime!
 0x735F84	I won't lose this↓time!
 0x735FAC	. . . . . . . .
@@ -3297,7 +3297,7 @@
 0x7360B0	I won't lose next↓time!
 0x7360D8	. . . . . . . .
 0x7360FC	Oh, I do wish I'd↓had that shake...
-0x73646C	Mornin', ①②.
+0x73646C	Mornin', ①.
 0x736488	You're playing me↓today.
 0x7364A0	Let's both try hard～
 0x736530	Alright.
@@ -3337,7 +3337,7 @@
 0x737470	Some win, some lose. That's↓the world of↓competition.
 0x737490	Give it everything.↓That is how you show↓Fuku kindness.
 0x7374B0	Steady your heart and↓look only at the↓board, please.
-0x737534	①②.
+0x737534	①.
 0x737554	I'm sorry.↓I asked for the study↓group, then↓left early.
 0x73756C	But I wanted to get↓so much better.
 0x73758C	Because I didn't want↓to lose to you...
@@ -3348,7 +3348,7 @@
 0x737788	So frustrating... I didn't↓want to lose to you -↓I studied alone.
 0x7377A0	If I did what you↓did, I'd never catch↓up, I thought.
 0x7377C0	. . . . . . . . . .
-0x7377DC	①②...↓You really are amazing.
+0x7377DC	①...↓You really are amazing.
 0x7378C4	I won!
 0x7378DC	I beat you!
 0x7378F4	Thanks for the game!
@@ -3364,10 +3364,10 @@
 0x737D00	I'm↓definitely stronger↓than before!
 0x737D20	Maybe it's because↓of you.
 0x737D40	I know!
-0x737D60	Hey, hey, ①②.↓You'll be pros next↓year - be my teachers!
+0x737D60	Hey, hey, ①.↓You'll be pros next↓year - be my teachers!
 0x737D78	Okay! From now on↓you're my teacher!!
-0x737D94	①-sensei!!↓Let's keep going↓together!
-0x73820C	①②!
+0x737D94	①!!↓Let's keep going↓together!
+0x73820C	①!
 0x738228	Fu fu, fu fu.
 0x738248	Hee hee hee.↓You know, today is my↓birthday!
 0x738260	I turned twelve today!↓I'm so happy.
@@ -3389,7 +3389,7 @@
 0x73852C	Okay!　Let's do that!
 0x738544	My first game as a↓twelve-year-old!↓Here I go!
 0x738AB8	Phew, I'm tired.
-0x738AD8	Oh, ①②.
+0x738AD8	Oh, ①.
 0x738AF8	How have things been going?
 0x738B18	I've had enough.
 0x738B38	Losing really does↓build up stress.
@@ -3398,9 +3398,9 @@
 0x738BDC	Oh, you startled me.
 0x738BFC	Hey! When you arrive↓like that, at least↓say hello!
 0x738C1C	Huh?↓Don't you know who↓that was?
-0x738C3C	You don't know Ogata-sensei?↓Ogata↓9-dan is a top pro!
+0x738C3C	You don't know Ogata?↓Ogata↓9-dan is a top pro!
 0x738C5C	I'm speechless～
-0x738C7C	Not knowing Ogata↓sensei means you don't know↓much of the Go↓world.
+0x738C7C	Not knowing Ogata↓means you don't know↓much of the Go↓world.
 0x738C9C	How can you...↓Then let me teach you↓a little about the↓Go world.
 0x738CBC	Hmm... let's meet in↓town sometime that↓suits you.
 0x738CDC	See you, then.
@@ -3410,7 +3410,7 @@
 0x739544	Now, I was telling you about↓pros, right.
 0x739564	It's a bit late for↓this, but...
 0x739588	Listen:↓pro ranks run from↓1-dan to 9-dan.
-0x7395AC	The Ogata-sensei you↓saw is 9-dan - one of↓the very top pros!
+0x7395AC	The Ogata you↓saw is 9-dan - one of↓the very top pros!
 0x7395CC	Famous top pros include Meijin↓Touya and↓Honinbo Kuwabara...
 0x7395EC	But that's for later.
 0x73960C	Now it's your turn.↓You know why we came↓into a parlor, right?
@@ -3492,7 +3492,7 @@
 0x73B500	So it seems. Winning↓in group 1 is no↓easy thing.
 0x73B518	I can see your growth.
 0x73B548	Good day to you.
-0x73B594	Asami-kun, a moment.
+0x73B594	Asami, a moment.
 0x73B5B4	...Yes.
 0x73B618	Not a good result↓today either, eh.
 0x73B648	If this goes on... you↓could drop to↓group 2. I'm sure↓you know.
@@ -3508,7 +3508,7 @@
 0x73B83C	Well then.
 0x748CB8	Mornin', ①.
 0x748CD0	You know, today there's↓a place I want to take↓① to.
-0x748CE8	Shinichiro-san and Yoshitaka↓took me somewhere↓amazing lately...
+0x748CE8	Shinichiro and Yoshitaka↓took me somewhere↓amazing lately...
 0x748D64	Loudmouth.↓You don't have to say extra↓things.
 0x748D84	What'll you do?↓I was just about to go now,↓actually.
 0x748D9C	Won't you come along?
@@ -3600,10 +3600,10 @@
 0x74B1F4	Worry about your own record,↓not mine.
 0x74B21C	. . . . . . . .
 0x74B240	What's it to you...
-0x74B278	Iijima-kun!
+0x74B278	Iijima!
 0x74B2D8	How did today go?
 0x74B318	. . . . . . . .
-0x74B33C	Iijima-kun really is surly.
+0x74B33C	Iijima really is surly.
 0x74B850	Hm?↓Who are you?
 0x74B868	An insei?↓A new one?
 0x74B880	Hm? Me?
@@ -3614,8 +3614,8 @@
 0x74B978	. . . . . .
 0x74B99C	Oh honestly! That↓boy! How rude!
 0x74B9B4	Listen:↓there's no need to↓take any notice of↓what he says!
-0x74B9CC	At the Young Lion↓the other day,↓Shinichiro-kun↓trounced him!
-0x74BA04	Shinichiro-kun!↓You're strong, so be↓a bit more confident!
+0x74B9CC	At the Young Lion↓the other day,↓Shinichiro↓trounced him!
+0x74BA04	Shinichiro!↓You're strong, so be↓a bit more confident!
 0x74BAEC	Not exactly↓trounced, though...
 0x74BB24	...Yes, I'll try harder.
 0x74BE3C	. . . . . .
@@ -3630,7 +3630,7 @@
 0x74BFAC	It's nothing new. Don't mind↓him.
 0x74C204	Hey, ①. What's up?
 0x74C224	I came because I had business↓with my teacher.
-0x74C244	Off to eat with↓Shinichiro-san↓and the others -↓you coming?
+0x74C244	Off to eat with↓Shinichiro↓and the others -↓you coming?
 0x74C25C	Don't worry about it.↓If you come along, everyone↓will be glad...
 0x74C27C	Come on, let's go!
 0x74C50C	Oh, ①. You're still↓here! Let's head home↓together!
@@ -3658,44 +3658,44 @@
 0x74CEDC	The pro exam is going really↓well for you,↓isn't it.
 0x74CEF4	Ha ha ha.↓So that easy-going↓spirit is the secret of your↓record?
 0x74CF0C	Kukuku.↓Well, see you.
-0x74D5D8	Oh my, ①-kun.
+0x74D5D8	Oh my, ①.
 0x74D5F8	Have you come to↓study? Good for you.
 0x74D618	If you ask me, I can↓set you individual homework on↓weekdays.
 0x74D630	Today I'm busy,↓so not today.↓A word in advance↓is fine.
 0x74D650	No need to be shy.↓Well then, goodbye.
-0x74D704	Hello there, ①-kun.
+0x74D704	Hello there, ①.
 0x74D71C	The pro exam is a vital time↓now. Shall we↓talk about it?
-0x74D768	①-kun: after ⑥ days,↓④ wins, ⑤ losses - ③.
+0x74D768	①: after ⑥ days,↓④ wins, ⑤ losses - ③.
 0x74D7AC	It has only just begun. Keep↓at it.
 0x74D81C	You're keeping good↓pace. Keep at it.
 0x74D83C	It's rather tough.↓But you mustn't give↓up yet.
 0x74D864	Hmm, passing may be↓out of reach now.
 0x74D884	But the games that are left↓are experience,↓too. Keep at it.
 0x74D8A4	Would you like the↓other insei's records?
-0x74D8F0	Hikaru-kun↓④ wins, ⑤ losses - ③.
-0x74D920	Yoshitaka-kun↓④ wins, ⑤ losses - ③.
-0x74D950	Shinichiro-kun↓④ wins, ⑤ losses - ③.
-0x74D980	Kosuke-kun↓④ wins, ⑤ losses - ③.
-0x74D9B0	Yuta-kun↓④ wins, ⑤ losses - ③.
-0x74D9E0	Asami-kun↓④ wins, ⑤ losses - ③.
+0x74D8F0	Hikaru↓④ wins, ⑤ losses - ③.
+0x74D920	Yoshitaka↓④ wins, ⑤ losses - ③.
+0x74D950	Shinichiro↓④ wins, ⑤ losses - ③.
+0x74D980	Kosuke↓④ wins, ⑤ losses - ③.
+0x74D9B0	Yuta↓④ wins, ⑤ losses - ③.
+0x74D9E0	Asami↓④ wins, ⑤ losses - ③.
 0x74DA24	It's still early.↓Everyone has a↓chance.
 0x74DA44	Little by little the records↓are splitting.
 0x74DA5C	For some, passing is already↓out of reach.
 0x74DA84	The pass list has narrowed. A↓hard fight goes on.
 0x74DABC	Well then, goodbye.↓Take care on the way↓home.
-0x74DD90	Huh?　①②.
+0x74DD90	Huh?　①.
 0x74DDB0	The study group meets↓upstairs. Wrong floor?↓Ha ha ha.
 0x74DDD0	So the study group -↓do you feel any↓progress from it?
 0x74DDF0	Oh, it's about time.
-0x74DE10	I'll go on ahead.↓If you're late,↓Morishita-sensei gets scary.
+0x74DE10	I'll go on ahead.↓If you're late,↓Morishita gets scary.
 0x74E0B4	Oh!
-0x74E0D8	①②!
+0x74E0D8	①!
 0x74E0FC	What are you doing↓here of all places?
 0x74E11C	Hee hee hee.↓I only dropped by↓by chance myself.
 0x74E13C	Amazing, though.↓You just became an insei,↓now you're in group 1.
 0x74E15C	I have to work hard so↓you don't leave me↓behind!
-0x74E180	Bye-bye, ①②!
-0x74E960	Oh my, ①-kun.
+0x74E180	Bye-bye, ①!
+0x74E960	Oh my, ①.
 0x74E980	This isn't a practice↓day - whatever brings↓you?
 0x74E9A0	I know.↓If you're willing, I'd like to↓watch a game.
 0x74E9C0	Let's see how far you've↓grown since the↓insei exam, firsthand.
@@ -3725,7 +3725,7 @@
 0x74EE60	!!
 0x74EE84	Oh no!↓I'd booked the room↓next door for today!
 0x74EEA8	I'm truly sorry about that.
-0x74EED4	Sensei～, what were you↓doing～.
+0x74EED4	Hey～, what were you↓doing～.
 0x74EEF0	Oh～, sorry, sorry.↓I got the rooms↓mixed up...
 0x74F28C	Oh, isn't that ①?↓What are you doing↓here?
 0x74F2AC	Oh, by chance?
@@ -3795,7 +3795,7 @@
 0x7515DC	Mornin', ①.↓Good of you to come!
 0x7515F4	What'll we do today?↓Play a game?
 0x751614	Hikaruuu.
-0x751624	Akari-chan's here!
+0x751624	Akari's here!
 0x751650	Huh!　Akari?
 0x7516A8	Aah, drop it!
 0x7516C8	What did you even come for?
@@ -3814,20 +3814,20 @@
 0x7518EC	Figures.↓It's not the time for that, is↓it, for us.
 0x75190C	Let's do our best the↓day after tomorrow too! The↓pro exam!
 0x751974	Hello, Hikaru.
-0x7519A4	Oh!　①-kun.
+0x7519A4	Oh!　①.
 0x7519BC	Sorry, were you↓studying Go?
-0x7519E4	Oh!　①-san!
+0x7519E4	Oh!　①!
 0x751A04	So you were here...
 0x751A44	What for? To give you a↓present, of course.
 0x751A64	Here.↓Happy birthday, Hikaru!
 0x751A94	Well, I'm off home.
 0x751AB4	You two, do your best↓at the pro exam.
-0x752064	Oh! ①②!↓You're here!
+0x752064	Oh! ①!↓You're here!
 0x752084	Huh, my father?
 0x7520A4	He's not home now.↓He comes back late, too.
 0x7520C4	Bye-bye now.
 0x75210C	Don't forget your promiseВ
-0x752140	Oh!　①②!
+0x752140	Oh!　①!
 0x752160	Huh?↓Father went to the↓Ki-in. Today's the↓study group day.
 0x752178	Huh?↓Don't you have to go↓to the study group too?
 0x752198	Did you get the day↓wrong?
@@ -3855,9 +3855,9 @@
 0x752624	Now then, Shigeko!↓Off with you!
 0x752654	You're the noisy one!↓It's none of your business!
 0x752694	Huh?↓What are you two↓on about...
-0x75273C	Oh! ①②!↓You're here!
-0x752774	So? ①②.↓Feeling like passing?
-0x7527A4	That's not true, is it,↓①②.
+0x75273C	Oh! ①!↓You're here!
+0x752774	So? ①.↓Feeling like passing?
+0x7527A4	That's not true, is it,↓①.
 0x7527BC	See you, thenВ
 0x752AA8	Hello, ①.
 0x752AC0	Actually, today↓is a pro lesson↓day - it's just↓under way.
@@ -3871,7 +3871,7 @@
 0x753084	...wait, you came to↓eat, right. Hamburgers.
 0x7530BC	Three of us eating is↓more fun than two.
 0x753174	Oh, ①.↓Ha, you've already↓picked the place!
-0x7531AC	Having an adult↓talk with Shinichiro-san↓today - don't interrupt!
+0x7531AC	Having an adult↓talk with Shinichiro↓today - don't interrupt!
 0x7531E4	I'm kidding. Kidding!
 0x753204	Hey, hurry and buy it. We'll↓eat without you!
 0x753284	Hello.
@@ -3904,7 +3904,7 @@
 0x753DE0	Yoshitaka!
 0x753E10	How long have you been here!
 0x753E48	Well then...↓choose whatever you like...
-0x753EF4	Thanks, Shinichiro-san! Which↓one to pick～
+0x753EF4	Thanks, Shinichiro! Which↓one to pick～
 0x753F2C	Nyeh nyeh.
 0x753F64	He just got here.
 0x753F84	What a coincidence.
@@ -4022,7 +4022,7 @@
 0x71CE28	Well, Fuku, you needn't worry↓so much.
 0x71CE68	Kosuke.
 0x71CEC0	What?↓That attitude!
-0x71CF00	Shinichiro-kun.
+0x71CF00	Shinichiro.
 0x71CF38	First, today's opening game.
 0x71CFAC	Keeping your own pace means↓nothing if you lose.
 0x71CFDC	My goal is more than↓passing: to pass at the↓top of the list.
@@ -4090,7 +4090,7 @@
 0x71EB24	Some win, some lose. That's↓the world of↓competition.
 0x71EB44	Give it everything.↓That is how you show↓Fuku kindness.
 0x71EB64	Look into the board with an↓unshaken heart.
-0x71EBF0	Mornin', ①②! And↓you too, Hikaru-kun!
+0x71EBF0	Mornin', ①! And↓you too, Hikaru!
 0x71EC64	. . . . . . . . . .
 0x71EC90	Let's begin.
 0x71ED68	Aww, I lost again.
@@ -4098,7 +4098,7 @@
 0x71EE18	Hee hee, I won!
 0x71EE3C	Maybe I'm strong against you!
 0x71F414	Morning, ①.
-0x71F444	Today I'm playing↓Shinichiro-san, who is↓still unbeaten.
+0x71F444	Today I'm playing↓Shinichiro, who is↓still unbeaten.
 0x71F464	If I lose, that's two for me.
 0x71F47C	And after this I still play↓Yoshitaka and Kosuke.
 0x71F494	I want to hold on...↓still only one loss.
@@ -4127,12 +4127,12 @@
 0x71FF20	. . . . . . . .
 0x71FF9C	Hey there.
 0x71FFBC	What's gotten into Hikaru?
-0x71FFDC	He beat Shinichiro-san↓yesterday, so maybe he feels↓great.
-0x72001C	Oh, Shinichiro-san.
+0x71FFDC	He beat Shinichiro↓yesterday, so maybe he feels↓great.
+0x72001C	Oh, Shinichiro.
 0x720064	. . . . . . . .
-0x720088	This isn't like you,↓Shinichiro-san.
+0x720088	This isn't like you,↓Shinichiro.
 0x7200AC	Is he still carrying↓yesterday's loss?
-0x7200E0	...Shinichiro-san.
+0x7200E0	...Shinichiro.
 0x720100	Not one person here is an easy↓opponent.
 0x720118	And I myself...!
 0x7201BC	Mornin'.
@@ -4147,12 +4147,12 @@
 0x7208B8	Hey, isn't that so?
 0x7208F8	...oh, morning.
 0x720930	That was a blunder. I↓took one look at it.
-0x720948	Sure Shinichiro-san↓had won, so I↓glanced elsewhere,↓and it ended.
+0x720948	Sure Shinichiro↓had won, so I↓glanced elsewhere,↓and it ended.
 0x720960	From there, a comeback in so↓little time is simply↓impossible.
-0x720990	Anyway - there's↓Shinichiro-san carrying↓the shock and off form...
+0x720990	Anyway - there's↓Shinichiro carrying↓the shock and off form...
 0x7209A8	...and Hikaru beat him,↓got cocky and lost.↓Neither is much.
 0x720A20	. . . . . . . .
-0x720A98	Kosuke.↓What were you talking about↓with Shinichiro-san?
+0x720A98	Kosuke.↓What were you talking about↓with Shinichiro?
 0x720AB0	You weren't asking about↓the Shindou - Sumikoro↓game, were you?
 0x720AC8	He won't tell even me↓anything. He surely won't tell↓you.
 0x720B00	A blunder, huh.
@@ -4218,7 +4218,7 @@
 0x722838	Only two games are left now,↓aren't they.
 0x722894	. . . . . . . .
 0x7228B8	Being on edge can't be helped.
-0x7228D8	Shinichiro-kun lost some.↓The top isn't set -↓he might yet win.
+0x7228D8	Shinichiro lost some.↓The top isn't set -↓he might yet win.
 0x7228F8	He can't afford another loss,↓though.
 0x72292C	Instead of talking about↓others, I must play↓my best too.
 0x72294C	A game that leads to↓tomorrow...
@@ -4362,7 +4362,7 @@
 0x73F074	It's not only you who has↓gotten stronger!
 0x73F094	I'm going to get↓stronger too, you know!
 0x73F0AC	Bye then!
-0x73F590	Oh my, ①②. Are you↓at the Ki-in on business?
+0x73F590	Oh my, ①. Are you↓at the Ki-in on business?
 0x73F5B0	Me too. Being an insei↓is a lot of work.
 0x73F5C8	Aww. And today is such↓an important day for me.
 0x73F5E8	You know? Today,↓May 10 is the 16th↓birthday of me,↓Asami Nase!
@@ -4374,18 +4374,18 @@
 0x73F6A8	...but still, now and↓then I want to have fun.
 0x73F6C8	Right! It's decided!↓Today I'm off to play!
 0x73F6E8	It's my birthday! Surely going↓out on a day like this is no↓sin!
-0x73F70C	①②. Come along with↓me, too.↓Well? All right?
+0x73F70C	①. Come along with↓me, too.↓Well? All right?
 0x73F728	...Hmm.↓What do you think↓we should do?
 0x73F778	Yes! That sounds good!
-0x73F798	Call Shinichiro-kun↓and the others↓too? A crowd is↓more fun!
+0x73F798	Call Shinichiro↓and the others↓too? A crowd is↓more fun!
 0x73F7B0	All right.↓Come on, let's go!
 0x73F7EC	Yes! That sounds good!
-0x73F80C	Call Shinichiro-kun↓and the rest↓too? Competing↓in a crowd is best!
+0x73F80C	Call Shinichiro↓and the rest↓too? Competing↓in a crowd is best!
 0x73F824	All right.↓Come on, let's go!
 0x73F860	Huh!? A game?
 0x73F880	Hmm, it feels just like any↓other day, but...
 0x73F8A0	Well, fine.↓Let's go, just the↓two of us!
-0x73F974	Huh? ①②. Didn't you↓have business at↓the Ki-in?
+0x73F974	Huh? ①. Didn't you↓have business at↓the Ki-in?
 0x73F984	Are you done with it?↓I see...
 0x73FE40	①, you're up against↓Kosuke today.
 0x73FE70	He's strong, but you↓are not someone↓he can beat!
@@ -4463,7 +4463,7 @@
 0x741A4C	. . . . . . . .
 0x741A78	(...tap, tap, tap...)
 0x741A88	(...right, that one move↓was reckless...)
-0x741A98	(...there, drawing↓black gave away↓too much momentum...)
+0x741A98	(...there, drawing↓Black gave away↓too much momentum...)
 0x741AA8	(This is right, this...)
 0x741AB8	(I won't lose next...)
 0x741AF4	Hello, sorry.↓I was just in the bathroom.
@@ -4492,9 +4492,9 @@
 0x7423E4	And she is...?
 0x742424	...group 1... an insei!?
 0x74245C	Ah... well...
-0x742474	...Hello,↓①...②.
+0x742474	...Hello,↓①...
 0x7424AC	. . . . . . . . . .
-0x7424CC	Kosuke-kun, I'm sorry.↓Let's call it a day↓here today.
+0x7424CC	Kosuke, I'm sorry.↓Let's call it a day↓here today.
 0x7424E4	Well then, I'll take my leave.
 0x7427EC	Hello, I'm glad you↓came.
 0x742804	Well then, let's begin right↓away.
@@ -4567,7 +4567,7 @@
 0x755118	Well, see you.
 0x7551A8	Thank you for the game.
 0x7551C8	Well, see you.
-0x75526C	Ah! ①②!↓What a coincidence!
+0x75526C	Ah! ①!↓What a coincidence!
 0x755290	Hey, won't you play↓with me?
 0x7552E4	I see.
 0x7552FC	Bye-bye!
@@ -4601,7 +4601,7 @@
 0x755B20	See you, then.
 0x755BB0	Thank you for the game.
 0x755BC8	See you, then.
-0x755C64	Oh, ①②.↓What a coincidence.
+0x755C64	Oh, ①.↓What a coincidence.
 0x755C84	On my way home from↓work. Stopping↓here now and then↓is nice.
 0x755CA4	I know.↓Shall we play a game?
 0x755CF8	R-really?
@@ -4636,7 +4636,7 @@
 0x7564B0	Thanks for the game.
 0x7564D0	If I always had an opponent↓like you, it would help me↓out...
 0x7564F0	When we meet again,↓let's play.
-0x756818	Hello there, ①-kun.
+0x756818	Hello there, ①.
 0x756838	You came here to study. Quite↓admirable.
 0x756858	Now then, which problem will↓it be?
 0x7568AC	Well then, let's begin.
@@ -4662,13 +4662,13 @@
 0x757110	Then I'll have↓hamburgers.
 0x7571B4	I'll warn you now - I'm not↓buying anyone's↓meal any more.
 0x7574EC	Oh!
-0x757510	①②!
+0x757510	①!
 0x757534	Hamburgers for you too?
 0x757554	I'm here because I'm↓still in the qualifier, but...
-0x757574	①②, you really love↓the hamburgers here.
-0x757594	But amazing, ①②.↓Three wins in a row↓and you're through!
+0x757574	①, you really love↓the hamburgers here.
+0x757594	But amazing, ①.↓Three wins in a row↓and you're through!
 0x7575B4	All right. I'll try hard↓too, to pass the↓qualifier!
-0x7575D8	Bye then, ①②!
+0x7575D8	Bye then, ①!
 0x7576B8	Oh!
 0x7576D0	①!
 0x7576E8	Did you come here for↓hamburgers again today?
@@ -4681,8 +4681,8 @@
 0x7577B8	See you.
 0x757C28	Hey, ①. You're here!↓Let's eat together!
 0x757C8C	The finals have been running↓two weeks now.
-0x757CA4	I lost to Honda-san↓the other day, but↓it was a good game.
-0x757CBC	Half-moku loss -↓I held Honda-san's↓solid defense to↓half moku.
+0x757CA4	I lost to Honda↓the other day, but↓it was a good game.
+0x757CBC	Half-moku loss -↓I held Honda's↓solid defense to↓half moku.
 0x757CDC	I'm getting stronger.
 0x757CF4	I want to get stronger.
 0x757D0C	I want to play more.
@@ -4757,16 +4757,16 @@
 0x7595B0	I-I see...
 0x7595D0	Oh, it's fine.↓Don't worry about it.↓I don't mind at all.
 0x7595E8	See you.↓See you at the Ki-in.
-0x759804	Hey! ①②!
+0x759804	Hey! ①!
 0x75985C	What's up? Shopping?
 0x75987C	Guess what -↓today I'm running an errand!
 0x75989C	Bye-bye now!
 0x759C04	Hey, ①!↓What are you up to?
-0x759C24	Me?↓I'm meeting↓Shinichiro-san here.
-0x759C44	That's right. ①, have↓you seen Shinichiro-san↓around here?
+0x759C24	Me?↓I'm meeting↓Shinichiro here.
+0x759C44	That's right. ①, have↓you seen Shinichiro↓around here?
 0x759C64	He gets lost so easily!↓Honestly...
 0x759C90	. . . . . .
-0x759CB4	When Shinichiro-san gets here,↓shall we go play?
+0x759CB4	When Shinichiro gets here,↓shall we go play?
 0x759CF8	It's not wrong, y'know.
 0x759D38	I'm telling you, it isn't.
 0x759D58	Acting like an old man on top↓of it...↓①, let's go.
@@ -4774,27 +4774,27 @@
 0x759E04	Day and night give quite↓different scenery, right?
 0x759E24	Oh, ①.↓You think so too,↓don't you.
 0x759E64	But I think it looks the same,↓though...
-0x75A0FC	Huh? ①②!↓Hello!
+0x75A0FC	Huh? ①!↓Hello!
 0x75A11C	Hm? Me?
 0x75A13C	I'm just off to buy the↓Go stones the club uses.
 0x75A15C	The stones we were using were↓falling apart, weren't they?
 0x75A174	And now they really can't be↓used at all.
 0x75A194	The Go club works hard enough↓to wear the stones out, you↓know.
-0x75A1B4	Well then, ①②.↓Do your best!
+0x75A1B4	Well then, ①.↓Do your best!
 0x75A1CC	We're working hard too!
 0x75A470	Hm? ①!↓What are you doing here!
 0x75A4B0	I made a promise to buy him↓new clothes if his marks went↓up...
 0x75A4D0	Oh dear. A mistake, a mistake.
 0x75A508	You fool!↓As if that would happen!
 0x75A540	Mmmph...↓He's up to something again...
-0x75A5B4	Oh! ①②!↓Hello!
+0x75A5B4	Oh! ①!↓Hello!
 0x75A5D4	Right now I'm going shopping↓with Papa!
 0x75A604	Hee hee hee.↓Nice, isn't it.
 0x75A624	When you turn pro, ask↓your father to buy you↓something!
 0x75A65C	I'm only joking!
 0x75A67C	If you did that, there would↓be less left for↓me to be given!
 0x75A69C	Bye then!
-0x75A96C	Ah, ①②.↓Hello there.
+0x75A96C	Ah, ①.↓Hello there.
 0x75A98C	Where are you off to? I'm↓heading out shopping myself...
 0x75A9AC	I know.↓Won't you come with me?
 0x75A9C4	I'll pick out the clothes for↓you myself.
@@ -4858,8 +4858,8 @@
 0x75BB90	Why did you break your promise↓to someone and come here↓alone!
 0x75BBA8	Honestly, the worst!
 0x75BBC8	What happened?
-0x75BC00	I'm so glad I came with↓Iijima-kun!
-0x75BC18	Let's go! Iijima-kun!!
+0x75BC00	I'm so glad I came with↓Iijima!
+0x75BC18	Let's go! Iijima!!
 0x75BC88	Whoa!
 0x75BCA0	W-we're only here by chance...
 0x75BCC0	When I said I was coming↓today, Asami insisted on↓tagging along...
@@ -4867,7 +4867,7 @@
 0x75BD30	Well, that's how it is.
 0x75BD50	See you.
 0x75BF3C	Oh!
-0x75BF60	①②!
+0x75BF60	①!
 0x75BF84	Did you come to the Go↓Festival too?
 0x75BFA4	Eh! You came all three days!
 0x75BFC4	That's amazing.
@@ -4904,14 +4904,14 @@
 0x72A2A8	Take this one on↓today.
 0x72A2C0	①, this is Saeki,↓4-dan. Let him drill↓you a little.
 0x72A328	Yes.
-0x72A358	Nice to meet you,↓①②.
+0x72A358	Nice to meet you,↓①.
 0x72A370	Well then, let's begin.
 0x72A444	Good! ①!↓Keep that pace and↓charge ahead!
 0x72A45C	Saeki!↓Quit chatting away!
 0x72A494	That's all for today.↓Get home safe.
 0x72A4B8	Saeki stays and tidies↓up!
 0x72A51C	Gosh, you had me.
-0x72A53C	You're amazing, ①②.
+0x72A53C	You're amazing, ①.
 0x72A554	Hmm. In the Young Lion↓cup you'd have↓gone far.
 0x72A594	Ha ha ha, sorry.
 0x72A5D4	. . . . . . . .
@@ -4937,7 +4937,7 @@
 0x72ABB0	That's all for today.↓Get home safe.
 0x72ABD4	Saeki stays to clean↓up!
 0x72AC38	Gosh, you had me.
-0x72AC50	Really strong, ①②.
+0x72AC50	Really strong, ①.
 0x72AC90	Okay!
 0x72AD28	Hmm, ①.↓Keep that up and work↓hard from here on.
 0x72AD48	Yoshitaka!↓Not enough↓fighting spirit!
@@ -4950,7 +4950,7 @@
 0x72B5D0	Oh, come to think of↓it, me too.
 0x72B610	. . . . . . . . . !
 0x72B630	Yeah... maybe the gap↓between me and you↓isn't much anymore...
-0x72B660	Saeki-san! Stop it!
+0x72B660	Saeki! Stop it!
 0x72B678	But you're really↓getting stronger.↓I can't afford to lose either.
 0x72B6E8	Hmm. ① is surely↓starting to gain real↓strength.
 0x72B700	Good!↓Come to my place next week,↓any time.
@@ -4961,23 +4961,23 @@
 0x72B850	Ha ha. Asked to meals a↓few times, before I↓became a pupil.
 0x72B888	So that means Master is↓starting to rate you↓for real.
 0x72B8C0	Yoshitaka, take the pro exam↓soon or your place is↓in danger.
-0x72B950	Welcome.↓You must be ①②.
+0x72B950	Welcome.↓You must be ①.
 0x72B960	My husband's just out;↓wait in the living room.↓I'll return soon.
 0x72B9C4	. . . . . . . . . .
 0x72B9F0	. . . . . . . . . .
-0x72BA10	Could you be ①②?
+0x72BA10	Could you be ①?
 0x72BA38	Hee hee, right?↓Papa has been talking about↓you for a while.
 0x72BA50	I'm Shigeko, the eldest↓Morishita daughter.↓Nice to meet you.
-0x72BA70	①②, you play↓pretty well, I hear.↓Papa said so.
+0x72BA70	①, you play↓pretty well, I hear.↓Papa said so.
 0x72BA90	That you have good shape,↓and plenty of promise,↓or something.
 0x72BAA8	You're the Morishita school's↓rising star.
-0x72BAC8	And Yoshitaka-kun,↓the other star - how will↓he do this year?
-0x72BAE8	Yoshitaka-kun is on his fourth↓pro exam this year.↓Amazing, right?
-0x72BB08	And this year is your first↓try, ①②?
+0x72BAC8	And Yoshitaka,↓the other star - how will↓he do this year?
+0x72BAE8	Yoshitaka is on his fourth↓pro exam this year.↓Amazing, right?
+0x72BB08	And this year is your first↓try, ①?
 0x72BB20	But Papa said, "maybe you'll↓pass"!
-0x72BB40	Fufufu. Maybe you'll↓pass the pro exam↓before Yoshitaka-kun does!
+0x72BB40	Fufufu. Maybe you'll↓pass the pro exam↓before Yoshitaka does!
 0x72BB84	Hee hee.↓You found me.
-0x72BB9C	①②, when you turn↓pro, treat me to something,↓OK?В
+0x72BB9C	①, when you turn↓pro, treat me to something,↓OK?В
 0x72BBDC	Now then! Shigeko!↓What are you doing!
 0x72BC4C	Honestly, whenever a↓new face comes, this↓is what she does.
 0x72BC6C	First off, ① -↓welcome.
@@ -5003,12 +5003,12 @@
 0x72C734	Listen. Both in great↓form this year.↓If you fail after↓that...
 0x72C758	You're out of my↓school! Out!
 0x72C77C	That's all.↓Now go eat something.↓I'll train you after.
-0x72C7F8	Oh, ①②.↓Welcome.
-0x72C818	Yoshitaka-kun's here↓now. He seems to be playing↓Papa just now.
+0x72C7F8	Oh, ①.↓Welcome.
+0x72C818	Yoshitaka's here↓now. He seems to be playing↓Papa just now.
 0x72C88C	Papa was so forceful!↓I heard it outside.
 0x72C8AC	Tomorrow's exam -↓you two play, right?
 0x72C8CC	Does the one who loses↓get failed or↓something?
-0x72C90C	Wow.↓Yoshitaka-kun is scary.
+0x72C90C	Wow.↓Yoshitaka is scary.
 0x72C92C	Tell me all about who↓won, afterwards.
 0x72C944	It's nearly dinner.↓Let's go!
 0x72CBB4	Hey, ①.
@@ -5035,7 +5035,7 @@
 0x72D290	Today's game was up↓there with sai's.
 0x72D320	Thank you for the game.
 0x72DA0C	Oh.↓There you are, ①.
-0x72DA2C	Good. Let's tell↓Morishita-sensei we↓passed!
+0x72DA2C	Good. Let's tell↓Morishita we↓passed!
 0x72DA4C	In the end we both↓passed - that's great. Master↓will be glad,↓too.
 0x72DA64	We mustn't be late.↓Let's hurry.
 0x72DAD4	Master...
@@ -5046,10 +5046,10 @@
 0x72DBAC	From now on, as pros,↓our games go on.
 0x72DBD0	First up: which of us↓gets promoted first!
 0x72DBE8	Let's both do our best!
-0x72DC28	Sh-shigeko-chan...
+0x72DC28	Sh-shigeko...
 0x72DC60	Thank you... but
 0x72DC78	do you want me to↓treat you?
-0x72DCC8	Shigeko-chan,↓did you ask ① too?
+0x72DCC8	Shigeko,↓did you ask ① too?
 0x72DCF8	Eh!
 0x72DD3C	A treat for each promotion...
 0x72DDD4	I'm glad you passed,↓you two.↓Congratulations.
@@ -5061,9 +5061,9 @@
 0x72DE84	Anyway, well done.↓Yoshitaka, ①.
 0x72DEC4	Yes.↓Keep it up from here.
 0x72DF44	Hee hee.
-0x72DF74	Yoshitaka-kun, ①② -↓congratulations on↓passing the pro exam!
+0x72DF74	Yoshitaka, ① -↓congratulations on↓passing the pro exam!
 0x72DFB0	Don't worry. I won't↓ask for anything↓too expensive.
-0x72DFC8	Today I'll have↓Yoshitaka-kun buy me cake!
+0x72DFC8	Today I'll have↓Yoshitaka buy me cake!
 0x72DFEC	And you will treat↓me next week!
 0x72E01C	Hee hee.
 0x72E03C	Don't worry. Next I'll↓be treated at every promotion!
@@ -5187,7 +5187,7 @@
 0x728088	Well, suit yourself.
 0x7280A8	That's all for today.↓See you.
 0x728140	Damn, beaten again.
-0x728160	Say, ①.↓Why not come to↓Morishita-sensei's↓study group again?
+0x728160	Say, ①.↓Why not come to↓Morishita's↓study group again?
 0x728180	Master will tell me to play↓you again, but...
 0x7281A0	The you of today could surely↓hold up.
 0x7281B8	Same place. That↓room at the Ki-in we↓use as an anteroom.
@@ -5200,7 +5200,7 @@
 0x7288B4	It's already begun.↓Let's go in.
 0x7288DC	Excuse me.
 0x728938	Come on, get in.
-0x728978	Morishita-sensei, this↓one here...
+0x728978	Morishita, this↓one here...
 0x7289B0	Yes.
 0x7289E8	Um, I think he has↓a fair amount of↓strength, but...
 0x728A30	Yes?
@@ -5221,7 +5221,7 @@
 0x728D80	Yes...!
 0x728DB8	Yes!
 0x728E1C	Don't take it so hard,↓Yoshitaka. You played well.
-0x728E34	You are ①-kun.↓I have seen your↓strength.
+0x728E34	You are ①.↓I have seen your↓strength.
 0x728E58	You pass.↓Build strength here↓and march on↓to your goal.
 0x728E94	Yoshitaka. You can't afford↓to relax now!
 0x728ECC	Good.↓Now let us review↓the game.
@@ -5229,7 +5229,7 @@
 0x728F9C	Too bad, ①.
 0x728FCC	Well then.
 0x729030	Hmm...
-0x729048	You are ①-kun.↓I have seen your↓strength.
+0x729048	You are ①.↓I have seen your↓strength.
 0x72906C	I am sorry, but I cannot allow↓you into the↓study group.
 0x729088	At your strength now,↓you could not keep up↓with this level...
 0x7290C0	If you could give him↓a closer game, I might↓consider it...
@@ -5261,14 +5261,14 @@
 0x7B28FC	Now let's look at the↓techniques for taking↓stones, one by one.
 0x7B2948	First, an atari on↓the 1st line.
 0x7B2984	A stone on the edge of↓the board (the 1st↓line), like the White△ -
-0x7B29AC	black plays B1 and↓puts it in atari.
-0x7B2A08	If white runs the White△↓out of the atari,↓W2 is the only way.
+0x7B29AC	Black plays B1 and↓puts it in atari.
+0x7B2A08	If White runs the White△↓out of the atari,↓W2 is the only way.
 0x7B2A64	Then chase with B3:↓it is in atari again.
 0x7B2AC0	White runs with W4↓but...
 0x7B2B1C	B5 puts it in atari↓once more.
-0x7B2B78	White runs with W6,↓but white has been↓driven against the↓edge.
+0x7B2B78	White runs with W6,↓but White has been↓driven against the↓edge.
 0x7B2BCC	Quite right. With B7↓the White stone can be↓taken.
-0x7B2C2C	So for white, running↓after B1 is already↓useless?
+0x7B2C2C	So for White, running↓after B1 is already↓useless?
 0x7B2C7C	Quite so.
 0x7B2CA8	Drive a stone on the↓edge (the 1st line)↓into an atari, and
 0x7B2CD0	you can take that↓stone.
@@ -5287,12 +5287,12 @@
 0x7B305C	Such a stone is put↓in atari by B1.
 0x7B30B8	The only way out is↓W2.
 0x7B3114	Then atari again↓with B3.
-0x7B3170	Even if white runs↓with W4...
+0x7B3170	Even if White runs↓with W4...
 0x7B31C4	B5 takes the White stone↓without letting it↓escape.
 0x7B3238	Say after B1, W2 and↓B3 -
 0x7B326C	what if W4 attacks↓these Black stones?
 0x7B32C0	Don't rush. Just take↓it with B5.
-0x7B32FC	Once the White stone is↓taken, black's atari↓is gone as well.
+0x7B32FC	Once the White stone is↓taken, Black's atari↓is gone as well.
 0x7B334C	So after B1, running↓really is useless.
 0x7B33A0	Quite so.
 0x7B33C8	A 2nd-line stone can↓be driven to the↓edge and taken↓in atari.
@@ -5313,7 +5313,7 @@
 0x7B3794	I'll show the shapes↓that come up most -↓get the knack of↓them.
 0x7B37E0	First this shape: the↓atari on the White△, but
 0x7B3814	play the atari B1↓toward the waiting↓Black□.
-0x7B3870	Even if white escapes↓with W2...
+0x7B3870	Even if White escapes↓with W2...
 0x7B38C4	it is still in atari,↓so B3 takes it.
 0x7B3934	If from B1 you chase↓in the wrong↓direction,
 0x7B3980	after W4 you can no↓longer make an atari.
@@ -5344,14 +5344,14 @@
 0x7C642C	when grabbing↓territory fast, it↓falls behind.
 0x7C6480	First, let's look at a↓position like this.
 0x7C64B4	Against W1,
-0x7C64E8	black moves out to the↓center with B2.
+0x7C64E8	Black moves out to the↓center with B2.
 0x7C651C	Against W3,
-0x7C6550	black plays B4.
-0x7C6580	That last black move↓was an "extend".
+0x7C6550	Black plays B4.
+0x7C6580	That last Black move↓was an "extend".
 0x7C65E4	Here the White△ stands↓very close.
 0x7C660C	So the extend was↓right.
-0x7C6664	If black answers W1↓with a non-extend,↓like B2,
-0x7C6698	white plays W3 and↓black is shut into↓the corner.
+0x7C6664	If Black answers W1↓with a non-extend,↓like B2,
+0x7C6698	White plays W3 and↓Black is shut into↓the corner.
 0x7C66EC	What splits between↓the White△ and pushes to↓the center is
 0x7C6714	the extend: a firm↓connection and a firm↓defense.
 0x7C6768	By the way, depending↓on the situation,
@@ -5370,7 +5370,7 @@
 0x7C6B48	Next I can turn to the↓top and the bottom.
 0x7C6BA8	The right side is↓finally complete.
 0x7C6C08	Oh my, the stones↓have met.
-0x7C6C3C	Here white answers↓with an extend, too.
+0x7C6C3C	Here White answers↓with an extend, too.
 0x7C6CB0	Black territory is↓about this much.
 0x7C6D10	White territory is↓about this much.
 0x7C6D38	The White territory is↓much bigger.
@@ -5389,44 +5389,44 @@
 0x7C7060	that is the↓"one-space jump".
 0x7C70B0	It is the most used↓move in a real game.
 0x7C7100	If no rival stone is↓close, a one-space↓jump is hardly ever↓cut.
-0x7C715C	If white comes in↓with W2...
-0x7C71B8	black answers with↓B3.
+0x7C715C	If White comes in↓with W2...
+0x7C71B8	Black answers with↓B3.
 0x7C7214	W2 is in atari, so↓it runs.
 0x7C7270	Black plays B5 and↓first guards one side↓firmly.
-0x7C72CC	If white cuts with↓W6...
-0x7C7328	here black makes an↓atari with B7.
-0x7C7378	Even if white runs,↓it is taken like this.
+0x7C72CC	If White cuts with↓W6...
+0x7C7328	here Black makes an↓atari with B7.
+0x7C7378	Even if White runs,↓it is taken like this.
 0x7C73B4	Of course it does not↓always work this well,↓but
-0x7C73DC	for white to force a↓cut on black is quite↓dangerous, so
-0x7C7404	black comes out↓ahead.
+0x7C73DC	for White to force a↓cut on Black is quite↓dangerous, so
+0x7C7404	Black comes out↓ahead.
 0x7C7458	So the one-space jump↓connects and keeps↓up speed.
-0x7C74DC	If white closes in on↓the one-space jump↓with W2,
-0x7C7510	then black firms it↓up with B3.
+0x7C74DC	If White closes in on↓the one-space jump↓with W2,
+0x7C7510	then Black firms it↓up with B3.
 0x7C7538	This B3 is a↓"connect".
 0x7C758C	When two Black△ stones↓stand in a row like↓this,
 0x7C75C0	the B1 one-space jump↓joins for sure.
-0x7C761C	If white comes in↓with W2...
-0x7C7678	black answers with↓B3.
+0x7C761C	If White comes in↓with W2...
+0x7C7678	Black answers with↓B3.
 0x7C76D4	W2 is in atari, so↓it runs.
-0x7C7730	Then black connects↓with B5.
-0x7C7758	The black stones are↓fully joined.
+0x7C7730	Then Black connects↓with B5.
+0x7C7758	The Black stones are↓fully joined.
 0x7C77AC	But when a rival stone↓is close, as it is to↓this Black△,
 0x7C77E0	the B1 one-space jump↓is dangerous.
 0x7C783C	White plays W2, then.
 0x7C7898	Black answers with↓B3, but...
-0x7C78F4	white can cut with↓W4.
+0x7C78F4	White can cut with↓W4.
 0x7C7944	Quite right.
-0x7C7974	This way black gets↓cut.
-0x7C79A8	Or if black jumps↓down with B5 to escape↓further,
-0x7C7A04	W6 surrounds three↓black stones.
+0x7C7974	This way Black gets↓cut.
+0x7C79A8	Or if Black jumps↓down with B5 to escape↓further,
+0x7C7A04	W6 surrounds three↓Black stones.
 0x7C7A54	Yes - in a fight this↓close,
 0x7C7A84	a one-space jump gets↓cut apart.
 0x7C7AC8	One last point of↓caution.
 0x7C7B28	A diagonal gap like↓this B1 is not a↓one-space jump.
 0x7C7B50	That is the "gap", a↓bad shape.
 0x7C7BAC	White comes in with↓W2.
-0x7C7C08	Even if black plays↓B3,
-0x7C7C3C	after W4 the black↓stones are cut apart↓easily.
+0x7C7C08	Even if Black plays↓B3,
+0x7C7C3C	after W4 the Black↓stones are cut apart↓easily.
 0x7C7C70	Now let's practice.
 0x7C7CC4	The Black△ runs toward↓the center. It↓succeeds if it joins↓Black□.
 0x7C7CF8	3-2↓Moving↓Stones↓ ↓ ↓ДPlay
@@ -5435,17 +5435,17 @@
 0x7C7DA4	Good, that shuts the↓Black stones in.
 0x7C7DF8	Would you like to try↓again?
 0x7C7E68	Correct.↓Black escaped↓beautifully.
-0x7C7ED0	Next, a black move↓like B1 is a "kosumi".
+0x7C7ED0	Next, a Black move↓like B1 is a "kosumi".
 0x7C7F20	A step to the↓diagonal.
 0x7C7F70	A kosumi is like an↓extend: the connection↓is 100%.
-0x7C7FCC	What if white plays↓W2?
+0x7C7FCC	What if White plays↓W2?
 0x7C8028	B3 joins completely.
 0x7C8054	The kosumi moves↓diagonally.
 0x7C80A0	It works in a case↓like this.
 0x7C80C8	We want to join Black△ to↓Black□ before it is shut↓in, but
-0x7C8120	against the B1 extend↓white plays W2.
+0x7C8120	against the B1 extend↓White plays W2.
 0x7C8178	After B3 and W4 the Black↓stones are shut in on↓the top side.
-0x7C81D4	So black steps↓diagonally with B1.↓That is the kosumi.
+0x7C81D4	So Black steps↓diagonally with B1.↓That is the kosumi.
 0x7C8240	If W2, then B3.
 0x7C829C	Right. And if W4,
 0x7C82D0	B5 slips between the↓White× and gets out.
@@ -5461,7 +5461,7 @@
 0x7C85F8	unlike the straight↓one-space jump, it↓can go diagonal.
 0x7C864C	In a position like↓this, for example,
 0x7C8698	if B1 and B3 are↓one-space jumps,
-0x7C86C0	the B and W territory↓comes out about the↓same size.
+0x7C86C0	the Black and White territory↓comes out about the↓same size.
 0x7C8720	But if B1 and B3 are↓keima,
 0x7C8748	you can grow your↓territory bigger.
 0x7C87A0	As you improve, you↓will find many more↓uses for the keima.
@@ -5474,25 +5474,25 @@
 0x7CDF60	Haggle over one spot↓and you fall behind↓over the whole board -
 0x7CDF88	that's something I↓told you before.
 0x7CDFD8	For example,
-0x7CE02C	Up to here both black↓and white are equal.
-0x7CE090	But if black clings to↓the upper-right corner↓with B7 and B9,
-0x7CE0B8	white keeps spreading↓with W6 and W8.
+0x7CE02C	Up to here both Black↓and White are equal.
+0x7CE090	But if Black clings to↓the upper-right corner↓with B7 and B9,
+0x7CE0B8	White keeps spreading↓with W6 and W8.
 0x7CE11C	By B15 the upper-right↓Black territory is done,↓but
-0x7CE144	after W16 black cannot↓win this game.
+0x7CE144	after W16 Black cannot↓win this game.
 0x7CE194	The White territory is far↓too wide.
-0x7CE1F8	If white reaches W22↓in the same way, the↓gap grows wider still.
+0x7CE1F8	If White reaches W22↓in the same way, the↓gap grows wider still.
 0x7CE228	Firm up only the frame↓at first, or you fall↓behind everywhere.
-0x7CE27C	To make corner↓territory: from a B1↓komoku, black plays↓B2.
+0x7CE27C	To make corner↓territory: from a B1↓komoku, Black plays↓B2.
 0x7CE2A4	This is a↓"shimari".
-0x7CE2D8	With these two moves↓the corner is almost↓black territory.
+0x7CE2D8	With these two moves↓the corner is almost↓Black territory.
 0x7CE32C	Black may leave these↓two and move on to↓another spot.
-0x7CE354	Guard the upper-right↓corner if white plays↓near it.
+0x7CE354	Guard the upper-right↓corner if White plays↓near it.
 0x7CE3C0	From a star point,↓the shimari takes↓three moves: B1, B2,↓B3.
-0x7CE420	If white tries to↓enter the shimari,
-0x7CE46C	then B2 and B4 here↓guard it and white↓cannot come in.
-0x7CE4DC	If white invades↓suddenly,
-0x7CE528	black plays B2 and B4↓and shuts it into the↓corner instead.
-0x7CE588	A white stone shut in↓inside a shimari
+0x7CE420	If White tries to↓enter the shimari,
+0x7CE46C	then B2 and B4 here↓guard it and White↓cannot come in.
+0x7CE4DC	If White invades↓suddenly,
+0x7CE528	Black plays B2 and B4↓and shuts it into the↓corner instead.
+0x7CE588	A White stone shut in↓inside a shimari
 0x7CE5B8	will find it hard to↓live.
 0x7CE5E4	A corner with a↓shimari shape is safe.
 0x7CE60C	When you guard more↓than that,
@@ -5500,22 +5500,22 @@
 0x7CE65C	Next, making territory↓on a side.
 0x7CE6A8	The basic side shape↓is two moves: B1 and↓B2.
 0x7CE6D8	This is a↓"two-space extension".
-0x7CE70C	That makes the top↓side almost black↓territory.
-0x7CE770	Even if white forces a↓way in like this...
-0x7CE7CC	black answers with B2.
-0x7CE818	If W3, black strikes↓back with B4.
+0x7CE70C	That makes the top↓side almost Black↓territory.
+0x7CE770	Even if White forces a↓way in like this...
+0x7CE7CC	Black answers with B2.
+0x7CE818	If W3, Black strikes↓back with B4.
 0x7CE874	W3 is in atari, so↓it runs.
 0x7CE8D0	B6 guards the↓weakness here.
 0x7CE904	If the W3 stone tries↓to run with W7,
 0x7CE938	B8 blocks, drives it↓to the edge and takes↓it.
 0x7CE968	A two-space extension↓makes a side almost↓territory.
 0x7CE994	In a real game the↓opening extends wider↓than two spaces,↓though.
-0x7CEA04	Here black usually↓extends with B1 to↓the side's middle.
-0x7CEA38	This doesn't make the↓whole upper right↓black, of course, but
-0x7CEA70	if white presses the↓left with W2,
-0x7CEAA4	black makes a↓two-space extension↓with B3.
+0x7CEA04	Here Black usually↓extends with B1 to↓the side's middle.
+0x7CEA38	This doesn't make the↓whole upper right↓Black, of course, but
+0x7CEA70	if White presses the↓left with W2,
+0x7CEAA4	Black makes a↓two-space extension↓with B3.
 0x7CEAD8	Now this side is↓almost Black territory.
-0x7CEB4C	What if white comes in↓this way?
+0x7CEB4C	What if White comes in↓this way?
 0x7CEBA8	Then the B3 two-space↓extension goes this↓way.
 0x7CEBDC	The left of the top↓becomes Black territory.
 0x7CEC0C	Black's territory shrinks,↓but so does↓White's.
@@ -5525,15 +5525,15 @@
 0x7CED40	Two White△ and the↓whole top side as↓White territory?↓No thanks.
 0x7CED94	Quite right.
 0x7CEDBC	It is wider than the↓basic two spaces, so
-0x7CEDE4	black can ravage the↓top White territory.
+0x7CEDE4	Black can ravage the↓top White territory.
 0x7CEE18	Black comes in with↓B1.
 0x7CEE48	This is an↓"invasion".
 0x7CEE98	What should an↓invading stone watch↓out for?
 0x7CEEE8	Above all: do not let↓it be shut in against↓the edge.
 0x7CEF10	The invasion succeeds↓if it pushes toward↓the center.
 0x7CEF70	By B9 there is hardly↓any White territory left↓on top.
-0x7CEFDC	If black does not↓invade,
-0x7CF010	white guards with W1↓and the top is almost↓all White territory.
+0x7CEFDC	If Black does not↓invade,
+0x7CF010	White guards with W1↓and the top is almost↓all White territory.
 0x7CF038	Around W1: two-space↓extension right, firmer↓one-space left.
 0x7CF06C	One last note, for↓reference.
 0x7CF094	The basic way to take↓a side is the↓two-space extension,↓but
@@ -5552,8 +5552,8 @@
 0x7CF390	Now the top side has↓become White territory.
 0x7CF408	Not so bad, but this↓shape could still make↓more Black territory.
 0x7CF480	Clinging straight onto↓a rival stone seldom↓works.
-0x7CF4E4	This way the black↓stones are taken.
-0x7CF52C	This is a bad shape↓for black.
+0x7CF4E4	This way the Black↓stones are taken.
+0x7CF52C	This is a bad shape↓for Black.
 0x7CF574	The top becomes↓territory, but it is↓too small.
 0x7CF59C	It wants to reach a↓little more toward the↓center.
 0x7CF5E0	Would you like to try↓again?
@@ -5571,7 +5571,7 @@
 0x7D4820	The game ends when↓no move left on↓the board pays.
 0x7D488C	In this case, for↓example,
 0x7D48B4	the whole board is↓divided into Black↓territory or White↓territory.
-0x7D48DC	It is black's turn,↓but black has nowhere↓to play.
+0x7D48DC	It is Black's turn,↓but Black has nowhere↓to play.
 0x7D4910	Black could play B1↓inside its own↓territory, of course,↓but
 0x7D4938	Without B1, the↓upper-right Black corner↓was 10 moku.
 0x7D4960	After B1 it becomes↓only 9 moku.
@@ -5579,35 +5579,35 @@
 0x7D4A00	Nor does it help to↓play B1 inside the White↓territory:
 0x7D4A34	it is simply taken,↓meaningless.
 0x7D4A98	Quite right.
-0x7D4AC0	So black wants to play↓nowhere on the board↓at all.
+0x7D4AC0	So Black wants to play↓nowhere on the board↓at all.
 0x7D4AE8	Black can only pass.
-0x7D4B38	The same is true of↓white:
+0x7D4B38	The same is true of↓White:
 0x7D4B60	a move in its own↓territory loses↓ground,
 0x7D4B88	and a move in Black↓territory is only↓taken.
-0x7D4BB0	So white passes too.
+0x7D4BB0	So White passes too.
 0x7D4C00	Now neither side has a↓move left anywhere.
 0x7D4C28	When both sides pass↓in turn, the game↓ends.
-0x7D4C50	Once the game ends,↓the B and W territory↓can be counted.
+0x7D4C50	Once the game ends,↓the Black and White territory↓can be counted.
 0x7D4C80	Let's count it, then.
 0x7D4CDC	Black territory 16 moku,↓White territory 17 moku.
 0x7D4D04	White wins by 1 moku.
 0x7D4D30	Let us see one more↓example.
 0x7D4D9C	This position is right↓before the end, but it↓is not over yet.
-0x7D4DC4	It is black's turn.↓Where would you play?
+0x7D4DC4	It is Black's turn.↓Where would you play?
 0x7D4DF8	3-6↓The End↓ ↓ ↓ ↓ДPlay
 0x7D4E0C	3-6↓The End
 0x7D4E4C	You can't play there.
 0x7D4E98	This is Black territory.
-0x7D4EC0	It costs black 1 moku,↓so black had better↓not play here.
+0x7D4EC0	It costs Black 1 moku,↓so Black had better↓not play here.
 0x7D4F14	This is White territory.
 0x7D4F3C	This Black stone would be↓taken, so
-0x7D4F50	black had better not↓play here.
+0x7D4F50	Black had better not↓play here.
 0x7D4FB8	This point helps or↓hurts neither side: it↓is a "dame".
 0x7D4FE0	I will explain it↓later, but not here↓now.
 0x7D5040	B1 is correct.
 0x7D5070	Only here was the↓border of the White↓territory vague.
-0x7D50A4	After B1, white answers↓W2 - upper-left White↓territory: 9 moku.
-0x7D5100	Or if white plays W1,↓upper-left White territory↓is 10 moku.
+0x7D50A4	After B1, White answers↓W2 - upper-left White↓territory: 9 moku.
+0x7D5100	Or if White plays W1,↓upper-left White territory↓is 10 moku.
 0x7D5128	Whoever plays here↓gains 1 moku.
 0x7D5150	So this point is worth↓1 moku.
 0x7D5190	Now the game ended↓with B1 and W2, but
@@ -5615,7 +5615,7 @@
 0x7D5260	First, A: this is↓neither Black territory↓nor White territory.
 0x7D5288	Neither side gains by↓playing here, so we↓call it a "dame".
 0x7D52D8	Dame left on the board↓make counting hard, so
-0x7D5330	black and white fill↓them in turn.
+0x7D5330	Black and White fill↓them in turn.
 0x7D53A0	Next, the White△ stone.
 0x7D53C8	It cannot run and it↓cannot live.
 0x7D53F0	White has given up on↓it.
@@ -5637,14 +5637,14 @@
 0x7D5778	At first, just count↓like this.
 0x7D57D0	Upper-left White 7 moku,↓lower-right White 8 moku:↓15 moku in all.
 0x7D57F8	Upper-right Black 8 moku,↓lower-left Black 6 moku:↓14 moku in all.
-0x7D5820	So white wins by 1↓moku in total.
+0x7D5820	So White wins by 1↓moku in total.
 0x7D5870	Between players of the↓same strength there is↓the rule of komi.
 0x7D5898	Black goes first - a↓bit ahead. White gets↓a 5.5-moku handicap.
 0x7D58C0	That is "komi".
-0x7D58F0	On this result white↓wins by 1 moku on the↓board, so
-0x7D5918	with komi added, white↓wins by 6.5 moku.
+0x7D58F0	On this result White↓wins by 1 moku on the↓board, so
+0x7D5918	with komi added, White↓wins by 6.5 moku.
 0x7D5968	The half is there to↓rule out a draw.
-0x7D5990	With komi of 5.5,↓black must lead on the↓board by 6 moku or↓more
+0x7D5990	With komi of 5.5,↓Black must lead on the↓board by 6 moku or↓more
 0x7D59B8	to win.
 0x7D5A08	In a real game, when↓counting territory,
 0x7D5A30	you "arrange" it for↓easy counting.
@@ -5661,7 +5661,7 @@
 0x7D5D14	Hold on, that is Black↓territory.
 0x7D5D8C	Hold on, that is White↓territory.
 0x7D5DF0	Well done.
-0x7D5E44	The dame are filled↓with W and B stones.
+0x7D5E44	The dame are filled↓with White and Black stones.
 0x7D5E6C	Now mark the dead↓stones of both sides.
 0x7D5E98	3-6↓The End↓ ↓ ↓ ↓ДSelect
 0x7D5EAC	3-6↓The End
@@ -5669,8 +5669,8 @@
 0x7D5F3C	Well done.
 0x7D5F90	Both sides' dead↓stones are filled into↓the rival's territory.
 0x7D5FB8	With komi of 5.5,↓who is winning?
-0x7D6038	B has 17 moku, W 11 -↓B leads by 6: B wins↓by half a moku.
-0x7D6060	The answer is black.
+0x7D6038	Black has 17 moku, White 11 -↓leads by 6 and wins by half a↓moku.
+0x7D6060	The answer is Black.
 0x7D60C0	I slipped up, but the↓end of the game is all↓about practice.
 0x7D6110	Well done.
 0x7D6138	For the end of the↓game, just grow used↓to it.
@@ -5693,15 +5693,15 @@
 0x7D1394	So White ground is 1↓moku more.
 0x7D13F8	Now the scene where↓the border is settled.
 0x7D142C	B1 may run this far.
-0x7D1460	Even if white plays↓W2 here,
-0x7D148C	black plays B3 and↓takes the W2 stone↓just played.
-0x7D150C	Against B1, white↓can only block W2.
+0x7D1460	Even if White plays↓W2 here,
+0x7D148C	Black plays B3 and↓takes the W2 stone↓just played.
+0x7D150C	Against B1, White↓can only block W2.
 0x7D155C	Quite right.
 0x7D1584	Now B1 is in atari,↓so
-0x7D15B8	black plays B3 and↓guards it.
+0x7D15B8	Black plays B3 and↓guards it.
 0x7D1614	White cannot leave↓this: W4 guards here.
 0x7D1664	Quite right.
-0x7D169C	If black cuts here↓with B5,
+0x7D169C	If Black cuts here↓with B5,
 0x7D16C4	the W2 stone is in↓atari and driven↓against the edge.
 0x7D1724	Then the upper-left↓White ground shrinks↓badly.
 0x7D175C	So W4's guard is↓needed.
@@ -5711,43 +5711,43 @@
 0x7D187C	B1 the hane and↓B3 the connect,↓together, are the↓"hane-connect".
 0x7D18E4	Even a little way↓in from the edge,↓as here,
 0x7D190C	you can still play↓a hane-connect.
-0x7D1968	If white enters with↓W2, black plays B3↓and takes the W2↓stone.
+0x7D1968	If White enters with↓W2, Black plays B3↓and takes the W2↓stone.
 0x7D19B8	Just so - W2 is an↓overreach, so
 0x7D1A18	W2 and then B3 is↓the right answer.
 0x7D1A7C	After B1 and W2,
 0x7D1AB0	Can't B3 cut down↓the White ground more?
 0x7D1B00	This is a mistake↓everyone makes at↓first:
 0x7D1B28	B3 has to be↓guarded.
-0x7D1B5C	Otherwise white↓plays W4 and puts↓B1 in atari.
+0x7D1B5C	Otherwise White↓plays W4 and puts↓B1 in atari.
 0x7D1BA4	If B5 guards the↓atari, W6 puts all↓three stones in↓atari.
 0x7D1C08	Even if B7 runs,↓W8 takes the lot.
-0x7D1C3C	A heavy loss for↓black.
+0x7D1C3C	A heavy loss for↓Black.
 0x7D1C8C	Once you hane, the↓connect that guards↓it is part of the↓pair.
 0x7D1CBC	This hane-connect↓settles the border.
 0x7D1CE8	One stage before a↓hane-connect, what↓often appears is
 0x7D1D3C	stones facing each↓other on the 3rd↓line, as here.
 0x7D1D70	In such a shape,↓B1's kosumi is a↓good yose move.
-0x7D1DCC	white blocks with↓W2 and guards its↓left ground.
-0x7D1E2C	Then black plays↓B3 and B5.
+0x7D1DCC	White blocks with↓W2 and guards its↓left ground.
+0x7D1E2C	Then Black plays↓B3 and B5.
 0x7D1E7C	A hane-connect.
 0x7D1ED8	Quite so. Up to W6↓the border here is↓settled, but
 0x7D1F08	the Black ground is↓much wider now.
-0x7D1F78	What if black's↓kosumi runs on to↓B1 here?
+0x7D1F78	What if Black's↓kosumi runs on to↓B1 here?
 0x7D1FC8	This stone is too↓far from the Black△↓stone.
 0x7D1FF0	The Black stones are↓not well joined.
 0x7D202C	White plays W2 and↓cuts the B1 stone↓off.
-0x7D2078	If black plays B3,↓white plays W4 and↓takes the B1 stone.
+0x7D2078	If Black plays B3,↓White plays W4 and↓takes the B1 stone.
 0x7D20C4	B1 went too far.
 0x7D20F8	Lastly: in yose,↓mind the weak↓points in your own↓frame as well.
 0x7D2120	Ground you fenced↓in can be broken↓at the last moment,
 0x7D2148	and the game often↓turns over.
-0x7D21AC	If white plays W1,↓for example, black↓must guard with B2.
-0x7D21E4	And if black forgets↓B2 ...
-0x7D2218	white plays W3 and↓the Black△ stones are↓in atari, trapped.
+0x7D21AC	If White plays W1,↓for example, Black↓must guard with B2.
+0x7D21E4	And if Black forgets↓B2 ...
+0x7D2218	White plays W3 and↓the Black△ stones are↓in atari, trapped.
 0x7D2268	Black has lost a↓great deal here.
 0x7D22CC	This shape, too, is↓safe as it stands,↓but
-0x7D2300	if white plays W1,↓the three Black stones↓are in atari, so
-0x7D2334	black must guard↓with B2 or they↓are taken.
+0x7D2300	if White plays W1,↓the three Black stones↓are in atari, so
+0x7D2334	Black must guard↓with B2 or they↓are taken.
 0x7D2368	In this way the↓borders of the↓ground all over the↓board
 0x7D2390	are finished off by↓both sides.
 0x7D23B8	Now let's practice.
@@ -5778,32 +5778,32 @@
 0x7AADF4	1-4↓Winning↓and Losing
 0x7AAE20	Go is a game won by↓the one who takes↓more ground.
 0x7AAE48	That ground is↓called "territory".
-0x7AAE70	Black's ground is↓"Black territory",↓white's is "White↓territory".
+0x7AAE70	Black's ground is↓"Black territory",↓White's is "White↓territory".
 0x7AAE98	Here we explain↓territory.
-0x7AAEC8	Now, this board - can↓you say where B's↓and W's territories↓are?
+0x7AAEC8	On this board - can you say↓where Black and White↓territories are?
 0x7AAF1C	What are you talking↓about? Nobody could↓tell that!
 0x7AAF6C	Quite so. The first↓board is all empty.
 0x7AAF94	That is why you↓place stones to↓make a little more↓of it yours.
 0x7AAFBC	That is the whole↓game.
 0x7AAFEC	Now suppose a game↓went like this.
-0x7AB038	Black and white each↓put down 9 stones.
+0x7AB038	Black and White each↓put down 9 stones.
 0x7AB060	Here, unlike before,
 0x7AB088	You can see the right↓is Black territory,↓the left White's.
-0x7AB0B0	Now which do you↓think is larger, the↓B or the W territory?
-0x7AB138	B's territory is↓right of the B↓stones; W's is↓to the left.
+0x7AB0B0	Now which do you think is↓larger, the Black or White↓territory?
+0x7AB138	Black territory is right of↓the Black stones; White's to↓the left.
 0x7AB160	Look well once more↓at which is larger.
 0x7AB1D8	Quite right.
 0x7AB200	Even by eye the Black↓territory is larger.
 0x7AB228	Now for how big the↓difference really is:
 0x7AB250	each point where a↓stone can stand is↓one point.
-0x7AB2A4	The Black territory is↓what shows in black.
-0x7AB2CC	There are 36 points↓in it, so black has↓36 points.
-0x7AB338	The White territory is↓what shows in white.
+0x7AB2A4	The Black territory is↓what shows in Black.
+0x7AB2CC	There are 36 points↓in it, so Black has↓36 points.
+0x7AB338	The White territory is↓what shows in White.
 0x7AB360	How many points do↓you think are in it?
-0x7AB448	Quite right: B 36, W↓27 - black has 9↓points more.
-0x7AB470	That is a win of 9↓points for black.
+0x7AB448	Quite right: Black 36, White↓27 - Black has 9↓points more.
+0x7AB470	That is a win of 9↓points for Black.
 0x7AB4C4	In Go, territory is↓counted in "moku".
-0x7AB4EC	So B has 36 moku,↓W has 27 - a win of↓9 moku for B -
+0x7AB4EC	So Black has 36 moku,↓White has 27 - a win of↓9 moku for Black -
 0x7AB514	that is how it is↓said.
 0x7AB568	Go is a game won by↓the one who surrounds↓more territory.
 0x7AB590	Now let's practice.
@@ -5819,7 +5819,7 @@
 0x7AB824	the enemy stones you↓took (the prisoners)↓matter too.
 0x7AB84C	First let's go over↓one thing.
 0x7AB8A0	Black is next, and↓White△ is in atari.
-0x7AB8C8	Where can black play↓to take White△?
+0x7AB8C8	Where can Black play↓to take White△?
 0x7AB8FC	1-4↓Winning↓and Losing↓ ↓ ↓ДPlay
 0x7AB910	1-4↓Winning↓and Losing
 0x7AB948	You can't play there.
@@ -5842,13 +5842,13 @@
 0x7ABDF4	The White territory is on↓the left side.
 0x7ABE48	22 moku there.
 0x7ABEA0	But one thing matters↓here.
-0x7ABEC8	Black took 3 white↓stones.
+0x7ABEC8	Black took 3 White↓stones.
 0x7ABEF0	At game's end, captured↓stones can fill the↓enemy's territory -
 0x7ABF18	that is the rule.
-0x7ABF40	So let us fill the White↓territory with those 3↓white stones.
+0x7ABF40	So let us fill the White↓territory with those 3↓White stones.
 0x7ABF8C	Now count it once↓more.
 0x7ABFF0	The White territory is↓19 moku.
-0x7AC01C	The Black territory was↓21, so black wins by 2↓moku.
+0x7AC01C	The Black territory was↓21, so Black wins by 2↓moku.
 0x7AC048	To sum up.
 0x7AC070	Go: the one with more↓territory wins.
 0x7AC098	The enemy stones you↓took during the game
@@ -5856,7 +5856,7 @@
 0x7C3384	3-1↓Opening↓(Joseki)
 0x7C33B0	Now let us explain the↓first moves of a↓real game.
 0x7C3400	A game begins with↓the fuseki, then the↓middle game,
-0x7C3450	Of course, at first↓no part of the board↓is B or W territory.
+0x7C3450	At first, no part of the board↓is Black or White territory.
 0x7C3478	You make your↓territory on it.
 0x7C34A0	So you begin with↓the "sumi" - the↓corner, easiest for↓territory.
 0x7C350C	A B1 in the corner↓makes this side a↓Black sphere.
@@ -5877,12 +5877,12 @@
 0x7C38BC	the ground it holds↓is only this much.
 0x7C3928	Play B1 too near the↓centre, on the other↓hand ...
 0x7C3978	Its territory would↓be large, but
-0x7C39AC	white enters with W2↓and simply takes the↓corner.
+0x7C39AC	White enters with W2↓and simply takes the↓corner.
 0x7C39EC	Now, where does the↓first move really go?
 0x7C3A20	The first move is a↓corner: A～C are the↓three usual ones.
 0x7C3A70	First, this B1 is the↓"star point".
 0x7C3AA0	It runs easily to the↓side or centre, and↓makes big territory.
-0x7C3AD4	But its guard is↓loose: white aims↓to invade with W2.
+0x7C3AD4	But its guard is↓loose: White aims↓to invade with W2.
 0x7C3B24	Handicap games:↓all stones start on↓stars - most↓popular move.
 0x7C3B90	This B1 is a↓"komoku".
 0x7C3BB8	It both secures the↓corner and grows to↓the side in a
@@ -5908,9 +5908,9 @@
 0x7C40BC	With B1 and B5 the↓upper-right corner is↓now almost Black ground.
 0x7C40EC	A shimari is a big↓move.
 0x7C414C	White may shimari↓this corner as well.
-0x7C41CC	For B5, spoiling↓that white shimari↓is also a big move.
+0x7C41CC	For B5, spoiling↓that White shimari↓is also a big move.
 0x7C41F4	Such a move is called↓a "kakari".
-0x7C425C	At this point black's↓ground looks like↓this.
+0x7C425C	At this point Black's↓ground looks like↓this.
 0x7C42AC	White's ground looks↓like this.
 0x7C42D4	The other sides and↓the center belong↓to neither side yet.
 0x7C4300	After the corners, it↓is best to play the↓sides.
@@ -5924,11 +5924,11 @@
 0x7C4564	It is best to take the↓bottom side, left at↓the end.
 0x7C45B4	Now the corners and↓the sides have each↓become ground.
 0x7C461C	Black's ground is↓about here,
-0x7C466C	and white's about↓here, it seems.
+0x7C466C	and White's about↓here, it seems.
 0x7C46C0	Only the centre is↓left.
 0x7C4710	Quite right.
-0x7C474C	Corners and sides are↓taken, so black plays↓B11 and
-0x7C4780	white plays W12, and↓both turn to fencing↓in the centre.
+0x7C474C	Corners and sides are↓taken, so Black plays↓B11 and
+0x7C4780	White plays W12, and↓both turn to fencing↓in the centre.
 0x7C47DC	Well?↓The board that was at↓first the ground of↓neither side
 0x7C4804	has split into Black and↓White ground, has it not?
 0x7C482C	This is how you build↓ground larger than↓your rival's.
@@ -5936,53 +5936,53 @@
 0x7CA9C0	In the middle game you↓come up against the↓enemy stones at last.
 0x7CA9E8	Here we explain how↓to keep your distance↓from them.
 0x7CAA3C	Take this position,↓for example.
-0x7CAA70	Black has made firm↓the upper-right↓corner, white the↓upper-left.
+0x7CAA70	Black has made firm↓the upper-right↓corner, White the↓upper-left.
 0x7CAAD0	Next, the top side is↓the place to take.
 0x7CAB24	Quite right.
 0x7CAB58	Here it is good play↓to keep one space from↓White△ with B1.
 0x7CABC8	Would not B1 pressed↓as close as possible↓take more ground?
 0x7CAC18	If B1 collides as↓close as it can go,
-0x7CAC4C	then white has the↓move W2, entering↓the top side.
+0x7CAC4C	then White has the↓move W2, entering↓the top side.
 0x7CACA8	Black blocks with B3,↓and then ...
-0x7CAD04	white cuts with W4.
-0x7CAD60	The B1 stone is in↓atari, so black runs↓with B5.
-0x7CADBC	But if white plays W6,↓the B3 stone is taken↓instead.
+0x7CAD04	White cuts with W4.
+0x7CAD60	The B1 stone is in↓atari, so Black runs↓with B5.
+0x7CADBC	But if White plays W6,↓the B3 stone is taken↓instead.
 0x7CADE4	And now the top side↓has become White ground.
 0x7CAE40	Had B1 kept one↓space away,
-0x7CAE74	then even if white↓tried the same W2↓incursion,
-0x7CAEB0	black could block with↓B3 and make the top↓surely Black ground.
+0x7CAE74	then even if White↓tried the same W2↓incursion,
+0x7CAEB0	Black could block with↓B3 and make the top↓surely Black ground.
 0x7CAF00	Since B1 is there, B3↓may collide with W2↓and still be all↓right.
 0x7CAF50	Quite right.
 0x7CAF78	It is bad to collide↓with an enemy stone↓by yourself.
 0x7CAFA0	If you keep in touch↓with your own stones↓it is safe.
 0x7CB010	But what if I play B1↓properly one space↓off,
-0x7CB044	and white clings with↓W2?
+0x7CB044	and White clings with↓W2?
 0x7CB0A8	Then you chase it off↓with B3, I think.
-0x7CB104	Unless white guards↓with W4, the W2 stone↓is taken.
+0x7CB104	Unless White guards↓with W4, the W2 stone↓is taken.
 0x7CB160	Black plays B5 and↓joins B1 and B3↓firmly together.
 0x7CB188	And so the Black ground on↓the top side is↓guarded.
 0x7CB1E4	Against that W2,↓with practice, a↓firm B3 also works.
-0x7CB240	white plays W4 and↓cuts black, but ...
-0x7CB29C	To that, black plays↓B5 and puts W2 in↓atari.
+0x7CB240	White plays W4 and↓cuts Black, but ...
+0x7CB29C	To that, Black plays↓B5 and puts W2 in↓atari.
 0x7CB2C4	W2 can be driven to↓the edge and taken,↓was it not?
 0x7CB2F8	Let us see one more↓example.
-0x7CB344	White△ runs for the↓center; black walls↓it in along the top.
-0x7CB36C	How should black play?
-0x7CB3C0	As black, this is the↓image I want.
+0x7CB344	White△ runs for the↓center; Black walls↓it in along the top.
+0x7CB36C	How should Black play?
+0x7CB3C0	As Black, this is the↓image I want.
 0x7CB3F4	So how about playing↓B1 like this?
 0x7CB444	Quite right.
-0x7CB480	It is tempting to play↓so, but white tries↓to run with W2.
+0x7CB480	It is tempting to play↓so, but White tries↓to run with W2.
 0x7CB4DC	Black blocks with B3↓and lets it not↓escape.
-0x7CB538	Then white runs out↓here too with W4.
+0x7CB538	Then White runs out↓here too with W4.
 0x7CB58C	B1 is in atari, but↓the W2 stones can↓be taken.
-0x7CB5F8	But white sacrifices↓W2; W6 leads the main↓group to the center.
-0x7CB620	That is a failure for↓black.
+0x7CB5F8	But White sacrifices↓W2; W6 leads the main↓group to the center.
+0x7CB620	That is a failure for↓Black.
 0x7CB670	At such a time too, it↓is best to keep one↓space from the enemy
 0x7CB6A4	and play B1.
-0x7CB700	I see - even if white↓plays W2,
-0x7CB734	black need only block↓with B3.
-0x7CB790	Quite so.↓Even if white tries to↓run with W4,
-0x7CB7C4	black cuts it off with↓B5.
+0x7CB700	I see - even if White↓plays W2,
+0x7CB734	Black need only block↓with B3.
+0x7CB790	Quite so.↓Even if White tries to↓run with W4,
+0x7CB7C4	Black cuts it off with↓B5.
 0x7CB7F8	When you do not want↓an enemy stone to go↓farther on,
 0x7CB820	or when you want to↓play near an enemy↓stone,
 0x7CB848	do not collide with it↓alone:
@@ -6003,16 +6003,16 @@
 0x7B03A4	1-6↓Kou / Seki
 0x7B03D0	We explain two shapes↓that come up in play,↓both of them special.
 0x7B03F8	The first is the shape↓called "kou".
-0x7B0450	Suppose, in a shape↓like this, black plays↓B1.
+0x7B0450	Suppose, in a shape↓like this, Black plays↓B1.
 0x7B04A0	B1 is illegal,↓but you can play↓because it takes↓White△, right?
 0x7B0500	Quite right.
 0x7B0530	And after the capture↓the shape becomes↓this.
 0x7B0580	Now B1 is in atari.
 0x7B05D0	Quite right.
-0x7B0604	It is white's turn↓now, so let us take↓with W2.
+0x7B0604	It is White's turn↓now, so let us take↓with W2.
 0x7B0664	But now it is W2 that↓is in atari ...
 0x7B06B4	Quite so.
-0x7B06E0	So black plays B3 and↓takes W2 once more ...
+0x7B06E0	So Black plays B3 and↓takes W2 once more ...
 0x7B072C	And if you keep that↓up, the game never↓ends.
 0x7B0790	This shape, where each↓side takes the other's↓single stone
 0x7B07B8	and never ends,↓is called a "kou".
@@ -6020,21 +6020,21 @@
 0x7B0808	it is said to have↓taken the name "kou".
 0x7B0858	If it never ends, that↓is a problem, so
 0x7B0880	the kou has a special↓rule set for it.
-0x7B08C8	When black takes White△↓with B1 at the start,
-0x7B0918	white may not at once↓take it back with W2.
+0x7B08C8	When Black takes White△↓with B1 at the start,
+0x7B0918	White may not at once↓take it back with W2.
 0x7B0974	White must play once↓somewhere else,
-0x7B099C	and give black the↓chance to guard with↓B1.
-0x7B09D0	If black guards the↓kou point with B3, the↓kou is over.
-0x7B0A20	Then we say that black↓has settled the kou,
-0x7B0A48	or that black has↓won the kou.
-0x7B0AB8	If black took with B1,
-0x7B0B10	and white played once↓elsewhere with W2,
-0x7B0B44	but black did not↓guard the kou with B3,
-0x7B0B70	then white may play W4↓and take the kou.
-0x7B0BBC	Now it is black who↓may not take it back↓at once:
+0x7B099C	and give Black the↓chance to guard with↓B1.
+0x7B09D0	If Black guards the↓kou point with B3, the↓kou is over.
+0x7B0A20	Then we say that Black↓has settled the kou,
+0x7B0A48	or that Black has↓won the kou.
+0x7B0AB8	If Black took with B1,
+0x7B0B10	and White played once↓elsewhere with W2,
+0x7B0B44	but Black did not↓guard the kou with B3,
+0x7B0B70	then White may play W4↓and take the kou.
+0x7B0BBC	Now it is Black who↓may not take it back↓at once:
 0x7B0BE4	Black must play↓elsewhere and give↓White a chance to↓guard W4.
 0x7B0C18	Black plays elsewhere↓once, with B5, say.
-0x7B0C74	If white joins here↓with W6, it is white↓who has won the kou.
+0x7B0C74	If White joins here↓with W6, it is White↓who has won the kou.
 0x7B0CC4	Quite so.
 0x7B0D20	Let us practise the↓flow of a kou fight.
 0x7B0D54	1-6↓Kou / Seki↓ ↓ ↓ ↓ДPlay
@@ -6046,17 +6046,17 @@
 0x7B0EF0	That is clever.
 0x7B0F50	Now this kou is my↓win.
 0x7B0FA4	Would you like to try↓again?
-0x7B1014	In fine style, black↓has won this kou.
+0x7B1014	In fine style, Black↓has won this kou.
 0x7B1058	Next we explain the↓shape called "seki".
 0x7B10AC	There is a shape like↓this.
 0x7B10D4	Black△ and White□ are↓attacking each other.
-0x7B1104	Hikaru, please try↓attacking from black.
+0x7B1104	Hikaru, please try↓attacking from Black.
 0x7B1160	Tch. To attack the↓three White stones there↓is no way but A or B.
 0x7B11D8	Now White□ is in atari↓too, but so is Black△.
-0x7B1204	It is white's turn, so↓white takes with W2.
-0x7B1280	Now let us attack from↓white with W1.
+0x7B1204	It is White's turn, so↓White takes with W2.
+0x7B1280	Now let us attack from↓White with W1.
 0x7B12D0	Black△ is in atari, but↓so is White□.
-0x7B12FC	It is black's turn, so↓B2 can take White□.
+0x7B12FC	It is Black's turn, so↓B2 can take White□.
 0x7B1364	Yes: in the end this↓shape is one where↓whoever starts to take
 0x7B1394	loses the stones.
 0x7B13F8	This staring-down↓shape, where neither↓side can act,
@@ -6064,7 +6064,7 @@
 0x7B1470	In a seki the one who↓acts first is taken.
 0x7B1498	So in a real game both↓sides leave it be
 0x7B14C0	and go on playing.
-0x7B14E8	In a seki, B△ and W□↓both count as living.
+0x7B14E8	In a seki, Black△ and White□↓both count as living.
 0x7B1510	Neither of them can be↓taken, you see.
 0x7B81A4	2-3↓Snapback↓(Trap)
 0x7B81D0	This time we explain↓the snapback and the↓oiotoshi.
@@ -6079,13 +6079,13 @@
 0x7B841C	Now let us explain the↓"snapback".
 0x7B8470	In this shape the five↓White△ stones can be↓taken by a snapback.
 0x7B84A4	Attacking White△ plainly↓with B1 puts it in↓atari, but ...
-0x7B8500	let white join with↓W2 and guard.
+0x7B8500	let White join with↓W2 and guard.
 0x7B8550	Now White△ can be↓touched no more.
-0x7B85B0	So black attacks White△↓with B1.
+0x7B85B0	So Black attacks White△↓with B1.
 0x7B8604	White plays W2 and↓takes the B1 stone↓just played.
 0x7B8664	Black can hardly play,↓since the stone is↓taken at once,↓but ...
 0x7B86A0	Look well at this↓shape: the six↓White△ stones↓are in atari.
-0x7B86CC	Now it is black's↓turn, so black takes↓with B3.
+0x7B86CC	Now it is Black's↓turn, so Black takes↓with B3.
 0x7B872C	Let one stone be↓taken, and take a↓large enemy group.
 0x7B8754	That is the snapback.
 0x7B87A8	Now let's practice.
@@ -6101,7 +6101,7 @@
 0x7B8A34	Oiotoshi too is the↓art of atari with↓no escape for the enemy.
 0x7B8A88	Take this White△, for↓example.
 0x7B8ABC	Play B1 and White△ is in↓atari.
-0x7B8B18	With W2 white tries to↓guard White△'s atari.
+0x7B8B18	With W2 White tries to↓guard White△'s atari.
 0x7B8B74	Look well: the five↓White△ stones are all↓in atari at once.
 0x7B8BA0	Black plays B3 and↓takes them in a lot.
 0x7B8C00	Stones in atari↓run, but↓they're still in↓atari on a large↓scale:
@@ -6109,14 +6109,14 @@
 0x7B8C7C	Now and then you can↓make the atari simply↓as just now, but
 0x7B8CD0	in a shape like this↓one needs a device to↓reach the oiotoshi.
 0x7B8D04	To make the atari↓plainly with B1↓only ...
-0x7B8D60	white guards with↓W2, doesn't he.
+0x7B8D60	White guards with↓W2, doesn't he.
 0x7B8DBC	Black chases with the↓atari B3, but ...
-0x7B8E18	if white runs with↓W4, there is no↓chasing further.
+0x7B8E18	if White runs with↓W4, there is no↓chasing further.
 0x7B8E7C	Let us go back to the↓first shape once more.
 0x7B8EB0	B1 here is the good↓move.
-0x7B8F04	white takes B1 with↓W2, surely.
-0x7B8F70	And when black plays↓B3 and puts White△ in↓atari ...
-0x7B8FCC	if white joins with↓W4 to guard White△'s↓atari,
+0x7B8F04	White takes B1 with↓W2, surely.
+0x7B8F70	And when Black plays↓B3 and puts White△ in↓atari ...
+0x7B8FCC	if White joins with↓W4 to guard White△'s↓atari,
 0x7B9020	then B5 takes the↓whole group.
 0x7B9078	Now let's practice.
 0x7B90C4	To save the Black△ stones↓the White□ stones must↓be taken.
@@ -6138,14 +6138,14 @@
 0x7B5B38	2-2↓Ladder
 0x7B5B74	You can't play there.
 0x7B5BC0	Now the White stones can↓not be put in atari.↓That is a failure.
-0x7B5C18	Now white cannot↓escape.
+0x7B5C18	Now White cannot↓escape.
 0x7B5C70	That was splendid.
 0x7B5CC8	Now let us see in fact↓how this White△ is taken.
-0x7B5CFC	First, black makes the↓atari with B1.
+0x7B5CFC	First, Black makes the↓atari with B1.
 0x7B5D58	If White△ is in atari,↓running here with W2↓is the only way.
-0x7B5DB4	Now black puts the↓White stones in atari↓from this side, B3.
-0x7B5E10	Again White△ and W2 are↓in atari, so white↓runs with W4.
-0x7B5E6C	Now once more black↓makes the atari from↓this side with B5.
+0x7B5DB4	Now Black puts the↓White stones in atari↓from this side, B3.
+0x7B5E10	Again White△ and W2 are↓in atari, so White↓runs with W4.
+0x7B5E6C	Now once more Black↓makes the atari from↓this side with B5.
 0x7B5EC8	White only runs away.
 0x7B5F1C	Black gives chase,↓never letting the↓atari break off.
 0x7B5F68	At the last, driven to↓the edge, the White↓stones can be taken.
@@ -6156,18 +6156,18 @@
 0x7B608C	once the ladder has↓begun,
 0x7B60E0	it zigzags as it↓chases the rival down.
 0x7B6128	The ladder is an↓effective play, but↓using it takes care.
-0x7B617C	For example, in this↓state black plays B1
+0x7B617C	For example, in this↓state Black plays B1
 0x7B61B0	and puts White△ in atari↓so that a ladder↓follows.
 0x7B620C	White runs with W2 in↓the same way.
 0x7B6268	Once more, as before,
-0x7B6290	black chases with B3↓into the ladder.
+0x7B6290	Black chases with B3↓into the ladder.
 0x7B62E4	White keeps running↓on.
-0x7B6348	Suppose black plays↓B11 and takes↓the atari the wrong↓way.
+0x7B6348	Suppose Black plays↓B11 and takes↓the atari the wrong↓way.
 0x7B63A4	White runs with W12.
-0x7B6400	After this black can↓no longer make an↓atari.
+0x7B6400	After this Black can↓no longer make an↓atari.
 0x7B6428	It would be well if↓that were all.
 0x7B6454	A failed ladder leaves↓many weaknesses in↓the Black wall.
-0x7B64B0	A white play at 14↓puts both Black△ stones↓in atari at once.
+0x7B64B0	A White play at 14↓puts both Black△ stones↓in atari at once.
 0x7B6500	The two Black△ cannot be↓guarded in one move,↓so
 0x7B6528	one of the Black△ is sure↓to be taken.
 0x7B6550	Hikaru's move here is↓called a double atari.
@@ -6176,11 +6176,11 @@
 0x7B65CC	The ladder asks one↓more care.
 0x7B6620	Where the ladder's↓path holds an enemy↓stone, as here,
 0x7B6648	you must not use the↓ladder.
-0x7B667C	If black goes for the↓White△ with the ladder↓at B1 ...
-0x7B66D8	white tries running↓with W2.
+0x7B667C	If Black goes for the↓White△ with the ladder↓at B1 ...
+0x7B66D8	White tries running↓with W2.
 0x7B6734	The chase goes on by↓ladder, as after B3.
 0x7B6794	It has run into White□.
-0x7B67E4	Yes: come this far,↓black cannot put the↓White stones in atari.
+0x7B67E4	Yes: come this far,↓Black cannot put the↓White stones in atari.
 0x7B6818	Worse: a play at A or↓B brings a counter-↓attack of double↓atari.
 0x7B6848	Along the way the↓ladder chases down,
 0x7B6870	an enemy stone there↓spoils the ladder.
@@ -6210,9 +6210,9 @@
 0x7BC92C	Enclose a small space↓first,
 0x7BC954	and split it in two to↓make the eyes: that is↓the way to live.
 0x7BC97C	Now how many moku must↓you enclose for two↓eyes? Let us see.
-0x7BC9D0	This is black,↓enclosing 2 moku.
-0x7BC9F8	In this shape black↓can make only one eye,↓however it plays.
-0x7BCA4C	This is black,↓enclosing 3 moku.
+0x7BC9D0	This is Black,↓enclosing 2 moku.
+0x7BC9F8	In this shape Black↓can make only one eye,↓however it plays.
+0x7BCA4C	This is Black,↓enclosing 3 moku.
 0x7BCA80	In this shape B1 makes↓eyes at A and B.
 0x7BCAD0	Enclose 3 moku and↓play the middle -↓that's the first↓trick.
 0x7BCB20	Quite right.
@@ -6231,11 +6231,11 @@
 0x7BCE60	By the situation you↓may enclose 4 or 5↓moku, but
 0x7BCE88	the same 4 moku of↓ground gives many↓results by its shape.
 0x7BCEDC	While 4 moku are↓enclosed in a straight↓line like this,
-0x7BCF10	even if white enters↓with W1,
-0x7BCF44	black plays B2 and↓makes one eye on each↓side, left and right.
+0x7BCF10	even if White enters↓with W1,
+0x7BCF44	Black plays B2 and↓makes one eye on each↓side, left and right.
 0x7BCF6C	This group lives.
 0x7BCFD0	With 4 moku of ground↓in this shape,
-0x7BD004	it is not fully alive↓until black plays B1.
+0x7BD004	it is not fully alive↓until Black plays B1.
 0x7BD06C	A square 4 moku of↓ground, like this, has↓only one eye as it is.
 0x7BD0CC	So for 4 moku,↓a straight line↓beats a square.
 0x7BD11C	Besides that, ground↓of 4～6 moku has↓many cases.
@@ -6244,9 +6244,9 @@
 0x7BD1C0	they need no care for↓life and death.
 0x7BD1E8	This Black holds 11 moku↓of ground.
 0x7BD21C	White may enter with↓W1 to go for this Black↓group, but
-0x7BD278	black attacks the↓stone that entered↓with B2.
+0x7BD278	Black attacks the↓stone that entered↓with B2.
 0x7BD2C8	Quite right.
-0x7BD314	As long as black takes↓the White stones that↓enter like this,
+0x7BD314	As long as Black takes↓the White stones that↓enter like this,
 0x7BD33C	the Black group can never↓be taken.
 0x7BD364	A Black group with ground↓this large
 0x7BD394	needs no two eyes to↓be safe: it lives.
@@ -6263,27 +6263,27 @@
 0x746414	. . . . . . !
 0x746438	①, so it's you...
 0x746458	Why is it that↓I keep meeting you...
-0x746470	Right.↓I'm sorry about at↓Kosuke-kun's house.
-0x746488	I did not much want to talk↓about you to Kosuke-kun...
+0x746470	Right.↓I'm sorry about at↓Kosuke's house.
+0x746488	I did not much want to talk↓about you to Kosuke...
 0x7464A8	...That's all.
 0x7464C8	Well then, I take my leave.
 0x7464E4	What, is it over↓already?
 0x746518	?
-0x746558	Ogata-san!
-0x746588	Ogata-san! Could it↓be...
+0x746558	Ogata!
+0x746588	Ogata! Could it↓be...
 0x7465C0	!
 0x7465E0	...Yes.
 0x746610	Yes, I met him once recently.
 0x746648	No, it's nothing...
 0x746680	I'm really not...!
 0x7466A0	Losing then was my↓carelessness... Now you're no↓match for me...!
-0x7466B8	My goal is my father↓and Ogata-san - you↓top pros!
+0x7466B8	My goal is my father↓and Ogata - you↓top pros!
 0x7466E8	Nonsense...!
 0x746700	Maybe I was still↓green then...↓But now is different!
 0x746718	Don't tell me you↓think one win made↓you my equal!
 0x746760	I have no time to↓play a game with him...
 0x746790	I have no time to↓play a game with her...
-0x7467D0	If Ogata-san puts it↓that way...
+0x7467D0	If Ogata puts it↓that way...
 0x7467F0	The 1st of next↓month... I think that↓will be all right.
 0x746830	!
 0x746874	. . . . . . .
@@ -6292,7 +6292,7 @@
 0x7468E0	If you are indeed my equal...
 0x746900	you can pass without thinking↓a single↓loss a problem, as I↓did.
 0x746918	Come, if you have that↓resolve! The place is↓the usual Go parlor.
-0x746938	Well then, Ogata-san.↓I have work next, so↓I take my leave.
+0x746938	Well then, Ogata.↓I have work next, so↓I take my leave.
 0x746958	①, I look forward to↓our game.
 0x746A04	And I had set the↓table for you...
 0x746A3C	①, was it.
@@ -6308,15 +6308,15 @@
 0x746BEC	What, was that so.
 0x746C0C	For all that, the mood↓was strangely hostile.
 0x746C24	Did something happen↓at that time?
-0x746C54	Fufufu.↓Akira-kun cannot help↓not marking the rival↓who beat him.
+0x746C54	Fufufu.↓Akira cannot help↓not marking the rival↓who beat him.
 0x746C84	Hmph, is that so.
 0x746C9C	I thought you were↓keener to play a game↓with ① than this.
 0x746CBC	And how do you feel?
-0x746CD4	Don't you yourself↓want a rematch with Akira-kun?
+0x746CD4	Don't you yourself↓want a rematch with Akira?
 0x746D0C	Kukuku.↓Don't say no - why not↓try a game?
 0x746D2C	For my part, I am very↓interested.
 0x746D64	It need not be today, surely.
-0x746D7C	If Akira-kun's goal↓is us, fumbling↓with the insei↓is no good.
+0x746D7C	If Akira's goal↓is us, fumbling↓with the insei↓is no good.
 0x746DB4	The 1st...↓Wasn't that day↓the pro exam's first day?
 0x746DEC	With the pro exam in↓the way, you cannot be↓expected to come.
 0x746E0C	Then it cannot be↓helped. Your game is↓put off for a while.
@@ -6336,7 +6336,7 @@
 0x7448C0	More to the point,↓he's strong - that's good↓schooling for you.
 0x7448F8	Hm?
 0x744920	Ah!
-0x744958	Ogata-sensei!
+0x744958	Ogata!
 0x744988	Uh-oh. Well...
 0x7449A0	It looks like I'll make↓it to the pro exam↓after all, um...
 0x7449D8	Akira, huh...↓I'll catch up to him,↓for sure! ①!
@@ -6357,7 +6357,7 @@
 0x744CB0	See you!
 0x744CFC	See, I told you.↓Nobody goes to those things.
 0x744D34	Ahh, it's the amateur uncles↓and aunties who↓go, I'll bet.
-0x744D64	Ogata-sensei is in it↓too, so he pushed it.↓Publicity.
+0x744D64	Ogata is in it↓too, so he pushed it.↓Publicity.
 0x744D7C	Don't go falling for↓everything like that.
 0x744DB4	Come on, let's head↓home.
 0x744DCC	See you, ①.
@@ -6383,13 +6383,13 @@
 0x745304	I see.↓Today was the insei practice↓day.
 0x745324	How goes it, Hikaru?↓Your results?
 0x74535C	I see.↓Well, do your best.
-0x74537C	Akira-kun, your rival,↓is far ahead of you,↓you know. Kukuku.
-0x7453B4	Your goal is↓Akira-kun too?↓Fufufu, that↓Akira-kun is↓popular!
+0x74537C	Akira, your rival,↓is far ahead of you,↓you know. Kukuku.
+0x7453B4	Your goal is↓Akira too?↓Fufufu, that↓Akira is↓popular!
 0x7453E4	Ho...
 0x745404	. . . . . . !
-0x745424	Could it be you who↓played Akira-kun↓in the Go club?
+0x745424	Could it be you who↓played Akira↓in the Go club?
 0x74545C	Hmph, is that so.
-0x745474	You gave Akira-kun↓a hard game -↓no wonder you'd↓make an insei.
+0x745474	You gave Akira↓a hard game -↓no wonder you'd↓make an insei.
 0x745494	...I see...
 0x7454B4	Right. The weekend↓after next, an event↓called the Go Festival!
 0x7454CC	Do you know of it?
@@ -6410,11 +6410,11 @@
 0x767108	Took White stones↓and broke White↓ground.
 0x767980	2-01↓White ground has↓a weak spot:↓break into↓the White land.
 0x767A10	No White stones captured.
-0x767A14	Captured 1W stone.
+0x767A14	Captured 1 White stone.
 0x767A18	Captured a big White↓group.
 0x767CE8	2-02↓Take as many↓White stones↓as you can.
 0x767D80	No White stones captured.
-0x767D84	Captured 1W stone.
+0x767D84	Captured 1 White stone.
 0x767D88	Captured a big White↓group.
 0x7684A0	2-03↓Take as many↓White stones↓as you can.
 0x768530	White ground was not↓broken.
@@ -6559,8 +6559,8 @@
 0x7129B0	Right, he's not insei,↓so he started in the↓qualifiers!
 0x7129E8	That's it.↓Akira is waiting at↓the end of this road!
 0x712A30	(Thump!)
-0x712B18	Morning!↓Hikaru-kun, ①②!
-0x712B48	You know, last year I played↓Akira-kun on↓day one.
+0x712B18	Morning!↓Hikaru, ①!
+0x712B48	You know, last year I played↓Akira on↓day one.
 0x712BC4	Is it about time?
 0x712C8C	Hey.
 0x712CAC	If we get paired up,↓good luck to you again.
@@ -6594,7 +6594,7 @@
 0x71342C	See you!
 0x7134A4	What was that!
 0x7134D4	I'm playing that↓bearded guy tomorrow! Hmph, I↓won't lose!
-0x713558	①② . . . . . .
+0x713558	① . . . . . .
 0x713590	Bye-bye.
 0x71360C	Yo, how was it?
 0x713630	...I see.
@@ -6671,10 +6671,10 @@
 0x715F98	You do your best too,↓①.
 0x71602C	Hey!
 0x716044	Fired up again today, okay!↓Gwahahaha!
-0x716138	Mornin', ①②.
-0x716154	Have you seen↓Hikaru-kun? I play↓him today!
-0x716174	But it seems↓Hikaru-kun is not↓here yet. And the↓game starts soon.
-0x71618C	I wonder if Hikaru-kun↓is all right.
+0x716138	Mornin', ①.
+0x716154	Have you seen↓Hikaru? I play↓him today!
+0x716174	But it seems↓Hikaru is not↓here yet. And the↓game starts soon.
+0x71618C	I wonder if Hikaru↓is all right.
 0x7162C8	Now then, please begin.
 0x716390	Gwahahaha!↓Yo, you finished too?↓I'm on a winning run!↓Gwahahaha!
 0x7163D4	What! Through already! Grr,↓damn it, I will↓not lose to this!
@@ -6691,8 +6691,8 @@
 0x7166A0	What happened?
 0x7166EC	Hikaru played Fuku↓today. Those two↓finished their game↓by noon.
 0x71671C	Hikaru won by↓three and a half. His↓first win today.
-0x716754	I'm one win, two↓losses. Fuku too. Iijima-kun↓has three↓wins.
-0x716788	I'm one win, two↓losses. Iijima-kun↓has three wins.
+0x716754	I'm one win, two↓losses. Fuku too. Iijima↓has three↓wins.
+0x716788	I'm one win, two↓losses. Iijima↓has three wins.
 0x7168DC	I've got to hold my↓ground too.
 0x7168FC	Bye then.
 0x716970	Hey there.
@@ -6795,8 +6795,8 @@
 0x7196D0	The possibility of Fuku↓meeting you still↓remains.
 0x7196F0	And so, before you,↓he grew a little↓tense, I think.
 0x719734	Whoever the rival,↓believe in your own↓Go and do your best,↓①.
-0x7197AC	Morning! Hikaru-kun!
-0x7197E4	Oh, ①②...
+0x7197AC	Morning! Hikaru!
+0x7197E4	Oh, ①...
 0x719804	Morning...
 0x719914	Mornin', ①.
 0x719944	We came all the way to↓the final day at last.
@@ -6829,11 +6829,11 @@
 0x71A0B8	He's unlucky! Hikaru↓should play as many↓games as he can!
 0x71A0DC	A free win, of all↓things!
 0x71A160	The next fight has↓already begun,↓has it not.
-0x71A224	Hikaru-kun, ①②.
+0x71A224	Hikaru, ①.
 0x71A25C	I won!
-0x71A2DC	Hikaru-kun...
+0x71A2DC	Hikaru...
 0x71A304	. . . . . .
-0x71A324	Bye then.↓Hikaru-kun, ①②.
+0x71A324	Bye then.↓Hikaru, ①.
 0x71A3A4	You can say that -↓we hardly met in↓the qualifier, but...
 0x71A3C4	Finals are a↓round-robin league -↓you surely meet↓everyone.
 0x71A3E0	Then it becomes a fight↓to seize stars.
@@ -6881,19 +6881,19 @@
 0x71B4BC	W-well then.↓Come over again.
 0x71B8EC	Now then, please begin.
 0x71B990	Good work.
-0x71B9B8	①-kun: after ⑥ days,↓④ wins, ⑤ losses - ③.
+0x71B9B8	①: after ⑥ days,↓④ wins, ⑤ losses - ③.
 0x71B9FC	It has only just begun. Keep↓at it.
 0x71BA6C	You have come at a↓good pace. Do your↓best.
 0x71BA8C	It is getting tough.↓But you must not↓give up yet.
 0x71BAB4	Hmm, passing may be↓out of reach now.
 0x71BAD4	But the games left are↓valuable experience↓too. Do your best.
 0x71BAF4	Would you like the↓other insei's records?
-0x71BB40	Hikaru-kun↓④ wins, ⑤ losses - ③.
-0x71BB70	Yoshitaka-kun↓④ wins, ⑤ losses - ③.
-0x71BBA0	Shinichiro-kun↓④ wins, ⑤ losses - ③.
-0x71BBD0	Kosuke-kun↓④ wins, ⑤ losses - ③.
-0x71BC00	Yuta-kun↓④ wins, ⑤ losses - ③.
-0x71BC30	Asami-kun↓④ wins, ⑤ losses - ③.
+0x71BB40	Hikaru↓④ wins, ⑤ losses - ③.
+0x71BB70	Yoshitaka↓④ wins, ⑤ losses - ③.
+0x71BBA0	Shinichiro↓④ wins, ⑤ losses - ③.
+0x71BBD0	Kosuke↓④ wins, ⑤ losses - ③.
+0x71BC00	Yuta↓④ wins, ⑤ losses - ③.
+0x71BC30	Asami↓④ wins, ⑤ losses - ③.
 0x71BC74	It's still early.↓Everyone has a↓chance.
 0x71BC94	Little by little the records↓are splitting.
 0x71BCAC	For some, passing is already↓out of reach.
@@ -6934,18 +6934,18 @@
 0x723B68	Thank you for the game.
 0x723B88	I took the result, but that↓was good Go.
 0x723BA0	See you.
-0x723C30	Congratulations, ①-kun.
+0x723C30	Congratulations, ①.
 0x723C4C	Your pass is official.
 0x723C80	Your record after all↓the days is ④ wins,↓⑤ losses - ③.↓Well done.
 0x723CA8	I look forward to↓seeing what you do.
-0x723D34	Good work, ①-kun.
+0x723D34	Good work, ①.
 0x723D58	Sadly, this time↓you fell short of↓passing.
 0x723D8C	Your record after all↓the days is ④ wins,↓⑤ losses - ③.
 0x723DB4	A fail does not mean↓your Go is over - it should↓not be over.
 0x723DCC	Build your strength↓again, and face the↓exam once more.
 0x723DEC	I look forward to↓your future effort.
-0x7246A8	Oh, ①②.↓Welcome.
-0x7246B8	Hikaru!↓①② are here!
+0x7246A8	Oh, ①.↓Welcome.
+0x7246B8	Hikaru!↓① are here!
 0x7246C8	. . . . . . . .
 0x7246D8	No answer...↓Come up to Hikaru's↓room, anyway.
 0x724844	Hello, ①.
@@ -7015,12 +7015,12 @@
 0x747BE0	You won, but this fight's↓content should satisfy↓both sides.
 0x747C18	The world of pros...
 0x747C38	I look forward to↓you and Hikaru↓entering the pro↓world.
-0x747C58	By then, you -↓Akira-kun included↓- will be a threat↓to us.
+0x747C58	By then, you -↓Akira included↓- will be a threat↓to us.
 0x747C78	Hmph. A new wave may↓be drawing near to↓the Go world.
 0x747C98	I was well entertained today.
 0x747CB8	It may not be so far↓off - the time when↓I myself take you on.
 0x747D60	. . . . . .
-0x747D80	Ogata-san,↓have you seen it now?
+0x747D80	Ogata,↓have you seen it now?
 0x747DB0	This is his strength.
 0x747DD8	This is her strength.
 0x747E00	Sadly, they go no↓further than this.
@@ -7029,28 +7029,28 @@
 0x747E78	I am not idle enough↓to keep company↓with her.
 0x747EF8	. . . . . .
 0x747F3C	What a pity.
-0x747F5C	Still, it is rare that↓anything makes↓Akira-kun this↓serious.
+0x747F5C	Still, it is rare that↓anything makes↓Akira this↓serious.
 0x747F7C	I will keep my rating↓of you on hold until↓the next occasion.
 0x747F9C	Though, of course,↓nothing comes of it↓until you pass the↓pro exam.
 0x747FBC	I hope today's↓forfeit loss does not↓sway your result.↓Fufufu.
 0x75CD30	No White stones captured.
-0x75CD34	Captured 1W stone.
-0x75CD38	Captured a big W group.
+0x75CD34	Captured 1 White stone.
+0x75CD38	Captured a big White group.
 0x75D064	1-01↓Take as many↓White stones as↓you can.
 0x75D498	1-02↓Take as many↓White stones as↓you can.
 0x75D530	No White stones captured.
-0x75D534	Captured 2W stones.
-0x75D538	Captured a big W group.
+0x75D534	Captured 2 White stones.
+0x75D538	Captured a big White group.
 0x75D7B8	1-03↓Take as many↓White stones as↓you can.
 0x75DB48	1-04↓Take as many↓White stones as↓you can.
 0x75DBE0	No White stones captured.
-0x75DBE4	Captured 1W stone.
-0x75DBE8	Captured a big W group.
+0x75DBE4	Captured 1 White stone.
+0x75DBE8	Captured a big White group.
 0x75DF14	1-05↓Take as many↓White stones as↓you can.
 0x75E39C	1-06↓Take as many↓White stones as↓you can.
 0x75EA58	1-07↓Take as many↓White stones as↓you can.
 0x75EAF0	No White stones captured.
-0x75EAF4	Captured 1W stone.
+0x75EAF4	Captured 1 White stone.
 0x75EAF8	Took White in double atari.
 0x75ED60	1-08↓Take as many↓White stones as↓you can.
 0x75EE00	No White stones captured.
@@ -7086,14 +7086,14 @@
 0x762D04	Half of them connected.
 0x762D08	The Black stones connected↓nicely.
 0x76320C	1-20↓White plays △.↓Use the↓White group's↓weak point↓to escape.
-0x7632A0	The W stones connected.
+0x7632A0	The White stones connected.
 0x7632A4	It turned into a kou.
 0x7632A8	You cut off the White.
 0x763580	1-21↓Cut the White↓left and↓right apart.
 0x763880	1-22↓Cut the top↓White off from↓below.
-0x763920	The W stones connected.
+0x763920	The White stones connected.
 0x763924	A failure, but a↓fair move.
-0x763928	A big W group was cut off.
+0x763928	A big White group was cut off.
 0x763F08	1-23↓Cut the White↓apart.
 0x7AD3C4	1-5↓Alive/Dead
 0x7AD3F0	This time: the life↓and death of stones.
@@ -7120,22 +7120,22 @@
 0x7AD8EC	And that finishes it.
 0x7AD940	Yes. Left behind↓inside the rival's↓ground like this,
 0x7AD968	a stone is normally↓taken.
-0x7AD990	This is because the↓white stone from↓before was "dead".
+0x7AD990	This is because the↓White stone from↓before was "dead".
 0x7AD9B8	But some shapes↓can never be↓taken, however↓tightly surrounded.
 0x7AD9E0	Stones like these↓are called "living"↓stones.
-0x7ADA34	For example, a white↓stone in a shape↓like this is alive.
-0x7ADA5C	Shall we try enclosing↓this white stone↓in black?
+0x7ADA34	For example, a White↓stone in a shape↓like this is alive.
+0x7ADA5C	Shall we try enclosing↓this White stone↓in Black?
 0x7ADAE0	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
 0x7ADAF4	1-5↓Alive/Dead
 0x7ADB30	You can't play there.
 0x7ADB88	That side doesn't↓matter right now.
 0x7ADBF4	That is an illegal↓play spot.
 0x7ADC4C	You see?↓You cannot press↓any further, can you?
-0x7ADCA0	To press the white↓stone further, you↓must play at A or B.
+0x7ADCA0	To press the White↓stone further, you↓must play at A or B.
 0x7ADCC8	But those are illegal↓play spots, so
 0x7ADCF0	you may not enter them↓except when taking↓the rival's stones.
-0x7ADD18	Black can't attack↓this white stone↓further - it's↓never taken.
-0x7ADD40	This white stone can↓never be taken.
+0x7ADD18	Black can't attack↓this White stone↓further - it's↓never taken.
+0x7ADD40	This White stone can↓never be taken.
 0x7ADD70	White stones like↓this are called↓living.
 0x7ADD98	Also, points A and B↓are called "eyes".
 0x7ADDC4	A stone with two↓eyes is alive.
@@ -7143,9 +7143,9 @@
 0x7ADE64	Quite so.
 0x7ADEB8	What becomes of a↓shape with only one↓eye, for example?
 0x7ADEE0	A is indeed an illegal↓play spot, so it↓cannot be played at↓once.
-0x7ADF2C	But with only one eye,↓the whole white↓group falls into↓atari.
+0x7ADF2C	But with only one eye,↓the whole White↓group falls into↓atari.
 0x7ADF54	A may be entered↓when taking the↓rival's stones, so
-0x7ADF84	as here, black 1↓comes in and takes↓it.
+0x7ADF84	as here, Black 1↓comes in and takes↓it.
 0x7ADFD8	With only one eye,↓the stones are taken↓like this.
 0x7AE02C	Now, straight to a↓question.
 0x7AE078	Do you think this↓shape is alive?
@@ -7154,31 +7154,31 @@
 0x7AE180	In real games, shapes↓that deceive the eye↓like this appear.
 0x7AE1B0	It even looks like it↓has two eyes...
 0x7AE1E4	Look closely: the↓three White △ stones↓are in atari.
-0x7AE210	You can take the↓White △, so black 1↓may enter there.
-0x7AE25C	Now white has only↓one eye.
-0x7AE284	That is why this↓white stone is a↓dead stone.
+0x7AE210	You can take the↓White △, so Black 1↓may enter there.
+0x7AE25C	Now White has only↓one eye.
+0x7AE284	That is why this↓White stone is a↓dead stone.
 0x7AE2B4	A shape that looks↓like an eye but that↓the rival can really↓enter,
 0x7AE2DC	one that does not↓serve life, is a↓"fake eye".
 0x7AE304	A fake eye is the↓same as having↓nothing.
 0x7AE330	Now let's practice.
-0x7AE384	Try making this↓black stone live.
+0x7AE384	Try making this↓Black stone live.
 0x7AE3B8	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
 0x7AE3CC	1-5↓Alive/Dead
 0x7AE404	You can't play there.
-0x7AE450	Now this black stone↓cannot make two↓eyes.
+0x7AE450	Now this Black stone↓cannot make two↓eyes.
 0x7AE488	Would you like to try↓again?
 0x7AE4F8	Well done.
-0x7AE520	Now this black stone↓has two eyes.
+0x7AE520	Now this Black stone↓has two eyes.
 0x7AE564	Holding two eyes, a↓stone can never be↓taken.
 0x7AE58C	Now let's practice.
-0x7AE5E0	Now keep this white↓stone from living,↓and take it.
+0x7AE5E0	Now keep this White↓stone from living,↓and take it.
 0x7AE614	1-5↓Alive/Dead↓ ↓ ↓ ↓ДPlay
 0x7AE628	1-5↓Alive/Dead
 0x7AE660	You can't play there.
-0x7AE6AC	Now this white stone↓has made two eyes.
+0x7AE6AC	Now this White stone↓has made two eyes.
 0x7AE6E4	Would you like to try↓again?
 0x7AE754	Well done.
-0x7AE77C	Now this white stone↓cannot make two↓eyes.
+0x7AE77C	Now this White stone↓cannot make two↓eyes.
 0x7AE7C0	Surrounded stones can be taken↓if you stop them↓making two eyes.
 0x7BA184	Black to play. Try↓to take the White △.
 0x7BA1CC	You can't play there.
@@ -7196,24 +7196,24 @@
 0x7BA460	2-4↓Net↓ ↓ ↓ ↓ДPlay
 0x7BA474	2-4↓Net
 0x7BA4D4	Taking stones, you↓want to atari first↓- I know the feeling.
-0x7BA548	Now white has joined↓the big stones↓outside. No taking↓that now.
+0x7BA548	Now White has joined↓the big stones↓outside. No taking↓that now.
 0x7BA5A8	Wonderful.↓You can use the net↓already.
 0x7BA5F8	Well then, let me↓explain.
-0x7BA634	To go after the White △,↓you normally play↓black 1 and call↓atari.
-0x7BA690	White is in atari, so↓white runs with 2.
-0x7BA6EC	Even if black 3↓gives chase,
-0x7BA748	white 4,
-0x7BA7A4	black 5,
-0x7BA800	and after white 6↓joins the outside↓white, it can never be↓taken.
+0x7BA634	To go after the White △,↓you normally play↓Black 1 and call↓atari.
+0x7BA690	White is in atari, so↓White runs with 2.
+0x7BA6EC	Even if Black 3↓gives chase,
+0x7BA748	White 4,
+0x7BA7A4	Black 5,
+0x7BA800	and after White 6↓joins the outside↓White, it can never be↓taken.
 0x7BA850	Quite right.
 0x7BA87C	Stones you cannot↓take by chasing↓with direct atari -
 0x7BA8A4	those the net can↓take.
-0x7BA904	Don't press W△ head-on:↓play B1 far off to↓enclose it.
-0x7BA960	The White △ is not in↓atari, but to escape↓it would play white 2.
-0x7BA9BC	Then black 3 blocks.
-0x7BAA18	With no way to flee↓this way, white 4↓comes here.
-0x7BAA6C	Then black 5 plays.
-0x7BAAA0	Now the three white↓stones are taken.
+0x7BA904	Don't press White△ head-on:↓play B1 far off to↓enclose it.
+0x7BA960	The White △ is not in↓atari, but to escape↓it would play White 2.
+0x7BA9BC	Then Black 3 blocks.
+0x7BAA18	With no way to flee↓this way, White 4↓comes here.
+0x7BAA6C	Then Black 5 plays.
+0x7BAAA0	Now the three White↓stones are taken.
 0x7BAAF4	Catching stones no↓direct atari can↓take - that is the↓net.
 0x7BAB44	Practice makes perfect↓here. Care to try?
 0x7BABB4	2-4↓Net↓ ↓ ↓ ↓ДPlay

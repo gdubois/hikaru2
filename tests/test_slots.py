@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7382
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "8b9f9f00c09a3e3428857f77ecd3d91ca27b650a0e26f1fad9eb3606bd789859"  # 2026-12-08: pass-105 - bare-family-name pass (rule 19): 109 dialogue/vocative third-party family-name slots -> given name (Waya->Yoshitaka, Ochi->Kosuke, Nase->Asami, etc.), 9 re-broken + 4 shortened to clear the 30-col/64-record caps; 17 bare family names KEPT (stone tablets, plan-menu/roster UI labels, "Meijin Touya" title form, real-name reveal, game-by-players naming). On top of the rule-18 audit + rule-19 rec-bucket closure; row count + grammar unchanged
+        "6eb57deecde5a8b3bc769216dcd72feea9eddabce2ed768e9e7e09ce55a3b71a"  # 2026-12-09: pass-108 - go-colour proper nouns (rule 22/decision 35): W/B -> White/Black wherever the surface budget holds (614 edits); honorific drop (decision 34, rule 7 reversed): -san/-kun/-chan/-sensei stripped (215 edits); problem-course pills revert to the shipped short B/W where the field cannot hold the word (decision 36, 50 slots 0x778934-0x77FE20); quantity-form (1W->1 White) + both-W at 0x7A7430 logged as deliberate deviations; reword/wrap fixes per decision 36. Row count + grammar unchanged
 
 
 
