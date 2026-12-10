@@ -121,7 +121,7 @@ def test_select_menu_stage_round_trips_from_spec():
 def test_select_menu_words_centred_on_their_pills():
     """Rule 16: the pause/rules pill art is untouched JP; each word's VISIBLE ink
     must centre on its capsule (interiors x6..74 and x82..150, centres 40 and 116,
-    tools/pillcapsules.py over the work/gfx/p96 shots) within 2 px. x_attr = the 2nd
+    tools/shared/tools/pillcapsules.py over the work/gfx/p96 shots) within 2 px. x_attr = the 2nd
     u16 of each HG02 item record. Pass 96: the ink extent is the atlas PIXELS; counting
     a tile row that holds any ink also counts the canvas's zero-padded columns, which
     read `End game` as spanning 13-68 where the screen shows 20-66 and waved a uniform

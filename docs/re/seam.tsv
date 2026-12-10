@@ -16,8 +16,10 @@ tools/check_rom.py	generic
 tools/codecfind.py	offset,rom-name
 tools/compliance.py	generic
 tools/disasm.py	offset
+tools/dmawatch.py	offset
 tools/dmawp.py	generic
 tools/enwidth.py	offset
+tools/force_scene_card.py	offset,rom-name
 tools/freespace.py	generic
 tools/g1align.py	generic
 tools/gbagfx.py	generic
@@ -49,7 +51,7 @@ tools/gfx_strippng.py	offset,rom-name
 tools/gfx_tabs.py	offset
 tools/gfx_tabsheet.py	offset
 tools/gfx_tilefind.py	offset
-tools/gfx_unstage.py	offset,rom-name
+tools/gfx_unstage.py	generic
 tools/gfx_windowattrib.py	offset
 tools/hg03_dma.py	offset
 tools/hg03_trace.py	offset
@@ -90,6 +92,7 @@ tools/panel_map.py	offset,rom-name
 tools/panel_win.py	offset,rom-name
 tools/patchdiff.py	generic
 tools/pcbreak.py	offset
+tools/pillboxes.py	offset,rom-name
 tools/poke.py	generic
 tools/ppu_regs.py	generic
 tools/ptrscan.py	offset
@@ -141,6 +144,7 @@ tools/vramtilewatch.py	offset
 tests/test_atlas_codec.py	test-offset
 tests/test_audit.py	test-generic
 tests/test_code_cardname.py	test-offset
+tests/test_code_kanaoff.py	test-offset
 tests/test_compliance.py	test-generic
 tests/test_enwidth.py	test-offset
 tests/test_gfx_campaign_cards.py	test-offset
@@ -157,12 +161,12 @@ tests/test_gfx_namepill3.py	test-offset
 tests/test_gfx_platemap.py	test-generic
 tests/test_gfx_rules_values.py	test-generic
 tests/test_gfx_stagescan.py	test-offset
-tests/test_gfx_unstage.py	test-generic
 tests/test_gfx_vscounters.py	test-offset
 tests/test_gfxpatch.py	test-generic
 tests/test_hg05.py	test-offset
 tests/test_hgbank.py	test-offset
 tests/test_hgmap.py	test-offset
+tests/test_jp_backlog.py	test-offset
 tests/test_jptwin.py	test-offset
 tests/test_mgba_sav.py	test-offset
 tests/test_mgba_state.py	test-generic

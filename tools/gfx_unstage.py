@@ -1,41 +1,15 @@
 #!/usr/bin/env python3
-"""gfx_unstage.py - undo one shipped gfx stage, to re-generate its rows.
+"""Shim - the implementation lives in the shared package: tools/shared/tools/gfx_unstage.py
+(kept here so `tools/gfx_unstage.py` call sites and `import gfx_unstage` keep working; the
+submodule holds the code, its tests and its documentation)."""
+import importlib.util as _u
+import os
 
-A painter derives its `old` column from a ROM that does NOT have its own stage
-applied. Once the stage is wired into build.py, the built ROM already carries the
-English art, so re-running the painter on build/ would bake English-on-English rows
-that fail build.py's drift assert. This writes the stage's `old` bytes back over the
-built ROM, giving the pre-stage image the painter expects.
+_P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools", "gfx_unstage.py")
+_s = _u.spec_from_file_location("shared_gfx_unstage", _P)
+_m = _u.module_from_spec(_s)
+_s.loader.exec_module(_m)
+globals().update({k: v for k, v in vars(_m).items() if not k.startswith("__")})
 
-    python3 tools/gfx_unstage.py "build/Hikaru no Go 2 (English).gba" \
-        --tsv patches/gfx_menu_bars.tsv --out work/gfx/pre_menu_bars.gba
-    python3 -X utf8 tools/gfx_hg05plate.py work/gfx/pre_menu_bars.gba \
-        --pair 0xB736CC --tsv patches/gfx_menu_bars.tsv
-    python3 -X utf8 build.py
-
-Other stages' bytes are left alone: gfx runs are disjoint, so the result keeps every
-other patch exactly as built.
-"""
-import argparse
-import sys
-
-ap = argparse.ArgumentParser()
-ap.add_argument("rom")
-ap.add_argument("--tsv", required=True, help="stage rows to undo")
-ap.add_argument("--out", required=True)
-a = ap.parse_args()
-
-rom = bytearray(open(a.rom, "rb").read())
-n = 0
-for row in open(a.tsv, encoding="utf-8"):
-    if not row.strip() or row.startswith("#"):
-        continue
-    off, old, new = row.rstrip("\n").split("\t")
-    off, old, new = int(off), bytes.fromhex(old), bytes.fromhex(new)
-    if rom[off:off + len(new)] == new:
-        rom[off:off + len(new)] = old
-        n += 1
-    elif rom[off:off + len(old)] != old:
-        sys.exit("row at %d is neither the old nor the new bytes - not this stage's image?" % off)
-open(a.out, "wb").write(rom)
-print("undid %d row(s) of %s -> %s" % (n, a.tsv, a.out))
+if __name__ == "__main__" and hasattr(_m, "main"):
+    _m.main()

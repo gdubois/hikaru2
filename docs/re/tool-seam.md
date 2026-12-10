@@ -18,12 +18,12 @@ package README (pass 46, 2026-11-26) - the repo that can re-measure the rows own
 
   (from this repo's root; pass 46's move was proven pure - regenerated rows byte-identical to the
   package's last `seam-hikaru2.tsv`, sha256 `3c81382e…b7ab397`).
-- Current counts (2026-11-29, re-measured after pass 90 added tools and pass 91 promoted the
-  savestate lookers):
-  **140 tools / 27 generic-classed / 113 game-bound; 43 tests, 28 of them asserting shipped
-  addresses (those stay with the game); 109 of 183 files juggle `sys.path` to reach `tools/`.**
+- Current counts (2026-12-10, re-measured after pass 111: pillcapsules moved out, gfx_unstage
+  shimmed in - game 1's push promoted it):
+  **142 tools / 28 generic-classed / 114 game-bound; 44 tests, 30 of them asserting shipped
+  addresses (those stay with the game); 110 of 186 files juggle `sys.path` to reach `tools/`.**
 
-**`generic` is a filter, not a verdict - here is the verdict (pass 42, refreshed pass 91).** Moved:
+**`generic` is a filter, not a verdict - here is the verdict (pass 42, refreshed passes 91 and 111).** Moved:
 the tools in the `tools/shared/README.md` index (`hg03.py` and `hg03_sheet.py` included:
 container-format parsers, ROM already an argument, nothing baked; `plate_core.py` joined in pass 42;
 `mgba_env.py` seeded at extraction and grew the boot seam in pass 43; `ss_warp.py`, `ss_save.py`,
@@ -32,14 +32,20 @@ this repo and game 1, they bake no address (only GBA IO offsets), and `ss_obj` r
 `objmap.py` through `mgba_env.TOOLS`. Pass 91 deleted this repo's `mgba_state.py`, `ss_disp.py` and
 `ss_obj.py`; the savestate round-trip pin stays here as `tests/test_mgba_state.py`, which tests
 `mgba_run.py --save-state/--state`, not the promoted CLI.
+`pillcapsules.py` joined in pass 111 (rule-16 capsule interiors measured off a shot's modal face
+colour; the box table it rewrites and the shot evidence stay here). The same pass's submodule bump
+pulled in game 1's promotion of `gfx_unstage` (`5524538`): this repo's seeded copy became the
+ten-line shim (the `dmawp.py` pattern below), and the package's `test_gfx_unstage.py` -
+byte-identical to this repo's former `tests/test_gfx_unstage.py` - now pins the logic, so the
+duplicate test was deleted. The generic set is the 28 rows below, zero untriaged.
 
-The 27 generic-classed rows that stay in this repo, each saying so in its own docstring or here:
+The 28 generic-classed rows that stay in this repo, each saying so in its own docstring or here:
 
 - the gate tools `check.py check_rom.py textindex.py splitstatus.py skill.py` (one pinned
   `rom.sha1`, one `text-index.tsv`, one pass log, one vendored skill folder);
-- the five shims `dmawp.py freespace.py gbagfx.py ramwp.py tbl.py` - the implementation already
-  lives in the package, this repo's file is the ten-line forwarder that keeps `tools/<name>.py` call
-  sites and `import <name>` working;
+- the six shims `dmawp.py freespace.py gbagfx.py gfx_unstage.py ramwp.py tbl.py` - the
+  implementation already lives in the package, this repo's file is the ten-line forwarder that
+  keeps `tools/<name>.py` call sites and `import <name>` working;
 - `rankprobe.py` (game 1's rank-banner tables are its worked example - a method for game 2, not
   shared tooling, ruling 10);
 - the tools whose helper is repo-bound, the binding visible in the line that imports it -

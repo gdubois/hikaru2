@@ -9,7 +9,7 @@
 # plate rects (art unchanged), sometimes with different palette indices — the inks below are
 # present in both shots.
 # The ten pm_ rows are the exception: the capsule the engine paints behind each label is chrome,
-# not plate art, so its interior is measured by tools/pillcapsules.py (the run of the band's
+# not plate art, so its interior is measured by tools/shared/tools/pillcapsules.py (the run of the band's
 # modal face colour around the canvas) — the lettering canvas that pillboxes.py reports is
 # narrower than the capsule and moves with ATTR_DX, which is the wrong rectangle for rule 16.
 # Two rows (mm_/gt_ MANAGEMENT) are the LETTER-ROW band of their 16-px canvas: pass 96 measured

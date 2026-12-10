@@ -1,14 +1,14 @@
 # Status
 
-## Resume here (2026-12-10: v0.5 PUBLISHED - the GitHub release is live and is Latest)
-- **State**: v0.5 is published and the repo is clean. GitHub release `v0.5` (id 476332242) is Live
-  and takes the Latest slot from v0.4: normal release (not prerelease/draft), body =
-  `dist/notes-v0.5.md` verbatim (byte-identical readback, 2747 B), single asset
-  `Hikaru-no-Go-2-English.bps` (354,191 B, sha256 `d558d31b...c359`, API digest == local), tag `v0.5`
-  at the pass-109 build commit `6688dec...`. The tracked root `README.md` was refreshed to the v0.5
-  facts and pushed *before* the release (`818a40f`); the live README on origin is byte-identical to
-  local. Everything is committed + pushed through this pass entry. `dist/` is gitignored (release
-  artifacts, not repo files). Entry: `docs/passes/pass-110-...` (this pass).
+## Resume here (2026-12-10: pass 111 - pillcapsules moved to the shared package; v0.5 still shipped)
+- **State**: repo clean. v0.5 is published and stays the shipped release (GitHub release `v0.5`,
+  id 476332242, Live + Latest, asset `Hikaru-no-Go-2-English.bps` 354,191 B sha256
+  `d558d31b...c359`, tag at `6688dec...`). Pass 111: `pillcapsules.py` - the last untriaged generic
+  tool - moved into the shared package (submodule `f12d14d`, pushed to origin/main; game 1's four
+  new tools merged in the same push, the package index now 58 rows). This repo's copy is deleted,
+  the live references repointed; the merge's `gfx_unstage` promotion met this repo's seeded copy -
+  it became a ten-line shim and the duplicate test was deleted (the package's is byte-identical).
+  `docs/re/seam.tsv` regenerated: 28 generic rows, zero untriaged. Entry: `docs/passes/pass-111-...`.
 - **v0.5 scope (passes 107-109 since v0.4)**: 108 go-colour W/B -> White/Black (614 slots;
   problem-course + quantity forms + `0x7A7430` deliberately short) + honorifics dropped (215 slots)
   + KONAMI blank kept; 109 name-entry OK-pill clipping fixed; 107 jp_backlog tool fix (internal).
@@ -372,7 +372,7 @@ ruled out; the remaining loop is user playtest corrections (v0.4 published 2026-
    found 0 fix candidates here and in game 1. Pinned inside the green 420-test gate.
 5. **Rule-16 pill/menu audit** (game 2) - **closed** (pass 96, 2026-11-29): `tools/pillboxes.py`
    derives every rect from the plate pair's HG02 item runs -> VRAM slots -> that frame's OAM
-   (byte-verified); `tools/pillcapsules.py` measures the pause panel's engine capsules (interiors
+   (byte-verified); `tools/shared/tools/pillcapsules.py` measures the pause panel's engine capsules (interiors
    x6..74 / x82..150, centres 40 / 116); `docs/qa/pillboxes.tsv` is green on every English shot
    (24 live rows, |dL-dR| <= 2) with three families kept as commented exceptions carrying their
    JP/EN numbers. `ATTR_DX[0xB736CC]` -3 per word puts the ten rules pills back on their capsules,
@@ -532,3 +532,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md
 - docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md
 - docs/passes/pass-110-2026-12-10-v0-5-published-the-github-release-carries-the-bps-and-the-notes.md
+- docs/passes/pass-111-2026-12-10-the-last-untriaged-generic-tool-pillcapsules-moves-to-the-shared-package.md
