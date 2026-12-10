@@ -1,36 +1,29 @@
 # Status
 
-## Resume here (2026-12-09: v0.5 release prep COMPLETE - awaiting the user's go to publish)
-- **State**: v0.5 is built, gated, and every release artifact is cut + verified. **Nothing is published** -
-  v0.4 is the live GitHub release; v0.5 and any push await the user's final go. The repo is committed
-  through the pre-release audit (`0741c4b`); the only uncommitted work is this status refresh.
-- **Release artifacts (all verified 2026-12-09)**: build `build/Hikaru no Go 2 (English).gba` sha1
-  `db22f86ad6e438276d9e9eaf31e9acceb997679c` (rebuild idempotent, 32 gfx stages); BPS
-  `dist/Hikaru-no-Go-2-English.bps` 354,191 B, sha256 `d558d31b...c359` (re-cut, self-verifying: base
-  crc32 `04129A22` -> result crc32 `AF903AD2` = the build's); notes `dist/notes-v0.5.md` +
-  `dist/README.md` written (result SHA, honorifics-dropped note, pass count). `dist/` is gitignored -
-  these are release artifacts, not repo files. Gate 512 passed / 12 skipped; battery 25/25 + kana gate
-  green over 43 shots; boot proven on mGBA (battery boot+title rows).
-- **v0.5 scope (`git diff v0.4..HEAD` = passes 107-109)**: 108 go-colour W/B -> White/Black (614 slots;
-  problem-course reverts to short, quantity forms + `0x7A7430` are deliberate deviations) + honorifics
-  dropped (215 slots) + KONAMI blank kept; 109 name-entry OK-pill clipping fixed; 107 jp_backlog tool
-  fix (internal). The notes cover 108+109, the player-facing changes.
-- **Pre-release audit (DONE 2026-12-09, clean)**: `tools/jptwin.py` ready == 0 (miss == the 5 sanctioned
-  keeps); `tools/enwidth.py` exits 0; `textex.py coverage` unaccounted == 0; the overlay blob reproduces
-  `6eb57dee...3b71a` via `read_slots`. Full detail in commit `0741c4b`. Nothing to fix.
+## Resume here (2026-12-10: v0.5 PUBLISHED - the GitHub release is live and is Latest)
+- **State**: v0.5 is published and the repo is clean. GitHub release `v0.5` (id 476332242) is Live
+  and takes the Latest slot from v0.4: normal release (not prerelease/draft), body =
+  `dist/notes-v0.5.md` verbatim (byte-identical readback, 2747 B), single asset
+  `Hikaru-no-Go-2-English.bps` (354,191 B, sha256 `d558d31b...c359`, API digest == local), tag `v0.5`
+  at the pass-109 build commit `6688dec...`. The tracked root `README.md` was refreshed to the v0.5
+  facts and pushed *before* the release (`818a40f`); the live README on origin is byte-identical to
+  local. Everything is committed + pushed through this pass entry. `dist/` is gitignored (release
+  artifacts, not repo files). Entry: `docs/passes/pass-110-...` (this pass).
+- **v0.5 scope (passes 107-109 since v0.4)**: 108 go-colour W/B -> White/Black (614 slots;
+  problem-course + quantity forms + `0x7A7430` deliberately short) + honorifics dropped (215 slots)
+  + KONAMI blank kept; 109 name-entry OK-pill clipping fixed; 107 jp_backlog tool fix (internal).
+  The notes cover 108+109, the player-facing changes.
+- **Verification (all green; gate + release facts re-confirmed 2026-12-10)**: `GET /releases/latest`
+  == v0.5 (prerelease false, draft false); body == notes byte-identical (`cmp`); asset digest ==
+  local sha256; `git ls-remote --tags` shows v0.5 at `6688dec...`; full gate 512 passed / 12
+  skipped; battery 25/25 + kana gate green over 43 shots; build idempotent (`db22f86a...`, 32 gfx
+  stages). Pre-release audit clean (`0741c4b`): jptwin ready == 0, enwidth 0, coverage 0.
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
-- **Next - publish v0.5, ON THE USER'S GO** (mirror pass 106): write the v0.5 `docs/passes/` entry + its
-  status list line, refresh this block, commit, push (user's say-so), then cut the GitHub release via the
-  REST API (body = `dist/notes-v0.5.md`, single asset `Hikaru-no-Go-2-English.bps`, tag `v0.5` at the
-  build commit, not a pre-release). **Never publish without the user's final go - the scope grew past
-  pass 108.**
-- **Flagged, not done**: the tracked root `README.md` is stale (still "Alpha 1 (2026-11-28)", the alpha
-  patch hash, a Known-issues list that passes 17/71/77/81/95/103 all closed). It is NOT part of the
-  per-release workflow (pass 106 refreshed only `dist/README.md`); left for the user to call on.
+- **Next**: none pending - v0.5 is shipped. Any further work is a new playtest round or version,
+  opened by the user.
 - **Standing constraints**: text is FINAL in `text/EN/slots.tsv` (7382 rows, blob `6eb57dee...3b71a`) -
-  do not touch. The repo is committed through the audit + this refresh (all unpushed). Full gate
-  `wsl python3 -X utf8 tools/check.py`.
+  do not touch. Full gate `wsl python3 -X utf8 tools/check.py`.
 
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
@@ -64,6 +57,13 @@
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
 
 ## Done
+- **v0.5 published - the GitHub release carries the BPS and the notes, 2026-12-10** - entry:
+  `docs/passes/pass-110-2026-12-10-v0-5-published-the-github-release-carries-the-bps-and-the-notes.md`.
+  The user's go executed the standing release order: the tracked root README.md was refreshed to the
+  v0.5 facts + pushed (`818a40f`) before the release, then GitHub release `v0.5` (id 476332242) was
+  cut with `gh release create --target 6688dec...` - normal/Latest, body = notes-v0.5.md verbatim
+  (byte-identical), single asset BPS 354,191 B (sha256 `d558d31b...`, API digest matches), tag `v0.5`
+  at the pass-109 build commit. Gate 512/12 re-run green on the README commit. Mirrors pass 106.
 - **Name-entry OK-pill clipping fixed, 2026-12-09** - entry:
   `docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md`.
   Playtest round 4, user: the 'OK' pill "not fully rendered unless selected ... gray box slightly too
@@ -528,3 +528,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-107-2026-12-08-jp-backlog-detection-was-always-zero-it-now-scans-every-kind-and-reads-raw-unicode.md
 - docs/passes/pass-108-2026-12-09-go-colour-w-reads-white-honorifics-drop-story-rows-re-pin.md
 - docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md
+- docs/passes/pass-110-2026-12-10-v0-5-published-the-github-release-carries-the-bps-and-the-notes.md
