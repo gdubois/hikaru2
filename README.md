@@ -9,8 +9,10 @@ to build on: the text was extracted from the cart, translated, and re-inserted h
 in-game text drawn as graphics is redrawn here too. The result is a **single standalone patch** - no
 other patch needed.
 
-**Alpha 1** (2026-11-28): the game is playable start to finish in English. Two counters in the match
-HUD and two story cards are still Japanese - see *Known issues*.
+**v0.5** (2026-12-09): the game is playable start to finish in English. Every menu, story, lesson,
+result and name-entry string is translated, and every piece of in-game text drawn as graphics is
+redrawn. Japanese remains only where it is decorative or functional by design - see *Still Japanese,
+on purpose*.
 
 **Just want to play?** See [Install](#install). This repository holds no game data you can play.
 
@@ -24,8 +26,8 @@ mis-translated, attach a savestate if you can.
 2. Apply **`Hikaru-no-Go-2-English.bps`** from [Releases](../../releases). Any BPS patcher works
    (LunarIPS, [`fliip/beat`](https://github.com/fliip/beat)).
 
-The current patch is 350,863 bytes, SHA-1 `a10a9c9265f11c705694689426ee1a6fb4e5ea01`; it expects the
-dump above and produces a ROM with SHA-1 `954944e67921cc645addf028c03336166deadcc6` (crc32 `AC20583A`).
+The current patch is 354,191 bytes, SHA-1 `1843c7c24bf3dcf930edc53c89c008b423be114e`; it expects the
+dump above and produces a ROM with SHA-1 `db22f86ad6e438276d9e9eaf31e9acceb997679c` (crc32 `AF903AD2`).
 The patch is self-verifying, so a wrong base fails loudly instead of semi-working.
 
 Japanese saves keep working: the save format is untouched by the patch.
@@ -34,23 +36,18 @@ Japanese saves keep working: the save format is untouched by the patch.
 
 | Part | Status |
 |---|---|
-| Dialogue, story text, menus, system messages | Translated - 7,296 English strings over 7,380 extracted text slots (101 pointer tables plus the record and inline streams) |
-| Text drawn as graphics (menu chrome, tabs, mode cards, panels, banners, marquee, story speaker cards) | Redrawn in English, 27 build stages |
-| Name entry | Boots on the Latin A-Z grid with `OK`; two of the three mode pills blanked |
-| Match-record names | Western name order with the honorific ladder from the shared rules file |
+| Dialogue, story text, menus, system messages | Translated - every pointer-referenced string in the cart is English; the overlay (`text/EN/slots.tsv`) carries 7,382 slot overrides over 101 pointer tables plus the record and inline streams |
+| Text drawn as graphics (menu chrome, tabs, mode cards, panels, banners, marquee, story speaker cards) | Redrawn in English, 32 build stages |
+| Name entry | Latin A-Z grid with a whole `OK`; the kana-toggle pill is blanked (the keypad never switches to kana) |
+| Match-record names | Western name order; honorifics dropped, so a character is `Hikaru`, never `Hikaru-kun` |
 | Title logo, brush-kanji name splashes, decorative background kanji | Left in Japanese (deliberate) |
 
-### Known issues
+### Still Japanese, on purpose
 
-- The **win/loss counters in the match HUD** are still Japanese: those digits-and-label glyphs live in
-  shared background chrome, so closing them needs an engine-side tile change, not a art swap.
-- **Two two-line story scene cards** (`0x990138`) still show their Japanese lettering; they need one
-  in-game frame that no scripted route reaches yet.
-- **Name entry**: the third mode pill (the kana toggle, `あ→お`) still carries its Japanese lettering.
-  The keypad never switches to kana, so it is leftover art, not a mode you can reach.
-- One stray Japanese pixel on campaign card x7.
-- The freeplay opponent list keeps its 13-byte name field clipped in save data (nothing draws those
-  names today; fixing it means a save-format change with save migration).
+- The **title logo** and the **decorative background kanji** (carried from the first game's ruling).
+- The **copyright / legal blocks** on the splash and title screens.
+- The ***unselected* gender pill** on the name-entry screen: that glyph is composed by the engine at
+  runtime and is not patchable art. The selected pill reads BOY / GIRL.
 
 ## Build your own patched ROM
 
@@ -74,9 +71,9 @@ python3 -X utf8 tools/shared/tools/bps.py make "rom/Hikaru no Go 2 (Japan).gba" 
 
 ## QA, so you know what was actually looked at
 
-- `tools/qa_shots.py` runs a scripted tour of 22 screens (title, mode select, management, records,
+- `tools/qa_shots.py` runs a scripted tour of 25 screens (title, mode select, management, records,
   options, the whole free-play match chain, the survival ladder, campaign story dialogue) on a real
-  mGBA run and diffs every shot against a measured baseline; all 22 are green on the released build.
+  mGBA run and diffs every shot against a measured baseline; all 25 are green on the released build.
 - `tools/smoke.py` boots the build in Mesen and checks that frames come out non-black.
 - Text round-trip is byte-exact: all 213 extracted text streams reassemble to the original bytes, so
   the patch cannot have shifted a table.
