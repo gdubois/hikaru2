@@ -36,3 +36,43 @@ def test_jp_slots_scan_every_kind_and_skip_ascii(tmp_path):
     # unicode_escape round-trip used to mangle it below U+3000 so it vanished.
     assert out[0x702F78] == ("6D0470", "筒井さん！")
     assert out[0x02E014] == ("6D0470", "黒番")
+
+
+def test_classify_blank_convention_and_unprocessed():
+    # A JP slot whose EN row is present-but-empty follows the blank convention
+    # (textins repoints it to a 1-byte NUL) and auto-classifies as `blank`, not
+    # `copy` - the fix that stopped blanks masquerading as untranslated JP. A
+    # slot with no EN row at all is unprocessed -> `copy`. A slot with a
+    # non-empty EN row is translated and drops out of the backlog entirely.
+    rows = {
+        0x0245CC: ("0245CC", "コナミ"),    # JP, EN row present-but-empty -> blank
+        0x687428: ("687404", "くん"),      # JP, EN row present-but-empty -> blank
+        0x031BE8: ("031768", "　"),        # JP, no EN row -> copy
+        0x6D0470: ("6D0470", "よーしっ"),  # JP, non-empty EN -> translated, excluded
+    }
+    en_values = {
+        0x0245CC: "",                # present-but-empty (the blank convention)
+        0x687428: "",
+        0x6D0470: "Yoshitaka Waya",  # translated
+    }
+    verdicts = jp_backlog.classify(rows, en_values, {})
+    assert verdicts == {
+        0x0245CC: "blank",  # the core fix: auto-blank, not "copy"
+        0x687428: "blank",
+        0x031BE8: "copy",   # no EN row -> still needs a human verdict
+    }
+    assert 0x6D0470 not in verdicts  # translated -> out of the backlog
+
+
+def test_classify_preserves_existing_verdicts():
+    # Verdicts already on file always win, so re-running is idempotent and a
+    # human leave/noop/ruling note survives a refresh untouched.
+    rows = {0x0245CC: ("0245CC", "コナミ"), 0x031BE8: ("031768", "　")}
+    en_values = {0x0245CC: ""}
+    old = {
+        0x0245CC: "blank:ruling 29, KONAMI removed",
+        0x031BE8: "leave:full-width space",
+    }
+    verdicts = jp_backlog.classify(rows, en_values, old)
+    assert verdicts[0x0245CC] == "blank:ruling 29, KONAMI removed"
+    assert verdicts[0x031BE8] == "leave:full-width space"
