@@ -55,6 +55,18 @@
   (AGENTS.md + every `tools/routes/` header); the small-font rule: a derived glyph table gets a
   hand-drawn override when a letter *reads* wrong at a small size (`gfx_font` docstring + `HAND3` /
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
+  The `0x6D3D80` mode-choice table (始めから/続きからプレイ) is dead duplicate data, proven 2026-12-10:
+  its two records (`0x6D3E6C`/`0x6D3F28`) carry no pointer refs anywhere in the cart, its strings are
+  byte-identical to the live copies at `0x6D7C5C`/`0x6D7C6B` that the translated inline slots
+  `0x6D8190`/`0x6D8244`/`0x6D825C` (New Game / Continue) actually read, and the campaign-entry screen
+  is pixel-proven English - do not chase it, it is not a latent defect.
+  The options screen (f2550) is likewise clean - the reported upper-left オプション header is not a
+  defect: its battery shot pins 0 kana ink (`tools/qa_kana.tsv`), a whole-cart byte scan finds
+  オプション in only two strings, both handled - `対局オプション設定を変更します。` at `0x6CF7FD`
+  (a translated string) and a standalone ` オプション` at `0x6F165A` whose slot `0x6F1D24` was
+  repointed to the overlay " Options", the original string now carrying 0 references in the whole
+  cart (orphaned dead data, verified 2026-12-10) - and the title/menu plates are redrawn English;
+  do not chase it either.
 
 ## Done
 - **v0.5 published - the GitHub release carries the BPS and the notes, 2026-12-10** - entry:
