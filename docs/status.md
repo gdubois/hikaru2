@@ -322,12 +322,15 @@
   `tools/qa_tour.py` `SCREENS` is 16 rows and the full `work/qa/tour_jp` run is green.
 
 ## In progress
-- **7 live `copy` rows to triage** (`work/jpcheck.tsv`, the fresh 43-row JP backlog; the committed
-  `docs/re/jp-backlog.tsv` is stale history - ~30 rows already resolved). Live histogram: 7 `copy`
-  (untriaged), 22 `leave:full-width digits`, 3 `noop-format`, rest `leave:` variants. The 7 `copy`:
-  `0x0245CC`/`0x0254E8` `コナミ` (default name, blanked per ruling 29), `0x031BE8`/`0x0357E0`/`0x03733C`
-  (full-width-space only), `0x687428` `くん` / `0x68742C` `さん` (honorifics dropped per ruling 34).
-  All appear benign; verdicts still owed. See Resume here task 2.
+- **Closed 2026-12-10 (pre-release audit `0741c4b`): all 43 JP-backlog rows carry a committed verdict -
+  0 bare `copy` remain.** Source of truth: `docs/re/jp-backlog.tsv` (`work/jpcheck.tsv` is the identical
+  scratch copy; re-running `tools/jp_backlog.py` is idempotent - verdicts preserved, no `copy` revived).
+  Histogram: 36 `leave`, 3 `noop-format`, 4 `blank`. The 4 `blank` are the 2 `コナミ` slots (`0x0245CC`
+  name-entry strip, `0x0254E8` saved-card CPU row - ruling 29) and the 2 honorifics (`0x687428` `くん`,
+  `0x68742C` `さん` - ruling 34); each keeps an empty-value EN row that textins repoints to a 1-byte NUL,
+  proven to render blank in pass 80. jp_backlog still lists those 4 because it counts an empty EN value as
+  "still JP" - the intended false positive, not open work. The other 3 of the original 7 (`0x031BE8` /
+  `0x0357E0` / `0x03733C`, full-width-space only) are `leave`.
 
 - **Closed 2026-11-29**: the campaign scene cards (pass 94 `0x9908B8`, pass 95 `0x990138` re-wrapped to
   `GAME`/`ROOM`, decisions.md 27) - no JP campaign card is left unlettered.
