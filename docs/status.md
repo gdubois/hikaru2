@@ -1,25 +1,24 @@
 # Status
 
-## Resume here (2026-12-11: v0.6 CUT LOCALLY - gate 523 green, battery 25/25 + repin, smoke green, visual sweep clean; BPS + notes in dist/; NOT published - awaiting the user's go; v0.5 still the shipped release)
-- **State**: v0.6 round closed out. Fix commit `ac14749` (pass 112: options-header HG01 strip
-  `0xEDD190` + HG04 atlas `0xEDD218`, SPEC row + `patches/gfx_options_header.tsv`; SURVIVAL footer
-  slots `0x6D3D80/84` repointed -> New Game / Continue, test pin 7384; gender toggle PARKED,
-  decision 14). Closeout, all green 2026-12-11: full gate **523 passed / 12 skipped**; battery
-  25/25 screens re-shot cold - `options` 3512->3762 (header redraw) and `server` 2314->2675
-  (footer repoint) re-pinned, the only two rows that moved, the other 23 byte-stable; kana gate
-  43 shots matches the committed pins; Mesen smoke `ok: final frame has content`; fresh pairs
-  eyeballed - OPTIONS header and New Game footer read clean, unclipped. Build id
-  `33f9a15e1c587a58355250c5b404612a03fe4f68`, CRC-32 `07307470` (v0.5 was `db22f86a...` - the
-  two fixes move both, as they must).
-- **Local cut (NOT published)**: `dist/Hikaru-no-Go-2-English.bps` 354,473 B, self-verifying,
-  sha256 `2aadf961...f2cc`; `dist/notes-v0.6.md`; dist README result-SHA + pass count refreshed.
-  v0.5 stays the shipped release (GitHub `v0.5`, id 476332242, asset 354,191 B sha256
-  `d558d31b...c359`, tag at `6688dec...`) until the user says publish.
-- **Next**: publish v0.6 on the user's go - tag `v0.6`, release body = `dist/notes-v0.6.md`,
-  asset = the local BPS, then the publish pass entry (pass-110 pattern). Gender toggle stays
-  parked: the unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px
-  collateral); the only route left is a risky engine code-patch - do NOT re-attempt without a
-  dedicated scratch-proven pass and the user's say-so (decision 14).
+## Resume here (2026-12-11: v0.6 PUBLISHED - GitHub release live at tag v0.6 (build commit ac14749), Latest slot, BPS + notes verified; README refreshed; awaiting playtest round 5)
+- **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
+  "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
+  (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
+  `dist/notes-v0.6.md` (byte-identical + gh's trailing newline), asset
+  `Hikaru-no-Go-2-English.bps` 354,473 B re-downloaded and sha256-matched
+  (`2aadf961...f2cc`). Pre-publish gate re-run green: **523 passed / 12 skipped**. Root
+  README refreshed to v0.6 facts (commit `8a08113`, pushed before the tag cut - v0.4/v0.5
+  shape). Build id `33f9a15e1c587a58355250c5b404612a03fe4f68`, CRC-32 `07307470`; local
+  test ROM `build/Hikaru no Go 2 (English).gba`.
+- **Fix round (pass 112)**: options-header HG01 strip `0xEDD190` + HG04 atlas `0xEDD218`
+  (SPEC row + `patches/gfx_options_header.tsv`); SURVIVAL footer slots `0x6D3D80/84`
+  repointed -> New Game / Continue, test pin 7384. Battery re-pin: options 3512->3762,
+  server 2314->2675 - the only two rows that moved, the other 23 byte-stable; kana gate 43
+  shots matches the pins; Mesen smoke green; fresh pairs eyeballed clean.
+- **Next**: playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
+  unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
+  the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
+  scratch-proven pass and the user's say-so (decision 14).
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
 - **Standing constraints**: text is FINAL in `text/EN/slots.tsv` - do not touch, EXCEPT a proven
@@ -554,3 +553,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-110-2026-12-10-v0-5-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-111-2026-12-10-the-last-untriaged-generic-tool-pillcapsules-moves-to-the-shared-package.md
 - docs/passes/pass-112-2026-12-11-options-header-and-survival-footer-fixed-the-gender-toggle-parks-as-a-cosmetic-residual.md
+- docs/passes/pass-113-2026-12-11-v0-6-published-the-github-release-carries-the-bps-and-the-notes.md
