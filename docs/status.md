@@ -29,15 +29,15 @@
   pytest ROM fixtures ENOSPC - 230 "failures" that are disk exhaustion, not tree rot; clear
   `/tmp/pytest-of-*` before blaming the code.
 
-- **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
-  non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
-  bindings `lib.linux-x86_64-cpython-314`): `tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py`
-  battery (LD_PRELOAD shim + subprocess mgba_run), and the full `tools/check.py` gate (`test_mgba_state.py`).
-  `-X utf8` for Japanese output. **The Mesen smoke is a Linux-only AppImage** (`tools/mesen/Mesen.exe` is a
-  symlink to `squashfs-root/AppRun`); Windows `CreateProcess` on it fails `WinError 216`, so `tools/smoke.py`
-  cannot run on this host - boot is proven on mGBA instead (battery boot+title rows, or a standalone
-  `mgba_run --route tools/routes/title.txt --shot 4600`). The model has no vision: visual proof is numeric
-  (pixel diffs, color counts, bboxes).
+- **Host model (paid for in pass 100; corrected 2026-12-11)**: this host is WSL2 - everything runs
+  under WSL `python3` (3.14, bindings `lib.linux-x86_64-cpython-314`): repo tools, the mGBA paths
+  (`tools/mgba_run.py`, `ramwp.py`, the `tools/qa_shots.py` battery (LD_PRELOAD shim + subprocess
+  mgba_run), `test_mgba_state.py`), the full `tools/check.py` gate, and `tools/smoke.py` (the Mesen
+  AppImage + vendored `tools/dotnet`; proven green 2026-12-11). The Windows-side half is history:
+  Windows `python3` is the Store alias (fails) - repo tools and non-mgba tests ran under Windows
+  `python` (3.12), and Windows `CreateProcess` on the Linux-only Mesen AppImage fails `WinError 216`.
+  `-X utf8` for Japanese output. Visual proof: the vision model is wired (see the bullet above); the
+  battery's numeric gates (pixel diffs, color counts, bboxes) stay the byte-level check.
 - **Fresh-session gotchas** (paid by passes 74 and 83): HG02 label-record items are
   `[u16 y_attr][u16 x_attr][u16 tile][u16 0]` - x_attr is the SECOND u16 and the 0x8000
   shape bit can ride either word. Measure screen truth from decoded plate + attrs, not
