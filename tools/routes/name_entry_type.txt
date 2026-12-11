@@ -1,0 +1,39 @@
+# name_entry_type: cold boot -> name entry -> type 6 characters at row 4 (composer zone).
+# Boot prefix identical to name_entry.txt (proven frame map: A f240, A f302, START f364,
+# START f606 10f hold, START f706 10f hold; screen by f830; settled f1015).
+# +96 idle -> f1112. up x3 walks phase 1 -> row 6 col 2 -> row 5 -> row 4; the handler at
+# 0x371B4 resets the zone to 0 (composer) on the way to row 4, so the a presses type.
+# a x6: six composer presses. Presses 1-3 fill the counted slots (+0x06/+0x08/+0x0A, counter
+# 1/2/3); press 4 overflows to slot 3 (+0x0C) and the clamp fires (counter snaps back to 3);
+# presses 5-6 rewrite slot 3. Purpose: map the name-buffer layout empirically with ramwp
+# write watchpoints (which offset is the counter, where the glyphs land, what the overflow does).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -

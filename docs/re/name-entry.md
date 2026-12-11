@@ -90,3 +90,90 @@ patch: hiragana 0, katakana 0, alnum 3 (u32 scan; pinned by
 - `tests/test_gfx_namepill3.py`, `tests/test_gfx_nameblob.py`: updated for the kana-capsule
   removal - kana rows must write grey 5, A-Z rows keep face 6 + label ink, and nothing left of
   x116 moves (pixel-level map).
+
+## Name cap, buffer layout, glyph width and the doubling investigation
+
+Recon for "can the name hold twice as many chars?" - disassembly of the composer/clamp region
+`0x08036F7E-0x3707A` (`tools/disasm.py`), the save-field layout (engine-patches.md e03), the
+plate-spec cap (pass 83), and a WRAM clamp test (`work/namefn_clamp.wram.bin`, mash A x5 on the
+JP base). **Verdict up front: doubling to 6 is feasible but NOT a blind patch** - the save field
+and the plate already fit 6; the only hard constraint is the 4-slot input buffer plus the clamp,
+and expansion needs WRAM whose freedom is not yet verified. No code patch shipped; plans below.
+
+### Width: fullwidth, always
+The alnum char table (`0x0868823C`, above) is fullwidth SJIS Latin (`0x8260` = Ａ … `0x8279` = Ｚ).
+The composer stores 2 bytes per glyph (2-byte `memcpy` @ `0x08036FD8`/`0x37004`, `bl 0x0803A460`),
+so an English name is typed fullwidth (ＡＺ…) - wide, one 2-byte slot per char. This is the root
+constraint: fullwidth latin is wide, so few fit in the box.
+
+### The clamp: cap = 3, mechanism mapped exactly
+Char counter u8 @ `base+0x18` (`0x0202A9C0`). Per accepted keypress the composer writes the glyph
+THEN increments and clamps the counter:
+- **Write pointer = `base + 6 + counter*2`** (`0x08036FE4-0x37004`: `ldrsb counter` -> `lsls #1`
+  -> `adds #6` -> `adds r6`; the 2-byte glyph is written BEFORE the counter increments).
+- `ldrb r0,[r6,#0x18]` -> `adds #1` -> `strb` @ `0x08037008-0x3700c`; sign-extend; **`cmp r0,#3`
+  @ `0x08037012`**; `ble 0x3705c` skips the overflow path while counter <= 3.
+- **Overflow** (counter > 3): cursor jumps to col=14 / row=6 / zone=4 (`strb`/`strh` @
+  `0x08037016-0x37020` - the OK button), then the counter resets to 3 (`movs r0,#3;
+  strb r0,[r6,#0x18]` @ `0x08037058-0x3705a`).
+
+So the 4th press writes slot 3 (scratch) but the counter snaps back to 3 - the 4th glyph is never
+counted or shown. Cap = 3 confirmed (mash A x5: counter ends at 3, name shows 3 chars).
+
+### Buffer layout (`base = 0x0202A9A8`)
+| region | offsets | size | note |
+|---|---|---|---|
+| input glyphs | `+0x06..+0x0D` | 4 halfwords | write pointer `base+6+counter*2` |
+| input terminator | `+0x0E` | 1 halfword | stays 0 while cap=3 (slot 3 is scratch) |
+| confirmed glyphs | `+0x0F..+0x16` | 4 halfwords | copied from input on OK |
+| confirmed terminator | `+0x17` | 1 halfword | |
+| counter | `+0x18` | 1 byte | clamped to 3 |
+
+Both name regions are 4 slots jammed against the counter/control fields - no in-place room for 6.
+
+### What is NOT the blocker (both already fit 6)
+- **Save field: 13 bytes = 6 fullwidth + null.** The save record holds the name as `name[13]`
+  (engine-patches.md e03: "u32 rating + name[13] + 3 bytes"; copies @ `0x0201B750`/`0x020219A8`).
+  6 fullwidth chars = 12 bytes + NUL = 13 bytes - fits exactly. Old saves (<= 3 chars) are
+  unaffected: the field is already 13 bytes, we just fill more of it. **No save-format change, no
+  old-save breakage** - the fear that doubling would break saves is dissolved.
+- **Plate display: 10-char cap.** The name plates read a 10-row plate-spec table (pass 83,
+  `cells = ceil(bytes/2)`); a name past 10 characters indexes past it and draws nothing. 6 < 10,
+  so the plate fits 6. **Not the blocker.**
+
+### The real constraint: the 4-slot input buffer + the clamp
+6 fullwidth chars need 6 input slots (12 bytes) + terminator = 13 bytes, and 6 confirmed slots +
+terminator = 13 bytes - 26 bytes total vs the 18 currently allocated (`+0x06..+0x17`). About
+**8 bytes short**. Zero-filled WRAM windows exist before the block and @ `0x0202A9E0-F7`
+(`base+0x38..0x4F`, 24 bytes), but WRAM-zero is not proof of free, and the name must survive
+across screens, so any relocation target needs empirical verification (poke + multi-screen
+survival test) before committing.
+
+### Why there is no clean in-place increment
+Raising the clamp alone is NOT safe. With cap=4, the 5th press writes its glyph to
+`base+6+4*2` = `base+0xE` - the input terminator - clobbering it (and `base+0xF`, confirmed[0])
+before the clamp resets the counter to 4. The current cap=3 design deliberately keeps slot 3 as
+scratch so the terminator at `+0xE` stays NUL. Whether the clobber is harmless depends on the
+name-box display and the confirm copy being **counter-based** rather than **NUL-based** -
+unresolved (those routines are not yet disassembled). So even the modest 3->4 step carries a
+terminator-clobber risk, and it only buys +1 char (not "twice").
+
+### Patch plans (for the user to choose; none shipped)
+- **(a) Full doubling (6 fullwidth):** expand the input buffer to 6 slots and relocate/expand the
+  confirmed copy (needs ~8-26 bytes of verified-free WRAM), raise the clamp `cmp #3`->`cmp #6` and
+  reset `#3`->`#6` (`0x37012`, `0x37058`), and retarget the write pointer, the name-box display,
+  the confirm-copy source and the save read to the new buffer. Risk: WRAM freedom unverified;
+  4+ patch sites each needing verification; the display/confirm counter-vs-NUL model must be
+  resolved first.
+- **(b) Halfwidth switch:** point the alnum table at halfwidth SJIS Latin (1 byte/glyph), so ~12
+  halfwidth chars fit the box (more than double 3). But the composer stores 2 bytes/glyph and the
+  display reads 2 bytes/glyph, so this needs the composer AND display width changed too - not a
+  table swap. Appearance changes (narrow glyphs).
+- **(c) Accept 3:** no change; v0.6 ships as-is.
+
+### Verdict
+Doubling is **feasible but not a blind patch**. The save field (13 B) and plate (10 chars) already
+fit 6 - the only hard constraint is the 4-slot input buffer + the clamp, and the clean increment
+does not exist (any cap raise past 3 clobbers the terminator on the overflow press). Before
+committing to (a): verify the WRAM window empirically and disassemble the name-box display/confirm
+to settle counter-vs-NUL. (b) is a bigger visual change; (c) is safe. Decision handed to the user.

@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-11: v0.6 PUBLISHED (tag v0.6 @ ac14749, BPS + notes verified); passes 114-115 closed two glyph investigations - the 0x844x heart bytes kept; the small-glyph look-into answered: no smaller font exists, report sent; NEXT: the user's A/B/C pick)
+## Resume here (2026-12-11: v0.6 PUBLISHED (tag v0.6 @ ac14749, BPS + notes verified); passes 114-116 closed - the 0x844x heart bytes kept, the small-glyph look-into answered (no smaller font exists), and the name-doubling look-into answered (feasible but not a blind patch, plans in docs/re/name-entry.md); NEXT: the user's picks on the small-glyph question AND the name-doubling plan)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
@@ -15,9 +15,13 @@
   repointed -> New Game / Continue, test pin 7384. Battery re-pin: options 3512->3762,
   server 2314->2675 - the only two rows that moved, the other 23 byte-stable; kana gate 43
   shots matches the pins; Mesen smoke green; fresh pairs eyeballed clean.
-- **Next**: the user's pick on the small-glyph question - pass 115 reported: no smaller glyph
-  set exists, the printer font is already at the CJK floor; options A status quo (recommended)
-  / B targeted per-surface reduction / C full redesign.
+- **Next**: two user picks. (1) The small-glyph question - pass 115 reported: no smaller glyph set
+  exists, the printer font is already at the CJK floor; A status quo (recommended) / B targeted
+  per-surface reduction / C full redesign. (2) The name-doubling plan - pass 116: the name holds 3
+  fullwidth chars (clamp `cmp #3` @ 0x08037012); doubling to 6 is feasible but NOT a blind patch
+  (the 4-slot input buffer is ~8 bytes short and the display/confirm counter-vs-NUL model is
+  unresolved); plans (a) full doubling / (b) halfwidth switch / (c) accept 3 are in
+  docs/re/name-entry.md.
   Playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
   unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
   the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
@@ -79,6 +83,17 @@
   `0xEDD190` + `patches/gfx_options_header.tsv`), built-ROM shot eye-verified - see the Next bullet.
 
 ## Done
+- **The name doubling is feasible but not a blind patch - the save field and the plate already fit
+  six; the constraint is the 4-slot input buffer, 2026-12-11** - entry:
+  `docs/passes/pass-116-2026-12-11-the-name-doubling-is-feasible-but-not-a-blind-patch.md`.
+  The user's overnight "twice as many characters" ask ("find a way"). Width = fullwidth (the root
+  constraint). Cap = 3 via the clamp `cmp #3` @ 0x08037012, mechanism mapped by disassembly of
+  0x08036F7E-0x3707A. The save field (13 B = 6 fullwidth + NUL) and the plate (10-char cap)
+  already fit 6 - no save-format change, no old-save breakage. The only hard constraint is the
+  4-slot input buffer + the clamp (~8 bytes short for 6+6); no clean in-place increment (any cap
+  raise past 3 clobbers the terminator on the overflow press). Plans (a)/(b)/(c) documented in
+  docs/re/name-entry.md. No code patch shipped - a blind engine patch would risk the published
+  v0.6. Decision handed to the user.
 - **The small-glyph look-into answered - no smaller font exists; the printer is already at the
   CJK floor, 2026-12-11** - entry:
   `docs/passes/pass-115-2026-12-11-all-text-small-glyphs-looked-into-no-smaller-font-exists-and-the-printer-is-already-at-the-cjk-floor.md`.
@@ -577,3 +592,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-113-2026-12-11-v0-6-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-114-2026-12-11-the-trailing-0x844x-codes-are-icon-glyphs-a-heart-not-mojibake-bytes-kept.md
 - docs/passes/pass-115-2026-12-11-all-text-small-glyphs-looked-into-no-smaller-font-exists-and-the-printer-is-already-at-the-cjk-floor.md
+- docs/passes/pass-116-2026-12-11-the-name-doubling-is-feasible-but-not-a-blind-patch.md
