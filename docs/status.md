@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-11: v0.6 PUBLISHED - GitHub release live at tag v0.6 (build commit ac14749), Latest slot, BPS + notes verified; README refreshed; awaiting playtest round 5)
+## Resume here (2026-12-11: v0.6 PUBLISHED (tag v0.6 @ ac14749, BPS + notes verified); passes 114-115 closed two glyph investigations - the 0x844x heart bytes kept; the small-glyph look-into answered: no smaller font exists, report sent; NEXT: the user's A/B/C pick)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
@@ -15,7 +15,10 @@
   repointed -> New Game / Continue, test pin 7384. Battery re-pin: options 3512->3762,
   server 2314->2675 - the only two rows that moved, the other 23 byte-stable; kana gate 43
   shots matches the pins; Mesen smoke green; fresh pairs eyeballed clean.
-- **Next**: playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
+- **Next**: the user's pick on the small-glyph question - pass 115 reported: no smaller glyph
+  set exists, the printer font is already at the CJK floor; options A status quo (recommended)
+  / B targeted per-surface reduction / C full redesign.
+  Playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
   unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
   the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
   scratch-proven pass and the user's say-so (decision 14).
@@ -76,6 +79,24 @@
   `0xEDD190` + `patches/gfx_options_header.tsv`), built-ROM shot eye-verified - see the Next bullet.
 
 ## Done
+- **The small-glyph look-into answered - no smaller font exists; the printer is already at the
+  CJK floor, 2026-12-11** - entry:
+  `docs/passes/pass-115-2026-12-11-all-text-small-glyphs-looked-into-no-smaller-font-exists-and-the-printer-is-already-at-the-cjk-floor.md`.
+  The user's look-into (message cut off at "...use small glyph"): investigation only, report
+  sent with options A status quo (recommended) / B targeted per-surface reduction / C full
+  redesign. Engine facts: one printer family (composer `0x08040744`, object base `0x0202FA68`,
+  metrics `+0x11C`/`+0x11E`, max 64 records/string), JP advance ~11 px = the CJK bitmap floor;
+  no per-glyph SJIS->atlas table, no scalable font, the knobs resize lines not glyphs. New
+  ramwp.md row pins the printer object base. No ROM/text/stage change; battery/smoke not
+  re-run (nothing rendered changed).
+- **The trailing 0x844x codes are icon glyphs - a heart, not mojibake - bytes kept, 2026-12-11** -
+  entry: `docs/passes/pass-114-2026-12-11-the-trailing-0x844x-codes-are-icon-glyphs-a-heart-not-mojibake-bytes-kept.md`.
+  The user's vision check: slot `0x75210C` "Don't forget your promise" + a trailing glyph that
+  reads like Cyrillic in the cp932 TSV; the campaign_story in-window shot (f5180) + 4x zoom
+  prove it is a crisp pixel-art heart - the game font's designed icon family, the same bytes
+  JP draws. Keep the bytes; no ROM/text change. Bonus: the layout buffer confirmed on-dump
+  ((glyph, (Y<<8)|X) records, +6px/char, +13px/line, mid-word wrap) and the close-record warp
+  nuance (shot inside ~f5090-5230, not the route's generic frames).
 - **v0.5 published - the GitHub release carries the BPS and the notes, 2026-12-10** - entry:
   `docs/passes/pass-110-2026-12-10-v0-5-published-the-github-release-carries-the-bps-and-the-notes.md`.
   The user's go executed the standing release order: the tracked root README.md was refreshed to the
@@ -370,7 +391,7 @@
 
 ## Next
 The standing plan (rewritten 2026-11-28, pass 69) is **closed** - every item below landed or was
-ruled out; the remaining loop is user playtest corrections (v0.4 published 2026-12-08, pass 106):
+ruled out; the remaining loop is user playtest corrections (v0.6 published 2026-12-11, pass 113):
 1. **VS-counter labels** - **closed** by pass 81 + ruling 16: the 14 px band ships `W`/`D`
    (`patches/gfx_vscounters.tsv` via `gfx_hg05plate`'s per-band repaint). The pass-70 tile-CLONE
    engine slice is moot unless the user later wants full words there.
@@ -404,9 +425,9 @@ passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translatio
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
-Releases are cut on the user's say-so and tracked in Resume here + Done: v0.4 is published
-(2026-12-08, pass 106). **The current loop is the Resume-here task list** (OK-pill bug fix ->
-pre-release audit -> v0.5 release), not generic playtest corrections.
+Releases are cut on the user's say-so and tracked in Resume here + Done: v0.6 is published
+(2026-12-11, pass 113). **The current loop is the Resume-here task list** (the user's
+small-glyph pick -> playtest round 5), not generic playtest corrections.
 
 ## Open bugs
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
@@ -554,3 +575,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-111-2026-12-10-the-last-untriaged-generic-tool-pillcapsules-moves-to-the-shared-package.md
 - docs/passes/pass-112-2026-12-11-options-header-and-survival-footer-fixed-the-gender-toggle-parks-as-a-cosmetic-residual.md
 - docs/passes/pass-113-2026-12-11-v0-6-published-the-github-release-carries-the-bps-and-the-notes.md
+- docs/passes/pass-114-2026-12-11-the-trailing-0x844x-codes-are-icon-glyphs-a-heart-not-mojibake-bytes-kept.md
+- docs/passes/pass-115-2026-12-11-all-text-small-glyphs-looked-into-no-smaller-font-exists-and-the-printer-is-already-at-the-cjk-floor.md
