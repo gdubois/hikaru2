@@ -124,6 +124,13 @@ SPEC = {
     # so the BLANK box (9th field) covers x0-63 of both rows and clears them (pass 86).
     # body 12, ink 1 with the JP AA ramp 8-11 blanked.
     0x99F8C8: [("Campaign", 8, 0, 64, 16, 12, 1, 1, (0, 0, 64, 16))],
+    # pass 112 - the options screen's top-left screen title (route tools/routes/options.txt,
+    # settles f2550): the same 30x2 HG01 strip + HG04 atlas family as the campaign card and the
+    # corner tags. JP word オプション owns cells 1-6 of both rows (blocks 1-6 on top, 12-7 on the
+    # bottom row, which runs right-to-left); cell 0 of each row rides the shared blank block and
+    # the JP ink has no tails outside columns 1-6, so the WORD box starts at x8 and needs no
+    # wider BLANK box. body 12 = the black strip, ink 1 = white, JP AA ramp 8-11 blanked.
+    0xEDD190: [("Options", 8, 0, 56, 16, 12, 1, 1)],           # options title オプション
 
 }
 # (scale, font) tried in order; the first that fits the box wins

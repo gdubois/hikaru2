@@ -1,7 +1,9 @@
 # Status
 
-## Resume here (2026-12-10: pass 111 - pillcapsules moved to the shared package; v0.5 still shipped)
-- **State**: repo clean. v0.5 is published and stays the shipped release (GitHub release `v0.5`,
+## Resume here (2026-12-11: v0.6 round - options header + SURVIVAL footer FIXED and build-verified, gender toggle PARKED (coordinator ruling, user-approved); closeout = gate + commit + battery/smoke/baseline repin + cut v0.6; v0.5 still shipped)
+- **State**: tree carries the v0.6 round (options-header stage + SPEC row, slots.tsv repoint + test
+  pin, probe tools, pass-112 entry; gender-toggle PARKED). v0.5 is published and stays
+  the shipped release (GitHub release `v0.5`,
   id 476332242, Live + Latest, asset `Hikaru-no-Go-2-English.bps` 354,191 B sha256
   `d558d31b...c359`, tag at `6688dec...`). Pass 111: `pillcapsules.py` - the last untriaged generic
   tool - moved into the shared package (submodule `f12d14d`, pushed to origin/main; game 1's four
@@ -20,10 +22,29 @@
   stages). Pre-release audit clean (`0741c4b`): jptwin ready == 0, enwidth 0, coverage 0.
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
-- **Next**: none pending - v0.5 is shipped. Any further work is a new playtest round or version,
-  opened by the user.
-- **Standing constraints**: text is FINAL in `text/EN/slots.tsv` (7382 rows, blob `6eb57dee...3b71a`) -
-  do not touch. Full gate `wsl python3 -X utf8 tools/check.py`.
+- **Next**: v0.6 round on the three blind-spot leftovers (each confirmed by eye on a v0.5 battery
+  shot, each invisible to the byte scan + kana gate):
+  (1) options-screen header オプション - FIXED (tile redraw, HG01 strip `0xEDD190` + HG04 atlas
+  `0xEDD218`, SPEC row in `gfx_hg04plate.py` + `patches/gfx_options_header.tsv` + build.py stage
+  `gfx_options_header`); built-ROM shot `work/qa/p113/opt.png/...f002550.png` reads OPTIONS, eye-verified.
+  (2) SURVIVAL-menu footer 始めからプレイ - FIXED via `text/EN/slots.tsv` repoint of slots
+  `0x6D3D80`/`0x6D3D84` -> New Game / Continue; built-ROM shot `work/qa/p113/server.png/...f002200.png`
+  reads "New Game", eye-verified. The 2026-12-10 "dead table" settle below was WRONG - see the
+  correction there. The `0x6D3D84`->Continue half rides the same repoint (no on-screen proof of the
+  with-save footer state; mechanism identical).
+  (3) name-entry gender toggle 男/女 - PARKED (coordinator ruling, user-approved 2026-12-11): the
+  selected pill is English, the unselected stays kanji (boy "BOY 女", girl "男 GIRL"; also on
+  confirm_dialog). Root cause confirmed: bodies `0x823070`/`0x823130` ARE redrawn BOY/GIRL by
+  `gfx_nameentry_gender.tsv` (earlier "not redrawn" = wrong-offset probe bug); the unselected kanji
+  draws from shared tile `0x8156C0` (re-blit ~17x, 254 px - pass 50/decision 14), so tile fixes are
+  blocked; only fix is a risky engine code-patch. Decision 14: do NOT re-attempt unsanctioned.
+  Closeout (this session): test-slot pin updated (7382->7384). Remaining = full gate + commit, then
+  rebuild, battery + smoke + baseline repin (options/server rows move), fresh visual sweep of the two
+  fixed screens, then cut v0.6 (BPS + notes; do NOT publish without the user).
+- **Standing constraints**: text is FINAL in `text/EN/slots.tsv` - do not touch, EXCEPT a proven
+  defect fix may repoint slots (the `0x6D3D80/84` pair is the first such exception, commented in
+  place); the row-count/blob pins in `tests/test_slots.py` move with any accepted change.
+  Full gate `wsl python3 -X utf8 tools/check.py`.
 
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
@@ -55,18 +76,22 @@
   (AGENTS.md + every `tools/routes/` header); the small-font rule: a derived glyph table gets a
   hand-drawn override when a letter *reads* wrong at a small size (`gfx_font` docstring + `HAND3` /
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
-  The `0x6D3D80` mode-choice table (始めから/続きからプレイ) is dead duplicate data, proven 2026-12-10:
-  its two records (`0x6D3E6C`/`0x6D3F28`) carry no pointer refs anywhere in the cart, its strings are
-  byte-identical to the live copies at `0x6D7C5C`/`0x6D7C6B` that the translated inline slots
-  `0x6D8190`/`0x6D8244`/`0x6D825C` (New Game / Continue) actually read, and the campaign-entry screen
-  is pixel-proven English - do not chase it, it is not a latent defect.
-  The options screen (f2550) is likewise clean - the reported upper-left オプション header is not a
-  defect: its battery shot pins 0 kana ink (`tools/qa_kana.tsv`), a whole-cart byte scan finds
-  オプション in only two strings, both handled - `対局オプション設定を変更します。` at `0x6CF7FD`
-  (a translated string) and a standalone ` オプション` at `0x6F165A` whose slot `0x6F1D24` was
-  repointed to the overlay " Options", the original string now carrying 0 references in the whole
-  cart (orphaned dead data, verified 2026-12-10) - and the title/menu plates are redrawn English;
-  do not chase it either.
+  The `0x6D3D80` mode-choice table (始めから/続きからプレイ): the 2026-12-10 "dead duplicate, do not
+  chase" verdict was WRONG - corrected 2026-12-11 by on-screen proof. Its records (`0x6D3E6C`/
+  `0x6D3F28`) do carry 0 u32 pointer refs, but the SURVIVAL menu still reads the table by a path the
+  ref scan missed: repointing slots `0x6D3D80`/`0x6D3D84` to New Game / Continue changed the
+  SURVIVAL footer 始めからプレイ -> "New Game" on the built ROM (`work/qa/p113/server.png/...f002200.png`).
+  Lesson recorded for future settles: a 0-ref scan proves nothing about aliveness - only an on-screen
+  delta does. The campaign-entry screen reading the translated copies at `0x6D7C5C`/`0x6D7C6B` was
+  never in question; the SURVIVAL footer was a second, live consumer of the "dead" table.
+  CORRECTED 2026-12-11: the options-screen (f2550) upper-left header IS a real defect - it renders
+  JP オプション (white katakana on the black title strip, above the English "OPTIONS" banner),
+  confirmed by eye on `work/qa/shots/options_en.png`. The earlier "not a defect" verdict was wrong:
+  the byte scan + 0-kana pin only cover text slots and detectable font shapes, and the header draws
+  from tile graphics they cannot see. (The two text strings the scan did find are fine: the translated
+  `対局オプション設定を変更します。` at `0x6CF7FD`, and the orphaned ` オプション` at `0x6F165A` whose
+  slot `0x6F1D24` was repointed to the overlay " Options".) FIXED 2026-12-11: tile redraw (SPEC row
+  `0xEDD190` + `patches/gfx_options_header.tsv`), built-ROM shot eye-verified - see the Next bullet.
 
 ## Done
 - **v0.5 published - the GitHub release carries the BPS and the notes, 2026-12-10** - entry:
@@ -545,3 +570,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-109-2026-12-09-the-name-entry-ok-pill-was-clipped-by-a-grey-box-two-rows-too-tall.md
 - docs/passes/pass-110-2026-12-10-v0-5-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-111-2026-12-10-the-last-untriaged-generic-tool-pillcapsules-moves-to-the-shared-package.md
+- docs/passes/pass-112-2026-12-11-options-header-and-survival-footer-fixed-the-gender-toggle-parks-as-a-cosmetic-residual.md

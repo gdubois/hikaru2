@@ -6481,6 +6481,9 @@
 0x6CE244	Resume Paused Game
 0x6CE248	Link Setup
 0x6CEFA0	Choose an opponent.
+# SURVIVAL-menu footer: mode records 0x6D3E6C/0x6D3F28 reach this table at +8 (no u32 refs - looks dead).
+0x6D3D80	New Game
+0x6D3D84	Continue
 0x6D707C	Run Schedule
 0x6D7090	Show Data Screen
 0x6D70A4	Save Data

@@ -21,9 +21,9 @@ def test_overlay_parse_snapshot():
     grammar - a comment rule, the tab split, a stripped space - changes this."""
     rows = read_slots(SLOTS)
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
-    assert len(rows) == 7382
+    assert len(rows) == 7384
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "6eb57deecde5a8b3bc769216dcd72feea9eddabce2ed768e9e7e09ce55a3b71a"  # 2026-12-09: pass-108 - go-colour proper nouns (rule 22/decision 35): W/B -> White/Black wherever the surface budget holds (614 edits); honorific drop (decision 34, rule 7 reversed): -san/-kun/-chan/-sensei stripped (215 edits); problem-course pills revert to the shipped short B/W where the field cannot hold the word (decision 36, 50 slots 0x778934-0x77FE20); quantity-form (1W->1 White) + both-W at 0x7A7430 logged as deliberate deviations; reword/wrap fixes per decision 36. Row count + grammar unchanged
+        "f9f00c2a18e6228b1ac33c4408d9892e226c411bd097d420562505ae018229b1"  # 2026-12-11: pass-112 - SURVIVAL-menu footer repoint: 0x6D3D80/0x6D3D84 ship "New Game"/"Continue" (mode records 0x6D3E6C/0x6D3F28 reach this table at +8, no u32 refs); +2 rows over the pass-108 snapshot, grammar unchanged
 
 
 

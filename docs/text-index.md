@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (23)
+## painted (24)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -30,6 +30,7 @@ g23 | campaign story: the 14 remaining scene-transition place cards (2 shipped a
 g24 | free-play file select: the interrupt status badge on a saved card | OBJ tile art | HG02 carrier 0xEDC5A8, HG05 header 0xEDC5C0, run 0xEDC5D8 (one 32x16 item) | 中断 | OPEN | faces declared from the decoded tiles, not inferred: body 0 (OBJ transparency), fill 3 (red), edge 1 (black); the modal rule flips ink and outline (pass 60) | 32x16 canvas, word run x0-31 y2-12; the card art and the hand cursor untouched | patches/gfx_fileselect_badge.tsv | 0xEDC5D8+0x100 | painted
 g25 | free-play opponent-select board: the win/draw counter labels beside each player and on the score pill | BG tile art | HG02+HG05 label pairs 0x841148 / 0x841A58 / 0x842368 | 0 勝 / 0 分 | 0 W / 0 D | ink 1 white on the plate body; the score digit beside each label is engine text, untouched | 14 px label band, diff bbox (66,75)-(224,90) at f1900 | patches/gfx_vscounters.tsv | 0x841198+0x40,0x841258+0x800,0x841AA8+0x40,0x841B68+0x800,0x8423F8+0x100 | painted
 g26 | free-play match: the nigiri parity pill during the black/white animation (f3300-f3750) | OBJ tile art | raw 4bpp tiles blitted verbatim into OBJ VRAM 0x17300, no container | 奇数 | ODD | OBJ pal 14 (0x3C0): ink 1 white, body 6 pill green, antialias 2/4/5 | pill ring x10-38 y139-153; repainted interior x12-35 y141-151 | patches/gfx_matchpill.tsv | 0xB6D29C+0x80,0xB6D45C+0x80 | painted
+g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 
 ## shipped (12)
 

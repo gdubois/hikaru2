@@ -6,7 +6,7 @@ bitmap in VRAM 0x0-0x7FFF; the engine blits art into it, which is why no BG tile
 ROM verbatim. Attribution therefore has to come from painting ROM windows and reading the
 localized pixel diff. This sweeps a ROM range at a fixed granularity.
 
-    gfx_blobpaint.py ROM BASESHOT LO HI [STEP] [VAL]
+    gfx_blobpaint.py ROM BASESHOT LO HI [STEP] [VAL] [ROUTE] [SHOT] [FRAMES]
 
 Stays repo-side (pass 42 verdict): the route, shot frames and pixel threshold it bakes are game-2 knowledge.
 """
@@ -26,6 +26,9 @@ lo = int(sys.argv[3], 0)
 hi = int(sys.argv[4], 0)
 step = int(sys.argv[5], 0) if len(sys.argv) > 5 else 0x800
 val = int(sys.argv[6], 0) if len(sys.argv) > 6 else 0x11
+route = sys.argv[7] if len(sys.argv) > 7 else "tools/routes/name_entry.txt"
+shot = int(sys.argv[8], 0) if len(sys.argv) > 8 else 1015
+frames = int(sys.argv[9], 0) if len(sys.argv) > 9 else 1030
 
 for off in range(lo, hi, step):
     rb = bytearray(ROM)
@@ -34,9 +37,9 @@ for off in range(lo, hi, step):
     os.makedirs(d, exist_ok=True)
     open(f"{d}/t.gba", "wb").write(rb)
     subprocess.run([sys.executable, "-X", "utf8", "tools/mgba_run.py", f"{d}/t.gba",
-                    "--frames", "1030", "--route", "tools/routes/name_entry.txt",
-                    "--shot", "1015", "--shot-out", d], capture_output=True)
-    png = [f for f in os.listdir(d) if f.endswith(".png")]
+                    "--frames", str(frames), "--route", route,
+                    "--shot", str(shot), "--shot-out", d], capture_output=True)
+    png = [f for f in os.listdir(d) if f.endswith(f"_f{shot:06d}.png")]
     if not png:
         print(f"{off:06X} +{step:#x} NO-SHOT", flush=True)
         continue

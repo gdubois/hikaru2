@@ -9,7 +9,10 @@ mid-frame), so register-based tilemap decoding lies.
 
     LD_PRELOAD=tools/mgba-build/mgba-shim.so python3 tools/vramcells.py ROM \
         --route tools/routes/multiplayer.txt --frame 7970 --range 0x7000:0xC000 \
-        [--out work/gfx/p31/cells.tsv]
+        [--poke 800:0x0202A9A8:6] [--out work/gfx/p31/cells.tsv]
+
+--poke uses the shared FRAME:ADDR:VAL grammar (mgba_env); screens behind the
+name-entry warp (options, menu, ...) need it or the replay lands on name entry.
 
 One line per block that paints anything: "<vram_off> <px> x<x> y<y> <w>x<h>".
 Blocks shared by several places report the union box; a 32-byte block is the
@@ -32,8 +35,13 @@ ap.add_argument("--frames", type=int, default=1,
                 help="frames to render after each poke (mGBA's tile cache needs "
                      "more than one to notice a direct VRAM write)")
 ap.add_argument("--range", default="0x0:0x18000")
+ap.add_argument("--poke", action="append", default=[],
+                help="FRAME:ADDR:VAL u32 write during replay (shared grammar)")
 a = ap.parse_args()
 lo, hi = (int(x, 0) for x in a.range.split(":"))
+pokes = {}
+for fr, addr, val, w in R.parse_pokes(a.poke):
+    pokes.setdefault(fr, []).append((addr, val, w))
 
 core = R.mgba.core.load_path(a.rom)
 fb0 = R.mgba.image.Image(*core.desired_video_dimensions())
@@ -49,6 +57,8 @@ for span, keys in R.plan_of(a.route):
         core.set_keys(raw=mask)
         core.run_frame()
         frame += 1
+        for addr, val, w in pokes.get(frame, ()):
+            R.poke(core, addr, val, w)
         if frame == a.frame:
             stop = True
             break
@@ -58,6 +68,8 @@ while not stop:
     core.set_keys(raw=0)
     core.run_frame()
     frame += 1
+    for addr, val, w in pokes.get(frame, ()):
+        R.poke(core, addr, val, w)
     stop = frame == a.frame
 
 state = core.save_raw_state()
