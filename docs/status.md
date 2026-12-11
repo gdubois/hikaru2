@@ -1,50 +1,33 @@
 # Status
 
-## Resume here (2026-12-11: v0.6 round - options header + SURVIVAL footer FIXED and build-verified, gender toggle PARKED (coordinator ruling, user-approved); closeout = gate + commit + battery/smoke/baseline repin + cut v0.6; v0.5 still shipped)
-- **State**: tree carries the v0.6 round (options-header stage + SPEC row, slots.tsv repoint + test
-  pin, probe tools, pass-112 entry; gender-toggle PARKED). v0.5 is published and stays
-  the shipped release (GitHub release `v0.5`,
-  id 476332242, Live + Latest, asset `Hikaru-no-Go-2-English.bps` 354,191 B sha256
-  `d558d31b...c359`, tag at `6688dec...`). Pass 111: `pillcapsules.py` - the last untriaged generic
-  tool - moved into the shared package (submodule `f12d14d`, pushed to origin/main; game 1's four
-  new tools merged in the same push, the package index now 58 rows). This repo's copy is deleted,
-  the live references repointed; the merge's `gfx_unstage` promotion met this repo's seeded copy -
-  it became a ten-line shim and the duplicate test was deleted (the package's is byte-identical).
-  `docs/re/seam.tsv` regenerated: 28 generic rows, zero untriaged. Entry: `docs/passes/pass-111-...`.
-- **v0.5 scope (passes 107-109 since v0.4)**: 108 go-colour W/B -> White/Black (614 slots;
-  problem-course + quantity forms + `0x7A7430` deliberately short) + honorifics dropped (215 slots)
-  + KONAMI blank kept; 109 name-entry OK-pill clipping fixed; 107 jp_backlog tool fix (internal).
-  The notes cover 108+109, the player-facing changes.
-- **Verification (all green; gate + release facts re-confirmed 2026-12-10)**: `GET /releases/latest`
-  == v0.5 (prerelease false, draft false); body == notes byte-identical (`cmp`); asset digest ==
-  local sha256; `git ls-remote --tags` shows v0.5 at `6688dec...`; full gate 512 passed / 12
-  skipped; battery 25/25 + kana gate green over 43 shots; build idempotent (`db22f86a...`, 32 gfx
-  stages). Pre-release audit clean (`0741c4b`): jptwin ready == 0, enwidth 0, coverage 0.
+## Resume here (2026-12-11: v0.6 CUT LOCALLY - gate 523 green, battery 25/25 + repin, smoke green, visual sweep clean; BPS + notes in dist/; NOT published - awaiting the user's go; v0.5 still the shipped release)
+- **State**: v0.6 round closed out. Fix commit `ac14749` (pass 112: options-header HG01 strip
+  `0xEDD190` + HG04 atlas `0xEDD218`, SPEC row + `patches/gfx_options_header.tsv`; SURVIVAL footer
+  slots `0x6D3D80/84` repointed -> New Game / Continue, test pin 7384; gender toggle PARKED,
+  decision 14). Closeout, all green 2026-12-11: full gate **523 passed / 12 skipped**; battery
+  25/25 screens re-shot cold - `options` 3512->3762 (header redraw) and `server` 2314->2675
+  (footer repoint) re-pinned, the only two rows that moved, the other 23 byte-stable; kana gate
+  43 shots matches the committed pins; Mesen smoke `ok: final frame has content`; fresh pairs
+  eyeballed - OPTIONS header and New Game footer read clean, unclipped. Build id
+  `33f9a15e1c587a58355250c5b404612a03fe4f68`, CRC-32 `07307470` (v0.5 was `db22f86a...` - the
+  two fixes move both, as they must).
+- **Local cut (NOT published)**: `dist/Hikaru-no-Go-2-English.bps` 354,473 B, self-verifying,
+  sha256 `2aadf961...f2cc`; `dist/notes-v0.6.md`; dist README result-SHA + pass count refreshed.
+  v0.5 stays the shipped release (GitHub `v0.5`, id 476332242, asset 354,191 B sha256
+  `d558d31b...c359`, tag at `6688dec...`) until the user says publish.
+- **Next**: publish v0.6 on the user's go - tag `v0.6`, release body = `dist/notes-v0.6.md`,
+  asset = the local BPS, then the publish pass entry (pass-110 pattern). Gender toggle stays
+  parked: the unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px
+  collateral); the only route left is a risky engine code-patch - do NOT re-attempt without a
+  dedicated scratch-proven pass and the user's say-so (decision 14).
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
-- **Next**: v0.6 round on the three blind-spot leftovers (each confirmed by eye on a v0.5 battery
-  shot, each invisible to the byte scan + kana gate):
-  (1) options-screen header オプション - FIXED (tile redraw, HG01 strip `0xEDD190` + HG04 atlas
-  `0xEDD218`, SPEC row in `gfx_hg04plate.py` + `patches/gfx_options_header.tsv` + build.py stage
-  `gfx_options_header`); built-ROM shot `work/qa/p113/opt.png/...f002550.png` reads OPTIONS, eye-verified.
-  (2) SURVIVAL-menu footer 始めからプレイ - FIXED via `text/EN/slots.tsv` repoint of slots
-  `0x6D3D80`/`0x6D3D84` -> New Game / Continue; built-ROM shot `work/qa/p113/server.png/...f002200.png`
-  reads "New Game", eye-verified. The 2026-12-10 "dead table" settle below was WRONG - see the
-  correction there. The `0x6D3D84`->Continue half rides the same repoint (no on-screen proof of the
-  with-save footer state; mechanism identical).
-  (3) name-entry gender toggle 男/女 - PARKED (coordinator ruling, user-approved 2026-12-11): the
-  selected pill is English, the unselected stays kanji (boy "BOY 女", girl "男 GIRL"; also on
-  confirm_dialog). Root cause confirmed: bodies `0x823070`/`0x823130` ARE redrawn BOY/GIRL by
-  `gfx_nameentry_gender.tsv` (earlier "not redrawn" = wrong-offset probe bug); the unselected kanji
-  draws from shared tile `0x8156C0` (re-blit ~17x, 254 px - pass 50/decision 14), so tile fixes are
-  blocked; only fix is a risky engine code-patch. Decision 14: do NOT re-attempt unsanctioned.
-  Closeout (this session): test-slot pin updated (7382->7384). Remaining = full gate + commit, then
-  rebuild, battery + smoke + baseline repin (options/server rows move), fresh visual sweep of the two
-  fixed screens, then cut v0.6 (BPS + notes; do NOT publish without the user).
 - **Standing constraints**: text is FINAL in `text/EN/slots.tsv` - do not touch, EXCEPT a proven
   defect fix may repoint slots (the `0x6D3D80/84` pair is the first such exception, commented in
   place); the row-count/blob pins in `tests/test_slots.py` move with any accepted change.
-  Full gate `wsl python3 -X utf8 tools/check.py`.
+  Full gate `python3 -X utf8 tools/check.py`. Trap paid 2026-12-11: a full `/tmp` tmpfs fails the
+  pytest ROM fixtures ENOSPC - 230 "failures" that are disk exhaustion, not tree rot; clear
+  `/tmp/pytest-of-*` before blaming the code.
 
 - **Runtime split (paid for in pass 100)**: Windows `python3` is the Store alias (fails) - repo tools and
   non-mgba tests run under Windows `python` (3.12). The mGBA paths run ONLY under `wsl python3` (3.14,
