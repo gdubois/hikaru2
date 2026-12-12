@@ -78,8 +78,23 @@ INLINE_SURFACES = (
     (0x7A8AA4, 0x7A8AA4, 10, 2),         # lesson 1-3 title (in-stream copy)
     (0x7A8FB4, 0x7A8FC8, 10, None),
     (0x7A9608, 0x7A961C, 10, None),
+    # Problem-course bubbles (7808E0 stream, user screenshots 2026-12-08): the
+    # problem/choice bubble HARD-WRAPS mid-word at 22 cells and shows at most
+    # 3 lines - a 4th line renders past the bubble edge and is lost (0x783220's
+    # "A, B or C?" vanished). Pass 20 budgeted this stream at 26/4 lines with
+    # no shot proof; the screenshots refute both numbers.
+    (0x7808E0, 0x7A5843, 22, 3),         # problem-course bubbles (wrap 22, 3 lines)
     (0x7A5844, 0x7A9FFF, 22, None),      # lesson-screen bubbles (Sai / Hikaru)
 )
+
+# The same mode also renders short state/answer lines in a narration popup with
+# a LARGER font whose text area is ~19 cells: an over-long line is CLIPPED
+# mid-word, no wrap (0x781054 "Now it is White's turn" showed "Now it is
+# White's t"). Which slots land in the popup vs the problem bubble is scene-
+# decided, so a single-segment problem-region string over 19 is flagged for
+# review, not failed: as problem text 22 is fine, as popup copy it must shrink.
+PROBLEM_LO, PROBLEM_HI = 0x7808E0, 0x7A5843
+NARRATION_CLIP = 19
 
 # Pass-28 low-band (< 0x100000) code-literal streams - the match-result and record
 # fields. Their JP strings are fragments of a wider rendered field, so a row inside

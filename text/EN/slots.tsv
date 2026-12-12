@@ -2080,24 +2080,24 @@
 0x7A5914	you play the game↓through.
 0x7A5964	Placing a stone is↓called↓"playing" it.
 0x7A59B8	A stone goes on the↓intersection of two↓lines.
-0x7A59E0	No stone may be played↓on↓a line or inside a↓square.
+0x7A59E0	No stone may be played↓on a line or inside a↓square.
 0x7A5A30	The stronger player,↓the uwate, takes↓White.
 0x7A5A58	That is why Black↓always↓plays first.
 0x7A5AA8	Equal players decide↓Black and White by↓nigiri.
-0x7A5AF8	When there is a gap in↓strength, a handicap↓like↓this may be used.
+0x7A5AF8	When there is a gap in↓strength, a handicap↓like this may be used.
 0x7A5B44	Many Black stones go↓down↓at the start.
 0x7A5B6C	This is called↓"handicap↓stones".
 0x7A5BC8	With a handicap, White↓plays first, as here.
-0x7A5C08	Also, though the board↓is↓not clearly divided↓up,
-0x7A5C30	it has three areas -↓the↓corner, edge and↓centre.
+0x7A5C08	Also, though the board↓is not clearly divided↓up,
+0x7A5C30	it has three areas -↓the corner, edge and↓centre.
 0x7A5C98	This is the corner,
 0x7A5CF4	this is the edge,
 0x7A5D50	and this is the↓centre.
 0x7A5D9C	There are four corners↓and↓four edges,
-0x7A5DBC	named upper right,↓upper↓left, lower right,↓lower left corner,
-0x7A5DE4	and upper, right,↓lower,↓left edge.
+0x7A5DBC	top right, top left,↓bottom right,↓bottom left corner,
+0x7A5DE4	and top, right,↓bottom, left edge.
 0x7A5E38	Sai's beloved first↓move -
-0x7A5E60	the upper right↓komoku,↓is here.
+0x7A5E60	the top right↓komoku,↓is here.
 0x7A5EC4	What I want you to↓recall↓now is this:
 0x7A5EEC	1. Use a board and↓stones.
 0x7A5F14	2. Black plays first,↓then Black and White↓alternate.
@@ -2217,760 +2217,760 @@
 0x7A97D4	cannot take one of↓your stones.
 0x7A97FC	But when it captures,↓you may play it.
 0x7A9824	Such points are called↓illegal plays.
-0x7808E0	Black and White stones
+0x7808E0	Black and White
 0x7808E4	Rook and bishop
 0x7808E8	Dice
 0x78095C	Which tool is used to↓play Go?
 0x7809C0	Go uses stones and a↓goban.
 0x780A80	Point sticks
-0x780A84	Black and White stones
+0x780A84	Black and White
 0x780A88	Playing cards
 0x780AFC	Which tool is used to↓play Go?
 0x780B60	Go uses stones and a↓goban.
 0x780C20	Diamond
 0x780C24	Tire
-0x780C28	Black and White stones
+0x780C28	Black and White
 0x780C9C	Which tool is used to↓play Go?
 0x780D00	Go uses stones and a↓goban.
-0x780E10	The crossing of lines
+0x780E10	Where lines cross
 0x780E14	Inside a square
 0x780E18	Anywhere on a line
-0x780E8C	When playing Go, the↓stones go on the goban.
-0x780EB4	So which of these is the↓right place for a stone?
-0x780F2C	Stones go where two lines↓cross (the intersections).
+0x780E8C	When playing Go, the↓stones go on the↓goban.
+0x780EB4	So which of these is↓the right place for a↓stone?
+0x780F2C	Stones go where two↓lines cross (the↓intersections).
 0x781050	Black's turn again
-0x781054	Now it is White's turn
+0x781054	White's turn now
 0x781058	Impossible to say
-0x7810D8	Black has just played B1.
+0x7810D8	Black has just played↓B1.
 0x78110C	Whose turn is next?
 0x781180	In Go, Black and White↓play alternately.
 0x7812A0	Atari
 0x7812A4	Miss
 0x7812A8	Reach
-0x781330	What do you call a group↓that one more move would↓capture?
-0x7813AC	A White group like this is↓said to be in atari.
-0x781540	Which of A-C takes the White↓stone in atari?
-0x7815C8	Now the White stones can be↓taken.
-0x781620	A is still open, so this↓White△ cannot be taken.
-0x781830	Which of A-C takes the White↓stones?
-0x7818B8	Now the White stones can be↓taken.
-0x781910	A is still open, so this↓White△ cannot be taken.
-0x781B60	Which of A-C takes the White↓stones?
-0x781BE8	Now the White stones can be↓taken.
-0x781C40	A is still open, so this↓White△ cannot be taken.
-0x781E90	Which of A-C defends the↓Black stone in atari?
-0x781F18	Now Black is not taken at↓once.
-0x781F70	When White plays W2, the Black↓stones are captured.
-0x782180	Which of A-C defends the↓Black stone in atari?
-0x782208	Now Black is not taken at↓once.
-0x782260	When White plays W2, the Black↓stones are captured.
-0x782480	Which of A-C defends the↓Black stone in atari?
-0x782508	Now Black is not taken at↓once.
-0x782560	When White plays W2, the Black↓stones are captured.
-0x7827C0	Which of A-C defends the↓Black stone in atari?
+0x781330	What do you call a↓group that one more↓move would capture?
+0x7813AC	A White group like↓this is↓said to be in atari.
+0x781540	Which of A-C takes the↓White stone in atari?
+0x7815C8	Now the White stones↓can be taken.
+0x781620	A is still open, so↓this White△ cannot be↓taken.
+0x781830	Which of A-C takes the↓White stones?
+0x7818B8	Now the White stones↓can be taken.
+0x781910	A is still open, so↓this White△ cannot be↓taken.
+0x781B60	Which of A-C takes the↓White stones?
+0x781BE8	Now the White stones↓can be taken.
+0x781C40	A is still open, so↓this White△ cannot be↓taken.
+0x781E90	Which of A-C defends↓the↓Black stone in atari?
+0x781F18	Now Black is not taken↓at once.
+0x781F70	When White plays W2,↓the Black↓stones are captured.
+0x782180	Which of A-C defends↓the↓Black stone in atari?
+0x782208	Now Black is not taken↓at once.
+0x782260	When White plays W2,↓the Black↓stones are captured.
+0x782480	Which of A-C defends↓the↓Black stone in atari?
+0x782508	Now Black is not taken↓at once.
+0x782560	When White plays W2,↓the Black↓stones are captured.
+0x7827C0	Which of A-C defends↓the↓Black stone in atari?
 0x782848	Now Black is defended.
-0x7828A0	When White plays W2, the Black↓stones are captured.
-0x7828F0	And moves like W2 even↓threaten this Black stone.
-0x782948	When White plays W2, the Black↓stones are captured.
-0x782BB0	Which of A-C takes the White↓stone in atari?
-0x782C38	Now the White stones can be↓taken.
-0x782C90	When White defends with W2,↓it cannot be taken.
-0x782EC0	Which of A-C takes the White↓stone in atari?
-0x782F48	Now the White stones can be↓taken.
-0x782FA0	When White defends with W2,↓it cannot be taken.
-0x783220	Where may Black not play↓(an illegal point):↓A, B or C?
-0x7832B4	White△ surrounds it on every↓side and edge, so
-0x7832DC	Black may not play here.
-0x783334	A is still open here, so↓Black may play.
-0x783610	Where may Black not play↓(an illegal point):↓A, B or C?
-0x7836A4	White△ surrounds it on every↓side and edge, so
-0x7836CC	Black may not play here.
-0x783724	A is still open here, so↓Black may play.
-0x783770	Diagonal White stones do not↓count.
-0x783A00	Where may Black not play↓(an illegal point):↓A, B or C?
-0x783A94	White△ surrounds it on every↓side and edge, so
-0x783ABC	Black may not play here.
-0x783B14	A is still open here, so↓Black may play.
-0x783DC0	Where may Black not play↓(an illegal point):↓A, B or C?
-0x783E54	White△ surrounds it on every↓side and edge, so
-0x783E7C	Black may not play here.
-0x783ED4	A is still open here, so↓Black may play.
-0x784160	Where may Black not play↓(an illegal point):↓A, B or C?
+0x7828A0	When White plays W2,↓the Black↓stones are captured.
+0x7828F0	And moves like W2 even↓threaten this Black↓stone.
+0x782948	When White plays W2,↓the Black↓stones are captured.
+0x782BB0	Which of A-C takes the↓White stone in atari?
+0x782C38	Now the White stones↓can be taken.
+0x782C90	When White defends↓with W2,↓it cannot be taken.
+0x782EC0	Which of A-C takes the↓White stone in atari?
+0x782F48	Now the White stones↓can be taken.
+0x782FA0	When White defends↓with W2,↓it cannot be taken.
+0x783220	Where may Black not↓play (an illegal↓point): A, B or C?
+0x7832B4	White△ surrounds it↓on every↓side and edge, so
+0x7832DC	Black may not play↓here.
+0x783334	A is still open here,↓so Black may play.
+0x783610	Where may Black not↓play (an illegal↓point): A, B or C?
+0x7836A4	White△ surrounds it↓on every↓side and edge, so
+0x7836CC	Black may not play↓here.
+0x783724	A is still open here,↓so Black may play.
+0x783770	Diagonal White stones↓do not count.
+0x783A00	Where may Black not↓play (an illegal↓point): A, B or C?
+0x783A94	White△ surrounds it↓on every↓side and edge, so
+0x783ABC	Black may not play↓here.
+0x783B14	A is still open here,↓so Black may play.
+0x783DC0	Where may Black not↓play (an illegal↓point): A, B or C?
+0x783E54	White△ surrounds it↓on every↓side and edge, so
+0x783E7C	Black may not play↓here.
+0x783ED4	A is still open here,↓so Black may play.
+0x784160	Where may Black not↓play (an illegal↓point): A, B or C?
 0x7841F4	Even a whole group may↓not play on if it ends↓fully surrounded.
-0x78424C	A is still open here, so↓Black may play.
-0x784510	Where may Black not play↓(an illegal point):↓A, B or C?
+0x78424C	A is still open here,↓so Black may play.
+0x784510	Where may Black not↓play (an illegal↓point): A, B or C?
 0x7845A4	Even a whole group may↓not play on if it ends↓fully surrounded.
-0x7845FC	A is still open here, so↓Black may play.
-0x784950	Where may Black not play↓(an illegal point):↓A, B or C?
-0x7849E4	White△ surrounds it on every↓side and edge, so
-0x784A0C	Black may not play here.
-0x784A58	Even when White stones fill↓every side and edge,
-0x784A80	you may play in when the↓play captures White stones.
-0x784AD8	A is still open here, so↓Black may play.
-0x784DF0	Where may Black not play↓(an illegal point):↓A, B or C?
-0x784E84	A is still open, so White△↓cannot be taken.
-0x784EAC	So Black may not play here.
-0x784EF8	A play here captures the↓White stones, so
+0x7845FC	A is still open here,↓so Black may play.
+0x784950	Where may Black not↓play (an illegal↓point): A, B or C?
+0x7849E4	White△ surrounds it↓on every↓side and edge, so
+0x784A0C	Black may not play↓here.
+0x784A58	Even when White stones↓fill↓every side and edge,
+0x784A80	you may play in when↓the play captures↓White stones.
+0x784AD8	A is still open here,↓so Black may play.
+0x784DF0	Where may Black not↓play (an illegal↓point): A, B or C?
+0x784E84	A is still open, so↓White△↓cannot be taken.
+0x784EAC	So Black may not play↓here.
+0x784EF8	A play here captures↓the White stones, so
 0x784F20	Black may play here.
-0x785200	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78527C	This becomes Black territory.
+0x785200	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x78527C	This becomes Black↓territory.
 0x7852D0	25 moku in total.
-0x7852FC	This becomes White territory.
+0x7852FC	This becomes White↓territory.
 0x785350	16 moku in total.
 0x785384	Black wins by 9 moku.
-0x785690	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78570C	This becomes Black territory.
+0x785690	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x78570C	This becomes Black↓territory.
 0x785760	26 moku in total.
-0x78578C	This becomes White territory.
+0x78578C	This becomes White↓territory.
 0x7857E0	31 moku in total.
 0x785814	White wins by 5 moku.
-0x785B20	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x785B9C	This becomes Black territory.
+0x785B20	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x785B9C	This becomes Black↓territory.
 0x785BF0	34 moku in total.
-0x785C1C	This becomes White territory.
+0x785C1C	This becomes White↓territory.
 0x785C70	17 moku in total.
 0x785CA4	Black wins by 17 moku.
-0x785FB0	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78602C	This becomes Black territory.
+0x785FB0	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x78602C	This becomes Black↓territory.
 0x786080	12 moku in total.
-0x7860AC	This becomes White territory.
+0x7860AC	This becomes White↓territory.
 0x786100	23 moku in total.
 0x786134	White wins by 11 moku.
-0x786440	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x7864BC	This becomes Black territory.
+0x786440	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x7864BC	This becomes Black↓territory.
 0x786510	23 moku in total.
-0x78653C	This becomes White territory.
+0x78653C	This becomes White↓territory.
 0x786590	26 moku in total.
 0x7865C4	White wins by 3 moku.
-0x7868D0	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x78694C	This becomes Black territory.
+0x7868D0	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x78694C	This becomes Black↓territory.
 0x7869A0	19 moku in total.
-0x7869CC	This becomes White territory.
+0x7869CC	This becomes White↓territory.
 0x786A20	19 moku in total.
 0x786A54	The result is a draw.
-0x786D60	The game is over. Which↓side is winning?↓(no prisoners, no komi)
-0x786DDC	This becomes Black territory.
+0x786D60	The game is over.↓Which side is winning?↓(no prisoners or komi)
+0x786DDC	This becomes Black↓territory.
 0x786E30	25 moku in total.
-0x786E5C	This becomes White territory.
+0x786E5C	This becomes White↓territory.
 0x786EB0	13 moku in total.
 0x786EE4	Black wins by 12 moku.
-0x7871D0	Black's turn. Where to play to↓take White stones before they↓live?
-0x787264	Now White has only one eye,↓the one at A.
-0x7872BC	W2 plays, and the White group↓gets its 2 eyes.
-0x787510	Black's turn. Where to play to↓take White stones before they↓live?
-0x787598	Now White cannot make 2↓eyes.
-0x7875F0	W2 plays, and the White group↓gets its 2 eyes.
-0x787840	Black's turn. Where to play to↓take White stones before they↓live?
-0x7878C8	Now White cannot make 2↓eyes.
-0x787920	W2 plays, and the White group↓gets its 2 eyes.
-0x787B50	Black's turn. Where to play to↓take White stones before they↓live?
-0x787BE4	Now White has only one eye,↓the one at A.
-0x787C3C	W2 plays, and the White group↓gets its 2 eyes.
-0x787EE0	Black's turn. Where can Black↓play to live?
+0x7871D0	Black's turn.↓Where to play captures↓White before it lives?
+0x787264	Now White has only one↓eye, the one at A.
+0x7872BC	W2 plays, and the↓White group↓gets its 2 eyes.
+0x787510	Black's turn.↓Where to play captures↓White before it lives?
+0x787598	Now White cannot make↓2 eyes.
+0x7875F0	W2 plays, and the↓White group↓gets its 2 eyes.
+0x787840	Black's turn.↓Where to play captures↓White before it lives?
+0x7878C8	Now White cannot make↓2 eyes.
+0x787920	W2 plays, and the↓White group↓gets its 2 eyes.
+0x787B50	Black's turn.↓Where to play captures↓White before it lives?
+0x787BE4	Now White has only one↓eye, the one at A.
+0x787C3C	W2 plays, and the↓White group↓gets its 2 eyes.
+0x787EE0	Black's turn.↓Where can Black↓play to live?
 0x787F74	A and B are 2 eyes, so↓this Black lives.
-0x787FC0	After B1, 2 eyes cannot↓be made.
-0x787FE8	Someday it will be↓surrounded and captured.
-0x788240	Black's turn. Where can Black↓play to live?
+0x787FC0	After B1, 2 eyes↓cannot be made.
+0x787FE8	Someday it will be↓surrounded and↓captured.
+0x788240	Black's turn.↓Where can Black↓play to live?
 0x7882D4	A and B are 2 eyes, so↓this Black lives.
-0x788320	After B1, 2 eyes cannot↓be made.
-0x788348	Someday it will be↓surrounded and captured.
-0x7885F0	Black's turn. Where can Black↓play to live?
-0x78869C	Against W2, B3 guards the↓eye at A.
-0x7886C4	There is an eye in the↓corner too: Black lives.
+0x788320	After B1, 2 eyes↓cannot be made.
+0x788348	Someday it will be↓surrounded and↓captured.
+0x7885F0	Black's turn.↓Where can Black↓play to live?
+0x78869C	Against W2, B3 guards↓the eye at A.
+0x7886C4	There is an eye in the↓corner too: Black↓lives.
 0x78871C	B1 lets W2 play, so 2↓eyes cannot be made.
-0x788744	Someday it will be↓surrounded and captured.
-0x788A00	Black's turn. Where can Black↓play to live?
-0x788A94	White may play neither A nor↓B.
-0x788ABC	This is an eye too: Black has↓2 eyes and lives.
+0x788744	Someday it will be↓surrounded and↓captured.
+0x788A00	Black's turn.↓Where can Black↓play to live?
+0x788A94	White may play neither↓A nor B.
+0x788ABC	This is an eye too:↓Black has↓2 eyes and lives.
 0x788B14	B1 lets W2 play, so 2↓eyes cannot be made.
-0x788B3C	Someday it will be↓surrounded and captured.
-0x788E18	Black's turn. W1 has just↓taken a Black stone.
-0x788E60	Where may Black play: A, B↓or C?
+0x788B3C	Someday it will be↓surrounded and↓captured.
+0x788E18	Black's turn.↓W1 has just↓taken a Black stone.
+0x788E60	Where may Black play:↓A, B or C?
 0x788EE8	B2 is a legal play.
-0x788F34	This is a kou: retaking↓it at once is forbidden.
-0x788F80	This is an illegal point↓- do not play here.
-0x789228	Black's turn. W1 has just↓taken a Black stone.
-0x789270	Where may Black play: A, B↓or C?
+0x788F34	This is a kou:↓retaking it at once is↓forbidden.
+0x788F80	This is an illegal↓point↓- do not play here.
+0x789228	Black's turn.↓W1 has just↓taken a Black stone.
+0x789270	Where may Black play:↓A, B or C?
 0x7892F8	B2 may play, since it↓takes a White stone.
-0x789344	This is a kou: retaking↓it at once is forbidden.
-0x789390	This is an illegal point↓- do not play here.
-0x789678	Black's turn. W1 has just↓taken a Black stone.
-0x7896C0	Where may Black play: A, B↓or C?
+0x789344	This is a kou:↓retaking it at once is↓forbidden.
+0x789390	This is an illegal↓point↓- do not play here.
+0x789678	Black's turn.↓W1 has just↓taken a Black stone.
+0x7896C0	Where may Black play:↓A, B or C?
 0x789748	B2 may play, since it↓takes a White stone.
-0x789794	This is a kou: retaking↓it at once is forbidden.
-0x7897E0	This is an illegal point↓- do not play here.
-0x789AC8	Black's turn. W1 has just↓taken a Black stone.
-0x789B10	Where may Black play: A, B↓or C?
+0x789794	This is a kou:↓retaking it at once is↓forbidden.
+0x7897E0	This is an illegal↓point↓- do not play here.
+0x789AC8	Black's turn.↓W1 has just↓taken a Black stone.
+0x789B10	Where may Black play:↓A, B or C?
 0x789B98	B2 may play, since it↓takes a White stone.
-0x789BE4	This is a kou: retaking↓it at once is forbidden.
-0x789C30	This is an illegal point↓- do not play here.
-0x789F08	Black's turn. W1 has just↓taken a Black stone.
-0x789F50	Where may Black play: A, B↓or C?
-0x789FE4	Black may play neither A nor↓B.
-0x78A030	This is a kou: retaking↓it at once is forbidden.
-0x78A07C	This is an illegal point↓- do not play here.
-0x78A340	Black△ and White□ are↓fighting. Where does Black↓play?
-0x78A3C8	The top is a seki: neither↓Black nor White should play.
-0x78A414	If B1 attacks the White↓stones, Black itself falls↓into atari, and
+0x789BE4	This is a kou:↓retaking it at once is↓forbidden.
+0x789C30	This is an illegal↓point↓- do not play here.
+0x789F08	Black's turn.↓W1 has just↓taken a Black stone.
+0x789F50	Where may Black play:↓A, B or C?
+0x789FE4	Black may play neither↓A nor B.
+0x78A030	This is a kou:↓retaking it at once is↓forbidden.
+0x78A07C	This is an illegal↓point↓- do not play here.
+0x78A340	Black△ and White□↓are fighting.↓Where does Black play?
+0x78A3C8	The top is a seki:↓neither Black nor↓White should play.
+0x78A414	If B1 attacks White,↓Black itself goes into↓atari, and
 0x78A448	W2 captures it.
-0x78A770	Attack the top White stones.↓Where does Black play?
-0x78A7F8	The top is a seki, so the↓White stones live.
-0x78A820	Black had better not play↓here.
-0x78A86C	If B1 attacks the White↓stones, Black itself falls↓into atari, and
+0x78A770	Attack the top White↓stones.↓Where does Black play?
+0x78A7F8	The top is a seki, so↓the White stones live.
+0x78A820	Black had better not↓play here.
+0x78A86C	If B1 attacks White,↓Black itself goes into↓atari, and
 0x78A8A0	W2 captures it.
-0x78A8D0	In this shape the White↓stones live.
-0x78AB90	The top Black stones are↓attacked. Where does Black↓play?
-0x78AC18	The top is a seki, so the↓Black stones live.
-0x78AC40	Black must not add needless↓moves.
-0x78AC8C	If B1 attacks the White↓stones,
-0x78ACC0	the shape takes the three↓White△ stones, and Black↓cannot live.
-0x78AFB0	Black△ and White□ are↓fighting. Where does Black↓play?
-0x78B038	The top is a seki: neither↓Black nor White should play.
-0x78B084	If B1 attacks the White↓stones, Black itself falls↓into atari, and
+0x78A8D0	In this shape the↓White stones live.
+0x78AB90	The top Black stones↓are attacked.↓Where does Black play?
+0x78AC18	The top is a seki, so↓the Black stones live.
+0x78AC40	Black must not add↓needless moves.
+0x78AC8C	If B1 attacks the↓White stones,
+0x78ACC0	the shape takes the↓three White△ stones,↓and Black cannot live.
+0x78AFB0	Black△ and White□↓are fighting.↓Where does Black play?
+0x78B038	The top is a seki:↓neither Black nor↓White should play.
+0x78B084	If B1 attacks White,↓Black itself goes into↓atari, and
 0x78B0B8	W2 captures it.
 0x78B104	This move only weakens↓your own stones.
-0x78B12C	No White play is even needed:↓this Black group is already↓dead.
-0x78B580	Attack the top White stones.↓Where does Black play?
-0x78B608	The top is a seki, so the↓White stones live.
-0x78B630	Black had better not play↓here.
+0x78B12C	No White play is even↓needed: this Black↓group is already dead.
+0x78B580	Attack the top White↓stones.↓Where does Black play?
+0x78B608	The top is a seki, so↓the White stones live.
+0x78B630	Black had better not↓play here.
 0x78B67C	This move only weakens↓your own stones.
-0x78B6A4	No White play is needed: the↓Black stones are already↓taken, so
-0x78B6CC	White too has lived in a big↓way.
-0x78B718	If B1 attacks the White↓stones, Black itself falls↓into atari, and
+0x78B6A4	White needs no move:↓Black stones are↓already taken, so
+0x78B6CC	White too has lived in↓a big way.
+0x78B718	If B1 attacks White,↓Black itself goes into↓atari, and
 0x78B74C	W2 captures it.
-0x78B77C	In this shape the White↓stones live.
-0x78BAA0	Black's turn. Put White△ in↓atari neatly, and
-0x78BAC8	which one captures: A-C?
+0x78B77C	In this shape the↓White stones live.
+0x78BAA0	Black's turn.↓Put White△ in↓atari neatly, and
+0x78BAC8	which one captures:↓A-C?
 0x78BB5C	B1 ataris first; even↓when W2 runs,
-0x78BBA8	Atari like this drives it↓to the edge and takes↓it.
-0x78BBF4	B1 starts with atari, then
+0x78BBA8	Atari like this drives↓it to the edge and↓takes it.
+0x78BBF4	B1 starts with atari,↓then
 0x78BC28	W2 plays and White△↓escapes.
-0x78BC74	B1 does not put White△↓in atari.
+0x78BC74	B1 does not put↓White△ in atari.
 0x78BCA8	W2 plays and defends↓White△.
-0x78C050	Black's turn. Put White△ in↓atari neatly, and
-0x78C078	which one captures: A-C?
+0x78C050	Black's turn.↓Put White△ in↓atari neatly, and
+0x78C078	which one captures:↓A-C?
 0x78C10C	B1 ataris first; even↓when W2 runs,
-0x78C158	Atari like this drives it↓to the edge and takes↓it.
-0x78C1A4	B1 starts with atari, then
+0x78C158	Atari like this drives↓it to the edge and↓takes it.
+0x78C1A4	B1 starts with atari,↓then
 0x78C1D8	W2 plays and White△↓escapes.
-0x78C224	B1 does not put White△↓in atari.
+0x78C224	B1 does not put↓White△ in atari.
 0x78C258	W2 plays and defends↓White△.
-0x78C590	Black's turn. Put White△ in↓atari neatly, and
-0x78C5B8	which one captures: A-C?
+0x78C590	Black's turn.↓Put White△ in↓atari neatly, and
+0x78C5B8	which one captures:↓A-C?
 0x78C64C	B1 ataris first; even↓when W2 runs,
-0x78C680	It is still in atari, so↓B3 captures.
-0x78C6CC	B1 starts with atari, then
+0x78C680	It is still in atari,↓so B3 captures.
+0x78C6CC	B1 starts with atari,↓then
 0x78C700	W2 plays and White△↓escapes.
-0x78C74C	B1 does not put White△↓in atari.
+0x78C74C	B1 does not put↓White△ in atari.
 0x78C780	W2 plays and defends↓White△.
-0x78CAB0	Black's turn. Put White△ in↓atari neatly, and
-0x78CAD8	which one captures: A-C?
+0x78CAB0	Black's turn.↓Put White△ in↓atari neatly, and
+0x78CAD8	which one captures:↓A-C?
 0x78CB6C	B1 ataris first; even↓when W2 runs,
-0x78CBA0	It is still in atari, so↓B3 captures.
-0x78CBEC	B1 starts with atari, then
+0x78CBA0	It is still in atari,↓so B3 captures.
+0x78CBEC	B1 starts with atari,↓then
 0x78CC20	W2 plays and White△↓escapes.
-0x78CC6C	B1 does not put White△↓in atari.
+0x78CC6C	B1 does not put↓White△ in atari.
 0x78CCA0	W2 plays and defends↓White△.
-0x78CFB0	Black's turn. Put White△ in↓atari neatly, and
-0x78CFD8	which one captures: A-C?
+0x78CFB0	Black's turn.↓Put White△ in↓atari neatly, and
+0x78CFD8	which one captures:↓A-C?
 0x78D06C	B1 ataris first; even↓when W2 runs,
-0x78D0A0	It is still in atari, so↓B3 captures.
-0x78D0EC	B1 does not put White△↓in atari.
+0x78D0A0	It is still in atari,↓so B3 captures.
+0x78D0EC	B1 does not put↓White△ in atari.
 0x78D120	W2 plays and White△↓escapes.
-0x78D16C	B1 starts with atari, then
+0x78D16C	B1 starts with atari,↓then
 0x78D1A0	W2 plays and defends↓White△.
-0x78D4F0	Black's turn. Put White△ in↓atari neatly, and
-0x78D518	which one captures: A-C?
+0x78D4F0	Black's turn.↓Put White△ in↓atari neatly, and
+0x78D518	which one captures:↓A-C?
 0x78D5AC	B1 ataris first; even↓when W2 runs,
-0x78D5E0	It is still in atari, so↓B3 captures.
-0x78D62C	B1 starts with atari, then
+0x78D5E0	It is still in atari,↓so B3 captures.
+0x78D62C	B1 starts with atari,↓then
 0x78D660	W2 plays and White△↓escapes.
-0x78D6AC	B1 does not put White△↓in atari.
+0x78D6AC	B1 does not put↓White△ in atari.
 0x78D6E0	W2 plays and defends↓White△.
-0x78DA40	Black's turn. Put White△ in↓atari neatly, and
-0x78DA68	which one captures: A-C?
+0x78DA40	Black's turn.↓Put White△ in↓atari neatly, and
+0x78DA68	which one captures:↓A-C?
 0x78DAFC	B1 ataris first; even↓when W2 runs,
-0x78DB30	It is still in atari, so↓B3 captures.
-0x78DB7C	B1 does not put White△↓in atari.
-0x78DBC8	W2 and W4 run White△ out to↓the right.
-0x78DC14	B1 starts with atari, then
+0x78DB30	It is still in atari,↓so B3 captures.
+0x78DB7C	B1 does not put↓White△ in atari.
+0x78DBC8	W2 and W4 run White△↓out to the right.
+0x78DC14	B1 starts with atari,↓then
 0x78DC48	W2 plays and White△↓escapes.
 0x78DC90	B3 gives chase, but W4↓ataris Black□.
-0x78E000	Black's turn. Put White△ in↓atari neatly, and
-0x78E028	which one captures: A-C?
+0x78E000	Black's turn.↓Put White△ in↓atari neatly, and
+0x78E028	which one captures:↓A-C?
 0x78E0BC	B1 ataris first; even↓when W2 runs,
-0x78E0F0	It is still in atari, so↓B3 captures.
-0x78E13C	B1 starts with atari, then
+0x78E0F0	It is still in atari,↓so B3 captures.
+0x78E13C	B1 starts with atari,↓then
 0x78E170	W2 plays and White△↓escapes.
-0x78E1BC	B1 does not put White△↓in atari.
+0x78E1BC	B1 does not put↓White△ in atari.
 0x78E1F0	W2 plays and defends↓White△.
-0x78E530	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x78E5C4	If B1 ataris White△, even↓when W2 runs,
-0x78E610	A ladder like this chases↓it to the edge and takes↓it.
-0x78E65C	B1 starts with atari, then
-0x78E6A4	After W2 and W4 run, Black□↓falls into atari.
-0x78E6F0	B1 does not put White△↓in atari.
+0x78E530	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x78E5C4	If B1 ataris White△,↓even when W2 runs,
+0x78E610	A ladder like this↓chases it to the edge↓and takes it.
+0x78E65C	B1 starts with atari,↓then
+0x78E6A4	After W2 and W4 run,↓Black□↓falls into atari.
+0x78E6F0	B1 does not put↓White△ in atari.
 0x78E724	W2 plays and escapes.
-0x78EAD0	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x78EB64	If B1 ataris White△, even↓when W2 runs,
-0x78EBB0	A ladder like this chases↓it to the edge and takes↓it.
-0x78EBFC	B1 starts with atari, then
+0x78EAD0	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x78EB64	If B1 ataris White△,↓even when W2 runs,
+0x78EBB0	A ladder like this↓chases it to the edge↓and takes it.
+0x78EBFC	B1 starts with atari,↓then
 0x78EC30	W2 runs and the chase↓ends there.
-0x78EC7C	B1 does not put White△↓in atari.
+0x78EC7C	B1 does not put↓White△ in atari.
 0x78ECB0	W2 plays and escapes.
-0x78F040	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x78F0D4	If B1 ataris White△, even↓when W2 runs,
-0x78F120	A ladder like this chases↓it to the edge and takes↓it.
-0x78F16C	B1 starts with atari, then
+0x78F040	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x78F0D4	If B1 ataris White△,↓even when W2 runs,
+0x78F120	A ladder like this↓chases it to the edge↓and takes it.
+0x78F16C	B1 starts with atari,↓then
 0x78F1A0	W2 runs and the chase↓ends there.
-0x78F1EC	B1 does not put White△↓in atari.
+0x78F1EC	B1 does not put↓White△ in atari.
 0x78F220	W2 plays and escapes.
-0x78F5B0	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x78F644	If B1 ataris White△, even↓when W2 runs,
-0x78F690	A ladder like this chases↓it to the edge and takes↓it.
-0x78F6DC	B1 does not put White△↓in atari.
-0x78F728	W2 and W4 play, and the↓White stones escape.
-0x78F774	B1 starts with atari, then
-0x78F7BC	After W2 runs, Black□ falls↓into atari.
-0x78FB80	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x78FC14	If B1 ataris White△, even↓when W2 runs,
-0x78FC60	A ladder like this chases↓it to the edge and takes↓it.
-0x78FCAC	B1 starts with atari, then
+0x78F5B0	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x78F644	If B1 ataris White△,↓even when W2 runs,
+0x78F690	A ladder like this↓chases it to the edge↓and takes it.
+0x78F6DC	B1 does not put↓White△ in atari.
+0x78F728	W2 and W4 play, and↓the↓White stones escape.
+0x78F774	B1 starts with atari,↓then
+0x78F7BC	After W2 runs, Black□↓falls into atari.
+0x78FB80	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x78FC14	If B1 ataris White△,↓even when W2 runs,
+0x78FC60	A ladder like this↓chases it to the edge↓and takes it.
+0x78FCAC	B1 starts with atari,↓then
 0x78FCE0	W2 runs and the chase↓ends there.
-0x78FD2C	B1 does not put White△↓in atari.
+0x78FD2C	B1 does not put↓White△ in atari.
 0x78FD60	W2 plays and escapes.
-0x790140	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x7901D4	If B1 ataris White△, even↓when W2 runs,
-0x790220	A ladder like this chases↓it to the edge and takes↓it.
-0x79026C	B1 starts with atari, then
-0x7902B4	When W2 and W4 run, you↓crash into White□.
-0x790300	B1 does not put White△↓in atari.
+0x790140	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x7901D4	If B1 ataris White△,↓even when W2 runs,
+0x790220	A ladder like this↓chases it to the edge↓and takes it.
+0x79026C	B1 starts with atari,↓then
+0x7902B4	When W2 and W4 run,↓you↓crash into White□.
+0x790300	B1 does not put↓White△ in atari.
 0x790334	W2 plays and escapes.
-0x7906F0	Black's turn. Which of A-C↓takes White△ with a ladder?
-0x790784	If B1 ataris White△, even↓when W2 runs,
-0x7907D0	A ladder like this chases↓it to the edge and takes↓it.
-0x79081C	B1 starts with atari, then
-0x790864	When W2 and W4 run, you↓crash into White□.
-0x7908B0	B1 does not put White△↓in atari.
+0x7906F0	Black's turn.↓Which of A-C takes↓White△ with a ladder?
+0x790784	If B1 ataris White△,↓even when W2 runs,
+0x7907D0	A ladder like this↓chases it to the edge↓and takes it.
+0x79081C	B1 starts with atari,↓then
+0x790864	When W2 and W4 run,↓you↓crash into White□.
+0x7908B0	B1 does not put↓White△ in atari.
 0x7908E4	W2 plays and escapes.
-0x790C70	Black's turn. Which of A-C↓takes White△ with snapback?
+0x790C70	Black's turn.↓Which of A-C takes↓White△ with snapback?
 0x790D04	B1 plays; even when W2↓takes one Black stone,
-0x790D38	B3 captures a large group.
-0x790D84	The White stone can be put↓in atari, but
-0x790DB8	W2 defends, and there is↓no more play left.
-0x790E10	W2 defends, and there is↓no more play left.
-0x7910E0	Black's turn. Which of A-C↓takes White△ with snapback?
+0x790D38	B3 captures a large↓group.
+0x790D84	The White stone can be↓put in atari, but
+0x790DB8	W2 defends, and there↓is no more play left.
+0x790E10	W2 defends, and there↓is no more play left.
+0x7910E0	Black's turn.↓Which of A-C takes↓White△ with snapback?
 0x791174	B1 plays; even when W2↓takes one Black stone,
-0x7911A8	B3 captures a large group.
-0x7911F4	The White stone can be put↓in atari, but
-0x791228	W2 defends, and there is↓no more play left.
-0x791280	W2 defends, and there is↓no more play left.
-0x791560	Black's turn. Which of A-C↓takes White△ with snapback?
+0x7911A8	B3 captures a large↓group.
+0x7911F4	The White stone can be↓put in atari, but
+0x791228	W2 defends, and there↓is no more play left.
+0x791280	W2 defends, and there↓is no more play left.
+0x791560	Black's turn.↓Which of A-C takes↓White△ with snapback?
 0x7915F4	B1 plays; even when W2↓takes one Black stone,
-0x791628	B3 captures a large group.
-0x791674	The White stone can be put↓in atari, but
-0x7916A8	W2 defends, and there is↓no more play left.
-0x791700	W2 defends, and there is↓no more play left.
-0x791A10	Black's turn. Which of A-C↓takes White△ with snapback?
+0x791628	B3 captures a large↓group.
+0x791674	The White stone can be↓put in atari, but
+0x7916A8	W2 defends, and there↓is no more play left.
+0x791700	W2 defends, and there↓is no more play left.
+0x791A10	Black's turn.↓Which of A-C takes↓White△ with snapback?
 0x791AA4	B1 plays; even when W2↓takes one Black stone,
-0x791AD8	B3 captures a large group.
-0x791B30	W2 defends, and there is↓no more play left.
-0x791B7C	The White stone can be put↓in atari, but
-0x791BB0	W2 defends, and there is↓no more play left.
-0x791E90	Black's turn. Which of A-C↓takes White△ with snapback?
+0x791AD8	B3 captures a large↓group.
+0x791B30	W2 defends, and there↓is no more play left.
+0x791B7C	The White stone can be↓put in atari, but
+0x791BB0	W2 defends, and there↓is no more play left.
+0x791E90	Black's turn.↓Which of A-C takes↓White△ with snapback?
 0x791F24	B1 plays; even when W2↓takes one Black stone,
-0x791F58	B3 captures a large group.
-0x791FB0	W2 defends, and there is↓no more play left.
-0x791FFC	The White stone can be put↓in atari, but
-0x792030	W2 defends, and there is↓no more play left.
-0x792340	Black's turn. Which of A-C↓takes White△ by oiotoshi?
+0x791F58	B3 captures a large↓group.
+0x791FB0	W2 defends, and there↓is no more play left.
+0x791FFC	The White stone can be↓put in atari, but
+0x792030	W2 defends, and there↓is no more play left.
+0x792340	Black's turn.↓Which of A-C takes↓White△ by oiotoshi?
 0x7923D4	B1 is captured, but
-0x792408	B3 puts four White stones↓in atari.
+0x792408	B3 puts four White↓stones in atari.
 0x79243C	Even if W4 defends the↓atari,
-0x792470	The whole group is still↓in atari, so B5 takes it.
-0x7924C8	W2 defends, and there is↓no more play left.
-0x792810	Black's turn. Which of A-C↓takes White△ by oiotoshi?
+0x792470	The whole group is↓still in atari, so B5↓takes it.
+0x7924C8	W2 defends, and there↓is no more play left.
+0x792810	Black's turn.↓Which of A-C takes↓White△ by oiotoshi?
 0x7928A4	B1 is captured, but
-0x7928D8	B3 puts two White stones in↓atari.
+0x7928D8	B3 puts two White↓stones in atari.
 0x79290C	Even if W4 defends the↓atari,
-0x792940	The whole group is still↓in atari, so B5 takes it.
-0x79298C	The White stone can be put↓in atari, but
-0x7929C0	W2 defends, and there is↓no more play left.
-0x792A18	W2 defends, and there is↓no more play left.
-0x792D30	Black's turn. Which of A-C↓takes White△ by oiotoshi?
+0x792940	The whole group is↓still in atari, so B5↓takes it.
+0x79298C	The White stone can be↓put in atari, but
+0x7929C0	W2 defends, and there↓is no more play left.
+0x792A18	W2 defends, and there↓is no more play left.
+0x792D30	Black's turn.↓Which of A-C takes↓White△ by oiotoshi?
 0x792DC4	B1 is captured, but
-0x792DF8	B3 puts four White stones↓in atari.
+0x792DF8	B3 puts four White↓stones in atari.
 0x792E2C	Even if W4 defends the↓atari,
-0x792E60	The whole group is still↓in atari, so B5 takes it.
-0x792EAC	The White stone can be put↓in atari, but
-0x792EE0	W2 defends, and there is↓no more play left.
-0x792F38	W2 defends, and there is↓no more play left.
-0x793290	Black's turn. Which of A-C↓takes White△ by oiotoshi?
+0x792E60	The whole group is↓still in atari, so B5↓takes it.
+0x792EAC	The White stone can be↓put in atari, but
+0x792EE0	W2 defends, and there↓is no more play left.
+0x792F38	W2 defends, and there↓is no more play left.
+0x793290	Black's turn.↓Which of A-C takes↓White△ by oiotoshi?
 0x793324	B1 is captured, but
-0x793358	B3 puts four White stones↓in atari.
+0x793358	B3 puts four White↓stones in atari.
 0x79338C	Even if W4 defends the↓atari,
-0x7933C0	The whole group is still↓in atari, so B5 takes it.
-0x793418	W2 defends, and there is↓no more play left.
-0x793770	Black's turn. Which of A-C↓takes White△ by oiotoshi?
+0x7933C0	The whole group is↓still in atari, so B5↓takes it.
+0x793418	W2 defends, and there↓is no more play left.
+0x793770	Black's turn.↓Which of A-C takes↓White△ by oiotoshi?
 0x793804	B1 is captured, but
-0x793838	B3 puts four White stones↓in atari.
+0x793838	B3 puts four White↓stones in atari.
 0x79386C	Even if W4 defends the↓atari,
-0x7938A0	The whole group is still↓in atari, so B5 takes it.
-0x7938F8	W2 defends, and there is↓no more play left.
-0x793944	The White stone can be put↓in atari, but
-0x793978	W2 defends, and there is↓no more play left.
-0x793C90	Black's turn. Which of A-C↓takes White△?
+0x7938A0	The whole group is↓still in atari, so B5↓takes it.
+0x7938F8	W2 defends, and there↓is no more play left.
+0x793944	The White stone can be↓put in atari, but
+0x793978	W2 defends, and there↓is no more play left.
+0x793C90	Black's turn. Which of↓A-C takes White△?
 0x793D3C	Against W2, B3, and
-0x793D88	Against W4, B5 blocks and↓captures the White stones.
-0x793DE0	If W2 runs, the White stones↓cannot be taken.
-0x7940E0	Black's turn. Which of A-C↓takes White△?
+0x793D88	Against W4, B5 blocks↓and captures the White↓stones.
+0x793DE0	If W2 runs, the White↓stones↓cannot be taken.
+0x7940E0	Black's turn. Which of↓A-C takes White△?
 0x79418C	Against W2, B3, and
-0x7941D8	Against W4, B5 blocks and↓captures the White stones.
-0x794224	The White stone can be put↓in atari, but
-0x794270	W2, W4 and W6 run, and↓the White stones escape.
-0x794620	Black's turn. Which of A-C↓takes White△?
+0x7941D8	Against W4, B5 blocks↓and captures the White↓stones.
+0x794224	The White stone can be↓put in atari, but
+0x794270	W2, W4 and W6 run, and↓the White stones↓escape.
+0x794620	Black's turn. Which of↓A-C takes White△?
 0x7946CC	Against W2, B3, and
-0x794718	Against W4, B5 blocks and↓captures the White stones.
-0x794770	If W2 runs, the White stones↓cannot be taken.
-0x7947BC	The White stone can be put↓in atari, but
-0x794808	W2, W4 and W6 run, and↓the White stones escape.
-0x794B50	Black's turn. Which of A-C↓takes White△?
+0x794718	Against W4, B5 blocks↓and captures the White↓stones.
+0x794770	If W2 runs, the White↓stones↓cannot be taken.
+0x7947BC	The White stone can be↓put in atari, but
+0x794808	W2, W4 and W6 run, and↓the White stones↓escape.
+0x794B50	Black's turn. Which of↓A-C takes White△?
 0x794BFC	Against W2, B3, and
-0x794C48	Against W4, B5 blocks and↓captures the White stones.
-0x794C94	The White stone can be put↓in atari, but
-0x794CE0	W2 and W4 run away, and↓the White stones escape.
-0x794D38	If W2 runs, the White stones↓cannot be taken.
-0x7950A0	Black's turn. Which of A-C↓takes White△?
+0x794C48	Against W4, B5 blocks↓and captures the White↓stones.
+0x794C94	The White stone can be↓put in atari, but
+0x794CE0	W2 and W4 run away,↓and the White stones↓escape.
+0x794D38	If W2 runs, the White↓stones↓cannot be taken.
+0x7950A0	Black's turn. Which of↓A-C takes White△?
 0x79514C	Against W2, B3, and
-0x795198	Against W4, B5 blocks and↓captures the White stones.
-0x7951F0	If W2 runs, the White stones↓cannot be taken.
-0x79523C	The White stone can be put↓in atari, but
-0x795288	W2 and W4 run away, and↓the White stones escape.
-0x7955D0	Black's turn. Which of A-C↓takes White△?
+0x795198	Against W4, B5 blocks↓and captures the White↓stones.
+0x7951F0	If W2 runs, the White↓stones↓cannot be taken.
+0x79523C	The White stone can be↓put in atari, but
+0x795288	W2 and W4 run away,↓and the White stones↓escape.
+0x7955D0	Black's turn. Which of↓A-C takes White△?
 0x79567C	Against W2, B3, and
-0x7956C8	Against W4, B5 blocks and↓captures the White stones.
-0x795720	If W2 runs, the White stones↓cannot be taken.
-0x795790	W2 and W4 run away, and↓the White stones escape.
-0x795AC0	Black's turn. Which of A-C↓takes White△?
+0x7956C8	Against W4, B5 blocks↓and captures the White↓stones.
+0x795720	If W2 runs, the White↓stones↓cannot be taken.
+0x795790	W2 and W4 run away,↓and the White stones↓escape.
+0x795AC0	Black's turn. Which of↓A-C takes White△?
 0x795B6C	Against W2, B3, and
-0x795BB8	Against W4, B5 blocks and↓captures the White stones.
-0x795C04	The White stone can be put↓in atari, but
-0x795C50	W2 and W4 run away, and↓the White stones escape.
-0x796020	Black's turn. Which of A-C↓saves the top Black stones?
+0x795BB8	Against W4, B5 blocks↓and captures the White↓stones.
+0x795C04	The White stone can be↓put in atari, but
+0x795C50	W2 and W4 run away,↓and the White stones↓escape.
+0x796020	Black's turn.↓Which of A-C saves the↓top Black stones?
 0x7960B4	B1 ataris White△, and
 0x7960E8	if W2 plays to defend,
 0x79611C	B3 makes A and B into↓eyes.
-0x79614C	Black lives with 2 eyes.
-0x796190	Even if White ignores it,↓Black has no room for 2 eyes.
+0x79614C	Black lives with 2↓eyes.
+0x796190	Even if White ignores↓it, Black has no room↓for 2 eyes.
 0x7961E8	One eye can be made at↓A, but
 0x79621C	If W2 plays, no second↓eye can be made.
-0x796268	B3 meets W4, and Black can↓not even break out.
-0x7965D0	Black's turn. Which of A-C↓saves the top Black stones?
-0x796664	W2 plays to keep A from↓becoming an eye, but
-0x796698	B3 makes eyes of B and C,↓and lives.
+0x796268	B3 meets W4, and Black↓can↓not even break out.
+0x7965D0	Black's turn.↓Which of A-C saves the↓top Black stones?
+0x796664	W2 plays to keep A↓from↓becoming an eye, but
+0x796698	B3 makes eyes of B and↓C, and lives.
 0x7966F0	W2 crowds the space↓down.
 0x796724	Even if B3 widens the↓space,
-0x796758	After W4's 3-moku nakade↓there is only one eye.
-0x7967B0	The space is wide, but↓W2's 5-moku nakade leaves↓only one eye.
-0x796BB0	Black's turn. Which of A-C↓saves the top Black stones?
-0x796C44	Secure the eye at A↓like this; if↓W2 runs through the center,
+0x796758	After W4's 3-moku↓nakade↓there is only one eye.
+0x7967B0	The space is wide, but↓W2's 5-moku nakade↓leaves only one eye.
+0x796BB0	Black's turn.↓Which of A-C saves the↓top Black stones?
+0x796C44	Secure the eye at A↓like this; if W2 runs↓through the center,
 0x796C78	B3 captures them all.
 0x796CAC	Even if W4 retakes,
 0x796CE0	B5 makes the 2 eyes.
-0x796D38	If W2 plays, Black△ is in↓atari and A becomes a↓fake eye, so
+0x796D38	If W2 plays, Black△↓is in atari and A↓becomes a fake eye, so
 0x796D60	2 eyes cannot be made.
-0x796DB8	B1 takes White stones and A↓becomes an eye, but
+0x796DB8	B1 takes White stones↓and A↓becomes an eye, but
 0x796DEC	W2 uses the uchi-oki↓tesuji.
-0x796E38	W4 is not really needed,↓but
-0x796E60	If W4 plays, Black△ is in↓atari: that eye is fake.
-0x797210	Black's turn. Which of A-C↓saves the top Black stones?
-0x7972A4	B1 secures the eye at A,↓and
-0x7972D8	even if W2 plays to stop↓the eye at B,
+0x796E38	W4 is not really↓needed, but
+0x796E60	If W4 plays, Black△↓is in atari: that eye↓is fake.
+0x797210	Black's turn.↓Which of A-C saves the↓top Black stones?
+0x7972A4	B1 secures the eye at↓A, and
+0x7972D8	even if W2 plays to↓stop the eye at B,
 0x79730C	B3 makes the eye at C.
-0x797364	Even B1's widening fails:↓W2 ends all 2-eye hopes.
-0x7976A0	Black's turn. Which of A-C↓saves the top Black stones?
-0x797734	B1 widens: now White can only↓attack with W2.
-0x797768	But Black retakes with B3,↓and
-0x7977B4	after W4 and B5, A and B↓become eyes: Black lives.
+0x797364	Even B1's widening↓fails: W2 ends all↓2-eye hopes.
+0x7976A0	Black's turn.↓Which of A-C saves the↓top Black stones?
+0x797734	B1 widens: now White↓can only↓attack with W2.
+0x797768	But Black retakes with↓B3, and
+0x7977B4	after W4 and B5, A and↓B become eyes: Black↓lives.
 0x79780C	One eye can be made at↓A, but
 0x797840	If W2 plays, no second↓eye can be made.
-0x79788C	Even if White ignores it,↓Black has no room for 2 eyes.
-0x797BB0	Black's turn. Which of A-C↓saves the top Black stones?
-0x797C38	B1 attacks one White stone,↓making that spot an eye.
-0x797C84	Up to B3, A and B become↓eyes: Black has 2 eyes.
-0x797CDC	W2 defends; Black has no clue↓for a second eye.
-0x797F90	Black's turn. Which of A-C↓takes the White stones?
-0x798024	Now White has only the one↓eye at A.
-0x79804C	The White stones are captured↓and cannot live.
-0x7980A4	If W2 plays, A and B are↓2 eyes: this White lives.
-0x798350	Black's turn. Which of A-C↓takes the White stones?
-0x7983E4	Now White has only the one↓eye at A.
-0x79840C	The White stones are captured↓and cannot live.
-0x798464	W2 plays and takes one Black↓stone, and
-0x798498	A and B are 2 eyes: this↓White lives.
-0x7987B0	Black's turn. Which of A-C↓takes the White stones?
-0x798844	playing B1 means that when↓B3 fills the dame later,
-0x79886C	the three White△ stones fall↓into atari.
-0x7988A0	Black can play in A, so A is↓a fake eye.
-0x7988D0	So White has only one eye.
-0x798920	If W2 plays, A and B are↓2 eyes: this White lives.
-0x798C80	Black's turn. Which of A-C↓takes the White stones?
+0x79788C	Even if White ignores↓it, Black has no room↓for 2 eyes.
+0x797BB0	Black's turn.↓Which of A-C saves the↓top Black stones?
+0x797C38	B1 attacks one White↓stone, making that↓spot an eye.
+0x797C84	Up to B3, A and B↓become eyes: Black has↓2 eyes.
+0x797CDC	W2 defends; Black has↓no clue↓for a second eye.
+0x797F90	Black's turn.↓Which of A-C takes the↓White stones?
+0x798024	Now White has only the↓one eye at A.
+0x79804C	The White stones are↓captured↓and cannot live.
+0x7980A4	If W2 plays, A and B↓are 2 eyes: this White↓lives.
+0x798350	Black's turn.↓Which of A-C takes the↓White stones?
+0x7983E4	Now White has only the↓one eye at A.
+0x79840C	The White stones are↓captured↓and cannot live.
+0x798464	W2 plays and takes one↓Black stone, and
+0x798498	A and B are 2 eyes:↓this White lives.
+0x7987B0	Black's turn.↓Which of A-C takes the↓White stones?
+0x798844	playing B1 means that↓when B3 fills the dame↓later,
+0x79886C	the three White△↓stones fall↓into atari.
+0x7988A0	Black can play in A,↓so A is a fake eye.
+0x7988D0	So White has only one↓eye.
+0x798920	If W2 plays, A and B↓are 2 eyes: this White↓lives.
+0x798C80	Black's turn.↓Which of A-C takes the↓White stones?
 0x798D08	B1 is the technique↓called uchi-oki.
-0x798D3C	Even if W2 captures,
-0x798D70	B3 puts White△ in atari, and
-0x798DA4	Black can play in A, so A is↓a fake eye.
-0x798DD4	In a real game Black may skip↓B3;
-0x798DFC	as it stands this White group↓is not alive.
-0x798E4C	If W2 plays, A and B are↓2 eyes: this White lives.
-0x799140	Black's turn. Which of A-C↓takes the White stones?
-0x7991C8	A play here keeps White from↓making 2 eyes.
-0x7991F0	The White stones are captured↓and cannot live.
-0x799248	If W2 plays, B1 is taken,↓and
-0x79927C	A and B are 2 eyes: this↓White lives.
-0x799550	Black's turn. Which of A-C↓takes the White stones?
-0x7995D8	A play here keeps White from↓making 2 eyes.
-0x799600	The White stones are captured↓and cannot live.
-0x799658	once W2 takes B1, White has 3↓eyes!
-0x7996B0	if W2 plays here, White gets↓3 eyes!
-0x799930	Black's turn. Which of A-C↓takes the White stones?
-0x7999B8	A play here keeps White from↓making 2 eyes.
-0x7999E0	The White stones are captured↓and cannot live.
-0x799A38	If W2 plays, A and B are↓2 eyes: this White lives.
+0x798D3C	Even if W2 takes,
+0x798D70	B3 puts White△ in↓atari, and
+0x798DA4	Black can play in A,↓so A is a fake eye.
+0x798DD4	In a real game Black↓may skip B3;
+0x798DFC	as it stands this↓White group↓is not alive.
+0x798E4C	If W2 plays, A and B↓are 2 eyes: this White↓lives.
+0x799140	Black's turn.↓Which of A-C takes the↓White stones?
+0x7991C8	A play here keeps↓White from↓making 2 eyes.
+0x7991F0	The White stones are↓captured↓and cannot live.
+0x799248	If W2 plays, B1 is↓taken, and
+0x79927C	A and B are 2 eyes:↓this White lives.
+0x799550	Black's turn.↓Which of A-C takes the↓White stones?
+0x7995D8	A play here keeps↓White from↓making 2 eyes.
+0x799600	The White stones are↓captured↓and cannot live.
+0x799658	once W2 takes B1,↓White has 3 eyes!
+0x7996B0	if W2 plays here,↓White gets 3 eyes!
+0x799930	Black's turn.↓Which of A-C takes the↓White stones?
+0x7999B8	A play here keeps↓White from↓making 2 eyes.
+0x7999E0	The White stones are↓captured↓and cannot live.
+0x799A38	If W2 plays, A and B↓are 2 eyes: this White↓lives.
 0x799D00	Black's turn. The next↓move: which of A-C?
 0x799D88	Taking the open corner↓first is the biggest↓point on the board.
-0x799DD4	A big move that makes the↓top into territory, but
-0x799DFC	The corner is still open;↓playing there first is↓the bigger move.
-0x799E48	It stops the left side↓from turning into White↓territory, but
-0x799E70	The corner is still open;↓playing there first is↓the bigger move.
+0x799DD4	A big move that makes↓the top into↓territory, but
+0x799DFC	The corner stays open;↓playing there first is↓the bigger move.
+0x799E48	It stops the left side↓from turning into↓White territory, but
+0x799E70	The corner stays open;↓playing there first is↓the bigger move.
 0x79A0B0	Black's turn. The next↓move: which of A-C?
-0x79A138	The big shimari that↓encloses the upper-right↓corner.
-0x79A184	Making territory in the↓center is hard - this↓play is early.
-0x79A1D0	Invading the upper-left↓corner - a 2nd-line↓stone is early.
+0x79A138	The big shimari that↓encloses the↓upper-right corner.
+0x79A184	Making territory in↓the center is hard -↓this play is early.
+0x79A1D0	Invading upper-left,↓a 2nd-line stone↓is early.
 0x79A3F0	Black's turn. The next↓move: which of A-C?
-0x79A478	The corners are filled, so↓play heads for the sides.
+0x79A478	The corners are↓filled, so play heads↓for the sides.
 0x79A4C4	Guards the lower-right↓corner, but too↓stiff - falls behind.
 0x79A700	Black's turn. The next↓move: which of A-C?
-0x79A788	The corners are filled, so↓play heads for the sides.
-0x79A7D4	This play grows the Black↓territory little.
+0x79A788	The corners are↓filled, so play heads↓for the sides.
+0x79A7D4	This play grows the↓Black↓territory little.
 0x79AA10	Black's turn. The next↓move: which of A-C?
-0x79AA98	The whole right side falls↓into Black's sphere.
+0x79AA98	The whole right side↓falls↓into Black's sphere.
 0x79AAE4	Guards the upper-right↓corner, but too↓stiff - falls behind.
 0x79AB30	Guards the lower-right↓corner, but too↓stiff - falls behind.
 0x79ADD0	Black's turn. The next↓move: which of A-C?
-0x79AE7C	B1 and B3 extend firmly,↓and
-0x79AEA4	Black connects to the right,↓trapping the top White stones.
-0x79AEF0	B1 heads for the center,↓but
+0x79AE7C	B1 and B3 extend↓firmly, and
+0x79AEA4	Black connects to the↓right, trapping the↓top White stones.
+0x79AEF0	B1 heads for the↓center, but
 0x79AF3C	a ladder like this↓captures it.
-0x79AFAC	W2's atari leaves Black no↓escape.
+0x79AFAC	W2's atari leaves↓Black no escape.
 0x79B310	Black's turn. The next↓move: which of A-C?
-0x79B3BC	Black stones connect, and cut↓apart the top and left White↓stones.
+0x79B3BC	Black stones connect,↓and cut apart the top↓and left White stones.
 0x79B414	W2 cuts them.
-0x79B460	After W4, two Black stones↓look isolated on the left.
+0x79B460	After W4, two Black↓stones look isolated↓on the left.
 0x79B4B8	W2 gets played.
-0x79B504	After W6, three Black stones↓look isolated on the left.
-0x79B830	Black's turn. Which move↓escapes the left Black stones:↓A, B or C?
-0x79B8B8	B1's one-space jump lets↓the left Black group escape.
-0x79B904	Black's link is solid but↓slow, and
+0x79B504	After W6, three Black↓stones look isolated↓on the left.
+0x79B830	Black's turn.↓Which of A-C escapes↓the left Black stones?
+0x79B8B8	B1's one-space jump↓lets the left Black↓group escape.
+0x79B904	Black's link is solid↓but slow, and
 0x79B938	W2 plays and shuts the↓left Black group in.
-0x79B984	Black's stones are too far↓apart to connect, so
+0x79B984	Black's stones are too↓far↓apart to connect, so
 0x79B9B8	W2 plays and shuts the↓left Black group in.
 0x79BC60	Black's turn. The next↓move: which of A-C?
-0x79BD0C	Right-half Black territory↓grows and White territory↓shrinks.
+0x79BD0C	The right half: Black↓territory grows, White↓territory shrinks.
 0x79BD34	Black is ahead.
-0x79BDA4	Not a bad move, but W2 and↓W4 answer, and the game↓stays unclear.
-0x79BDF0	There is no need to play↓this stiffly.
-0x79BE3C	W2 and W4 widen their↓frame; White is now ahead.
-0x79C170	Black's turn. Which of A-C↓keeps upper-right White off↓the bottom?
-0x79C21C	B1 and B3 drive the fight↓toward the right Black group,↓so
-0x79C244	the White stones can be sealed↓in.
-0x79C29C	Black moves too slowly; W2↓runs away easily.
-0x79C2E8	Not a bad move, but White's↓escape road stays open,↓so
+0x79BDA4	Not a bad move, but W2↓and W4 answer, and the↓game stays unclear.
+0x79BDF0	There is no need to↓play this stiffly.
+0x79BE3C	W2 and W4 widen their↓frame; White is now↓ahead.
+0x79C170	Black's turn. Which of↓A-C keeps upper-right↓White off the bottom?
+0x79C21C	B1 and B3 drive the↓fight toward the right↓Black group, so
+0x79C244	the White stones can↓be sealed in.
+0x79C29C	Black moves too↓slowly; W2↓runs away easily.
+0x79C2E8	Not a bad move, but↓White's escape road↓stays open, so
 0x79C31C	W2 escapes.
-0x79C600	Black's turn. Which move↓escapes the bottom Black↓stones: A-C?
-0x79C688	B1 connects while heading↓for the center.
-0x79C6D4	Against W2, B3 pushes into↓the center.
-0x79C72C	B1 crashes into White△.
-0x79C778	Up to W4, Black is sealed into↓the bottom.
-0x79C7E8	It presses a bit too far:↓the link breaks and W4↓cuts.
-0x79CB60	Black's turn. Which of A-C↓escapes the upper-right↓Black stones?
-0x79CBE8	B1 connects while heading↓for the center.
-0x79CC34	Against W2, B3 connects,↓and
-0x79CC80	Against W4, B5 pushes into↓the center.
-0x79CCD8	It presses a bit too far:↓the link breaks and W2↓cuts.
-0x79CD30	B1 crashes into White△.
-0x79CD7C	Up to W4, Black is sealed into↓the upper-right corner.
-0x79D0E0	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79D18C	Against W2, B3 blocks and↓the top becomes Black↓territory.
-0x79D1D8	It has clung to a White↓stone.
+0x79C600	Black's turn.↓Which of A-C escapes↓Black's bottom stones?
+0x79C688	B1 connects while↓heading↓for the center.
+0x79C6D4	Against W2, B3 pushes↓into the center.
+0x79C72C	B1 crashes into↓White△.
+0x79C778	Up to W4, Black is↓sealed into↓the bottom.
+0x79C7E8	It presses a bit too↓far: the link breaks↓and W4 cuts.
+0x79CB60	Black's turn.↓Which of A-C escapes↓the top-right stones?
+0x79CBE8	B1 connects while↓heading↓for the center.
+0x79CC34	Against W2, B3↓connects, and
+0x79CC80	Against W4, B5 pushes↓into the center.
+0x79CCD8	It presses a bit too↓far: the link breaks↓and W2 cuts.
+0x79CD30	B1 crashes into↓White△.
+0x79CD7C	Up to W4, Black is↓sealed into the↓upper-right corner.
+0x79D0E0	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79D18C	Against W2, B3 blocks↓and the top becomes↓Black territory.
+0x79D1D8	It has clung to a↓White stone.
 0x79D224	W2's hane, then W4 and↓W6 follow, and
-0x79D24C	The top turns into White↓territory instead.
-0x79D2A4	A sound extension, but W2↓plays and
-0x79D2CC	White territory grows too.
-0x79D5E0	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79D674	With Black△ there, keep a↓firm link to it and
-0x79D69C	keep White out of the top.
-0x79D70C	Without Black△ it is correct;↓Black territory can still↓widen.
-0x79D758	B1 does not guard the top↓Black territory.
-0x79D78C	Black territory shrinks a lot.
-0x79DA50	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79DAE4	B1 blocks, and White cannot↓enter the top Black territory.
+0x79D24C	The top turns into↓White↓territory instead.
+0x79D2A4	A sound extension, but↓W2 plays and
+0x79D2CC	White territory grows↓too.
+0x79D5E0	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79D674	With Black△ there,↓keep a↓firm link to it and
+0x79D69C	keep White out of the↓top.
+0x79D70C	Without Black△ it is↓correct, but the Black↓territory widens more.
+0x79D758	B1 does not guard the↓top Black territory.
+0x79D78C	Black territory↓shrinks a lot.
+0x79DA50	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79DAE4	B1 blocks, and White↓cannot enter the top↓Black territory.
 0x79DB3C	W2 slips in, and
-0x79DB88	after W4 even B1 is taken.
-0x79DBF8	After B1, W2 breaks in.
-0x79DF20	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79DFCC	Against W2, B3 blocks and↓the top becomes Black↓territory.
-0x79E018	It has clung to a White↓stone.
+0x79DB88	after W4 even B1 is↓taken.
+0x79DBF8	After B1, W2 breaks↓in.
+0x79DF20	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79DFCC	Against W2, B3 blocks↓and the top becomes↓Black territory.
+0x79E018	It has clung to a↓White stone.
 0x79E064	W2's hane, then W4 and↓W6 follow, and
-0x79E08C	The top turns into White↓territory instead.
-0x79E0D8	B1 does not guard the top↓Black territory.
-0x79E10C	Black territory shrinks a lot.
-0x79E410	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79E4BC	Against W2, B3 blocks and↓the top becomes Black↓territory.
+0x79E08C	The top turns into↓White↓territory instead.
+0x79E0D8	B1 does not guard the↓top Black territory.
+0x79E10C	Black territory↓shrinks a lot.
+0x79E410	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79E4BC	Against W2, B3 blocks↓and the top becomes↓Black territory.
 0x79E508	The play leaves a gap.
-0x79E554	W2 hits Black's weakness, and↓the top Black territory is↓ravaged.
-0x79E5C4	A sound play, but the Black↓territory could widen↓more.
-0x79E890	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79E918	This makes the top into Black↓territory.
-0x79E970	If W2 breaks out, the top↓Black territory is broken.
-0x79EBA0	Black's turn. Which move makes↓upper-right corner Black↓territory?
-0x79EC28	This makes the upper-right↓corner into Black territory.
-0x79EC80	If W2 breaks out, the↓upper-right Black territory↓is broken.
-0x79EEB0	Black's turn. Which move makes↓upper-left corner Black↓territory?
-0x79EF38	B1 blocks and guards the Black↓territory.
+0x79E554	Top Black territory is↓ravaged; W2 exploits↓Black's weak point.
+0x79E5C4	A sound play, but the↓Black territory could↓widen more.
+0x79E890	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79E918	This makes the top↓into Black territory.
+0x79E970	If W2 breaks out, the↓top Black territory is↓broken.
+0x79EBA0	Black's turn.↓Which of A-C makes the↓upper-right Black?
+0x79EC28	This makes the↓upper-right corner↓into Black territory.
+0x79EC80	If W2 breaks out, the↓upper-right Black↓territory is broken.
+0x79EEB0	Black's turn.↓Which of A-C makes the↓upper-left Black?
+0x79EF38	B1 blocks and guards↓the Black territory.
 0x79EF84	Against W2, B3 blocks.
-0x79EFDC	Then W2 breaks deep into↓the Black territory.
-0x79F250	Black's turn. Which move makes↓top Black territory: A, B or↓C?
-0x79F2E4	It swallows White△ and makes↓the top largely Black↓territory.
-0x79F33C	If W2 plays and links White△,↓the Black territory breaks.
-0x79F5D0	Black's turn. Which move of↓A-C invades the top White↓territory?
-0x79F67C	Play B1 through B3, and
-0x79F6A4	White stones split left from↓right - White territory is↓broken.
-0x79F6FC	W2 defends and the top White↓territory solidifies.
-0x79F990	Black's turn. Which of A-C↓breaks upper-right White↓territory?
-0x79FA24	Enter with a firm link to↓Black△, and
-0x79FA4C	the White territory can be↓broken.
-0x79FAA4	W2 blocks; B1 cannot live,↓and
-0x79FACC	the upper-right corner↓becomes White territory.
-0x79FDA0	Black's turn. Which move of↓A-C shrinks the top White↓territory?
-0x79FE4C	Enter with a firm link to↓Black△ and White has no play.
-0x79FEBC	W2 cuts the invader from↓home, and the Black stones↓entering die.
-0x79FF08	This move does not shrink↓the White territory.
-0x79FF3C	If W2 plays, the top↓becomes full White territory.
-0x7A0280	Black's turn. Which move of↓A-C invades the top White↓territory?
-0x7A0314	Play B1 and the White△ stones↓are taken.
-0x7A0360	Take this stone: the top White↓territory breaks.
-0x7A03B8	W2 plays and takes Black△ and↓B1, so
-0x7A03E0	the White territory can no↓longer be broken.
-0x7A0438	Once W2 guards here, the White↓territory can no longer be↓broken.
+0x79EFDC	Then W2 breaks deep↓into↓the Black territory.
+0x79F250	Black's turn. Which↓move makes top Black↓territory: A, B or C?
+0x79F2E4	It swallows White△,↓making the top largely↓Black territory.
+0x79F33C	If W2 plays and links↓White△, the Black↓territory breaks.
+0x79F5D0	Black's turn.↓Which of A-C invades↓White's top territory?
+0x79F67C	Play B1 through B3,↓and
+0x79F6A4	White stones split;↓the White territory↓breaks.
+0x79F6FC	W2 defends and the top↓White↓territory solidifies.
+0x79F990	Black's turn. Which of↓A-C breaks upper-right↓White territory?
+0x79FA24	Enter with a firm link↓to Black△, and
+0x79FA4C	the White territory↓can be broken.
+0x79FAA4	W2 blocks; B1 cannot↓live, and
+0x79FACC	the upper-right corner↓becomes White↓territory.
+0x79FDA0	Black's turn.↓Which of A-C shrinks↓White's top territory?
+0x79FE4C	Enter with a firm link↓to Black△ and White↓has no play.
+0x79FEBC	W2 cuts off the Black↓stones that entered;↓they die.
+0x79FF08	This move does not↓shrink↓the White territory.
+0x79FF3C	If W2 plays, the top↓becomes full White↓territory.
+0x7A0280	Black's turn.↓Which of A-C invades↓White's top territory?
+0x7A0314	Play B1 and the↓White△ stones↓are taken.
+0x7A0360	Take this stone: the↓top White↓territory breaks.
+0x7A03B8	W2 plays and takes↓Black△ and B1, so
+0x7A03E0	the White territory↓can no↓longer be broken.
+0x7A0438	Once W2 guards here,↓White territory can↓no longer be broken.
 0x7A0780	Black's turn.
-0x7A07A8	Which of A-C settles the top↓Black-White territory border?
-0x7A0854	B1 hanes and B3 connects:↓the hane-connect tesuji↓of the endgame.
+0x7A07A8	Which of A-C settles↓the top Black-White↓territory border?
+0x7A0854	B1 hanes, B3 connects:↓the hane-connect↓tesuji of the endgame.
 0x7A08AC	If W2 plays, B1 is↓swallowed up.
 0x7A08D4	B1 advanced too far.
-0x7A092C	This move is not bad, but↓W2 defends the White↓territory.
-0x7A0954	It could shrink the White↓territory more.
-0x7A0C10	Black's turn. Where is the↓next move?
-0x7A0C98	Guard here and the Black↓territory is complete.
-0x7A0CF0	If W2 cuts, Black△ cannot↓escape.
-0x7A0D3C	The top Black territory drops↓sharply now.
-0x7A0D94	If W1 cuts, Black△ cannot↓escape.
-0x7A0DE0	The top Black territory drops↓sharply now.
+0x7A092C	This move is not bad,↓but W2 defends the↓White territory.
+0x7A0954	It could shrink the↓White territory more.
+0x7A0C10	Black's turn. Where is↓the next move?
+0x7A0C98	Guard here and the↓Black↓territory is complete.
+0x7A0CF0	If W2 cuts, Black△↓cannot escape.
+0x7A0D3C	The top Black↓territory drops↓sharply now.
+0x7A0D94	If W1 cuts, Black△↓cannot escape.
+0x7A0DE0	The top Black↓territory drops↓sharply now.
 0x7A1110	Black's turn. The next↓move: which of A-C?
-0x7A11BC	B1 hanes and B3 connects:↓the hane-connect tesuji↓of the endgame.
+0x7A11BC	B1 hanes, B3 connects:↓the hane-connect↓tesuji of the endgame.
 0x7A1214	If W2 plays, B1 is↓swallowed up.
 0x7A123C	B1 advanced too far.
-0x7A1294	This move is not bad, but↓W2 defends the White↓territory.
-0x7A12BC	It could shrink the White↓territory more.
-0x7A1560	Black's turn. Where is the↓next move?
-0x7A15E8	Black need not guard here.
-0x7A1634	If W1 comes in, B2 plays↓and takes W1.
+0x7A1294	This move is not bad,↓but W2 defends the↓White territory.
+0x7A12BC	It could shrink the↓White territory more.
+0x7A1560	Black's turn. Where is↓the next move?
+0x7A15E8	Black need not guard↓here.
+0x7A1634	If W1 comes in, B2↓plays and takes W1.
 0x7A1680	And if W3 comes in, B4↓plays and takes W3.
-0x7A16D8	Black need not guard here,↓and
-0x7A1724	If W1 comes in, B2 plays↓and takes W1.
-0x7A177C	Black need not guard here,↓and
-0x7A17C8	If W1 comes in, B2 plays↓and takes W1.
-0x7A1B48	Black's turn. W1 has just↓played.
-0x7A1B7C	Which of A-C is the next↓move?
-0x7A1C10	Playing B2, even when W3↓cuts,
-0x7A1C44	B4's atari takes W1. W1↓had advanced too far.
-0x7A1C9C	It takes no White stone and↓guards no top Black territory↓either.
-0x7A1CF4	The top Black territory is↓guarded.
-0x7A1D1C	But the chance to attack White↓hard was missed.
-0x7A2078	Black's turn. W1 has just↓played.
-0x7A20AC	Which of A-C is the next↓move?
-0x7A2134	B2 guards the top Black↓territory.
+0x7A16D8	Black need not guard↓here, and
+0x7A1724	If W1 comes in, B2↓plays and takes W1.
+0x7A177C	Black need not guard↓here, and
+0x7A17C8	If W1 comes in, B2↓plays and takes W1.
+0x7A1B48	Black's turn.↓W1 has just played.
+0x7A1B7C	Which of A-C is the↓next move?
+0x7A1C10	Playing B2, even when↓W3 cuts,
+0x7A1C44	B4's atari takes W1.↓W1↓had advanced too far.
+0x7A1C9C	It guards no top Black↓territory and takes no↓White stone.
+0x7A1CF4	The top Black↓territory is guarded.
+0x7A1D1C	But the chance to↓attack White↓hard was missed.
+0x7A2078	Black's turn.↓W1 has just played.
+0x7A20AC	Which of A-C is the↓next move?
+0x7A2134	B2 guards the top↓Black territory.
 0x7A2180	Next comes W3's↓hane-connect up to B6.
 0x7A21D8	W3 plays and takes B2.
 0x7A2200	W3 need not even play:↓B2 is unsavable, so B2↓advanced too far.
-0x7A224C	B2 does not guard the top↓Black territory.
-0x7A2280	W3 breaks deep into the↓top.
-0x7A2590	Black's turn. Where is the↓next move?
-0x7A2618	Guard here and the Black↓territory is complete.
-0x7A2670	If W2 cuts, Black△ cannot↓escape.
-0x7A26BC	The top Black territory drops↓sharply now.
-0x7A2714	If W1 cuts, Black△ cannot↓escape.
-0x7A2760	The top Black territory drops↓sharply now.
-0x7A2AA0	Black's turn. Where is the↓next move?
-0x7A2B34	B1 is a double atari: White△↓and White□ are both in↓atari at once.
-0x7A2B80	Against W2, B3 captures,↓breaking the White territory.
+0x7A224C	B2 does not guard the↓top Black territory.
+0x7A2280	W3 breaks deep into↓the top.
+0x7A2590	Black's turn. Where is↓the next move?
+0x7A2618	Guard here and the↓Black↓territory is complete.
+0x7A2670	If W2 cuts, Black△↓cannot escape.
+0x7A26BC	The top Black↓territory drops↓sharply now.
+0x7A2714	If W1 cuts, Black△↓cannot escape.
+0x7A2760	The top Black↓territory drops↓sharply now.
+0x7A2AA0	Black's turn. Where is↓the next move?
+0x7A2B34	B1 is double atari:↓White△ and White□ go↓into atari at once.
+0x7A2B80	Against W2, B3↓captures, breaking the↓White territory.
 0x7A2BD8	After B1, W2 connects.
-0x7A2C24	After W4 nothing can be↓done; the chance is gone.
-0x7A2C7C	W1 defends, and the chance↓is gone.
-0x7A3030	Black's turn. The game is↓about to end.
-0x7A3058	Which of A-C is the next↓move?
-0x7A30E0	This is the last 1-moku↓move.
-0x7A3110	Nothing is left to play:↓the game ends here.
-0x7A3154	This place is a "dame".
-0x7A31A0	W2 plays; B3 must answer,↓and
-0x7A31C8	Black territory lost 1 moku.
+0x7A2C24	After W4 nothing can↓be done; the chance is↓gone.
+0x7A2C7C	W1 defends, and the↓chance is gone.
+0x7A3030	Black's turn. The game↓is about to end.
+0x7A3058	Which of A-C is the↓next move?
+0x7A30E0	This is the last↓1-moku move.
+0x7A3110	Nothing is left to↓play:↓the game ends here.
+0x7A3154	This place is a↓"dame".
+0x7A31A0	W2 plays; B3 must↓answer, and
+0x7A31C8	Black territory lost 1↓moku.
 0x7A3214	B1's defense is not↓needed.
-0x7A3260	W2 plays, and Black territory↓loses 1 moku.
-0x7A32AC	Without B1's defense, B2↓still takes W1.
-0x7A36C0	Black's turn. The game is↓about to end.
-0x7A36E8	Which of A-C is the next↓move?
-0x7A377C	Play B1 and White△ is in↓atari.
-0x7A37B0	W2 defends, but its↓territory drops 1 moku.
+0x7A3260	W2 plays, and Black↓territory↓loses 1 moku.
+0x7A32AC	Without B1's defense,↓B2 still takes W1.
+0x7A36C0	Black's turn. The game↓is about to end.
+0x7A36E8	Which of A-C is the↓next move?
+0x7A377C	Play B1 and White△ is↓in atari.
+0x7A37B0	W2 defends, but its↓territory drops 1↓moku.
 0x7A37E0	Now the game ends.
-0x7A3824	This place is a "dame".
-0x7A3858	This was the 1-moku move.
+0x7A3824	This place is a↓"dame".
+0x7A3858	This was the 1-moku↓move.
 0x7A3888	Now the game ends.
 0x7A3BA0	2 points
 0x7A3BA4	3 points
 0x7A3BA8	4 points
-0x7A3C30	The game is over. How↓many dame points are in↓this position?
+0x7A3C30	The game is over. How↓many dame points are↓in this position?
 0x7A3CDC	The dame are the 3 ×↓spots.
 0x7A3F30	2 points
 0x7A3F34	3 points
 0x7A3F38	4 points
-0x7A3FC0	The game is over. How↓many dame points are in↓this position?
+0x7A3FC0	The game is over. How↓many dame points are↓in this position?
 0x7A406C	The dame are the 2 ×↓spots.
 0x7A4310	1 Black, 1 White
 0x7A4314	2 Black, 2 White
 0x7A4318	3 Black, 3 White
-0x7A43A0	Game over. How many↓dead stones of each color↓are on the board?
-0x7A444C	The dead stones: the two↓Black△ and the two White△.
+0x7A43A0	Game over. How many↓dead stones per color↓are on the board?
+0x7A444C	The dead stones: the↓two Black△ and the↓two White△.
 0x7A4780	1 Black, 1 White
 0x7A4784	1 Black, 6 White
 0x7A4788	10 Black, 6 White
-0x7A4810	Game over. How many↓dead stones of each color↓are on the board?
-0x7A48A8	Black△ and White△ are each↓dead stones.
-0x7A4920	White△ is not alive: its eye↓at A is a fake eye.
-0x7A4948	The lower-left corner is a↓big Black territory.
-0x7A49A0	Black△ has an eye at A and an↓eye at B or C, so
-0x7A49C8	it has 2 eyes and lives.
+0x7A4810	Game over. How many↓dead stones per color↓are on the board?
+0x7A48A8	Black△ and White△↓are each dead stones.
+0x7A4920	White△ is not alive:↓its eye↓at A is a fake eye.
+0x7A4948	The lower-left corner↓is a↓big Black territory.
+0x7A49A0	Black△ has an eye at↓A and an↓eye at B or C, so
+0x7A49C8	it has 2 eyes and↓lives.
 0x7A4E40	Play A to defend
-0x7A4E44	Play Black to defend
+0x7A4E44	Play B to defend
 0x7A4E48	End the game now
-0x7A4ED0	Black's turn. A position like↓a finished game.
-0x7A4EF8	May Black just end the game↓here?
+0x7A4ED0	Black's turn.↓A position like↓a finished game.
+0x7A4EF8	May Black just end the↓game here?
 0x7A4F80	This shape needs a↓defense.
 0x7A4FB0	Now the game ends.
 0x7A4FF4	B1's defense is not↓needed.
-0x7A5028	If W2 plays here, double atari↓takes either Black△ or↓Black□, and
-0x7A5050	The left Black territory is↓broken into.
-0x7A50A0	Without B1's defense, B2↓still takes W1.
-0x7A50F8	If W1 plays here, double atari↓takes either Black△ or↓Black□, and
-0x7A5120	The left Black territory is↓broken into.
+0x7A5028	If W2 plays here,↓double atari takes↓Black△ or Black□ and
+0x7A5050	The left Black↓territory is↓broken into.
+0x7A50A0	Without B1's defense,↓B2 still takes W1.
+0x7A50F8	If W1 plays here,↓double atari takes↓Black△ or Black□ and
+0x7A5120	The left Black↓territory is↓broken into.
 
 # entry-screen engine token, must match the painted bars (pass 19 copy)
 0x6CE240	NEW GAME
@@ -5856,12 +5856,12 @@
 0x7C3384	3-1↓Opening↓(Joseki)
 0x7C33B0	Now let us explain the↓first moves of a↓real game.
 0x7C3400	A game begins with↓the fuseki, then the↓middle game,
-0x7C3450	At first, no part of the board↓is Black or White territory.
+0x7C3450	At first, no part of↓the board is Black or↓White territory.
 0x7C3478	You make your↓territory on it.
-0x7C34A0	So you begin with↓the "sumi" - the↓corner, easiest for↓territory.
+0x7C34A0	So you begin with the↓"sumi" - the corner,↓easiest for territory.
 0x7C350C	A B1 in the corner↓makes this side a↓Black sphere.
 0x7C3580	This is the "side".
-0x7C35B4	Two moves on the↓side make a shape↓likely to become↓territory.
+0x7C35B4	Two moves on the side↓make a shape likely to↓become territory.
 0x7C3610	This is the↓"centre".
 0x7C3638	In the centre it is↓hard to make↓territory.
 0x7C3660	Even with a B1↓here,
@@ -5883,7 +5883,7 @@
 0x7C3A70	First, this B1 is the↓"star point".
 0x7C3AA0	It runs easily to the↓side or centre, and↓makes big territory.
 0x7C3AD4	But its guard is↓loose: White aims↓to invade with W2.
-0x7C3B24	Handicap games:↓all stones start on↓stars - most↓popular move.
+0x7C3B24	Handicap games: all↓stones start on stars↓- most popular move.
 0x7C3B90	This B1 is a↓"komoku".
 0x7C3BB8	It both secures the↓corner and grows to↓the side in a
 0x7C3BE8	well balanced way.
@@ -5905,7 +5905,7 @@
 0x7C3FE8	White too plays an↓empty corner.
 0x7C4048	First each side takes↓a corner, as here.
 0x7C4094	B5 is a move called a↓"shimari".
-0x7C40BC	With B1 and B5 the↓upper-right corner is↓now almost Black ground.
+0x7C40BC	With B1 and B5 the↓upper-right corner is↓almost Black ground.
 0x7C40EC	A shimari is a big↓move.
 0x7C414C	White may shimari↓this corner as well.
 0x7C41CC	For B5, spoiling↓that White shimari↓is also a big move.
@@ -5917,7 +5917,7 @@
 0x7C436C	A, making the top a↓Black side;
 0x7C4394	B, making the right↓side a Black side;
 0x7C43BC	C, making the bottom↓a Black side;
-0x7C43E4	Strong moves: D,↓and blocking the↓left from becoming↓White's.
+0x7C43E4	Strong moves: D,↓and blocking the left↓from becoming White's.
 0x7C4444	Let us play B7 on the↓top side here.
 0x7C44A4	White plays a move to↓make the left side↓ground.
 0x7C4504	Now let us play to↓make the right side↓ground.
@@ -5929,8 +5929,8 @@
 0x7C4710	Quite right.
 0x7C474C	Corners and sides are↓taken, so Black plays↓B11 and
 0x7C4780	White plays W12, and↓both turn to fencing↓in the centre.
-0x7C47DC	Well?↓The board that was at↓first the ground of↓neither side
-0x7C4804	has split into Black and↓White ground, has it not?
+0x7C47DC	Well? The board that↓was at first the↓ground of neither side
+0x7C4804	has split into Black↓and White ground, has↓it not?
 0x7C482C	This is how you build↓ground larger than↓your rival's.
 0x7CA994	3-3↓Middlegame
 0x7CA9C0	In the middle game you↓come up against the↓enemy stones at last.

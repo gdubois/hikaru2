@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7384
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "f9f00c2a18e6228b1ac33c4408d9892e226c411bd097d420562505ae018229b1"  # 2026-12-11: pass-112 - SURVIVAL-menu footer repoint: 0x6D3D80/0x6D3D84 ship "New Game"/"Continue" (mode records 0x6D3E6C/0x6D3F28 reach this table at +8, no u32 refs); +2 rows over the pass-108 snapshot, grammar unchanged
+        "d2d597cef8967a439f72ec478295bcb7b2a1b0041203daf5930ae8c43bc70a0c"  # 2026-12-12: pass-118 - overflow round: 517 problem-region reflows + 26 rephrasings + popup-clip shortening + 7C3384 lesson reflow + 5 CLIP line-count fixes (0x7A59E0..0x7A5E60, top/bottom edge cascade); 7384 rows, grammar unchanged
 
 
 

@@ -1,21 +1,24 @@
 # Status
 
-## Resume here (2026-12-12: v0.6 PUBLISHED (tag v0.6 @ ac14749); name-doubling RE core complete but the data-flow tail is NOT pinned - pass 117 re-derivation found the cited save-read address (0x0803688D) is literal-pool bytes, memcpy site 1 runs confirmed->input (a reset path, not the OK commit), and memcpy site 2 writes confirmed with an unpinned source r4; NEXT: re-derive the tail on-screen with ramwp watchpoints before any build, then build the bounded 6-fullwidth-char patch on a SCRATCH ROM + on-screen proof; small-glyph question still awaits the user's pick)
+## Resume here (2026-12-12: overflow round COMPLETE (pass 118) - the user's round-6 string defects fixed and the problem region systematically re-wrapped (517 reflows + 26 rephrasings + popup-clip shortening + lesson cascade); all gates green on the local build (pytest 528/12, battery 25/25 + kana 43/43, smoke ok) but v0.7 is UNPUBLISHED pending the user's go; name-doubling still gated on the tail re-derivation (pass 117); small-glyph question still awaits the user's pick)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
-  `dist/notes-v0.6.md` (byte-identical + gh's trailing newline), asset
-  `Hikaru-no-Go-2-English.bps` 354,473 B re-downloaded and sha256-matched
-  (`2aadf961...f2cc`). Pre-publish gate re-run green: **523 passed / 12 skipped**. Root
-  README refreshed to v0.6 facts (commit `8a08113`, pushed before the tag cut - v0.4/v0.5
-  shape). Build id `33f9a15e1c587a58355250c5b404612a03fe4f68`, CRC-32 `07307470`; local
-  test ROM `build/Hikaru no Go 2 (English).gba`.
-- **Fix round (pass 112)**: options-header HG01 strip `0xEDD190` + HG04 atlas `0xEDD218`
-  (SPEC row + `patches/gfx_options_header.tsv`); SURVIVAL footer slots `0x6D3D80/84`
-  repointed -> New Game / Continue, test pin 7384. Battery re-pin: options 3512->3762,
-  server 2314->2675 - the only two rows that moved, the other 23 byte-stable; kana gate 43
-  shots matches the pins; Mesen smoke green; fresh pairs eyeballed clean.
-- **Next**: (1) The name-doubling IMPLEMENTATION is gated on re-deriving the data-flow tail.
+  `dist/notes-v0.6.md`, asset `Hikaru-no-Go-2-English.bps` 354,473 B (ids + sha256 in the
+  pass-113 entry and `dist/notes-v0.6.md`).
+- **Overflow round (pass 118, 2026-12-12)**: playtest round 6 reported clipped and
+  mis-wrapped strings ("Now it is White's t", the illegal-point overflow, "The game is
+  over. Which / side is winning?") plus the systematic JP-line-count mirroring. Fixed:
+  517 problem-region reflows + 26 rephrasings + popup-clip shortening + 7C3384 lesson reflow
+  + 5 CLIP line-count fixes (581 slots.tsv lines; pin `d2d597ce...`, 7384 rows, grammar
+  unchanged). New tools `tools/rewrap.py` (fix) + `tools/textfit.py` (audit); `tools/enwidth.py`
+  region corrected (problem bubble 22 hw x 3 lines hard-wrap; narration popup 19 hw hard
+  clip; story 30 hw paginates). Gates: pytest 528/12, rewrap report 754/754 ok, textfit
+  CLIP=0 (329 parity hits triaged), battery kana 43/43 + baseline 25/25, smoke ok - all on
+  the local build (ROM sha1 `37c19498...`, newer than the final slots.tsv). **v0.7 not cut** -
+  the release waits for the user's go (notes-v0.7.md + bps per pipeline).
+- **Next**: (1) v0.7 release on the user's go: `dist/notes-v0.7.md` + bps + publish per
+  pipeline. (2) The name-doubling IMPLEMENTATION is gated on re-deriving the data-flow tail.
   The RE core is pinned (`docs/re/name-entry-doubling.md`): counter mechanism, buffer layout,
   bound `cmp #3` @ 0x08037012, clamp `movs #3` @ 0x08037058, relocation window `0x0202A9E0..F7`
   verified free. But pass 117 found the §4 tail is NOT pinned: the cited "save read @ 0x0803688D"
@@ -24,18 +27,19 @@
   (ramwp watchpoints on the live name-entry screen), THEN build the bounded 6-fullwidth-char patch
   on a SCRATCH ROM (`tools/gfx_scratch.py` replay) and prove it on-screen (type 6 chars -> OK ->
   save -> reload -> rank record) BEFORE any ship thought. NOT shipped blind; published v0.6 stays
-  untouched until the scratch proof is green. (2) The small-glyph question still awaits the user's
+  untouched until the scratch proof is green. (3) The small-glyph question still awaits the user's
   pick - pass 115: no smaller glyph set exists, the printer is at the CJK floor; A status quo
   (recommended) / B targeted per-surface / C full redesign.
-  Playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
+  Playtest round 7 on v0.7 after the user takes the build. Gender toggle stays PARKED: the
   unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
   the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
   scratch-proven pass and the user's say-so (decision 14).
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
-- **Standing constraints**: text is FINAL in `text/EN/slots.tsv` - do not touch, EXCEPT a proven
-  defect fix may repoint slots (the `0x6D3D80/84` pair is the first such exception, commented in
-  place); the row-count/blob pins in `tests/test_slots.py` move with any accepted change.
+- **Standing constraints**: text in `text/EN/slots.tsv` is FINAL - do not rewrite strings,
+  EXCEPT a user-ordered proven defect fix (the 2026-12-12 overflow round, pass 118, is the
+  standing example: reflows/rephrasings inside the slot; the pin moves with the accepted
+  change); the row-count/blob pins in `tests/test_slots.py` move with any accepted change.
   Full gate `python3 -X utf8 tools/check.py`. Trap paid 2026-12-11: a full `/tmp` tmpfs fails the
   pytest ROM fixtures ENOSPC - 230 "failures" that are disk exhaustion, not tree rot; clear
   `/tmp/pytest-of-*` before blaming the code.
@@ -66,7 +70,9 @@
   standing state - every trimmed recap ends in its `docs/passes/` entry. Keep this block short;
   rewrite it at every session end.
 - **Settled, don't re-derive**: dump kinship `docs/re/kinship-with-game1.md`; text pools/tables/free
-  space (pass 01, `docs/re/text.md`); dialogue width budgets (passes 11/18); the proven route set
+  space (pass 01, `docs/re/text.md`); dialogue width budgets (passes 11/18/118: problem
+  bubble 22 hw x 3 lines no pagination, narration popup 19 hw hard clip, story 30 hw
+  paginates); the proven route set
   (AGENTS.md + every `tools/routes/` header); the small-font rule: a derived glyph table gets a
   hand-drawn override when a letter *reads* wrong at a small size (`gfx_font` docstring + `HAND3` /
   the pass-68 `FONT4["W"]`), distinct-bitmap tests are not enough.
@@ -88,6 +94,19 @@
   `0xEDD190` + `patches/gfx_options_header.tsv`), built-ROM shot eye-verified - see the Next bullet.
 
 ## Done
+- **The overflow round - the English line count is English's own, not the Japanese one -
+  517 reflows, 26 rephrasings, popup-clip shortening, lesson cascade, 2026-12-12** - entry:
+  `docs/passes/pass-118-2026-12-12-overflow-round-the-english-line-count-is-english-s-own-not-the-japanese-one.md`.
+  The user's round-6 report: three clipped/mis-wrapped strings + "you keep the same number of
+  lines in English as in Japanese". Root cause: EN mirrored JP's v breaks 1:1 into boxes that
+  differ per surface (problem bubble 22 hw x 3 hard-wrap; narration popup 19 hw hard clip;
+  story 30 hw paginates - pass 20's 26/4 budget for the problem stream was refuted by the
+  screenshots). New `tools/rewrap.py` (word-boundary re-flow; never guesses a meaning-changing
+  cut) + `tools/textfit.py` (corpus audit); `tools/enwidth.py` region corrected. 581
+  slots.tsv lines; pin `d2d597ce...` moves with the change. Gates green: pytest 528/12,
+  rewrap 754/754 ok, textfit CLIP=0 (329 parity hits), battery kana 43/43 + baseline 25/25,
+  smoke ok. The heart-icon "Д" in 0x7A8FB4 is faithful cp932 (0x8444 round-trips), NOT
+  mojibake - do not "fix" it.
 - **The name doubling is feasible but not a blind patch - the save field and the plate already fit
   six; the constraint is the 4-slot input buffer, 2026-12-11** - entry:
   `docs/passes/pass-116-2026-12-11-the-name-doubling-is-feasible-but-not-a-blind-patch.md`.
@@ -446,8 +465,9 @@ EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the docume
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
 Releases are cut on the user's say-so and tracked in Resume here + Done: v0.6 is published
-(2026-12-11, pass 113). **The current loop is the Resume-here task list** (the user's
-small-glyph pick -> playtest round 5), not generic playtest corrections.
+(2026-12-11, pass 113); v0.7 (the overflow round) is built and gate-green locally, unpublished.
+**The current loop is the Resume-here task list** (the user's go for v0.7 -> playtest round 7,
+the small-glyph pick), not generic playtest corrections.
 
 ## Open bugs
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
@@ -599,3 +619,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-115-2026-12-11-all-text-small-glyphs-looked-into-no-smaller-font-exists-and-the-printer-is-already-at-the-cjk-floor.md
 - docs/passes/pass-116-2026-12-11-the-name-doubling-is-feasible-but-not-a-blind-patch.md
 - docs/passes/pass-117-2026-12-12-name-doubling-re-record-corrected-the-save-read-is-literal-pool-and-the-memcpy-directions-were-reversed.md
+- docs/passes/pass-118-2026-12-12-overflow-round-the-english-line-count-is-english-s-own-not-the-japanese-one.md
