@@ -1,21 +1,29 @@
 # Player-name doubling (3 -> 6 full-width chars): RE findings + patch plan
 
-Status: **RE complete, implementation pending.** Every patch site below is pinned to an
-exact address from disassembly + mGBA write-watchpoints on the live name-entry screen
-(route `tools/routes/name_entry_type.txt`, base `0x0202A9A8`). This is the "find a way"
-deliverable: the path is proven; the build is a focused, bounded engine patch.
+Status: **RE core complete; data-flow tail NOT pinned - re-derive on-screen before any
+build.** The counter mechanism, buffer layout, relocation window and the wide-font answer
+are pinned (disassembly + mGBA watchpoints on `tools/routes/name_entry_type.txt`, base
+`0x0202A9A8`). Pass 117 re-derivation found the §4 "save read @ 0x3688D" is literal-pool
+bytes, memcpy site 1's direction is reversed from its label, and memcpy site 2 writes
+confirmed (not `0x0202BE0`) with an unpinned source. Do NOT patch from §4/§5 as previously
+written - pin the tail on-screen first (pass 116: never ship blind). The "find a way"
+deliverable stands: the path, the free window and the verified replacement encodings are
+proven; the build is gated on that re-derivation.
 
 User asks this session (2026-12-12, user asleep, pre-approved "find a way, document as
 you go"): (1) is the player name wide or thin? (2) allow twice as many characters.
 
 ## 1. The name is rendered WIDE (full-width / 全角), not thin
 Confirmed two ways:
-- The composer (`0x3689E`) writes each glyph as `strh r0,[r6,#0x14]` then `add r2,#0xA0`
-  (`docs/re/engine-patches.md:340`); `+0xA0` per glyph is the wide-font tile stride.
+- **The buffer itself** (load-bearing evidence): each glyph slot is a u16 / 2 bytes (§2).
+  One full-width SJIS character is exactly 2 bytes, so a 2-byte-per-char slot is a
+  full-width (wide) glyph. **One name character = one full-width (wide) glyph, 2 bytes.**
 - Game 1's name plate is the wide-font reuse (game-1 pass 62/72: "name plate = wide font,
   reuse game-1 font tiles", shipped as v0.4). Game 2 inherits the same engine, so the
-  plate art is the wide font. The composer's `+0xA0` stride and the 2-byte-per-glyph
-  slots below agree: **one name character = one full-width (wide) glyph, 2 bytes.**
+  plate art is the wide font.
+- (A cited "composer at `0x3689E`" with a `+0xA0` tile stride, `engine-patches.md:340`, is
+  STALE: pass 117 re-disassembly shows `0x3689E` is a state-dependent screen update
+  (`base+0x26` -> `0x3c054` with `0x8c00`/`0x8e00`), not the glyph composer. Do not use.)
 Consequence for doubling: "twice as many characters" = 6 full-width chars. The box fits
 ~5-6 full-width chars (game-1 plate cap is 6); 6 is displayable but snug. Half-width
 (ABCDEF) would fit more easily but is a different font/character-table change - out of
@@ -68,19 +76,28 @@ Empirically mapped with ramwp write-watchpoints on `base+0x18` during `name_entr
   its field values (0xe/6/4) are the cursor-to-OK position and are length-independent,
   but this coupling must be re-verified on-screen after the bound change.
 
-## 4. Save + display readers (pinned)
+## 4. Save + display readers (PARTIALLY pinned - pass 117 corrections)
 - **Save field**: `u32 rating + name[13] + 3 bytes` stride (`engine-patches.md:146`). The
   name field is **13 bytes = 6 full-width chars (12 B) + NUL** - it ALREADY has room for 6.
-  Doubling does NOT change the save format and does NOT break old saves (a 3-char save still
-  reads fine; the field is 13 bytes, read NUL-terminated, not a fixed-3 read).
-- **Save read** (`0x3688D`): `adds r3,r6,#0xF` (confirmed copy) + `bl memcpy` len=13 -
-  reads the 13-byte confirmed field. Source for the saved name.
-- **memcpy input->confirmed** (`0x36840`, len=9 = 4 slots + NUL):
-  `bl 0xa460; adds r1,r5,#0; adds r1,r0,#0xF; ldrb r5,[r0,#0x19]; cmp r0,#0x1E; ble ...`
-- **memcpy input->0x0202BE0** (`0x36F26`, len=9): the second name store (rank-record /
-  display copy at `0x0202BE0`).
-- **Display**: renders the confirmed/input buffer until NUL; the box fits ~5-6 full-width
-  chars. 6 is displayable but snug (no in-place headroom - same constraint as game 1).
+  Doubling does NOT change the save format and does NOT break old saves.
+- **Save read - cited address WRONG, re-derive.** The earlier "save read @ `0x3688D`" is
+  literal-pool bytes, not code: `0x3688C` holds u32 `0x0868830C` (a code pointer for the
+  `0x36888` block); `0x3688D`/`0x3688E` are its interior bytes. There is NO pinned len-13
+  confirmed-read site, and NEITHER memcpy below writes `0x0202BE0` (that address is
+  `base+0x1238`, outside the scene block). Where the saved name is actually read from is
+  UNPINNED - re-derive the real save path on-screen before relying on it.
+- **The two len-9 `0xa460` copies** (`0xa460` = `memcpy(dst=r0, src=r1, n=r2)`, pinned):
+  - Site 1 `0x36848`: `r0=base+6`, `r1=base+0xF`, len 9 -> **confirmed -> input**. The
+    earlier "input->confirmed" label is backwards. Reached under `cmp r0,#0` (`0x3683c`),
+    so it is a restore/reset path, NOT the OK commit.
+  - Site 2 `0x36F2C`: `r0=r6+0xF=base+0xF` (confirmed), `r1=r4`, len 9 -> **r4 ->
+    confirmed**, then a backward scan loop (`0x36F3C`-`0x36F6A`) walking glyph slots and
+    zeroing any pair matching `0x81 0x40`. The earlier "input->0x0202BE0 second store"
+    note has the wrong destination (it writes confirmed, `base+0xF`); `r4`'s origin is
+    unpinned (plausibly the input buffer, given the commit context - verify on-screen).
+- **Display**: believed to render the buffer until NUL; the box fits ~5-6 full-width chars.
+  Whether it is counter-driven or NUL-driven is NOT pinned (§3's counter is counter-driven;
+  the display may differ). Re-derive on-screen.
 
 ## 5. Patch plan (the "way")
 Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
@@ -97,13 +114,17 @@ Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
    13 B); relocate the input NUL to `+0x12`.
 2. **Raise the bound**: `0x37012` `cmp r0,#3` -> `cmp r0,#6` (bytes `03 28` -> `06 28`).
 3. **Raise the clamp value**: `0x37058` `movs r0,#3` -> `movs r0,#6` (bytes `03 20` -> `06 20`).
-4. **Repoint the confirmed-copy readers/writers** to the new confirmed location:
-   - `0x36840` memcpy dst (`adds r1,r0,#0xF` -> new offset) + len 9 -> 13.
-   - `0x36F26` memcpy len 9 -> 13 (and dst if it tracks the confirmed offset).
-   - `0x3688D` save read: reads the confirmed field - repoint to the new confirmed offset
-     (len stays 13; the save field already holds 6 chars).
-   - The OK handler's input->confirmed copy length (9 -> 13) and any NUL-scan read
-     (`0x3688D` region reads 4 B SWAR; the NUL now sits at `+0x12`).
+4. **Repoint the confirmed-copy readers/writers** to the new confirmed location - but
+   FIRST re-derive the tail (§4): the `0x3688D` "save read" cited here is literal pool and
+   does not exist; site 1 is confirmed->input (a reset path), site 2 is r4->confirmed with
+   an unpinned `r4`; the real save-read site is unpinned. Once pinned:
+   - Site 1 `0x36848` (confirmed->input): update the `base+0xF` src operand -> new
+     confirmed offset, and len 9 -> 13.
+   - Site 2 `0x36F2C` (r4->confirmed): len 9 -> 13, and re-examine the scan loop's slot
+     walk (counter-driven off `r5`, so it may follow a raised bound - verify).
+   - Save-read: locate the real site; if it reads a persistent copy that does not move,
+     NO patch; if it reads the scene confirmed buffer, repoint to the new offset.
+   - Any NUL-scan read: the input NUL moves to `+0x12`.
 5. **Re-verify the overflow path** (`0x37016..+0x5a`): the cursor-to-OK fields should still
    be correct at press 7; confirm on-screen.
 6. **No save-format change, no old-save breakage** (the 13-byte field already fits 6).
@@ -115,9 +136,11 @@ Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
 - ~6 coupled code sites; a wrong offset corrupts the name or crashes name entry.
 - The overflow-path coupling (cursor-to-OK) must be re-checked on-screen after the bound
   change.
-- This is a bounded, fully-identified patch - but it must be proven on a scratch ROM with
-  on-screen shots (name entry typing 6 chars, OK, save, reload, rank record), NOT shipped
-  on analysis alone. That proof is the remaining work; the RE that makes it possible is done.
+- This is a bounded patch with the core mechanism proven, but the §4 data-flow tail is NOT
+  pinned: pass 117 found the cited save-read address is literal pool, site 1's direction is
+  reversed from its label, and site 2's destination/`r4` are wrong/unpinned. Re-derive the
+  tail on-screen, then prove the result on a scratch ROM with shots (name entry typing 6
+  chars, OK, save, reload, rank record). NEVER ship on analysis alone (pass 116).
 
 ## Method (reusable)
 - ramwp write-watchpoint on the counter (`base+0x18`) during `name_entry_type` pins the

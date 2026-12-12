@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-12: v0.6 PUBLISHED (tag v0.6 @ ac14749); name-doubling RE COMPLETE - every patch site pinned by disasm + ramwp watchpoints and the relocation WRAM window 0x0202A9E0..F7 verified free during name entry (0 write + 0 read hits), findings in docs/re/name-entry-doubling.md; NEXT: build the bounded 6-fullwidth-char patch on a SCRATCH ROM + on-screen proof per the user's overnight "find a way, don't stop"; small-glyph question still awaits the user's pick)
+## Resume here (2026-12-12: v0.6 PUBLISHED (tag v0.6 @ ac14749); name-doubling RE core complete but the data-flow tail is NOT pinned - pass 117 re-derivation found the cited save-read address (0x0803688D) is literal-pool bytes, memcpy site 1 runs confirmed->input (a reset path, not the OK commit), and memcpy site 2 writes confirmed with an unpinned source r4; NEXT: re-derive the tail on-screen with ramwp watchpoints before any build, then build the bounded 6-fullwidth-char patch on a SCRATCH ROM + on-screen proof; small-glyph question still awaits the user's pick)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
@@ -15,17 +15,18 @@
   repointed -> New Game / Continue, test pin 7384. Battery re-pin: options 3512->3762,
   server 2314->2675 - the only two rows that moved, the other 23 byte-stable; kana gate 43
   shots matches the pins; Mesen smoke green; fresh pairs eyeballed clean.
-- **Next**: (1) The name-doubling IMPLEMENTATION - the RE is complete
-  (`docs/re/name-entry-doubling.md`): all ~6 patch sites pinned (bound `cmp #3` @ 0x08037012,
-  clamp `movs #3` @ 0x08037058, the input->confirmed / input->0x0202BE0 memcpys, the save read
-  @ 0x0803688D) and the relocation window `0x0202A9E0..F7` (= base+0x38) is verified free during
-  name entry (0 write + 0 read hits). The user's overnight order was "find a way, don't stop" -
-  so the bounded 6-fullwidth-char engine patch gets built on a SCRATCH ROM
-  (`tools/gfx_scratch.py` replay) and proven on-screen (type 6 chars -> OK -> save -> reload ->
-  rank record) BEFORE any ship thought. NOT shipped blind; published v0.6 stays untouched until
-  the scratch proof is green. (2) The small-glyph question still awaits the user's pick - pass
-  115: no smaller glyph set exists, the printer is at the CJK floor; A status quo (recommended)
-  / B targeted per-surface / C full redesign.
+- **Next**: (1) The name-doubling IMPLEMENTATION is gated on re-deriving the data-flow tail.
+  The RE core is pinned (`docs/re/name-entry-doubling.md`): counter mechanism, buffer layout,
+  bound `cmp #3` @ 0x08037012, clamp `movs #3` @ 0x08037058, relocation window `0x0202A9E0..F7`
+  verified free. But pass 117 found the §4 tail is NOT pinned: the cited "save read @ 0x0803688D"
+  is literal-pool bytes, memcpy site 1 is confirmed->input (a reset path, not the commit), and
+  memcpy site 2 writes confirmed with an unpinned source `r4`. Re-derive the tail on-screen
+  (ramwp watchpoints on the live name-entry screen), THEN build the bounded 6-fullwidth-char patch
+  on a SCRATCH ROM (`tools/gfx_scratch.py` replay) and prove it on-screen (type 6 chars -> OK ->
+  save -> reload -> rank record) BEFORE any ship thought. NOT shipped blind; published v0.6 stays
+  untouched until the scratch proof is green. (2) The small-glyph question still awaits the user's
+  pick - pass 115: no smaller glyph set exists, the printer is at the CJK floor; A status quo
+  (recommended) / B targeted per-surface / C full redesign.
   Playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
   unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
   the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
@@ -597,3 +598,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-114-2026-12-11-the-trailing-0x844x-codes-are-icon-glyphs-a-heart-not-mojibake-bytes-kept.md
 - docs/passes/pass-115-2026-12-11-all-text-small-glyphs-looked-into-no-smaller-font-exists-and-the-printer-is-already-at-the-cjk-floor.md
 - docs/passes/pass-116-2026-12-11-the-name-doubling-is-feasible-but-not-a-blind-patch.md
+- docs/passes/pass-117-2026-12-12-name-doubling-re-record-corrected-the-save-read-is-literal-pool-and-the-memcpy-directions-were-reversed.md
