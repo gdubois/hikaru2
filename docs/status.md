@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-12: overflow round COMPLETE (pass 118) - the user's round-6 string defects fixed and the problem region systematically re-wrapped (517 reflows + 26 rephrasings + popup-clip shortening + lesson cascade); all gates green on the local build (pytest 528/12, battery 25/25 + kana 43/43, smoke ok) but v0.7 is UNPUBLISHED pending the user's go; name-doubling still gated on the tail re-derivation (pass 117); small-glyph question still awaits the user's pick)
+## Resume here (2026-12-12: pass 119 review pass complete - rewrap corpus gate now pytest-gated, textfit width model unified to cp932 bytes, README text-corpus section added, pass-118 parity wording corrected; enwidth's measured audit is 0 violations corpus-wide (default + --inline); all gates green on the local build; v0.7 still UNPUBLISHED pending the user's go)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
@@ -17,6 +17,14 @@
   CLIP=0 (329 parity hits triaged), battery kana 43/43 + baseline 25/25, smoke ok - all on
   the local build (ROM sha1 `37c19498...`, newer than the final slots.tsv). **v0.7 not cut** -
   the release waits for the user's go (notes-v0.7.md + bps per pipeline).
+- **Review + dialogue audit (pass 119, 2026-12-12)**: full review of the overflow round -
+  dead rewrap branch removed, textfit `hw()` unified to the cp932-byte width model,
+  `tests/test_rewrap.py` added (dp_wrap invariants + the problem-bubble corpus fit gate,
+  so a future slots.tsv overflow fails pytest), README text-corpus section for the seven
+  corpus tools, pass-118 parity wording corrected (`0x6DFE0C` JP 18 < EN 22 fits the
+  26-cell briefing bubble). Dialogue-flow audit: `enwidth.py` default + `--inline` both
+  report **0 over-budget slots corpus-wide**; rewrap 754/754 ok; textfit CLIP=0. No text
+  changed, so the pass-118 build (sha1 `37c19498...`) and its battery/smoke results stand.
 - **Next**: (1) v0.7 release on the user's go: `dist/notes-v0.7.md` + bps + publish per
   pipeline. (2) The name-doubling IMPLEMENTATION is gated on re-deriving the data-flow tail.
   The RE core is pinned (`docs/re/name-entry-doubling.md`): counter mechanism, buffer layout,
@@ -620,3 +628,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-116-2026-12-11-the-name-doubling-is-feasible-but-not-a-blind-patch.md
 - docs/passes/pass-117-2026-12-12-name-doubling-re-record-corrected-the-save-read-is-literal-pool-and-the-memcpy-directions-were-reversed.md
 - docs/passes/pass-118-2026-12-12-overflow-round-the-english-line-count-is-english-s-own-not-the-japanese-one.md
+- docs/passes/pass-119-2026-12-12-the-rewrap-gate-joins-pytest-the-width-model-is-cp932-bytes-and-enwidth-is-the-authoritative-fit-check.md

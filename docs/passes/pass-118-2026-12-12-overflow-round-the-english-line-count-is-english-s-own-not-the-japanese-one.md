@@ -76,10 +76,14 @@ boxes differ per surface. Measured geometry (`enwidth.py`, corrected this pass):
   test_slots.py pin).
 - `rewrap --report`: problem-region slots 754, ok 754; reflow 0, rephrase 0.
 - `textfit` sweep: CLIP=0 - no text is lost on any surface. The remaining 329 hits
-  (MIDWORD 234, CHOICE? 95; PAGE+ 372 informational) are parity: the JP originals
-  measure >= EN on the same surface (e.g. `0x7C12CC` JP 28 = EN 28 cells), story
-  surfaces paginate, and the hard-wrap surfaces break between any glyphs for JP too
-  (no word boundaries exist there).
+  (MIDWORD 234, CHOICE? 95; PAGE+ 372 informational) run on textfit's generic
+  budgets: most are parity (the JP originals measure >= EN, e.g. `0x7C12CC`
+  JP 28 = EN 28 cells), story surfaces paginate, and the hard-wrap surfaces
+  break between any glyphs for JP too (no word boundaries exist there). A few
+  are NOT parity: `0x6DFE0C` "Now, what will you do?" measures JP 18 < EN 22
+  and still fits - the briefing bubble is 26 cells, wider than textfit's
+  19-cell choice proxy. The authoritative fit check is `enwidth.py`'s measured
+  per-surface audit: 0 over-budget slots corpus-wide (default and `--inline`).
 - Battery (`tools/qa_shots.py`): kana 43/43, baseline 25/25 rows match, exit 0 - the
   text changes moved no recorded footprint, no baseline update needed.
 - Smoke (Mesen): exit 0, "smoke ok: final frame has content".

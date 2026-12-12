@@ -168,6 +168,15 @@ is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 ## Text engine (already translated upstream; only for fixing text bugs)
 - `text2.py`, `tbl.py`, `sjis.py`, `scriptmap.py`, `textindex.py`
 
+## Text corpus: extract, insert, fit-audit (this repo's translation pipeline)
+- `textex.py` - extract | reassemble | coverage over the pointer tables + record/inline passes -> `text/` (one TSV per stream; reassemble byte-exact on 215/215, coverage pins pad accounting)
+- `textins.py` - the build's text step: slot-address -> English overlay (cp932+NUL blobs into the tail cave); `--en text/EN/slots.tsv --out SCRATCH`
+- `jptwin.py` - `--emit` claims a JP string for one EN slot; slots still reading Japanese come from here
+- `slots.py` - the slots.tsv read/write grammar every fit tool shares (the value's own spaces count)
+- `enwidth.py` - column-budget audit against MEASURED per-surface geometry (INLINE_SURFACES / LOW_FIELDS tables; cp932 widths, name-token billing, 64-record layout buffer)
+- `textfit.py` - EN vs JP line-budget sweep with generic budgets (CLIP/MIDWORD/CHOICE?/PAGE+); triage by stream before acting
+- `rewrap.py` - re-flow problem-region English into the 22-cell / 3-line bubble: `--report` dry run, `--apply` rewrites slots.tsv; gated by tests/test_rewrap.py
+
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots vs the baseline; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
 - `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete

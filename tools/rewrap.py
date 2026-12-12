@@ -159,7 +159,7 @@ def main():
     cats = {"reflow": [], "rephrase": [], "ok": 0}
     for slot, text in rows:
         cat, new = rewrap(text)
-        if cat == "ok" or new is None and cat == "reflow":
+        if cat == "ok":
             cats["ok"] += 1
         else:
             cats[cat].append((slot, text, new))

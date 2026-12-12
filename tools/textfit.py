@@ -49,7 +49,9 @@ ROOT = os.path.dirname(TOOLS)
 
 def hw(s):
     """Rendered width in halfwidth cells (↓ excluded by the caller)."""
-    return sum(2 if ord(c) > 0x2000 else 1 for c in s)
+    # cp932 byte length is the printer's width model (enwidth.cols); the old
+    # ord>0x2000 rule undercounts cp932 chars below U+2000 (U+0414, the heart icon).
+    return sum(len(c.encode("cp932")) for c in s)
 
 
 def seg_lines(s, budget):
