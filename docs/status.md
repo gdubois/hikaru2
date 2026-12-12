@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-12: pass 119 review pass complete - rewrap corpus gate now pytest-gated, textfit width model unified to cp932 bytes, README text-corpus section added, pass-118 parity wording corrected; enwidth's measured audit is 0 violations corpus-wide (default + --inline); all gates green on the local build; v0.7 still UNPUBLISHED pending the user's go)
+## Resume here (2026-12-12: pass 120 complete - the problem-course quiz is a battery row (campaign_quiz f32000, tutorial route + 39-press window), full --update-baseline green over 26 rows (kana 44 pinned, zero drift on the 25 existing rows), the problem bubble's geometry is single-sourced in enwidth.py and imported by rewrap.py; v0.7 still UNPUBLISHED pending the user's go)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
@@ -102,6 +102,13 @@
   `0xEDD190` + `patches/gfx_options_header.tsv`), built-ROM shot eye-verified - see the Next bullet.
 
 ## Done
+- **The problem-course quiz joins the battery; the bubble geometry gets one source -
+  2026-12-12** - entry:
+  docs/passes/pass-120-2026-12-12-the-problem-course-quiz-joins-the-battery-and-the-bubble-geometry-gets-one-source.md.
+  The user's overflow report ("Where may Black not play ... A, B or C?") is now proven
+  on-screen by the `campaign_quiz` battery row; full `--update-baseline` is green (26
+  rows, kana 44 pinned, no drift on the existing 25); `enwidth.py` owns PROBLEM_LO/HI/
+  WRAP/LINES and `rewrap.py` imports them - one geometry, one source.
 - **The overflow round - the English line count is English's own, not the Japanese one -
   517 reflows, 26 rephrasings, popup-clip shortening, lesson cascade, 2026-12-12** - entry:
   `docs/passes/pass-118-2026-12-12-overflow-round-the-english-line-count-is-english-s-own-not-the-japanese-one.md`.
@@ -629,3 +636,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-117-2026-12-12-name-doubling-re-record-corrected-the-save-read-is-literal-pool-and-the-memcpy-directions-were-reversed.md
 - docs/passes/pass-118-2026-12-12-overflow-round-the-english-line-count-is-english-s-own-not-the-japanese-one.md
 - docs/passes/pass-119-2026-12-12-the-rewrap-gate-joins-pytest-the-width-model-is-cp932-bytes-and-enwidth-is-the-authoritative-fit-check.md
+- docs/passes/pass-120-2026-12-12-the-problem-course-quiz-joins-the-battery-and-the-bubble-geometry-gets-one-source.md

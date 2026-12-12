@@ -68,6 +68,10 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     # lesson label box, the purple commentary bubble) - story text shipped EN via the
     # overlay; dialogue proven on screen pass 34
     "campaign_tutorial": ("tools/routes/campaign_tutorial.txt", [4760, 12040, 14640, 17760, 4000], ["800:0x0202A9A8:6"]),
+    # the problem-course quiz at the end of the tutorial: 39 'a' presses walk
+    # lesson 1-1's content into the A-C question (0x783220); f32000 is stable
+    # idle after full reveal (probe work/qa/quizprobe/r39, pass 120)
+    "campaign_quiz": ("tools/routes/campaign_tutorial.txt", [32000], ["800:0x0202A9A8:6"]),
 }
 
 Sheet = tuple[str, str, list[int], list[str]]  # name, route, shot frames, poke specs

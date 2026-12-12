@@ -12,7 +12,7 @@ meaning-changing cut.
 
 Bubble geometry (enwidth.py): the problem-course bubble is BUDGET=22
 half-width cells per line and at most MAXLINES=3 lines.  Widths are
-measured with enwidth.cols (cp932 + the 12-column player-name token), so a
+measured with enwidth.cols (cp932 + the 8-column player-name token), so a
 re-wrapped line is guaranteed to fit what the engine draws.
 
 Categories per slot:
@@ -37,9 +37,9 @@ import enwidth as E
 from slots import read_slots
 
 BREAK = E.BREAK          # ↓  (U+2193) line-break marker
-BUDGET = 22              # half-width cells per bubble line
-MAXLINES = 3             # bubble height in lines
-LO, HI = 0x7808E0, 0x7A5843   # problem region (enwidth.PROBLEM_LO/HI)
+BUDGET = E.PROBLEM_WRAP     # half-width cells per bubble line (enwidth is the source)
+MAXLINES = E.PROBLEM_LINES  # bubble height in lines
+LO, HI = E.PROBLEM_LO, E.PROBLEM_HI  # problem region
 SENT_END = ".!?"         # a break after these reads naturally
 
 SLOTS = os.path.join(TOOLS, os.pardir, "text", "EN", "slots.tsv")

@@ -11,10 +11,18 @@
 #         「1-1 / 関わりどまる」 (top right, 10 cells/line) and the PURPLE commentary
 #         bubble (「まずは」, 「囲」, 「これがスミ。」);
 #   f20200 f21200 f22240 lesson 1-2 「囲われ取る」, more purple bubbles.
-# NOTE (pass-14): none of this dialogue is in the extracted corpus - the campaign story
-# and tutorial commentary streams (blue bubble + purple bubble + lesson labels) have no
-# slot strings, so they stay Japanese in the EN build. The parlour / 問題コース choice
-# lists (75C600/75C618/75C640) and the analysis tables (75D120+) are NOT on this stretch.
+# f25604-f31454 the quiz window (appended pass 120): 39 'a' presses at
+# 150-frame spacing walk lesson 1-1's content into the A-C question
+# ("Where may Black not play (an illegal point): A, B or C?", 0x783220).
+# Probe work/qa/quizprobe/r39: the question is fully revealed by ~f31600
+# and stable through f33400; the campaign_quiz row shoots f32000, inside
+# that idle window.
+# NOTE (pass-120, replaces the pass-14 note): these streams ARE in the
+# extracted corpus now - the record + inline passes folded them in - and the
+# EN build renders the blue story bubble, the purple lesson commentary, the
+# lesson label box and the A-C quiz in English (on-screen probe 2026-12-12).
+# The parlour / 問題コース choice lists (75C600/75C618/75C640) and the
+# analysis tables (75D120+) are NOT on this stretch.
 # Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
 240 -
 2 a
@@ -32,6 +40,84 @@
 1600 -
 2 a
 200 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
 2 a
 148 -
 2 a
