@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-11: v0.6 PUBLISHED (tag v0.6 @ ac14749, BPS + notes verified); passes 114-116 closed - the 0x844x heart bytes kept, the small-glyph look-into answered (no smaller font exists), and the name-doubling look-into answered (feasible but not a blind patch, plans in docs/re/name-entry.md); NEXT: the user's picks on the small-glyph question AND the name-doubling plan)
+## Resume here (2026-12-12: v0.6 PUBLISHED (tag v0.6 @ ac14749); name-doubling RE COMPLETE - every patch site pinned by disasm + ramwp watchpoints and the relocation WRAM window 0x0202A9E0..F7 verified free during name entry (0 write + 0 read hits), findings in docs/re/name-entry-doubling.md; NEXT: build the bounded 6-fullwidth-char patch on a SCRATCH ROM + on-screen proof per the user's overnight "find a way, don't stop"; small-glyph question still awaits the user's pick)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
@@ -15,13 +15,17 @@
   repointed -> New Game / Continue, test pin 7384. Battery re-pin: options 3512->3762,
   server 2314->2675 - the only two rows that moved, the other 23 byte-stable; kana gate 43
   shots matches the pins; Mesen smoke green; fresh pairs eyeballed clean.
-- **Next**: two user picks. (1) The small-glyph question - pass 115 reported: no smaller glyph set
-  exists, the printer font is already at the CJK floor; A status quo (recommended) / B targeted
-  per-surface reduction / C full redesign. (2) The name-doubling plan - pass 116: the name holds 3
-  fullwidth chars (clamp `cmp #3` @ 0x08037012); doubling to 6 is feasible but NOT a blind patch
-  (the 4-slot input buffer is ~8 bytes short and the display/confirm counter-vs-NUL model is
-  unresolved); plans (a) full doubling / (b) halfwidth switch / (c) accept 3 are in
-  docs/re/name-entry.md.
+- **Next**: (1) The name-doubling IMPLEMENTATION - the RE is complete
+  (`docs/re/name-entry-doubling.md`): all ~6 patch sites pinned (bound `cmp #3` @ 0x08037012,
+  clamp `movs #3` @ 0x08037058, the input->confirmed / input->0x0202BE0 memcpys, the save read
+  @ 0x0803688D) and the relocation window `0x0202A9E0..F7` (= base+0x38) is verified free during
+  name entry (0 write + 0 read hits). The user's overnight order was "find a way, don't stop" -
+  so the bounded 6-fullwidth-char engine patch gets built on a SCRATCH ROM
+  (`tools/gfx_scratch.py` replay) and proven on-screen (type 6 chars -> OK -> save -> reload ->
+  rank record) BEFORE any ship thought. NOT shipped blind; published v0.6 stays untouched until
+  the scratch proof is green. (2) The small-glyph question still awaits the user's pick - pass
+  115: no smaller glyph set exists, the printer is at the CJK floor; A status quo (recommended)
+  / B targeted per-surface / C full redesign.
   Playtest round 5 on v0.6 (user testing). Gender toggle stays PARKED: the
   unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
   the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
