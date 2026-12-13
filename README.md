@@ -9,10 +9,10 @@ to build on: the text was extracted from the cart, translated, and re-inserted h
 in-game text drawn as graphics is redrawn here too. The result is a **single standalone patch** - no
 other patch needed.
 
-**v0.6** (2026-12-11): the game is playable start to finish in English. Every menu, story, lesson,
+**v0.7** (2026-12-13): the game is playable start to finish in English. Every menu, story, lesson,
 result and name-entry string is translated, and every piece of in-game text drawn as graphics is
-redrawn. Japanese remains only where it is decorative or functional by design - see *Still Japanese,
-on purpose*.
+redrawn; player names take up to six full-width characters. Japanese remains only where it is
+decorative or functional by design - see *Still Japanese, on purpose*.
 
 **Just want to play?** See [Install](#install). This repository holds no game data you can play.
 
@@ -23,11 +23,11 @@ mis-translated, attach a savestate if you can.
 
 1. Dump **Hikaru no Go 2 (Japan).gba** - 16 MiB, SHA-1
    `c2ba3a59aaa0a6f607d570500f4d085222869908`.
-2. Apply **`Hikaru-no-Go-2-English.bps`** from [Releases](../../releases). Any BPS patcher works
+2. Apply **`Hikaru-no-Go-2-English-v0.7.bps`** from [Releases](../../releases). Any BPS patcher works
    (LunarIPS, [`fliip/beat`](https://github.com/fliip/beat)).
 
-The current patch is 354,473 bytes, SHA-1 `725a8c5d92cc952007e09f40c1e25d94df9758e0`; it expects the
-   dump above and produces a ROM with SHA-1 `33f9a15e1c587a58355250c5b404612a03fe4f68` (crc32 `07307470`).
+The current patch is 352,160 bytes, SHA-1 `29577fc8351c9dbef064131212766b0ce071cbf2`; it expects the
+   dump above and produces a ROM with SHA-1 `6e16da7e2920e14fe985ca47ff2f53c1d1c1e733` (crc32 `2f391f2b`).
 The patch is self-verifying, so a wrong base fails loudly instead of semi-working.
 
 Japanese saves keep working: the save format is untouched by the patch.
@@ -38,7 +38,7 @@ Japanese saves keep working: the save format is untouched by the patch.
 |---|---|
 | Dialogue, story text, menus, system messages | Translated - every pointer-referenced string in the cart is English; the overlay (`text/EN/slots.tsv`) carries 7,384 slot overrides over 103 pointer tables plus the record and inline streams |
 | Text drawn as graphics (menu chrome, tabs, mode cards, panels, banners, marquee, story speaker cards) | Redrawn in English, 33 build stages |
-| Name entry | Latin A-Z grid with a whole `OK`; the kana-toggle pill is blanked (the keypad never switches to kana) |
+| Name entry | Latin A-Z grid with a whole `OK`, up to six full-width characters; the kana-toggle pill is blanked (the keypad never switches to kana) |
 | Match-record names | Western name order; honorifics dropped, so a character is `Hikaru`, never `Hikaru-kun` |
 | Title logo, brush-kanji name splashes, decorative background kanji | Left in Japanese (deliberate) |
 
@@ -72,9 +72,9 @@ python3 -X utf8 tools/shared/tools/bps.py make "rom/Hikaru no Go 2 (Japan).gba" 
 
 ## QA, so you know what was actually looked at
 
-- `tools/qa_shots.py` runs a scripted tour of 25 screens (title, mode select, management, records,
+- `tools/qa_shots.py` runs a scripted tour of 26 screens (title, mode select, management, records,
   options, the whole free-play match chain, the survival ladder, campaign story dialogue) on a real
-  mGBA run and diffs every shot against a measured baseline; all 25 are green on the released build.
+  mGBA run and diffs every shot against a measured baseline; all 26 are green on the released build.
 - `tools/smoke.py` boots the build in Mesen and checks that frames come out non-black.
 - Text round-trip is byte-exact: all 215 extracted text streams reassemble to the original bytes, so
   the patch cannot have shifted a table.
