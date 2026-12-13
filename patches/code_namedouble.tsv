@@ -1,0 +1,28 @@
+# pass 122: player-name doubling - 3 -> 6 full-width chars. RE + edit plan: docs/re/name-entry-doubling.md.
+# The name buffer (scene base 0x0202A9A8, +off below) grows from 4 glyph slots (base+6..+0xD, NUL +0xE)
+# to 6 slots (base+6..+0x11, NUL +0x12); the confirmed copy relocates off base+0xF..+0x17 (it collides
+# with the 6-slot input buffer) to base+0x38..+0x44 (6 slots + NUL = 13 B, a verified-free ramwp window).
+# Bound + clamp rise 3 -> 6 at BOTH increment sites; the two len-9 memcpy sites become len 13 and repoint
+# the confirmed operand base+0xF -> base+0x38; the post-commit backward scan (0x36F3C) follows the
+# relocation. Save format unchanged (the 13-byte name field already fits 6 glyphs). Every halfword below
+# was decoded with capstone and its old bytes matched against the base ROM before this row was written.
+#
+# site 1 (reset path, confirmed->input, 0x36848): src base+0xF -> base+0x38, len 9 -> 13
+223300	0f31	3831
+223302	0922	0d22
+# Dialog composition reader (0x36806): the OK-confirmation dialog displays the name via
+# r2 = base+0xF (0x36804 adds r2,r5,#0 -> r2=scene base; 0x36806 adds +0xF; bl 0x7afe4 composes
+# it with a gender-honorific suffix). Follows the relocation to base+0x38. The 9-site plan's only
+# missed confirmed reader - it left the dialog reading mid-input-buffer (slot-4 upper byte).
+223238	0f32	3832
+# site 2 (OK commit, input->confirmed, 0x36F2C): dst base+0xF -> base+0x38, len 9 -> 13
+225062	0f30	3830
+225066	0922	0d22
+# post-commit backward scan base (0x36F34): r4 = base+0xF -> base+0x38 (follows the relocation)
+225076	0f34	3834
+# increment+clamp site A (0x37012 bound, 0x37058 clamp): 3 -> 6
+225298	0328	0628
+225368	0320	0620
+# increment+clamp site B (0x36DD6 bound, 0x36DDA clamp, gated by bit-8 of r1): 3 -> 6
+224726	0328	0628
+224730	0320	0620
