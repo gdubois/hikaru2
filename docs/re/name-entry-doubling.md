@@ -1,14 +1,15 @@
 # Player-name doubling (3 -> 6 full-width chars): RE findings + patch plan
 
-Status: **RE core complete; data-flow tail NOT pinned - re-derive on-screen before any
-build.** The counter mechanism, buffer layout, relocation window and the wide-font answer
-are pinned (disassembly + mGBA watchpoints on `tools/routes/name_entry_type.txt`, base
-`0x0202A9A8`). Pass 117 re-derivation found the §4 "save read @ 0x3688D" is literal-pool
-bytes, memcpy site 1's direction is reversed from its label, and memcpy site 2 writes
-confirmed (not `0x0202BE0`) with an unpinned source. Do NOT patch from §4/§5 as previously
-written - pin the tail on-screen first (pass 116: never ship blind). The "find a way"
-deliverable stands: the path, the free window and the verified replacement encodings are
-proven; the build is gated on that re-derivation.
+Status: **RE core + data-flow tail pinned (pass 121); what remains is the scratch build +
+on-screen proof, not more RE.** The counter mechanism, buffer layout, BOTH increment+clamp
+sites, both memcpy sites (site 2's source now proven = the input buffer), the NUL-driven
+validator, the fixed-13-byte save write, the free relocation window and the wide-font answer
+are pinned (disassembly + mGBA watchpoints on `tools/routes/name_entry_type.txt` /
+`name_commit.txt`, base `0x0202A9A8`). Pass 117's warnings stand where they apply (the §4
+"save read @ 0x3688D" is literal-pool bytes; memcpy site 1's direction is reversed from its
+label); pass 121 re-derived the real tail on-screen and it is in §4. Patch from the pass-121
+pins, never the stale §4/§5 text. The build is gated on the scratch-ROM on-screen proof
+(§6), never analysis alone (pass 116).
 
 User asks this session (2026-12-12, user asleep, pre-approved "find a way, document as
 you go"): (1) is the player name wide or thin? (2) allow twice as many characters.
@@ -76,28 +77,43 @@ Empirically mapped with ramwp write-watchpoints on `base+0x18` during `name_entr
   its field values (0xe/6/4) are the cursor-to-OK position and are length-independent,
   but this coupling must be re-verified on-screen after the bound change.
 
-## 4. Save + display readers (PARTIALLY pinned - pass 117 corrections)
+## 4. Save + display + commit copies (pinned - pass 121)
 - **Save field**: `u32 rating + name[13] + 3 bytes` stride (`engine-patches.md:146`). The
   name field is **13 bytes = 6 full-width chars (12 B) + NUL** - it ALREADY has room for 6.
   Doubling does NOT change the save format and does NOT break old saves.
-- **Save read - cited address WRONG, re-derive.** The earlier "save read @ `0x3688D`" is
-  literal-pool bytes, not code: `0x3688C` holds u32 `0x0868830C` (a code pointer for the
-  `0x36888` block); `0x3688D`/`0x3688E` are its interior bytes. There is NO pinned len-13
-  confirmed-read site, and NEITHER memcpy below writes `0x0202BE0` (that address is
-  `base+0x1238`, outside the scene block). Where the saved name is actually read from is
-  UNPINNED - re-derive the real save path on-screen before relying on it.
+- **The persistent/save copy is a fixed 13-byte write at accept time** (pin: ramwp
+  write-watchpoint on `0x0201B750:13`, armed from f1150 on `name_commit`, 13 hits all at
+  f=1473). Offsets `0-5` get the glyphs (`82 CA` x3 for the 3-char route), `6-11` get `00`,
+  offset `12` gets `0x0B`. The writer copies a FIXED 13 bytes (the whole `name[13]` field),
+  not a NUL-driven length - **13 B fits 6 glyphs, so NO save-side length patch.** (The
+  earlier f1330-armed run that "only caught +09..+0C" was truncated output; the f1150-armed
+  run shows all 13 offsets land at f1473.) The cited "save read @ `0x3688D`" remains
+  literal-pool bytes, not the writer.
+- **Save writer = a printf/string-format-family helper**, not a bare memcpy: pc `0x38258`
+  is `bl 0x7a79c` (the `0x7a79c`/`0x7a7c8`/`0x7a7fc` family: stack-buffer indirection over
+  `0x7a5a4`/`0x7a620`/`0x7a4ec`). The name source register is `r9` (`mov r1, r9` at
+  `0x38256`). Whether `r9` is the scene confirmed buffer (`base+0xF`, which the patch
+  relocates) or the input buffer (`base+6`, which stays) is NOT cheaply pinnable by static
+  disasm - **verify empirically in the scratch build**: if the name survives
+  save -> reload -> rank record after the relocation, the source is fine; if it breaks,
+  repoint `r9`'s setup to the new confirmed offset.
 - **The two len-9 `0xa460` copies** (`0xa460` = `memcpy(dst=r0, src=r1, n=r2)`, pinned):
   - Site 1 `0x36848`: `r0=base+6`, `r1=base+0xF`, len 9 -> **confirmed -> input**. The
     earlier "input->confirmed" label is backwards. Reached under `cmp r0,#0` (`0x3683c`),
     so it is a restore/reset path, NOT the OK commit.
-  - Site 2 `0x36F2C`: `r0=r6+0xF=base+0xF` (confirmed), `r1=r4`, len 9 -> **r4 ->
-    confirmed**, then a backward scan loop (`0x36F3C`-`0x36F6A`) walking glyph slots and
-    zeroing any pair matching `0x81 0x40`. The earlier "input->0x0202BE0 second store"
-    note has the wrong destination (it writes confirmed, `base+0xF`); `r4`'s origin is
-    unpinned (plausibly the input buffer, given the commit context - verify on-screen).
-- **Display**: believed to render the buffer until NUL; the box fits ~5-6 full-width chars.
-  Whether it is counter-driven or NUL-driven is NOT pinned (§3's counter is counter-driven;
-  the display may differ). Re-derive on-screen.
+  - Site 2 `0x36F2C`: `r0=r6+0xF=base+0xF` (confirmed), `r1=r4`, len 9 -> **input ->
+    confirmed**. `r4` is NOW PINNED = the input buffer: the f=1334 commit-copy watchpoint
+    hit registers show `r4=0x0202A9AE = base+6`. (Pass 117's "unpinned r4" is closed; the
+    "reversed direction" note was about site 1, not site 2.) Followed by a backward scan
+    loop (`0x36F3C`-`0x36F6A`) zeroing any glyph pair matching `0x81 0x40`.
+- **Validator + display are NUL-driven, and there is NO per-frame display reader** (pin:
+  ramwp read-watchpoint on the input buffer `0x0202A9AE:9`, full capture; the idle window
+  f1203-1333 = a SINGLE validator pass at f1203, PCs `0x040EBC/EFA/FAE/FB0/FF4` +
+  `0x043286`, then nothing until the dialog). The validator loop (`0x040EE0` region) is
+  NUL-terminated (`cmp r0,#0`/`beq` ends the glyph scan), so it needs NO length patch.
+  `0x07B0A0`/`0x07E010` are generic `strlen`/`memcpy` helpers, not name renderers. The
+  on-screen name composes/validates per keystroke + one final pass, so a 6-char name reaches
+  the same NUL-driven path - the only display question left is the BOX/tile width (§6).
 
 ## 5. Patch plan (the "way")
 Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
@@ -112,35 +128,58 @@ Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
    to `0x0202BE0`, which later scenes and the rank record read), so name-entry freedom is
    the whole requirement. Confirmed copy lands at `base+0x38..+0x44` (6 slots + NUL =
    13 B); relocate the input NUL to `+0x12`.
-2. **Raise the bound**: `0x37012` `cmp r0,#3` -> `cmp r0,#6` (bytes `03 28` -> `06 28`).
-3. **Raise the clamp value**: `0x37058` `movs r0,#3` -> `movs r0,#6` (bytes `03 20` -> `06 20`).
-4. **Repoint the confirmed-copy readers/writers** to the new confirmed location - but
-   FIRST re-derive the tail (§4): the `0x3688D` "save read" cited here is literal pool and
-   does not exist; site 1 is confirmed->input (a reset path), site 2 is r4->confirmed with
-   an unpinned `r4`; the real save-read site is unpinned. Once pinned:
-   - Site 1 `0x36848` (confirmed->input): update the `base+0xF` src operand -> new
-     confirmed offset, and len 9 -> 13.
-   - Site 2 `0x36F2C` (r4->confirmed): len 9 -> 13, and re-examine the scan loop's slot
-     walk (counter-driven off `r5`, so it may follow a raised bound - verify).
-   - Save-read: locate the real site; if it reads a persistent copy that does not move,
-     NO patch; if it reads the scene confirmed buffer, repoint to the new offset.
+2. **Raise the bound** (site A): `0x37012` `cmp r0,#3` -> `cmp r0,#6` (bytes `03 28` ->
+   `06 28`).
+3. **Raise the clamp value** (site A): `0x37058` `movs r0,#3` -> `movs r0,#6` (bytes
+   `03 20` -> `06 20`).
+3a. **Raise the SECOND increment+clamp site** (pass 121). The char-input handler has TWO
+    increment+clamp paths on the same counter `[r6+0x18]`, both capping at 3. The second is
+    gated by bit-8 of `r1` (test at `0x36DC8`):
+    ```
+    036dcc: ldrb r0, [r6, #0x18] ; 036dce adds #1; 036dd0 strb -> counter++
+    036dd6: cmp r0, #3           ; 03 28   <- SECOND BOUND
+    036dd8: ble 0x36e74          ; counter <= 3 -> skip clamp
+    036dda: movs r0, #3          ; 03 20   <- SECOND CLAMP VALUE
+    036ddc: strb r0, [r6, #0x18] ; counter = 3
+    ```
+    Raise BOTH: `0x36dd6` `03 28` -> `06 28`, `0x36dda` `03 20` -> `06 20`. Missing this
+    re-caps the counter at 3 whenever the second path fires.
+4. **Repoint the confirmed-copy readers/writers** to the new confirmed location
+   (`base+0x38`). The tail is pinned (§4), so this is now a mechanical operand update:
+   - Site 1 `0x36848` (confirmed->input, the reset path): src operand `base+0xF` ->
+     `base+0x38`, len 9 -> 13.
+   - Site 2 `0x36F2C` (input->confirmed, the OK commit; `r4`=input PROVEN): dst operand
+     `base+0xF` -> `base+0x38`, len 9 -> 13. Re-examine the backward scan loop's slot walk
+     (`0x36F3C`-`0x36F6A`, counter-driven off `r5`) - it may follow a raised bound; verify.
+   - Save writer (`0x38258`, source `r9`): if `r9` points at the scene confirmed buffer,
+     repoint its setup to `base+0x38`; if it reads the input buffer or a non-moving
+     persistent copy, NO patch. Decide empirically in the scratch build (§4, §6).
    - Any NUL-scan read: the input NUL moves to `+0x12`.
 5. **Re-verify the overflow path** (`0x37016..+0x5a`): the cursor-to-OK fields should still
    be correct at press 7; confirm on-screen.
 6. **No save-format change, no old-save breakage** (the 13-byte field already fits 6).
 
-## 6. Risks / why not shipped blind
+## 6. Risks / the scratch-build gate
 - The relocation window `0x0202A9E0..+0xF7` is **verified free during name entry** (0 write
   hits, 0 read hits - §5.1); the confirmed buffer is only live there, so cross-scene freedom
   is not required. This was the gating risk and it is now closed.
-- ~6 coupled code sites; a wrong offset corrupts the name or crashes name entry.
-- The overflow-path coupling (cursor-to-OK) must be re-checked on-screen after the bound
-  change.
-- This is a bounded patch with the core mechanism proven, but the §4 data-flow tail is NOT
-  pinned: pass 117 found the cited save-read address is literal pool, site 1's direction is
-  reversed from its label, and site 2's destination/`r4` are wrong/unpinned. Re-derive the
-  tail on-screen, then prove the result on a scratch ROM with shots (name entry typing 6
-  chars, OK, save, reload, rank record). NEVER ship on analysis alone (pass 116).
+- The §4 data-flow tail is now PINNED (pass 121): BOTH increment+clamp sites, both memcpy
+  sites (site 2's source = the input buffer, proven), the NUL-driven validator, and the
+  fixed-13-byte save write. The patch is a bounded, concrete set of byte edits (§5).
+- Remaining unknowns are EMPIRICAL, resolved by the scratch-ROM on-screen proof, NOT by more
+  static RE:
+  1. **Box/tile width + render mode**: does the name box RENDER 6 full-width glyphs (and is
+     the on-screen glyph list counter-driven or NUL-driven)? The validator is NUL-driven
+     (§4), but the per-frame glyph render was not directly observed - a shot of a typed
+     6-char name answers it.
+  2. **Save source `r9`**: does the name survive save -> reload -> rank record after the
+     confirmed-buffer relocation? (§4.)
+  3. **Overflow-path coupling** (cursor-to-OK, `0x37016..+0x5a`): correct at press 7 after
+     the bound change? (§3.)
+- ~6 coupled code sites; a wrong offset corrupts the name or crashes name entry. Build on a
+  SCRATCH ROM, prove on-screen (type 6 chars -> OK -> save -> reload -> rank record) with
+  shots. NEVER ship on analysis alone (pass 116). Published v0.6 stays untouched until the
+  scratch proof is green.
 
 ## Method (reusable)
 - ramwp write-watchpoint on the counter (`base+0x18`) during `name_entry_type` pins the
