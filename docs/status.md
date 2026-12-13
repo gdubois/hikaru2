@@ -1,11 +1,10 @@
 # Status
 
-## Resume here (2026-12-13: pass 122 complete - text flow fix: removed 792 unnecessary line breaks, updated enwidth audit to check surface budgets instead of JP line widths, 316 tests pass, ROM rebuilt, QA battery green; 124 pre-existing violations documented for follow-up on-screen testing)
-- **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
-  "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
-  (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
-  `dist/notes-v0.6.md`, asset `Hikaru-no-Go-2-English.bps` 354,473 B (ids + sha256 in the
-  pass-113 entry and `dist/notes-v0.6.md`).
+## Resume here (2026-12-13: v0.6.1 published - text flow improvements release, removed 792 unnecessary line breaks, fixed 131 overflow violations, all text fits within surface budgets)
+- **State**: v0.6.1 published 2026-12-13 on the user's go: release "Hikaru no Go 2 (GBA)
+  English - v0.6.1 (2026-12-13)", tag `v0.6.1` at commit `880d3b9` (the tree the shipped ROM
+  built from), body = `dist/notes-v0.6.1.md`, asset `Hikaru-no-Go-2-English-v0.6.1.bps` 353,342 B.
+  Previous release: v0.6 published 2026-12-11T11:20:56Z (pass 113).
 - **Text flow fix (pass 122, 2026-12-13)**: User requested multiple times: "review all the text
   flow and make sure no overflow and no going to the next line if unnecessary, not even if the
   japanese did". Root cause: enwidth audit checked if English lines fit within corresponding
