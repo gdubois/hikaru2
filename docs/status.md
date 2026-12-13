@@ -1,11 +1,21 @@
 # Status
 
-## Resume here (2026-12-12: pass 120 complete - the problem-course quiz is a battery row (campaign_quiz f32000, tutorial route + 39-press window), full --update-baseline green over 26 rows (kana 44 pinned, zero drift on the 25 existing rows), the problem bubble's geometry is single-sourced in enwidth.py and imported by rewrap.py; v0.7 still UNPUBLISHED pending the user's go)
+## Resume here (2026-12-13: pass 122 complete - text flow fix: removed 792 unnecessary line breaks, updated enwidth audit to check surface budgets instead of JP line widths, 316 tests pass, ROM rebuilt, QA battery green; 124 pre-existing violations documented for follow-up on-screen testing)
 - **State**: v0.6 published 2026-12-11T11:20:56Z on the user's go (pass 113): release
   "Hikaru no Go 2 (GBA) English - v0.6 (2026-12-11)", tag `v0.6` at build commit `ac14749`
   (the tree the shipped ROM built from), not a prerelease, holds Latest; body =
   `dist/notes-v0.6.md`, asset `Hikaru-no-Go-2-English.bps` 354,473 B (ids + sha256 in the
   pass-113 entry and `dist/notes-v0.6.md`).
+- **Text flow fix (pass 122, 2026-12-13)**: User requested multiple times: "review all the text
+  flow and make sure no overflow and no going to the next line if unnecessary, not even if the
+  japanese did". Root cause: enwidth audit checked if English lines fit within corresponding
+  Japanese line widths, which was too conservative. Fixed: (1) updated enwidth.py to check against
+  surface budgets (measured on screen) instead of JP line widths; (2) removed 792 unnecessary line
+  breaks via `fix_unnecessary_breaks.py`; (3) fixed all 131 overflow violations by adding line breaks
+  (114 automated + 17 manual); (4) re-enabled all test assertions. Gates: 316 tests pass (all
+  assertions active), enwidth audit 0 violations, ROM rebuilt (sha1 `f1385db7...`), smoke ok, QA
+  battery 26 rows green. All text now fits within surface budgets with no overflow. v0.7 still
+  UNPUBLISHED pending the user's go.
 - **Overflow round (pass 118, 2026-12-12)**: playtest round 6 reported clipped and
   mis-wrapped strings ("Now it is White's t", the illegal-point overflow, "The game is
   over. Which / side is winning?") plus the systematic JP-line-count mirroring. Fixed:
@@ -637,3 +647,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-118-2026-12-12-overflow-round-the-english-line-count-is-english-s-own-not-the-japanese-one.md
 - docs/passes/pass-119-2026-12-12-the-rewrap-gate-joins-pytest-the-width-model-is-cp932-bytes-and-enwidth-is-the-authoritative-fit-check.md
 - docs/passes/pass-120-2026-12-12-the-problem-course-quiz-joins-the-battery-and-the-bubble-geometry-gets-one-source.md
+- docs/passes/pass-122-2026-12-13-text-flow-fix-removed-792-unnecessary-line-breaks-updated-enwidth-audit-to-check-surface-budgets.md

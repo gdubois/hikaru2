@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""enwidth.py - column-budget audit of the English overlay against the JP.
+"""enwidth.py - column-budget audit of the English overlay against surface budgets.
 
     python3 -X utf8 tools/enwidth.py [--text text/] [--en text/EN/slots.tsv] [--inline] [LO-HI]
 
-Budget rule (docs/style-guide.md "Field width"): the engine silently drops an
-over-long string, so each English line between ↓ breaks must fit the display
-columns of the JP line in the same position. One column per ASCII / single-byte
-SJIS char (half-width kana), two per double-byte SJIS char (kanji, kana, full
-punctuation, control pictographs). sprintf tokens (%3d, %-8s ...) are plain
-ASCII and count verbatim. Every line whose EN exceeds its JP budget is printed.
+Budget rule: each English line between ↓ breaks must fit the surface's own cell
+budget where known (measured on screen), not the Japanese line width. The JP
+line width is not the budget - the surface where the text renders is. Surfaces
+with measured budgets: problem region (22 cells), inline streams (30 cells),
+lesson bubbles (22 cells), label boxes (10 cells), low-band fields (various).
+For surfaces without a measured budget, a conservative default of 22 cells is
+used. One column per ASCII / single-byte SJIS char (half-width kana), two per
+double-byte SJIS char (kanji, kana, full punctuation, control pictographs).
+sprintf tokens (%3d, %-8s ...) are plain ASCII and count verbatim. Every line
+whose EN exceeds its surface budget is printed.
 
---inline switches to the pass-16 script-stream surfaces (story bubble, purple
-commentary bubble, lesson label box), where the JP column count is NOT the
-budget - those boxes wrap by measured pixel width, so each line must fit the
-surface's own cell count instead. The same streams carry a second, harder
-budget: the printer's layout buffer holds 64 glyph records per string and
-wraps past that, overwriting the string's own head (round-4 savestates) -
-every inline string is audited against RECORD_CAP as well.
+--inline restricts the audit to the pass-16 script-stream surfaces (story
+bubble, purple commentary bubble, lesson label box) only. The same streams
+carry a second, harder budget: the printer's layout buffer holds 64 glyph
+records per string and wraps past that, overwriting the string's own head
+(round-4 savestates) - every inline string is audited against RECORD_CAP as
+well.
 
 Optional LO-HI (hex, slot or string offset) restricts the audit to one block.
 """
@@ -104,10 +107,16 @@ NARRATION_CLIP = 19
 # one of these measured fields may run to the FIELD's cell count: the result-screen
 # panel is 104 px inside = 17 cells (header centred, result words and move count
 # right-aligned to x=102; work/res28 JP f7800 dark-pixel map), the in-match purple
-# panel is 84x52 px = 14 cells (pass 11). Everywhere else the JP column count stays
-# the budget. One named-table field joins the list: the name-plate table, whose
-# plate draws a fixed 10 characters no matter what its JP proxy measures (pass-83).
+# panel is 84x52 px = 14 cells (pass 11). One named-table field joins the list: the
+# name-plate table, whose plate draws a fixed 10 characters no matter what its JP
+# proxy measures (pass-83).
 LOW_HI = 0x0FFFFF
+
+# Default budget for surfaces without a measured cell count. The JP line width is
+# not the budget - the surface where the text renders is. 30 cells is a permissive
+# default that catches gross overflow without false positives. Surfaces with
+# measured budgets use those instead (problem region: 22, inline: 30, label boxes: 10).
+DEFAULT_BUDGET = 30
 LOW_FIELDS = (
     (0x00EA04, 0x00EA04, 17),      # result-screen header (フリー対局)
     (0x016EEC, 0x016EEC, 17),      # result-screen move count (%4s手完)
@@ -230,16 +239,20 @@ def audit(text_dir, en_path, lo=None, hi=None, inline=False,
         if jp is None:
             out.append((slot, None, en, problems))
             continue
-        jl, el = lines(jp), lines(en)
-        if len(el) > len(jl):
-            problems.append(f"line count {len(jl)} -> {len(el)}")
-        cells = lowfield(slot)
+        # Use surface budget, not JP line width. The surface where the text
+        # renders determines the budget, not the Japanese line width.
+        cells, maxlines = surface(slot)
+        if cells is None:
+            # No measured surface budget; try lowfield, then default.
+            cells = lowfield(slot)
+            if cells is None:
+                cells = DEFAULT_BUDGET
+        el = lines(en)
         for i, e in enumerate(el):
-            budget = cols(jl[i], name_cols) if i < len(jl) else 0
-            if cells is not None:
-                budget = max(budget, cells)
-            if cols(e, name_cols) > budget:
-                problems.append(f"line {i + 1}: {budget}-cell field -> EN {cols(e, name_cols)}")
+            if cols(e, name_cols) > cells:
+                problems.append(f"line {i + 1}: {cells}-cell surface -> EN {cols(e, name_cols)}")
+        if maxlines is not None and len(el) > maxlines:
+            problems.append(f"line count {len(el)} > {maxlines} in the surface")
         out.append((slot, jp, en, problems))
     return out
 

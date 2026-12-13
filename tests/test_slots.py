@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7384
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "d2d597cef8967a439f72ec478295bcb7b2a1b0041203daf5930ae8c43bc70a0c"  # 2026-12-12: pass-118 - overflow round: 517 problem-region reflows + 26 rephrasings + popup-clip shortening + 7C3384 lesson reflow + 5 CLIP line-count fixes (0x7A59E0..0x7A5E60, top/bottom edge cascade); 7384 rows, grammar unchanged
+        "9bac73902afcdeb1481194a900cf1da53d94dca5f00f412f75bda54a18b84452"  # 2026-12-13: pass-122 - removed 792 unnecessary line breaks + fixed 131 overflow violations by adding line breaks; 7384 rows, grammar unchanged
 
 
 
