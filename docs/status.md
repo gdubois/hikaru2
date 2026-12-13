@@ -1,6 +1,21 @@
 # Status
 
-## Resume here (2026-12-13: pass 126 complete - tools/rebalance.py repacked 846 multi-line slots at word boundaries inside measured surface budgets (JP line ends carry no weight), baselines re-pinned 26 pixel rows + kana 46 shots, smoke green; TWO SUBAGENTS RUNNING: NarrowName (name renders narrow like body text: atlas repaint + per-object advance) and NameFieldLeft (name-entry run start moved left in the pill) - they own the next passes 127/128; v0.7 remains the published release until a new patch round closes)
+## Resume here (2026-12-13: pass 128 complete - the narrow-name RE artifacts are committed: the wide-art premise is VOID (the name is body art at a 14 px pitch; blit fn 0x726C + caret lsls 0x37106 pinned; the per-surface pitch writer is NOT pinned, follow-up RE is the pass-129 candidate); pass 127 (name run left-anchored) committed 2e7b96e and integration-verified (battery 26/26 + smoke green on the same bytes); v0.7 remains the published release until a new patch round closes)
+- **Narrow-name RE (pass 128, 2026-12-13)**: the name renders the SAME 8x8 4bpp art as
+body text - "wide" is the 14 px pitch only, so the fix is advance-only and the atlas
+repaint must NOT be built. Pinned: blit fn ROM 0x726C via the 0x0201C7A0 record
+family, carrier blob contiguous at delta 0xF445E0, caret synthesis 0x370F4-0x3710C
+(lsls @ 0x37106). Blocker: the per-surface pitch writer is unpinned (+0x11C advance
+hypothesis unconfirmed; the two u16==14 EWRAM sites are init-zeroed). Record §9 of
+docs/re/name-entry-doubling.md; tool tools/gfx_carrier_map.py. Entry:
+`docs/passes/pass-128-...-pitch-writer-stays-unpinned.md`.
+- **Name run left-anchored (pass 127, 2026-12-13)**: the user's "the beginning of the
+entry field, with the cursor has to be moved left within the pill" - template x
+origin + caret base shifted one pitch left (0x6FB5BC / 0x37108); stage line
+patches/code_namefield.tsv + build.py stage 35. Gates 317/10 green at commit
+2e7b96e; build sha1 ae5a86f... 35 gfx stages; smoke ok; integration battery 26/26
+rows + kana 46 match the same bytes. Entry:
+`docs/passes/pass-127-...-and-the-caret-base.md`.
 - **Text-flow rebalance (pass 126, 2026-12-13)**: playtest rounds on v0.7 kept reporting
 JP-broken English lines (classroom dialogue, tutorial bubbles). `tools/rebalance.py` repacks
 every multi-line slot under measured per-surface budgets (story 30 / lesson 22 / label 10;
@@ -67,8 +82,11 @@ Smoke ok. One-off pass-122 fixers moved to `tools/oneoff/`. Entry:
   26-cell briefing bubble). Dialogue-flow audit: `enwidth.py` default + `--inline` both
   report **0 over-budget slots corpus-wide**; rewrap 754/754 ok; textfit CLIP=0. No text
   changed, so the pass-118 build (sha1 `37c19498...`) and its battery/smoke results stand.
-- **Next**: (1) Playtest round 7 on the v0.7 build (the user has the BPS on the release page;
-  the local build is `build/Hikaru no Go 2 (English).gba`, sha1 `6e16da7e...`). (2) The
+- **Next**: (1) The narrow-name pitch-writer follow-up (pass-129 candidate): trace the
+blit caller through the 0x0201C7A0 record table or watchpoint the pill printer object's
+x field; patch shape in docs/re/name-entry-doubling.md §9; scratch-proven or blocked.
+(2) Playtest round 7 on the v0.7 build (the user has the BPS on the release page;
+the local build is `build/Hikaru no Go 2 (English).gba`, sha1 `6e16da7e...`). (3) The
   small-glyph question still awaits the user's pick - pass 115: no smaller glyph set exists,
   the printer is at the CJK floor; A status quo (recommended) / B targeted per-surface /
   C full redesign. Gender toggle stays PARKED: the unselected pill kanji draws from shared
@@ -676,3 +694,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-125-2026-12-13-v0-7-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-126-2026-12-13-the-corpus-rebalance-repacks-846-multi-line-slots-at-word-boundaries-inside-proven-surface-budgets.md
 - docs/passes/pass-127-2026-12-13-the-name-run-is-left-anchored-at-the-template-x-origin-so-the-shift-patches-the-template-byte-and-the-caret-base.md
+- docs/passes/pass-128-2026-12-13-the-wide-name-art-premise-is-void-the-name-renders-body-art-at-a-14-px-pitch-the-blit-fn-and-caret-are-pinned-and-the-pitch-writer-stays-unpinned.md

@@ -214,3 +214,44 @@ Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
   1 clamp snap). Route header already documented the empirical slot layout.
 - disasm.py from a watchpoint-pinned address (known instruction boundary) avoids the
   literal-pool desync that plagues function-start disassembly of this engine's code.
+
+## 9. Pass 126B (2026-12-13): the name is WIDE by pitch only - the wide-art premise is void
+Status: **BLOCKED for the patch** on one unknown (the per-surface pitch writer); the art
+repaint half of the plan is unnecessary and must not be built. All addresses below are
+FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP base.
+
+- The on-screen name glyphs are the SAME 8x8 4bpp art as body text. The ink bbox of a
+  pill glyph is ~10 px wide (8 px art + shadow) at a 14 px pitch (column runs of the
+  f1400 shot: 10-wide blocks, pitch 14 = the caret constant). The "fullwidth Latin gets
+  wide art" premise from the scout pass is wrong: nothing in the pipeline scales or
+  swaps glyph art per code class; the printer blits a source block unchanged
+  (palette-remapped) and the *pitch* is the only wide/narrow knob.
+- Blit fn: ROM 0x726C (dispatched through the 0x0201C7A0 28-byte object-record family;
+  no direct bl exists, IWRAM maintenance at IWRAM 0x4270/0x43EA reads record+0xc).
+  Per-object path flag = bit7 of rec[+0xc]*4 + 0x0201C7A0 + 0x7c (read at 0x72A8):
+  set -> 0x7358 path (64 B source block, runtime palette remap +base from [sp+0x84]),
+  clear -> 0x72AE path. Blit mailbox = IO 0x040000D4 (src/dst/len at +0/+4/+8, start
+  bit 0x80000000 at +8), VRAM dst 0x06000000+off.
+- Scene-start carrier: the name-entry scene preloads the whole Latin glyph set into the
+  printer tile area (VRAM 0xC000+) from ONE contiguous ROM blob: verified delta
+  ROM 0xF445E0 + vram_off on three anchors (VRAM 0x6BA->ROM 0xF44C9A, 0x6E0->0xF44CC0,
+  0x708->0xF44CE8), inside the 0xF447D0 740-block record of graphics.md. Tool:
+  tools/gfx_carrier_map.py map|shape|sheet (shape-search superset direction is
+  ink-subset-of-tile; an earlier inverted variant was void - it matched empty tiles).
+- Caret/field write (pill): 0x370F4-0x3710C confirmed = x = 0x90 + col*7*2, i.e. the
+  14 pitch is synthesized as (col*7)<<1 at 0x37102-0x37106. Narrowing the pill caret =
+  drop the lsls r1,r1,#1 halfword at file 0x37106 (col*14 -> col*7).
+- NOT pinned (the blocker): where the per-surface 14 pitch / object advance is written
+  for the pill, HUD/result/card name rows. The +0x11C i16 advance object-field
+  hypothesis is unconfirmed: the only two EWRAM u16==14-with-line-height sites
+  (0x02030080, 0x020322D8) are zero-filled by the 0x00A4CC memset at scene init
+  (f776/777), never written 14 during entry. Plate-spec table 0x6C2F00 16 B rows: the
+  +8 field varies with cell count (10/10/19/14/11) - row geometry, not pitch.
+  Next RE step (bounded): trace the blit caller through the 0x0201C7A0 record table
+  (record+0xc flag selects path; the caller computing per-glyph x = col*14 for the
+  name surfaces is the patch-site family), or resolve the pill printer object pointer
+  ([scene+0x30] did not hold a pointer in the f1400 dump) and watchpoint its x field.
+- Patch shape when found: for every name surface (pill, HUD/result/card rows) replace
+  the *2/14 pitch immediate with 7 and move the caret lsls at 0x37106 with it;
+  body text objects keep 7. No gfx stage is needed (art identical); do NOT build the
+  atlas-repaint TSV - there is nothing wide to repaint.
