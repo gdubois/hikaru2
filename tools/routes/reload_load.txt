@@ -1,0 +1,17 @@
+# reload_load: --sav boot -> menu -> FREE GAME -> LOAD. Probe whether LOAD opens a save
+# file select that draws the player name (the saved 6-W name) - the post-reload proof.
+240 -
+2 start
+400 -
+2 a
+400 -
+2 start
+500 -
+2 down
+60 -
+2 a
+500 -
+2 down
+60 -
+2 a
+700 -

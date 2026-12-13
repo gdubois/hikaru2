@@ -1,0 +1,17 @@
+# reload_freeplay_name: boot with --sav (save-loaded copy) -> main menu -> FREE GAME ->
+# ニューゲーム -> 対局相手選択 (opponent select). The opponent select's "me" row draws the
+# player name; with the save loaded it should read the saved 6-W name, proving the name
+# persists across reload. Prefix = bootflow_save (splash->title->menu via start/a/start).
+240 -
+2 start
+400 -
+2 a
+400 -
+2 start
+500 -
+2 down
+60 -
+2 a
+500 -
+2 a
+600 -

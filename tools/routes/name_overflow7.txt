@@ -1,0 +1,49 @@
+# name_overflow7: 6-char name + a 7th keypress - exercises the overflow path that the
+# name_commit6 happy path never reaches. RE: docs/re/name-entry-doubling.md (bound 6, so
+# press 7 -> composer writes the glyph to base+0x12 (the NUL slot) BEFORE the counter
+# increments to 7 and the overflow path fires (cursor-to-OK fields + clamp counter back
+# to 6). The original 3-char engine had a spare 4th slot (bound 3, buffer 4 slots) to
+# absorb the over-type write; this patch's buffer is exactly 6 slots, so press 7 writes
+# past slot 5. This route proves whether that write corrupts the on-screen name or the
+# buffer. Prefix = name_commit6.txt through char#6 (f1256); then one extra press + idle.
+# Frame map: char#6 pressed f1256 (settled ~f1258); 16 idle -> f1274; 7th press f1274;
+#   idle to f1420. Shots: f1260 (6-char baseline), f1300/f1340/f1370/f1400 (post-press).
+# Command: python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" \
+#   --frames 1430 --route tools/routes/name_overflow7.txt \
+#   --shot 1260,1300,1340,1370,1400 --probe 1300 --dump vramfull:0:131072=work/proof/ovr_vram.bin
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+26 -
+38 -
+30 -
+30 -
+20 -

@@ -181,6 +181,33 @@ Goal: 6 full-width chars. Buffer must grow from 4 slots (8 B) to 6 slots (12 B).
   shots. NEVER ship on analysis alone (pass 116). Published v0.6 stays untouched until the
   scratch proof is green.
 
+## 7. Proof verdict + F1 (pass 124, 2026-12-13)
+- The six-step scratch proof is GREEN (subagent, shots under `work/qa/namedouble/`): 6 glyphs
+  render, OK dialog reads 6, save+reload keeps the name (file-select row 2 draws it), 3-char
+  regression clean, press 7 clamps at 6. Rank record caveat: a cold-boot rankrec draws the
+  engine default name row identically on UNPATCHED v1 with proper saves - engine-internal, not
+  patch-caused; the reproducible on-screen saved-name display is the file-select row 2. Raw
+  exit-writeback savs are rejected by the game's own LOAD validation (engine flash requirement,
+  same on v1) - savs for reload proof must come from a cold-SRAM commit run.
+- **F1 halfword (adopted)**: `patches/code_namedouble.tsv` addr 225066 (`0x36F2A`, site-2
+  memcpy len) is `0c22` (movs r2,#12), NOT the plan's `0d22` (#13). With #13 an overflow
+  press-7 pair (`82 76` at input+0x12/+0x13) copies past the 6-glyph field into SRAM offset
+  10525 - the live trailing id-pair byte of the same 20-byte record (pass-32) - and the
+  corrupted save is REJECTED at LOAD (v1-era `ovr7.sav`: 10525=`76`, rank record blank).
+  With #12 the strlen-driven save writer (source pinned: `0x07B0A8` reads input+0x12 at
+  f1543) terminates at 6 glyphs and appends the terminator: overflow save clean (10525=`00`),
+  6-char save+reload intact. One halfword; both increment+clamp sites and all other TSV rows
+  untouched. Coordinator rebuild after F1 = sha1 `6e16da7e...`, byte-identical to the proven
+  scratch2.
+- Residual cosmetic: between press 7 and the scene reset a clipped 7th glyph flashes at the
+  box edge (the write index is not clamped like the counter); it self-heals - site 1's
+  confirmed->input reset restores input+0x12 from the clean NUL slot. The committed save is
+  unaffected with F1.
+- Gate-breach record: `build.py` listed this TSV as a stage since `880d3b9` (the v0.6.1 build
+  tree) while the TSV itself stayed untracked - v0.6.1 therefore shipped the patch before its
+  gate, and fresh clones of v0.6.1/master could not rebuild (stage list -> missing file). The
+  TSV is committed (`bb79d6f`); the proof above is the retroactive gate; F1 follows.
+
 ## Method (reusable)
 - ramwp write-watchpoint on the counter (`base+0x18`) during `name_entry_type` pins the
   increment, the bound compare, and the clamp in one run (6 hits: init zero, 4 increments,

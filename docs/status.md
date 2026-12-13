@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-13: pass 123 complete - the science-room card ships as two lines of house caps (BANDS 0x991D28), on-screen proven at 1x; v0.6.1 published earlier today, the next release waits for the user's go and now also carries this fix)
+## Resume here (2026-12-13: pass 124 complete - the 3->6 name doubling is proven on-screen and ships (six-step scratch proof, F1 halfword `0c22` keeps an overflow save out of the live id-pair byte, rebuild byte-identical to the proven scratch2); v0.6.1 published earlier today, the next release waits for the user's go and carries the doubling + the science-card fix)
+- **Name doubling shipped in the pipeline (pass 124, 2026-12-13)**: six-step on-screen proof
+  green (6 glyphs type/render, OK dialog, save+reload via file-select row 2, 3-char
+  regression, press-7 clamps); F1 halfword at `0x36F2A` (`0c22`, site-2 memcpy len 12) stops
+  an overflow press-7 pair bleeding into the live trailing id-pair byte at SRAM 10525 (with
+  `0d22` the corrupted save is rejected at LOAD); residual cosmetic: a clipped 7th glyph
+  flashes press-7..reset, self-heals. Gate-breach recorded: `build.py` listed the TSV since
+  `880d3b9` (v0.6.1's tree) while it stayed untracked - v0.6.1 shipped the patch pre-gate and
+  fresh clones could not rebuild; TSV committed `bb79d6f`, proof is the retroactive gate.
+  Rebuild sha1 `6e16da7e...` == proven scratch2; check 535/12; battery 26/26 + kana 45/45.
+  Entry: `docs/passes/pass-124-...-live-id-pair-byte.md`; RE record §7.
 - **State**: v0.6.1 published 2026-12-13 on the user's go: release "Hikaru no Go 2 (GBA)
   English - v0.6.1 (2026-12-13)", tag `v0.6.1` at commit `880d3b9` (the tree the shipped ROM
   built from), body = `dist/notes-v0.6.1.md`, asset `Hikaru-no-Go-2-English-v0.6.1.bps` 353,342 B.
@@ -663,3 +673,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-120-2026-12-12-the-problem-course-quiz-joins-the-battery-and-the-bubble-geometry-gets-one-source.md
 - docs/passes/pass-122-2026-12-13-text-flow-fix-removed-792-unnecessary-line-breaks-updated-enwidth-audit-to-check-surface-budgets.md
 - docs/passes/pass-123-2026-12-13-the-science-room-card-ships-as-two-lines-of-house-caps-the-pass-58-font3-fallback-was-unreadable.md
+- docs/passes/pass-124-2026-12-13-the-name-doubling-is-proven-on-screen-and-ships-the-f1-halfword-keeps-an-overflow-save-out-of-the-live-id-pair-byte.md

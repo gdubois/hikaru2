@@ -1,0 +1,47 @@
+# name_overflow7_confirm: 6-char name + 7th keypress (overflow -> cursor jumps to OK) +
+# the normal OK-light dance + confirm. Tests whether the press-7 glyph write to base+0x12
+# (the NUL slot, past the 6-slot buffer) corrupts the COMMITTED name or the SAVE field.
+# Prefix + char#6 = name_commit6.txt (char#6 pressed f1256); 7th press f1274; then the
+# name_commit6 tail (30 start lights OK, a opens dialog, a accepts). SRAM captured via
+# --sav work/proof/ovr7.sav; the save-field name is read back out of it afterwards.
+# Command: python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" \
+#   --frames 1730 --route tools/routes/name_overflow7_confirm.txt \
+#   --shot 1290,1440,1560,1660 --sav work/proof/ovr7.sav
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+40 -
+30 start
+60 -
+2 a
+100 -
+2 a
+210 -

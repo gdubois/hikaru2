@@ -1,0 +1,43 @@
+# name_commit: cold boot -> name entry -> type 3 chars -> OK-light dance -> confirm -> accept.
+# Purpose: pin the name-doubling data-flow tail on-screen (pass 121): who writes the
+# confirmed buffer, site-2's r4 origin, the input-NUL writer, and the persistent
+# name copies (0x0201B750 / 0x02021154 / 0x0202A9C0, ramwp.md ①-token row) at commit.
+# Frame map (prefix proven by name_entry.txt / name_entry_type.txt):
+#   A f240, A f302, START f364, START f606 10f hold, START f706 10f hold; screen by f830,
+#   settled f1015; +96 idle -> f1112.
+#   up x3 (f1112/f1130/f1148) walks to row 4 (composer); a x3 (f1166/f1184/f1202) types
+#   three chars -> typed by ~f1220.
+#   +40 idle -> f1260; 30f START hold f1260-f1290 lights OK (menu.txt dance);
+#   +60 -> f1350; a f1350 opens the confirm dialog (~f1360);
+#   +100 -> f1450; a f1450 accepts -> commit writes ~f1450-1500; menu up by ~f1600.
+#   +210 idle -> f1660 end.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+40 -
+30 start
+60 -
+2 a
+100 -
+2 a
+210 -

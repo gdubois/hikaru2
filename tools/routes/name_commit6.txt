@@ -1,0 +1,47 @@
+# name_commit6: 6-char variant of name_commit - type SIX chars, then the OK-light dance
+# -> confirm -> accept. Proves the name-doubling patch end-to-end on-screen: the 6-glyph
+# name survives the confirm dialog and the commit (site-2 input->confirmed, len 13, dst
+# base+0x38) without garbling or crash.
+# Frame map = name_commit.txt shifted +54 frames after the composer (3 extra "2 a / 16 -"
+# pairs). Prefix identical (boot -> name entry -> row 4 composer).
+#   settled f1015; +96 idle -> f1112; up x3 -> row 4 (f1166); a x6 types six chars,
+#   typed by ~f1274; +40 idle -> f1314; 30f START hold f1314-f1344 lights OK;
+#   +60 -> f1404; a f1404 opens confirm dialog (~f1414); +100 -> f1506; a f1506 accepts
+#   -> commit writes ~f1506-1560; menu up by ~f1650; +210 idle -> f1718 end.
+# Shots: f1440 (confirm dialog, name shown), f1640 (post-commit screen).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+40 -
+30 start
+60 -
+2 a
+100 -
+2 a
+210 -

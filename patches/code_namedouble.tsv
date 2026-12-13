@@ -15,9 +15,12 @@
 # it with a gender-honorific suffix). Follows the relocation to base+0x38. The 9-site plan's only
 # missed confirmed reader - it left the dialog reading mid-input-buffer (slot-4 upper byte).
 223238	0f32	3832
-# site 2 (OK commit, input->confirmed, 0x36F2C): dst base+0xF -> base+0x38, len 9 -> 13
+# site 2 (OK commit, input->confirmed, 0x36F2C): dst base+0xF -> base+0x38, len 9 -> 12 (F1:
+# 13 would copy an overflow press-7 pair past the 6-glyph field into the live trailing id-pair
+# byte at SRAM 10525 and the save would be rejected at LOAD; the strlen-driven writer appends
+# the terminator, proven on scratch2 - overflow save clean, 6-char save+reload intact)
 225062	0f30	3830
-225066	0922	0d22
+225066	0922	0c22
 # post-commit backward scan base (0x36F34): r4 = base+0xF -> base+0x38 (follows the relocation)
 225076	0f34	3834
 # increment+clamp site A (0x37012 bound, 0x37058 clamp): 3 -> 6
