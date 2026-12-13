@@ -274,6 +274,21 @@ BANDS = {
                                    (1, 0, 0, 32, 16, 0, 15, 15), (0, 0, 0, 32, 16, 0, 15, 15)],
                "GAME":            [(3, 0, 17, 32, 24, 0, 15, 15), (2, 0, 17, 16, 24, 0, 15, 15)],
                "ROOM":            [(3, 0, 24, 32, 32, 0, 15, 15), (2, 0, 24, 16, 32, 0, 15, 15)]},
+    # 0x991D28 = the Haze JH science-room card (葉瀬中 理科室 - campaign card table row 15,
+    # live f3100-f12700, docs/re/cards-990138.md). JP is one line of kanji across the whole
+    # 3x32x16 band; the glossary's full name cannot ship as one line ("HAZE JUNIOR HIGH -
+    # SCIENCE ROOM" = 31 chars = 185 px of the house 5x7 caps), so it splits like 0x9908B8:
+    # HAZE JUNIOR HIGH on rows 0-6, SCIENCE ROOM on rows 8-14, each an 8-row box centring
+    # its 7-row caps (95 px of 96, then 71). Screen L->R = items 2,1,0 (record order runs
+    # right-to-left, the 0x991518 shape). The two boxes cover all 16 rows, so no JP ink
+    # survives under the English. body/fill/edge as for the Ki-in cards: white 15 on the
+    # shared HG03 plate (0 = OBJ transparency), no JP outline, so edge == fill.
+    # Pass 123 replaces the pass-58 one-off: "HAZE JH - SCIENCE ROOM" fell back to FONT3
+    # (3x6, 87 px) because 22 chars do not fit one 96 px line - unreadable at 1x.
+    0x991D28: {"HAZE JUNIOR HIGH": [(2, 0, 0, 32, 8, 0, 15, 15), (1, 0, 0, 32, 8, 0, 15, 15),
+                                    (0, 0, 0, 32, 8, 0, 15, 15)],
+               "SCIENCE ROOM":     [(2, 0, 8, 32, 16, 0, 15, 15), (1, 0, 8, 32, 16, 0, 15, 15),
+                                    (0, 0, 8, 32, 16, 0, 15, 15)]},
 }
 
 # The rules / support pill-row value words (pass 65): one HG02+HG05 pair per value; the

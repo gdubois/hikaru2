@@ -1,10 +1,25 @@
 # Status
 
-## Resume here (2026-12-13: v0.6.1 published - text flow improvements release, removed 792 unnecessary line breaks, fixed 131 overflow violations, all text fits within surface budgets)
+## Resume here (2026-12-13: pass 123 complete - the science-room card ships as two lines of house caps (BANDS 0x991D28), on-screen proven at 1x; v0.6.1 published earlier today, the next release waits for the user's go and now also carries this fix)
 - **State**: v0.6.1 published 2026-12-13 on the user's go: release "Hikaru no Go 2 (GBA)
   English - v0.6.1 (2026-12-13)", tag `v0.6.1` at commit `880d3b9` (the tree the shipped ROM
   built from), body = `dist/notes-v0.6.1.md`, asset `Hikaru-no-Go-2-English-v0.6.1.bps` 353,342 B.
   Previous release: v0.6 published 2026-12-11T11:20:56Z (pass 113).
+- **Science-card fix (pass 123, 2026-12-13)**: playtest on the user's savestate
+  `build/science room.ss0`: the 葉瀬中 理科室 transition banner read "HAZE JH - SCIENCE ROOM"
+  in FONT3 3x6 - "too small and unreadable". Root cause: the pass-58 one-off typeset the
+  22-char one-line string at house GLYPHS (131 px > the 96 px band) and fell back to FONT3.
+  Moved to `gfx_hg05plate.BANDS` as 0x991D28, the two-line Ki-in recipe: HAZE JUNIOR HIGH
+  rows 0-6 / SCIENCE ROOM rows 8-14, 5x7 caps white 15 on the shared HG03 plate, full name
+  (glossary approves no short form for 葉瀬中). 48 rows + the header line left
+  `patches/gfx_campaign_titles.tsv`; `patches/gfx_campaign_cards.tsv` regenerated over 15
+  pairs (additive diff, existing rows byte-identical); the cards test PAIRS + 0x991D28.
+  Gates: build sha1 `2ee6523d...` 34 stages; check 535 passed / 12 skipped; on-screen f3000
+  banner legible at 1x (JP/EN side-by-side `work/qa/science_card_jpen.png`); story bubbles in
+  the same scene complete inside the bubble (the "Hikaru lef" frame is the typewriter);
+  battery 26 diff rows unchanged (no row shoots the banner frame ~f2950-3200), kana gate
+  pinned the user's savestate as a new shot (count 0 - static file, old card is Latin).
+  Entry: `docs/passes/pass-123-...-font3-fallback-was-unreadable.md`.
 - **Text flow fix (pass 122, 2026-12-13)**: User requested multiple times: "review all the text
   flow and make sure no overflow and no going to the next line if unnecessary, not even if the
   japanese did". Root cause: enwidth audit checked if English lines fit within corresponding
@@ -647,3 +662,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-119-2026-12-12-the-rewrap-gate-joins-pytest-the-width-model-is-cp932-bytes-and-enwidth-is-the-authoritative-fit-check.md
 - docs/passes/pass-120-2026-12-12-the-problem-course-quiz-joins-the-battery-and-the-bubble-geometry-gets-one-source.md
 - docs/passes/pass-122-2026-12-13-text-flow-fix-removed-792-unnecessary-line-breaks-updated-enwidth-audit-to-check-surface-budgets.md
+- docs/passes/pass-123-2026-12-13-the-science-room-card-ships-as-two-lines-of-house-caps-the-pass-58-font3-fallback-was-unreadable.md

@@ -2,7 +2,9 @@
 #   standalone HG05 OBJ label runs, 32x16 4bpp OBJ-pal2 prio0, ink nibble 15, transparent 0;
 #   per-object 4x2 row-major typeset, house GLYPHS caps (no apostrophe glyph -> HIKARU S ROOM).
 #   obj 0x991418/0x991318/0x991218 (campaign_tutorial f13050) ヒカルの部屋 -> HIKARU S ROOM
-#   obj 0x991f78/0x991e78/0x991d78 (f3000 science card) 葉瀬中 理科室 -> HAZE JH - SCIENCE ROOM
+#   (pass 123: the f3000 science card 葉瀬中 理科室 moved out - gfx_hg05plate BANDS 0x991D28
+#    in patches/gfx_campaign_cards.tsv, two-line GLYPHS; its one-line FONT3 3x6 fell back
+#    and was unreadable at 1x)
 #   each run unique in ROM (no clone/repoint; shared-check clean); title/menu/freeplay/name_entry 0px.
 10031644	1102	0000
 10031648	31111111f944a2eeeeeef617217ff633c11cf9d1eeeefcf4	0000000000000000ff0f00ff00f0f00000f0f000ff0ff000
