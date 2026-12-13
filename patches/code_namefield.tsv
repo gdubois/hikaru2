@@ -1,0 +1,16 @@
+# pass 126: name-entry left-shift - the typed run and its caret start 14 px further left in
+# the pill. Measured on the v0.7 scratch (work/qa/namedouble + work/nfld): run ink starts at
+# x=145 at 1/3/6 chars (left-anchored, NOT centered - the centering flag obj+0xD2 bits 0-1 are
+# clear so the layout fn 0x40DF0 takes the left path at 0x40E32), caret x = 0x90 + 14*counter
+# (object-table handle 4, written per keystroke at 0x370F4-0x3710C); at 6 chars the caret ink
+# [228,237] crosses the pill inner face right edge (~229) while ~6 px sit empty at the left
+# (inner face x~122-229). Both vectors shift by one glyph pitch (14) so the caret stays glued
+# to the run end: 6-char run ink [131,211], caret ink ends ~223, left slack 9 px.
+# site 1: caret x base 0x90 -> 0x82 in the input handler (adds r1,#0x90 at 0x37108).
+# site 2: printer-template x origin 0x91 -> 0x83. The template at ROM 0x6FB5BC is copied at
+# scene init (f777, copier 0x40BC0) into printer obj 0x0202FFB4 +0xC4 (x) / +0xC6 (y); the
+# layout fn reads +0xC4 per glyph (0x40ED2-0x40EDA) and the pitch from +0xCC (=14, untouched).
+# ramwp-verified: write watchpoint on 0x02030078 hits the copier at f777; layout-word writer
+# 0x40EDE reads [obj+0xC4]. No other screen reads this template entry (diffed menu/options).
+225544	9031	8231
+7321020	9100	8300

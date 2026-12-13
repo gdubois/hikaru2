@@ -675,3 +675,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-124-2026-12-13-the-name-doubling-is-proven-on-screen-and-ships-the-f1-halfword-keeps-an-overflow-save-out-of-the-live-id-pair-byte.md
 - docs/passes/pass-125-2026-12-13-v0-7-published-the-github-release-carries-the-bps-and-the-notes.md
 - docs/passes/pass-126-2026-12-13-the-corpus-rebalance-repacks-846-multi-line-slots-at-word-boundaries-inside-proven-surface-budgets.md
+- docs/passes/pass-127-2026-12-13-the-name-run-is-left-anchored-at-the-template-x-origin-so-the-shift-patches-the-template-byte-and-the-caret-base.md
