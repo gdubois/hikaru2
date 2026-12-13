@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7384
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "866eb28506ca093c57742e9a27d978653e2743d4f21a821754d39a43ddda7d22"  # 2026-12-13: pass-122 cont. - reduced 2121 strings from 3+ lines to 2 lines where budget allows + fixed 10 campaign story bubbles to 2-line limit; 7384 rows, grammar unchanged
+        "6a7425866bddcde5e90405d96bb9ee56055b4127214003068b18538aa71bf1d1"  # 2026-12-13: pass-126 - rebalance.py repacked 846 multi-line slots at word boundaries inside proven surface budgets (greedy max-fill, 1-column orphan pull-down); 4 record-cap-blocked slots left as-is; 7384 rows, grammar unchanged
 
 
 

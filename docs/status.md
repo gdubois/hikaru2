@@ -1,6 +1,17 @@
 # Status
 
-## Resume here (2026-12-13: pass 125 complete - v0.7 published on the user's go: release "Hikaru no Go 2 (GBA) English - v0.7 (2026-12-13)", tag `v0.7` at `b03868c`, Latest, body `dist/notes-v0.7.md`, asset `Hikaru-no-Go-2-English-v0.7.bps` 352,160 B; next is playtest round 7 on the v0.7 build)
+## Resume here (2026-12-13: pass 126 complete - tools/rebalance.py repacked 846 multi-line slots at word boundaries inside measured surface budgets (JP line ends carry no weight), baselines re-pinned 26 pixel rows + kana 46 shots, smoke green; TWO SUBAGENTS RUNNING: NarrowName (name renders narrow like body text: atlas repaint + per-object advance) and NameFieldLeft (name-entry run start moved left in the pill) - they own the next passes 127/128; v0.7 remains the published release until a new patch round closes)
+- **Text-flow rebalance (pass 126, 2026-12-13)**: playtest rounds on v0.7 kept reporting
+JP-broken English lines (classroom dialogue, tutorial bubbles). `tools/rebalance.py` repacks
+every multi-line slot under measured per-surface budgets (story 30 / lesson 22 / label 10;
+problem region and low-band fields keep their line count; inline band caps at the string's
+proven native width; no-budget surfaces untouched) - greedy max-fill word wrap, minimum line
+count, one-column orphan pull-down. 846 slots repacked, 4 record-cap-blocked left; overlay pin
+`6a742586...`. Battery drift reviewed by eye (24/26 rows = reflow footprint, no clipping on
+the eight adjudicated pairs; empty EN name pill = ruling 24 trademark), baselines re-pinned
+(kana 46 - kanahunt scans `build/*.ss0`, the user's `line feed 4.ss0` post-dated the old pin).
+Smoke ok. One-off pass-122 fixers moved to `tools/oneoff/`. Entry:
+`docs/passes/pass-126-...-inside-proven-surface-budgets.md`.
 - **Name doubling shipped (pass 124, in v0.7)**: 6 full-width chars, six-step on-screen proof
   green; F1 halfword `0c22` @ `0x36F2A` keeps an overflow press-7 pair out of the live
   id-pair byte at SRAM 10525. Gate-breach recorded (v0.6.1 shipped the patch pre-gate while
@@ -663,3 +674,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-123-2026-12-13-the-science-room-card-ships-as-two-lines-of-house-caps-the-pass-58-font3-fallback-was-unreadable.md
 - docs/passes/pass-124-2026-12-13-the-name-doubling-is-proven-on-screen-and-ships-the-f1-halfword-keeps-an-overflow-save-out-of-the-live-id-pair-byte.md
 - docs/passes/pass-125-2026-12-13-v0-7-published-the-github-release-carries-the-bps-and-the-notes.md
+- docs/passes/pass-126-2026-12-13-the-corpus-rebalance-repacks-846-multi-line-slots-at-word-boundaries-inside-proven-surface-budgets.md

@@ -23,5 +23,5 @@ freeplay_quit	8100	2870	123	212	39	123
 freeplay_badge	7500	3345	0	171	3	157
 freeplay_options	7900	2820	1	208	3	64
 collection	5700	1929	1	216	3	76
-campaign_tutorial	4000	1264	24	158	93	141
+campaign_tutorial	4000	1264	24	191	93	141
 campaign_quiz	32000	8358	2	219	2	154

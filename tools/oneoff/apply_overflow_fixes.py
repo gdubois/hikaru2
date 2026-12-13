@@ -6,11 +6,12 @@ This script applies the fixes suggested by fix_overflow_violations.py.
 import sys
 import os
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'tools'))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from enwidth import surface, cols, lines, DEFAULT_BUDGET
 from textfit import load_jp, load_en
 
-SLOTS_PATH = os.path.join(os.path.dirname(__file__), 'text', 'EN', 'slots.tsv')
+SLOTS_PATH = os.path.join(ROOT, 'text', 'EN', 'slots.tsv')
 
 
 def find_best_split(words, cells):
