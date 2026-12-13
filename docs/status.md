@@ -1,20 +1,17 @@
 # Status
 
-## Resume here (2026-12-13: pass 124 complete - the 3->6 name doubling is proven on-screen and ships (six-step scratch proof, F1 halfword `0c22` keeps an overflow save out of the live id-pair byte, rebuild byte-identical to the proven scratch2); v0.6.1 published earlier today, the next release waits for the user's go and carries the doubling + the science-card fix)
-- **Name doubling shipped in the pipeline (pass 124, 2026-12-13)**: six-step on-screen proof
-  green (6 glyphs type/render, OK dialog, save+reload via file-select row 2, 3-char
-  regression, press-7 clamps); F1 halfword at `0x36F2A` (`0c22`, site-2 memcpy len 12) stops
-  an overflow press-7 pair bleeding into the live trailing id-pair byte at SRAM 10525 (with
-  `0d22` the corrupted save is rejected at LOAD); residual cosmetic: a clipped 7th glyph
-  flashes press-7..reset, self-heals. Gate-breach recorded: `build.py` listed the TSV since
-  `880d3b9` (v0.6.1's tree) while it stayed untracked - v0.6.1 shipped the patch pre-gate and
-  fresh clones could not rebuild; TSV committed `bb79d6f`, proof is the retroactive gate.
-  Rebuild sha1 `6e16da7e...` == proven scratch2; check 535/12; battery 26/26 + kana 45/45.
-  Entry: `docs/passes/pass-124-...-live-id-pair-byte.md`; RE record §7.
-- **State**: v0.6.1 published 2026-12-13 on the user's go: release "Hikaru no Go 2 (GBA)
-  English - v0.6.1 (2026-12-13)", tag `v0.6.1` at commit `880d3b9` (the tree the shipped ROM
-  built from), body = `dist/notes-v0.6.1.md`, asset `Hikaru-no-Go-2-English-v0.6.1.bps` 353,342 B.
-  Previous release: v0.6 published 2026-12-11T11:20:56Z (pass 113).
+## Resume here (2026-12-13: pass 125 complete - v0.7 published on the user's go: release "Hikaru no Go 2 (GBA) English - v0.7 (2026-12-13)", tag `v0.7` at `b03868c`, Latest, body `dist/notes-v0.7.md`, asset `Hikaru-no-Go-2-English-v0.7.bps` 352,160 B; next is playtest round 7 on the v0.7 build)
+- **Name doubling shipped (pass 124, in v0.7)**: 6 full-width chars, six-step on-screen proof
+  green; F1 halfword `0c22` @ `0x36F2A` keeps an overflow press-7 pair out of the live
+  id-pair byte at SRAM 10525. Gate-breach recorded (v0.6.1 shipped the patch pre-gate while
+  the TSV stayed untracked). Residual cosmetic: a clipped 7th glyph flashes press-7..reset,
+  self-heals. Entry: `docs/passes/pass-124-...-live-id-pair-byte.md`; RE record §7.
+- **State**: v0.7 published 2026-12-13 on the user's go (pass 125): release "Hikaru no Go 2
+  (GBA) English - v0.7 (2026-12-13)" (id 480700122), tag `v0.7` at commit `b03868c` (the tree
+  the shipped ROM built from), not a prerelease, holds Latest; body = `dist/notes-v0.7.md`,
+  asset `Hikaru-no-Go-2-English-v0.7.bps` 352,160 B (sha256 `5b3dddea...`, API digest
+  matches). Previous: v0.6.1 published 2026-12-13 (pass 122 segment), v0.6 2026-12-11 (pass 113).
+  Entry: `docs/passes/pass-125-...-bps-and-the-notes.md`.
 - **Science-card fix (pass 123, 2026-12-13)**: playtest on the user's savestate
   `build/science room.ss0`: the 葉瀬中 理科室 transition banner read "HAZE JH - SCIENCE ROOM"
   in FONT3 3x6 - "too small and unreadable". Root cause: the pass-58 one-off typeset the
@@ -59,23 +56,14 @@
   26-cell briefing bubble). Dialogue-flow audit: `enwidth.py` default + `--inline` both
   report **0 over-budget slots corpus-wide**; rewrap 754/754 ok; textfit CLIP=0. No text
   changed, so the pass-118 build (sha1 `37c19498...`) and its battery/smoke results stand.
-- **Next**: (1) v0.7 release on the user's go: `dist/notes-v0.7.md` + bps + publish per
-  pipeline. (2) The name-doubling IMPLEMENTATION is gated on re-deriving the data-flow tail.
-  The RE core is pinned (`docs/re/name-entry-doubling.md`): counter mechanism, buffer layout,
-  bound `cmp #3` @ 0x08037012, clamp `movs #3` @ 0x08037058, relocation window `0x0202A9E0..F7`
-  verified free. But pass 117 found the §4 tail is NOT pinned: the cited "save read @ 0x0803688D"
-  is literal-pool bytes, memcpy site 1 is confirmed->input (a reset path, not the commit), and
-  memcpy site 2 writes confirmed with an unpinned source `r4`. Re-derive the tail on-screen
-  (ramwp watchpoints on the live name-entry screen), THEN build the bounded 6-fullwidth-char patch
-  on a SCRATCH ROM (`tools/gfx_scratch.py` replay) and prove it on-screen (type 6 chars -> OK ->
-  save -> reload -> rank record) BEFORE any ship thought. NOT shipped blind; published v0.6 stays
-  untouched until the scratch proof is green. (3) The small-glyph question still awaits the user's
-  pick - pass 115: no smaller glyph set exists, the printer is at the CJK floor; A status quo
-  (recommended) / B targeted per-surface / C full redesign.
-  Playtest round 7 on v0.7 after the user takes the build. Gender toggle stays PARKED: the
-  unselected pill kanji draws from shared tile `0x8156C0` (~17x re-blit, 254 px collateral);
-  the only route left is a risky engine code-patch - do NOT re-attempt without a dedicated
-  scratch-proven pass and the user's say-so (decision 14).
+- **Next**: (1) Playtest round 7 on the v0.7 build (the user has the BPS on the release page;
+  the local build is `build/Hikaru no Go 2 (English).gba`, sha1 `6e16da7e...`). (2) The
+  small-glyph question still awaits the user's pick - pass 115: no smaller glyph set exists,
+  the printer is at the CJK floor; A status quo (recommended) / B targeted per-surface /
+  C full redesign. Gender toggle stays PARKED: the unselected pill kanji draws from shared
+  tile `0x8156C0` (~17x re-blit, 254 px collateral); the only route left is a risky engine
+  code-patch - do NOT re-attempt without a dedicated scratch-proven pass and the user's
+  say-so (decision 14).
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
 - **Standing constraints**: text in `text/EN/slots.tsv` is FINAL - do not rewrite strings,
@@ -674,3 +662,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-122-2026-12-13-text-flow-fix-removed-792-unnecessary-line-breaks-updated-enwidth-audit-to-check-surface-budgets.md
 - docs/passes/pass-123-2026-12-13-the-science-room-card-ships-as-two-lines-of-house-caps-the-pass-58-font3-fallback-was-unreadable.md
 - docs/passes/pass-124-2026-12-13-the-name-doubling-is-proven-on-screen-and-ships-the-f1-halfword-keeps-an-overflow-save-out-of-the-live-id-pair-byte.md
+- docs/passes/pass-125-2026-12-13-v0-7-published-the-github-release-carries-the-bps-and-the-notes.md
