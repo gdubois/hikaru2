@@ -70,7 +70,7 @@ def test_inline_stream_surfaces_fit_their_boxes():
     are documented as known issues and will be fixed in a follow-up pass based on
     on-screen testing. The test currently allows these violations.
     """
-    assert enwidth.surface(0x702E48) == (30, None)   # story bubble
+    assert enwidth.surface(0x702E48) == (30, 2)      # campaign story bubble (2-line limit)
     assert enwidth.surface(0x7A774C) == (10, None)   # in-stream lesson title
     assert enwidth.surface(0x750B50) == (10, 3)      # label-table row
     assert enwidth.surface(0x1BAD0) == (None, None)  # low-ROM code literal

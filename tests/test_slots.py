@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7384
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "9bac73902afcdeb1481194a900cf1da53d94dca5f00f412f75bda54a18b84452"  # 2026-12-13: pass-122 - removed 792 unnecessary line breaks + fixed 131 overflow violations by adding line breaks; 7384 rows, grammar unchanged
+        "866eb28506ca093c57742e9a27d978653e2743d4f21a821754d39a43ddda7d22"  # 2026-12-13: pass-122 cont. - reduced 2121 strings from 3+ lines to 2 lines where budget allows + fixed 10 campaign story bubbles to 2-line limit; 7384 rows, grammar unchanged
 
 
 

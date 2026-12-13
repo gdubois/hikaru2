@@ -81,6 +81,7 @@ PROBLEM_LINES = 3    # bubble height in lines
 
 INLINE_SURFACES = (
     (0x6DF5CC, 0x6DFEE8, 26, None),      # problem-course briefing (same bubble)
+    (0x702000, 0x703000, 30, 2),         # campaign story dialogue bubbles (2-line limit)
     (0x750B50, 0x750BA0, 10, 3),         # lesson label table
     (0x7A5844, 0x7A5844, 10, 2),         # lesson 1-1 title (in-stream copy)
     (0x7A6AB4, 0x7A6AB4, 10, 2),         # lesson 1-2 title (in-stream copy)
