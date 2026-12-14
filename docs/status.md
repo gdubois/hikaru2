@@ -35,7 +35,10 @@
   heads, `--find` single-source read, EOL normalize, patch-header
   attribution); the 4 record-cap-blocked + 234 left slots stand as documented
   leave-classes (merge exceeds the 64-record layout buffer / unmeasured
-  surface). Report chat-only; commits local, push pending the user.
+  surface; the 234 concentrate 228-deep in the 0x6xxxxx pointer-table band -
+  e.g. table 0x6B1440's 24 character-comment slots - surfaces never measured
+  on-screen, so measuring them is the follow-up round that would close the
+  rule). Report chat-only; commits local, push pending the user.
 - **vramfull dump fix (pass 130, 2026-12-14)**: `region_bytes("vramfull")` read
   mGBA's render-side native image (stale mid-run, synced at run end only); it now
   returns the CPU-side 0x18000 region zero-padded to 0x20000 (byte-equal to the
