@@ -468,3 +468,49 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   fetch-burst tile-index registers at 0x40EBC/0x40EFA/0x40FB0/0x40FF4 on a
   body-text surface vs the pill (read-side - needs a different harness than
   write-watchpoints), or trace the printer record's glyph-index field.
+
+  Addendum 7 (2026-12-14, run 8) - blank pair reproduced, verbatim-slice
+  premise byte-level dead, producer fill + composite writer pinned; formula
+  blocker narrows to the art-source read. Wide SRCBUF watch (128 WP from
+  0x020329B8) on the distinct-code route: press 4 (f1275, wa 0x82ED) fills
+  the slot-3 cell 0x02032AFC.. with art words 07900000 08900000 79999000
+  98988000 89900007 88990008 08990008; press 5 (f1311, tsu 0x82C1) writes
+  ONLY zeros + edge words to the same region -> blank reproduced (clear fill
+  0x0800A4D4 zeroes the band each press before art writes). The wa words are
+  NOT a verbatim ROM slice: le / byte-reversed / nibble-swapped / nibble-
+  swapped-reversed / nibble-stream hi+lo / 8bpp unpack both orders / row- and
+  column-major permutations all search NONE in the 16 MB cart, and absent
+  from EWRAM+IWRAM+VRAM hexdumps at the clear-stage hit (pre-read caveat:
+  an art-writer-hit dump is the next probe). A094 pinned exactly (0x0800A094:
+  bankbase = u32[0x0201D9B4+(x>>28)*4]; return bankbase + u32[bankbase +
+  (x&0xFFFF)*4]) BUT runtime 0x0201D9B4 = 0x00007D20 (invalid base) -> the
+  desc/A094 leg is not live on the pill path as assumed. code->atlas idx
+  table pinned OFFLINE: bsearch 0x08688A44, 1224 (code u16, idx u16) entries:
+  0x82CA->214, 0x82CB->215, 0x82CC->216, 0x82ED->249, 0x82C1->205; neighbors
+  consecutive -> tsu's 205 allocated -> blank = empty wide-atlas slice for
+  small kana, not a table gap (run 7's 62/63/64/65/90 are hiragana-mode-table
+  positions off 0x086880B4, a different index space). Function 1 =
+  0x0804293C (lr=0x41CF3 from the bl at 0x41CEE); per-cell u16 idx CACHE at
+  printer base+0xF88 (r6 = row*64+col*2), miss -> bl 0x42CB4 (bitmask walk
+  u32[base+8+(i>>5)*4], count=ldrsh[base+2]) -> strh; writer 0x42BE0-0x42C06
+  composites stack words under mask table ROM 0x08689DA8 (nibble masks
+  0x000F..0xF000000), str r0,[r2] at 0x42C06 (mGBA pc 0x42C0A = post-store).
+  Record object 0x0201C7E4 / artptr field 0x0201C7EC: ZERO writes over
+  typing -> the rec is static; the index lives in the base+0xF88 cache +
+  fetch queue. 0x0201C8BC/CC/DC stride-0x10 per-frame strb pc 0x008EE8
+  (0x0E/0x10/0x12) = same refresh family as run 7's 0x0201C8AC 0x0C: ruled
+  out as carriers. PRODUCER FILL pinned (disasm 0x40E90-0x40EEC): the
+  {code16,x8,y8} stride-4 table at printer+4 (cap 0x2f, cmp r1,#0x2f at
+  0x40EC2) fills per glyph as x8 = printer[0xC4]+x, y8 = printer[0xC6]+y
+  (strb [r10,#2]/[r10,#3]), r5 = (r5&0xFFFF0000)|code16, queue push bl
+  0x43280; 0xC4/0xC6 are x/y bases, pitch/offset feed the fill downstream.
+  REFUTED (corrects addendum 6's candidate note): 0x40EA6-0x40EB4 is NOT the
+  atlas index - it is the coordinate-rounding path (round(i16/2):
+  lsl/asr/lsrs/adds/lsls/lsrs, OR-ed into r5 high bits, gated on bit1 of the
+  u16 at [sp+4] = half-width flag); same round form in function 1 prologue
+  0x4294E-0x42956. Pin 5 stays OPEN (burst chain above is the PRODUCER; the
+  consumer tile-index + a body-text comparison run remain). Pin 2 formula
+  PARTIAL: open leg = the art-source read; next probes: art-writer-hit mem
+  dump (hits beyond the ~128 clear fills/press), disasm around the bsearch
+  pool ref 0x080435FC (its only ROM ref), live bankbase catch. Repaint proof
+  still gated; pitch rows UNSHIPPED.
