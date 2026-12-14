@@ -134,10 +134,10 @@ def main(argv):
             i = argv.index("--stride")
             stride = int(argv[i + 1])
             argv = argv[:i] + argv[i + 2:]
-        cmd_shape(argv[0], argv[1], int(argv[2]), int(argv[3]), int(argv[4]), int(argv[5]), bpp, stride)
+        cmd_shape(argv[1], argv[2], int(argv[3]), int(argv[4]), int(argv[5]), int(argv[6]), bpp, stride)
     elif c == "sheet":
         hi = "--hi" in argv
-        cmd_sheet(argv[0], int(argv[1], 0), int(argv[2]), hi)
+        cmd_sheet(argv[1], int(argv[2], 0), int(argv[3]), hi)
     else:
         print(__doc__)
 
