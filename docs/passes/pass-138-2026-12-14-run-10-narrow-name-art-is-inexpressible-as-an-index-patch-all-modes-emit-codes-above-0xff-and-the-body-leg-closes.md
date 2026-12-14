@@ -64,3 +64,41 @@ index/advance patch. The options, with feasibility:
     work; the name is legible at the wide pitch (the v0.7.1 release notes carry
     this as a known cosmetic). Recommended default absent a user decision to
     fund (b).
+
+### Leg B - the 1-bit atlas / body consumer: stripe fills, not a glyph atlas (CLOSED)
+
+Run 9 flagged a 1-bit-tone {0,7}-nibble region at 0xE000-0xE060 / 0xE480 /
+0xE4A0 in the f1400 dump (work/run9/vram_pill.bin) that is neither verbatim ROM
+nor a +R remap of the 4-tone pill source - a candidate "second 1-bit atlas on
+an unlocated path". {0,7} nibbles are bytes 0x00/0x70.
+
+Method: tools/dump_tones.py finds every maximal 2-value-byte run and
+classifies it (periodic stripe / sparse background / structured). Run on the
+run-9 dump filtered to the candidate byte pair:
+
+```
+$ python3 -X utf8 tools/dump_tones.py work/run9/vram_pill.bin --tones 0,70
+  0x0E000 len 0x80    bytes {00,70} hi-density  46.9% -> stripe/fill (period 2, 60 of 128 bytes)
+        first 16: 70 00 70 00 70 00 70 00 70 00 70 00 70 00 70 00
+  0x0E47C len 0x44    bytes {00,70} hi-density  44.1% -> stripe/fill (period 2, 60 of 68 bytes)
+        first 16: 00 00 00 00 70 00 70 00 70 00 70 00 70 00 70 00
+  0x157E1 len 0x20    bytes {00,70} hi-density   3.1% -> sparse (background/dither-like)
+        first 16: 00 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00
+```
+
+**Verdict (leg B): the flagged {0,7} regions are period-2 stripe/dither FILLS
+(a vertical stripe every 4 px in 4bpp), not glyph atlases - they hold no
+name-glyph slices. The surrounding 0xC1D1-0xE000 span is background dither (a
+single 0x08 byte in 0x00; run 9's "large 2-tone region" was this background +
+the stripe sharing byte values, 0.76% hi density). NO 1-bit glyph atlas is
+resident in the dump.** The "second atlas / body consumer" hypothesis is not
+supported by the dump; the source of the stripe fills remains unidentified (a
+tighter blocker, but orthogonal - see below).
+
+This is ORTHOGONAL to the name verdict and closes the body leg regardless: pin
+5 proved the render pass has NO surface-class term (same code -> identical src
++ dims on any printer-fed surface), and leg A proved every name code > 0xFF
+takes the wide path. So even a located 1-bit atlas could not render a name code
+narrow through the pinned render pass - the body leg is CLOSED, not merely
+blocked. Run 9's map-write watchpoint / decoded-map-base route was NOT needed:
+the dump already refutes the atlas hypothesis at the byte level.

@@ -586,3 +586,14 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   - the only real route, new-graphics scope; (c) accept wide - zero work,
   recommended. §6 scratch proof stays gated (not attempted). The latin/digits
   watchpoint is subsumed by the static read (pool = exhaustive code source).
+
+  Leg B (run 10, tools/dump_tones.py on work/run9/vram_pill.bin --tones 0,70):
+  the run-9 {0,7}-nibble regions are byte {0x00,0x70} period-2 stripe fills
+  (0xE000 len 0x80 `70 00 70 00...`; 0xE47C len 0x44 = the 0xE480/0xE4A0
+  flags; 0x157E1 sparse background), NOT glyph atlases; the surrounding
+  0xC1D1-0xE000 span is background dither (one 0x08 byte in 0x00, 0.76% hi
+  density - run 9's "large 2-tone region" was background+stripe sharing byte
+  values). NO 1-bit glyph atlas is resident. Orthogonal to the name verdict:
+  pin 5 (no surface-class term) + leg A (all name codes wide) close the body
+  leg regardless of any second atlas; run 9's map-write route was not needed.
+  Details: pass-138 entry.
