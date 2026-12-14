@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: pass 130 complete - the vramfull dump fix landed (CPU-side 0x18000 zero-padded to 0x20000, live mid-run; --find scans the same region) and the pass-129 "static snapshot" fact is corrected: the render-side native buffer was stale mid-run AND the 1300-1400 probe window is genuinely static VRAM post-typing; narrow-art RE resumes on the live reader - remaining pins are the pill caller, arg5 provenance, the +base literal and the carrier slice offset rule; the pitch rows stay unshipped; v0.7 remains the published release until a new patch round closes)
+## Resume here (2026-12-14: pass 129 addendum 3 - the carrier copy IS resident in VRAM but at 0x06000600 starting at blob slice 8, not delta 0 (addendum 2's copy rule was a ramp self-similarity artifact); the vram/vramfull window base is VRAM 0x06000400 (palette excluded), so every addendum-2 offset label was shifted +0x400; pill glyph unit re-measured as a 16x16 screen box at pitch 24 (not the 14 of template+8), and a mask/window-corrected all-family tile scan (4/8 bpp x 8x8..16x16, both flips, x2-downscaled variant, palette-exact face sets) still finds no VRAM tile reproducing the typed glyphs - the glyph dst/rendering path is unidentified by VRAM scan; narrow-art stays BLOCKED, zero ROM/text/stage change, pitch rows unshipped; v0.7 remains the published release)
 - **vramfull dump fix (pass 130, 2026-12-14)**: `region_bytes("vramfull")` read
   mGBA's render-side native image (stale mid-run, synced at run end only); it now
   returns the CPU-side 0x18000 region zero-padded to 0x20000 (byte-equal to the
@@ -9,16 +9,27 @@
   (1300-1400 is static VRAM and would pass on a broken reader). Pass-129 entry and
   §9 addendum carry CORRECTED notes. Entry:
   `docs/passes/pass-130-...-now-cpu-side-and-live.md`. No ROM/text/stage change.
-- **Narrow-art next (post-pass-130)**: the live-reader re-run happened and closed
-  blocked again (pass-129 addendum 2): the class-value scan hits nothing at any
-  offset for 4bpp 8x8/8x16/16x8 or 8bpp 8x8 (reader-independent negative), the
-  carrier copy rule is pinned as a verbatim delta-0 copy of the blob at 0xF445E0,
-  the blob's 64 B slices are all distinct (arg5 must be repointed per glyph), and
-  no direct bl to the blit exists (indirect dispatch). Remaining pins before any
-  repaint: the pill's caller among 0x48E4/0x4930/0x49C4, arg5 provenance / the
-  code->slice offset rule, the [blit_sp+0x84] base literal, and the composer's
-  narrow-atlas index semantics; only then a repaint + the pitch rows (7321028,
-  225542). Pitch rows stay unshipped.
+- **Narrow-art next (addendum 3, 2026-12-14)**: still blocked, now with the
+  carrier residency and glyph geometry corrected. Pinned this segment: the
+  vram/vramfull window base is VRAM 0x06000400 (palette excluded from the vram
+  object; p132 and p133 dumps byte-identical), so addendum-2's offset labels were
+  shifted +0x400; the palette region is live and identical f1000==f1400 (gray82 =
+  BG 66/82, OBJ 10/244, white = 0); the carrier copy is resident at VRAM
+  0x06000600 as a contiguous stride-64 run starting at blob slice 8 (slice 16's
+  slot unmatched, slices 0-7 absent) - addendum 2's "delta 0 at VRAM 0x400" was a
+  ramp self-similarity artifact of the blob head; the on-screen pill glyph unit is
+  a 16x16 screen box (ink 13x12) at advance 24 px from x141 - template+8's 14 is
+  NOT the on-screen advance, an independent reason the pitch row 7321028 cannot
+  ship alone; and a face-mask/window-corrected scan (exact-gray face, measured
+  16x16 boxes, all 4bpp/8bpp families both flips, plus x2-downscaled 8x8-art
+  variant) finds no VRAM tile block reproducing the typed glyphs at all, so the
+  glyph dst/rendering path is unidentified by VRAM scan (OAM says BG-rendered,
+  and the resident carrier at 0x600 sits below the tile region, unreachable by
+  tile fetch). Remaining pins before any repaint: the pill's caller among
+  0x48E4/0x4930/0x49C4, arg5 provenance / code->slice rule, the [blit_sp+0x84]
+  base literal, the glyph dst path identity, and the composer narrow-atlas index
+  semantics; only then a repaint + pitch rows (7321028, 225542). Pitch rows stay
+  unshipped.
 - **Narrow-art swap (pass 129, 2026-12-13)**: blocked, zero ROM/text/stage change. Pinned:
   blit ROM 0x726C set path 0x7358 takes src = arg5 + i*64 per glyph (8 bpp, +base remap
   from [blit_sp+0x84], base unresolved) - code-indexed slice, no per-glyph pointer table;

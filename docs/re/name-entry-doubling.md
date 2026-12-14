@@ -306,3 +306,21 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   reader-independent); the carrier copy is pinned as a verbatim delta-0 copy of the
   blob at 0xF445E0, its 64 B slices are all distinct (arg5 repointed per glyph),
   and no direct bl to the blit exists in the ROM (indirect dispatch).
+  Addendum 3 (2026-12-14) on the fixed reader: the vram/vramfull window base is VRAM
+  0x06000400 (palette excluded from the vram object; the old `vram` attribute and
+  `vramfull` are byte-identical), so addendum 2's offset labels were all shifted
+  +0x400; the palette region read separately is live and identical f1000==f1400
+  (gray82 = BG idx 66/82, OBJ idx 10/244, white = 0). The carrier copy IS resident
+  in VRAM, at 0x06000600 as a contiguous stride-64 run starting at blob slice 8
+  (slice 16's slot unmatched, slices 0-7 absent): addendum 2's "delta-0 verbatim
+  copy at VRAM 0x400" was a ramp self-similarity artifact of the blob head. On-screen
+  the pill glyph unit is a 16x16 box (ink 13x12, y25-36) at advance 24 px from
+  x141 - not the 14 of template+8, so pitch row 7321028 does not target the
+  on-screen advance and stays unshipped. A face-mask/window-corrected all-family
+  tile scan (exact-gray face mask, measured 16x16 windows, 4bpp/8bpp x 8x8/8x16/
+  16x8/16x16, both flips, BG face {66,82} / OBJ face {10,244}, plus a x2-downscaled
+  8x8-art variant) finds no VRAM tile block reproducing the typed glyphs: with the
+  OAM fact (glyphs BG-rendered) and the carrier resident below the tile region at
+  0x600 (unreachable by tile fetch), the glyph dst/rendering path is unidentified
+  by any VRAM scan. Blockers unchanged plus that one: arg5 provenance / code->slice
+  rule, the +base literal, the narrow-atlas index semantics, the glyph dst path.

@@ -120,3 +120,49 @@ stay void as pre-fix artifacts; re-running them on the fixed reader is allowed.
   index semantics vs the +base remap. Mechanism (a) does not exist and (b) cannot
   be specified on-screen without those. Blocked again; zero ROM/text/stage change;
   the pitch rows stay unshipped.
+## Addendum 3 (2026-12-14): the carrier IS resident, at VRAM 0x600 not delta 0; the glyph has no VRAM tile at all
+Corrected reader geometry, pinned by two dumps:
+- The `vram` attribute and `vramfull` return byte-identical 0x18000 (p132 file ==
+  p133[:0x18000]); the region base is VRAM 0x06000400, palette EXCLUDED from the
+  vram object. So vramfull[o] = VRAM[0x06000400+o]; the "zero palette at 0x0"
+  and "olive fill at 0x200" of addendum 2 are the map screens, not the palette.
+  Every addendum-2 offset label was shifted +0x400 from true VRAM (their tile
+  region "0xC0CB-0xD85C" = VRAM 0xC4CB-0xDC5C). The scans ran on the right
+  bytes under wrong labels; the copy-rule and family conclusions below are
+  re-derived here on correct labels.
+- Palette region (separate read) is live and identical at f1000 and f1400:
+  gray82 = BG idx 66/82, OBJ idx 10/244; white = idx 0.
+- Carrier residency, re-scanned window-wise on the corrected buffer: blob slices
+  8..29+ appear at vramfull 0x200,0x240,...,0x3c0 then 0x440,... stride 64,
+  i.e. VRAM 0x06000600+ holds a contiguous stride-64 copy starting at blob
+  slice 8 (slice 16's slot unmatched; slice 0-7 absent). Addendum 2's "VRAM
+  0x400+ delta-0 verbatim copy, 394 stride-16 windows" was a ramp self-similarity
+  artifact of the blob head (the head decodes as a ramp/palette-like table), not
+  a copy at 0x400: the true copy base is slice 8 at VRAM 0x600, delta +0x200
+  from the vramfull window, +0x600 from VRAM 0.
+- On-screen pill glyph geometry, re-measured from the f1400 shot character grid:
+  glyph unit = 16x16 screen box (ink 13x12, y25-36), advance 24 px, first glyph
+  x141 (x141/165/189 for the three blobs), face = exact (82,82,82). The old
+  x144-192/y24-31 windows never covered the run.
+- Face-set class scan re-run on the corrected buffer with exact-gray face masks,
+  full-tile windows on the measured boxes, all of 4bpp/8bpp x 8x8/8x16/16x8/
+  16x16, both flips, BG face {66,82} / OBJ face {10,244}, plus a x2-downscaled
+  8x8-art variant (scaled-OBJ hypothesis): ZERO hits. The only matches are
+  ambiguous 1:1 8bpp 8x8 sub-window partials at (187,25), which do not reproduce
+  the glyph. Conclusion stands and is now reader- and mask-correct: the pill's
+  typed glyphs have no tile-data representation in VRAM 0x800-0x18000 at f1400
+  in any standard family, scaled or not. With the OAM fact above (one OBJ in the
+  pill row, glyphs BG-rendered) and the carrier resident at 0x600 (below the
+  tile region, unreachable by tile fetch), the blit's per-frame dst for the
+  glyphs is unidentified by any VRAM scan: the dst formula (arg1+arg3+i)*64 must
+  land outside the tile region or the glyph pixels are synthesized by a path
+  outside tile fetch. Unresolved.
+- Pitch field check: on-screen advance is 24 px, not the 14 of template+8
+  (0x6FB5C4 = 0x000E): the pitch row 7321028 (template+8 0e00->0700) does not
+  target the on-screen advance field of the pill run. Another independent reason
+  the pitch rows stay unshipped without art and advance facts.
+- Still unpinned (the blockers, unchanged plus one): arg5 provenance /
+  code->slice rule in the carrier; the +base literal; the composer narrow-atlas
+  location and index semantics; and now the glyph dst/rendering path identity.
+  Mechanism (a) unspecifiable, (b) unplaceable. Blocked, again; zero
+  ROM/text/stage change; pitch rows unshipped.
