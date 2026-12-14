@@ -102,3 +102,16 @@ takes the wide path. So even a located 1-bit atlas could not render a name code
 narrow through the pinned render pass - the body leg is CLOSED, not merely
 blocked. Run 9's map-write watchpoint / decoded-map-base route was NOT needed:
 the dump already refutes the atlas hypothesis at the byte level.
+
+### Gate consequence
+
+Leg A: inexpressible-as-index-patch -> the §6 scratch repaint proof is NOT
+attempted (contract gate); the user's narrow-name goal needs a decision among
+the leg-A patch-line options (a/b/c above), not more RE. Leg B: body leg CLOSED
+(no second-atlas path; the render pass is surface-blind and name codes are
+wide-only). Pitch rows 7321028/225542 stay UNSHIPPED. What remains is a USER
+decision (fund option (b) author-narrow-art, or accept wide), not further
+tracing: the narrow-name question is fully characterized by pins 1-5 + legs
+A/B. Evidence: both legs are static reads (base ROM pools via
+tools/composer_pools.py; the gitignored work/run9/vram_pill.bin dump via
+tools/dump_tones.py) - no new mGBA run, no ROM/text/stage change.
