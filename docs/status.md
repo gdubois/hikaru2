@@ -9,10 +9,16 @@
   (1300-1400 is static VRAM and would pass on a broken reader). Pass-129 entry and
   §9 addendum carry CORRECTED notes. Entry:
   `docs/passes/pass-130-...-now-cpu-side-and-live.md`. No ROM/text/stage change.
-- **Narrow-art next (post-pass-130)**: resume on the live reader - pin the pill's
-  caller among 0x48E4/0x4930/0x49C4, arg5 provenance, the [blit_sp+0x84] base
-  literal, and the code-indexed slice offset rule in the carrier blob; only then a
-  repaint + the pitch rows (7321028, 225542), or blocked-with-facts again.
+- **Narrow-art next (post-pass-130)**: the live-reader re-run happened and closed
+  blocked again (pass-129 addendum 2): the class-value scan hits nothing at any
+  offset for 4bpp 8x8/8x16/16x8 or 8bpp 8x8 (reader-independent negative), the
+  carrier copy rule is pinned as a verbatim delta-0 copy of the blob at 0xF445E0,
+  the blob's 64 B slices are all distinct (arg5 must be repointed per glyph), and
+  no direct bl to the blit exists (indirect dispatch). Remaining pins before any
+  repaint: the pill's caller among 0x48E4/0x4930/0x49C4, arg5 provenance / the
+  code->slice offset rule, the [blit_sp+0x84] base literal, and the composer's
+  narrow-atlas index semantics; only then a repaint + the pitch rows (7321028,
+  225542). Pitch rows stay unshipped.
 - **Narrow-art swap (pass 129, 2026-12-13)**: blocked, zero ROM/text/stage change. Pinned:
   blit ROM 0x726C set path 0x7358 takes src = arg5 + i*64 per glyph (8 bpp, +base remap
   from [blit_sp+0x84], base unresolved) - code-indexed slice, no per-glyph pointer table;

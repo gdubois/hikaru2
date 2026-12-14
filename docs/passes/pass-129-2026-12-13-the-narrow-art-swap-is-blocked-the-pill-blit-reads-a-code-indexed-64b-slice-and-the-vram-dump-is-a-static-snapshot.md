@@ -84,3 +84,39 @@ zero-padded to 0x20000 (live at every frame) and made `--find` scan it; the
 "every VRAM-side probe is void" claim above is therefore narrower than written:
 pre-fix mid-run probes void, post-fix probes valid. The void scans listed above
 stay void as pre-fix artifacts; re-running them on the fixed reader is allowed.
+
+## Addendum 2 (post-pass-130 live-reader re-run, same pass)
+- The void scans were re-run on the fixed CPU-side reader: a fresh f1400 dump is
+  byte-identical to the pre-fix dump's native head (the fix confirmed), and the
+  class-value scan (on-screen glyph classes ink/shadow/black against an arbitrary
+  constant face value, ink != face) now hits NOTHING at any byte offset under all
+  four flips and seven glyph-unit windows (x144-192) for 4bpp 8x8, 4bpp 8x16,
+  4bpp 16x8 and 8bpp 8x8. The pill glyph has no tile-data representation in VRAM
+  0x0-0x18000 in any standard family; the negative is reader-independent now.
+- The first "16x8 hit" at 0xC9A6 was a scan-condition bug (it allowed the face
+  value at ink positions): the tile there is face-filled with a single 8-row.
+  Void; recorded so it is not rediscovered.
+- Copy rule pinned: VRAM 0x400+ is a verbatim copy of the ROM blob at 0xF445E0 at
+  delta 0 (394 stride-16 64 B windows in the live dump); the blob head decodes as
+  a ramp/palette-like table, consistent with the addendum above.
+- Blob slices 0..23 (64 B) are all distinct: six identical on-screen glyphs cannot
+  be six distinct ordinal slices of one arg5; the caller must repoint arg5 per
+  glyph (code-indexed), consistent with the set-path disasm.
+- No constant byte-diff (dst = src + b) match exists between blob slice 0 and any
+  VRAM offset: the base/src pairing is not discoverable by byte-diff.
+- OAM at f1400 holds exactly one OBJ in the pill row (obj4 y=24 x=186 attr2=0x2000):
+  the run glyphs are BG-rendered, not OBJ.
+- Live typing diff = tile region 0xC0CB-0xD85C + map 0x17B13-0x17B7A (dialog rows);
+  the pill's dst tile stays unidentifiable by any scan.
+- Name-buffer codes at wram 0x2A9AC: 0xCA82 x4, then an 0x8200/0xCA82 tail.
+- Blit statics reconfirmed by disasm in this segment: set path src = arg5 + i*64,
+  byte-wise remap (0 passthrough, else +base from [blit_sp+0x84]), staged at
+  [sp+0x40], DMA template u32s {0x040000B0, 0x040000BC, 0x040000C8, 0x040000D4}
+  at 0x0807F0C0, mailbox busy-wait 0x40000D4+8, dst from (arg1+arg3+i)*64 at
+  0x73D4-0x73D8; a vectorized whole-ROM Thumb BL scan finds no direct call to
+  0x726C (indirect dispatch via the record family).
+- Still unpinned (the blockers): arg5 provenance / the code->slice offset rule in
+  the carrier blob; the +base literal; the composer's narrow-atlas location and its
+  index semantics vs the +base remap. Mechanism (a) does not exist and (b) cannot
+  be specified on-screen without those. Blocked again; zero ROM/text/stage change;
+  the pitch rows stay unshipped.

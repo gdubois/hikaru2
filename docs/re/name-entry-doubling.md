@@ -301,3 +301,8 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   dump: pill glyphs are 8 px wide + shadow, the composer's narrow Latin art is 4-6 px
   ink at ~7 pitch with gaps (rankrec ink runs), so pitch-only 14->7 fuses illegibly
   and any swap must change the art, not just the advance.
+  Re-run on the fixed reader (pass-129 addendum 2): the class-value scan for 4bpp
+  8x8/8x16/16x8 and 8bpp 8x8 still hits nothing at any byte offset (negative is
+  reader-independent); the carrier copy is pinned as a verbatim delta-0 copy of the
+  blob at 0xF445E0, its 64 B slices are all distinct (arg5 repointed per glyph),
+  and no direct bl to the blit exists in the ROM (indirect dispatch).
