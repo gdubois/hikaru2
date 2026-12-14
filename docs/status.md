@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: run 8 complete (pass 136) - code->atlas idx pinned table-driven (bsearch 0x080435CC over the 1224-pair table 0x08688A44), producer fill + composite writer pinned, verbatim-ROM-slice death proven (12-permutation search NONE on both frames); both rules stay OPEN at the art-source read (compressed / palette-remap / transient-copy) and the consumer tile index; run 9 dispatched on art-source first, then the pin-5 consumer trace + body-surface run)
+## Resume here (2026-12-14: run 9 complete (pass 137) - pin 2 RESOLVED (source = verbatim ROM nibble window P+6*row+col-4, staging-time +R remap confirmed, R=(rec[0x12]*3+6)&0xF; compressed/transient hypotheses dead), bankbase catch CLOSED (A094 live, 0x087D6C20 DMA-installed), pin 5 consumer rule RESOLVED (code-driven, no surface-class term; pill-vs-body divergence proven negative at code level) but the body leg OPEN (second 1-bit atlas unlocated); repaint gate NOT met - the narrow carrier covers only codes <=0xFF, so full-width name codes have no narrow slice; run 10 dispatched on the name-code class (expressibility) and the 1-bit atlas location)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -72,6 +72,37 @@
   tile index OPEN and no body-text-surface comparison cut yet. Commits
   470c48155e (interim) + 39bfafd660 (final) - document-as-you-go ruling in
   action. Pitch rows still UNSHIPPED.
+- **Narrow-art run 9 verdicts (pass 137, entry + §9 addendum 8-9)**: pin 2
+  RESOLVED - writer-pc-gated SRC capture (156 hits) proves the source is a
+  verbatim ROM nibble window `P + 6*row + col - 4` (6 = round(w/2) 4bpp row
+  stride), 5-byte window, nibbles lo->hi, hi(b0) discarded; staged nibble =
+  `(src != 0 ? src + R : 0)` with `R = (rec[0x12]*3+6)&0xF` applied by the
+  composite writer at staging time (numeric check HITs 49-64). Run 8's
+  compressed-atlas and transient-copy hypotheses DEAD, staging-time
+  palette-domain remap CONFIRMED; explains bandbytes.py 12-perm NONE.
+  Bankbase catch CLOSED: slot live (21 read hits, all via the A094 helper
+  0x0800A094/0x0800A0A4), live value 0x087D6C20 = valid ROM 9-word offset
+  table, installed by a DMA/BIOS path invisible to CPU watchpoints; run-8's
+  "invalid base" was a corrupt-hexdump-row misread (glyphsrc.py harness bug
+  found+fixed). Pin 5 consumer rule RESOLVED: bsearch 0x080435CC has exactly
+  5 callers, the printer family holds the only queue readers (measure pass
+  0x08040D00-0x08040D90, render pass 0x080411E0-0x080412B2); render rule
+  `code > 0xFF` -> w=h=12, src = A094(2) base + 72*bsearch(code); `code
+  <= 0xFF` -> w=6,h=12, src = A094(5) base + 36*code; NO surface-class
+  term -> same code on any printer-fed surface gets identical src+dims, so
+  the pill-vs-body tile-index divergence is a PROVEN NEGATIVE at code level
+  (visible divergence lives in producer advance/pitch + source tone
+  domain). Body leg OPEN: the f1400 dump shows pill band chunks at
+  0xC020/0xC060 (staged SRCBUF verbatim, tones {0,7,8,9}) plus a 1-bit-tone
+  {0,7} region at 0xE000-0xE060/0xE480/0xE4A0 that is neither verbatim ROM
+  nor a +R remap of a 4-tone source -> a second 1-bit atlas on an unlocated
+  path; map-grid identification inconclusive (no clean pill run in 16 map
+  candidates). REPAINT GATE NOT MET: the narrow carrier covers only codes
+  <= 0xFF - full-width name codes have no narrow slice in this atlas
+  scheme, so "narrow body art in the pill" is not expressible as an
+  index/advance patch without locating the 1-bit atlas first. Commits
+  cc84638 (interim) + 6b72e04 (final); probes tools/t_binding_run9.py +
+  tools/t_u8cons_run9.py. Pitch rows still UNSHIPPED.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
