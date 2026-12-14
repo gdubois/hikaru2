@@ -1,0 +1,56 @@
+# name_entry_distinct: cold boot -> name entry -> type 6 DIFFERENT glyphs (run 7 PROBE A).
+# Boot prefix identical to name_entry_type.txt (proven frame map there: A f240, A f302,
+# START f364, START f606 10f hold, START f706 10f hold; screen by f830; settled f1015;
+# +96 idle -> f1112). up x3 walks phase 1 -> row 6 col 2 -> row 5 -> row 4; the handler
+# at 0x371B4 resets the zone to 0 (composer) on the way to row 4, so the a presses type.
+# Key sequence after up x3:  a R a R a R a R a R a   (R = right, 2f press + 16f idle).
+# The composer computes code = col(+0x1E) + row(+0x1F)*15 and indexes the mode table, so
+# each R advances col by 1 and the next A types the following table entry: distinct
+# SJIS codes. (name_entry_type's a x6 all land 0x82CA because col never moves there.)
+# Observed codes (run 7 A1 trace, name-input watchpoint 0x0202A9AE:8:2, hiragana table
+# 0x086880B4, source r1 = table + idx*2, idx = col + row*15):
+#   press 1 f1166 slot 0  idx 62 (col 2 row 4)   press 4 f1274 slot 3  idx 65 (col 5 row 4)
+#   press 2 f1202 slot 1  idx 63 (col 3 row 4)   press 5 f1310 slot 3  idx 90 (cursor jumped:
+#   press 3 f1238 slot 2  idx 64 (col 4 row 4)      4th R left (5,4) -> (0,6), idx 0+6*15=90)
+# Press 4 vs press 5 both rewrite slot 3 with DIFFERENT codes (65 vs 90) - the
+# code-vs-position discriminator for the band slice source.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -
+2 right
+16 -
+2 a
+16 -

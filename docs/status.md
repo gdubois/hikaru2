@@ -737,3 +737,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-130-2026-12-14-the-vramfull-dump-read-mgba-s-render-side-buffer-stale-mid-run-now-cpu-side-and-live.md
 - docs/passes/pass-133-2026-12-14-v0-7-1-cut-the-text-flow-rebalance-and-the-name-field-left-shift-ship-as-a-patch-release.md
 - docs/passes/pass-134-2026-12-14-run-6-pins-the-pill-caller-at-0x48e4-and-the-glyph-dst-band-at-0x0600c427-code-to-slice-and-the-narrow-index-stay-blocked.md
+- docs/passes/pass-135-2026-12-14-run-7-resolves-the-pill-band-art-as-code-driven-not-positional-the-exact-slice-formula-and-the-narrow-index-stay-open.md

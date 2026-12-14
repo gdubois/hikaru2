@@ -405,3 +405,66 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   Repaint status: unchanged - BLOCKED on pin 2 (code->slice) and pin 5 (narrow
   index); pin 4's write channel is a sub-blocker but not a repaint blocker (the
   dst band and its source are known). Pitch rows 7321028/225542 stay UNSHIPPED.
+
+  Addendum 6 (2026-12-14, run 7): both probes ran on the new distinct-code
+  route. Pin 2's positional-vs-code question is RESOLVED - the band art is
+  CODE-derived - but the exact code->art formula stays open; pin 5 stays open
+  with the printer control fields ruled out as the index carrier. The §6
+  scratch repaint proof is NOT attempted (gated on both pins resolving with
+  evidence). No ROM/text/stage change; pitch rows stay UNSHIPPED. Method: new
+  route tools/routes/name_entry_distinct.txt types six DIFFERENT glyphs (a R a
+  R a R a R a R a; the composer computes code = col(+0x1E) + row(+0x1F)*15 off
+  the hiragana mode table 0x086880B4, so each R advances col and the next A
+  types the following entry). Observed codes (A1 trace, name-input watchpoint
+  0x0202A9AE:8): ぬ 0x82CA idx 62, ね 0x82CB idx 63, の 0x82CC idx 64, わ 0x82ED
+  idx 65, っ 0x82C1 idx 90 (the 4th R jumped the cursor (5,4)->(0,6), idx
+  0+6*15=90). Probes: tools/glyphsrc.py (ramwp harness + stack/art-chain dumps)
+  for the SRCBUF band write-watchpoints and the printer control fields; logs in
+  work/run7/ (distinct_band.log, distinct_band_wide.log, distinct_pillctl.log).
+
+  Pin 2 (code->slice): positional-vs-code RESOLVED as CODE-derived. Slot 3 is
+  the discriminator - the only slot that takes two different codes at the SAME
+  position: press 4 types わ (0x82ED, idx 65), press 5 types っ (0x82C1, idx
+  90), both into slot 3. The wide SRCBUF write-watch (128 WP from 0x020329B8,
+  span ..0x02032BB8; work/run7/distinct_band_wide.log) on the two staging
+  frames (f1275 = わ, f1311 = っ) shows the slot-3 cell region 0x02032AFC..
+  0x02032B94 filled with わ glyph art (4bpp pixels 07900000 / 98988000 /
+  08990007 ...) but blank with っ (00000000, or edge-only 00000007 / 00000008);
+  26 addresses differ, all in that region. Position constant, code changed,
+  band art changed -> the code drives the art, not the slot. (The narrow 64-WP
+  watch from 0x020329D8, distinct_band.log, misses it - the slot-3 cell sits
+  above its 0x02032AD4 top.) Caveat: っ is a small kana, so "blank cell" could
+  be a small-kana special case rather than the index rule; causality is
+  code-driven either way (position is the controlled constant). What stays
+  OPEN: the exact code->art-cell formula - the band is COMPUTED, not a
+  verbatim 64-byte ROM-slice copy. Per press the band is re-staged whole by two
+  CPU stores: the ART writer 0x42C0A (str r0,[r2]; function 1 packs/masks/
+  accumulates the record fields [r3]) and the CLEAR fill helper 0xA4D4 (stm
+  r0!,{r1}, called from 0xA4CC, fills 0), clear-then-write order. This CORRECTS
+  addendum 5, which conflated the two: 0xA4D4 is the CLEAR (fills 0, x1/press,
+  lr 0x042C87), 0x42C0A is the art writer (x1/press). Function 1's [r3] ->
+  ROM-art source indexing is not traced.
+
+  Pin 5 (narrow index): OPEN; the printer control fields are ruled out as the
+  per-glyph index carrier. Write-watch on 6 fields from 0x0201C8A8 (printer
+  0x0201C7E4: +0xC4/+0xC6 x/y base, +0xC8 width-mul, +0xCC pitch, +0xCE
+  y-halved) over the typing window (work/run7/distinct_pillctl.log, f1000-
+  1340): ONLY +0xC8 (0x0201C8AC) is written - 336 hits, all pc 0x008EE8 (strb,
+  lr 0x00AB45), constant value 0x0C (width-mul 12), a per-frame refresh
+  (old=new=0x0C every frame). +0xCC and +0xCE are never written during typing
+  (set once at surface creation before f1000, or not at all in-window). The
+  fields do not vary per glyph or press, so they cannot carry a per-glyph
+  narrow-atlas index; the 0x40EA6-0x40EB4 candidate is neither verified nor
+  refuted by them (these fields do not feed it directly). NOTE: only the pill
+  surface was watched - a body-text comparison run was not cut, but the pill
+  fields being static during typing already rules them out as the index
+  carrier. The fetch-burst atlas index (0x40EBC / 0x40EFA / 0x40FB0 / 0x40FF4)
+  remains untraced.
+
+  Repaint status: BLOCKED - pin 2's exact formula and pin 5 both open; the §6
+  scratch proof is NOT attempted (gated on both pins). Pitch rows 7321028/
+  225542 stay UNSHIPPED. Next probes: for pin 2, trace function 1's [r3]
+  source (the record->ROM-art read feeding 0x42C0A); for pin 5, watch the
+  fetch-burst tile-index registers at 0x40EBC/0x40EFA/0x40FB0/0x40FF4 on a
+  body-text surface vs the pill (read-side - needs a different harness than
+  write-watchpoints), or trace the printer record's glyph-index field.
