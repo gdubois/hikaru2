@@ -255,3 +255,20 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   the *2/14 pitch immediate with 7 and move the caret lsls at 0x37106 with it;
   body text objects keep 7. No gfx stage is needed (art identical); do NOT build the
   atlas-repaint TSV - there is nothing wide to repaint.
+- Pass 129 (2026-12-13) addendum - the narrow-art swap (composer variants + the two pitch rows
+  together) is ALSO blocked, no ROM/text/stage change. Pinned by disasm: the pill blit's
+  per-glyph source is a code-indexed contiguous 64 B slice of whatever buffer arg5 points at
+  (ROM 0x726C, set path 0x7358: src = arg5 + i*64, 8 bpp, byte-wise +base remap with base =
+  [blit_sp+0x84] unresolved, staged at [sp+0x40]; clear path 0x72AE is pure DMA at stride
+  4096; callers 0x48E4/0x4930/0x49C4, pill's caller unpinned) - there is NO per-glyph pointer
+  table, so "repoint the entries" does not exist and its only equivalent is repainting the
+  slice in place. The composer's narrow atlas is not pinned (rankrec ink runs are shape
+  evidence only), and the index semantics vs the +base remap were never compared, so an
+  in-place repaint is neither confirmed nor refuted. Tooling fact that voids all VRAM-side
+  probes: tools/mgba_run.py --dump vramfull is a STATIC snapshot (byte-identical at f1168/
+  f1200/f1400 while the live wram dump diffs 391 B incl. the name buffer at 0x2A9AC) - the
+  pass-126b "carrier absent at VRAM 0xC000 at f1400" result and this pass's tile searches
+  are inconclusive, not negative; --ramdump wram/iwram is live. Next RE: fix the vramfull
+  path or capture arg5/base live (ramwp read watchpoints on the blit src reads, or --find
+  against the ROM carrier bytes at delta 0xF445E0). Entry:
+  docs/passes/pass-129-...-vram-dump-is-a-static-snapshot.md.

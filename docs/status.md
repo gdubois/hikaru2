@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-13: pass 128 complete - the narrow-name RE artifacts are committed: the wide-art premise is VOID (the name is body art at a 14 px pitch; blit fn 0x726C + caret lsls 0x37106 pinned; the per-surface pitch writer is NOT pinned, follow-up RE is the pass-129 candidate); pass 127 (name run left-anchored) committed 2e7b96e and integration-verified (battery 26/26 + smoke green on the same bytes); v0.7 remains the published release until a new patch round closes)
+## Resume here (2026-12-13: pass 129 complete - the narrow-art swap is BLOCKED with pinned facts and no ROM/text/stage change: the pill blit's per-glyph source is a code-indexed contiguous 64 B slice of arg5 (no pointer table to repoint), the palette base is unresolved, and tools/mgba_run.py --dump vramfull is a static snapshot so every VRAM-side probe is void; the pitch rows stay unshipped; pass 128's artifacts remain the record; v0.7 remains the published release until a new patch round closes)
+- **Narrow-art swap (pass 129, 2026-12-13)**: blocked, zero ROM/text/stage change. Pinned:
+  blit ROM 0x726C set path 0x7358 takes src = arg5 + i*64 per glyph (8 bpp, +base remap
+  from [blit_sp+0x84], base unresolved) - code-indexed slice, no per-glyph pointer table;
+  callers 0x48E4/0x4930/0x49C4, pill's caller unpinned. The on-screen glyph tile matches
+  no 32/64 B block under a single value->class function in ROM/WRAM/IWRAM. Tooling fact:
+  --dump vramfull is byte-identical across f1168/f1200/f1400 (static snapshot) while
+  --ramdump wram is live (391 B diff incl. name buffer 0x2A9AC) - VRAM forensics via it
+  is void. Next RE: fix the vramfull path or capture arg5/base live. Record §9 addendum;
+  entry `docs/passes/pass-129-...-vram-dump-is-a-static-snapshot.md`.
 - **Narrow-name RE (pass 128, 2026-12-13)**: the name renders the SAME 8x8 4bpp art as
 body text - "wide" is the 14 px pitch only, so the fix is advance-only and the atlas
 repaint must NOT be built. Pinned: blit fn ROM 0x726C via the 0x0201C7A0 record
@@ -695,3 +704,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-126-2026-12-13-the-corpus-rebalance-repacks-846-multi-line-slots-at-word-boundaries-inside-proven-surface-budgets.md
 - docs/passes/pass-127-2026-12-13-the-name-run-is-left-anchored-at-the-template-x-origin-so-the-shift-patches-the-template-byte-and-the-caret-base.md
 - docs/passes/pass-128-2026-12-13-the-wide-name-art-premise-is-void-the-name-renders-body-art-at-a-14-px-pitch-the-blit-fn-and-caret-are-pinned-and-the-pitch-writer-stays-unpinned.md
+- docs/passes/pass-129-2026-12-13-the-narrow-art-swap-is-blocked-the-pill-blit-reads-a-code-indexed-64b-slice-and-the-vram-dump-is-a-static-snapshot.md
