@@ -1,5 +1,11 @@
 ## Pass 129 (2026-12-13): the narrow-art swap is blocked - the pill blit reads a code-indexed 64B slice and the vram dump is a static snapshot
 
+> **Corrected by pass 130.** The "vram dump is a static snapshot" premise below is a
+> tooling artifact: `--dump vramfull` read mGBA's render-side native image (stale
+> mid-run, synced only at run end). It now returns the CPU-side 0x18000 region
+> zero-padded to 0x20000, live at every frame; the end-of-run probes were always live.
+> See docs/passes/pass-130-2026-12-14-the-vramfull-dump-read-mgba-s-render-side-buffer-stale-mid-run-now-cpu-side-and-live.md.
+
 ## What happened
 The narrow-name run set out to swap the pill printer's per-glyph source art to the
 composer's narrow variants and re-add the two pitch rows (7321028 0e00 0700;
