@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: run 10 complete (pass 138) - the narrow-name question is FULLY CHARACTERIZED and the RE is closed: all three composer pools emit only SJIS > 0xFF (97 codes each, zero <= 0xFF) so the narrow carrier never engages for a name (inexpressible as an index/advance patch), and the body's {0,7} regions are period-2 stripe/dither fills - no 1-bit atlas is resident, body leg closed. What remains is a USER DECISION, not more RE: render-time remap to ASCII narrow (latin/digit names only), author new narrow art for the pool codes, or accept wide. No live agent; pitch rows still UNSHIPPED)
+## Resume here (2026-12-14: run 11 complete through STEP 2 (pass 139) - user decision (a) render-time remap: table derived (78 unique codes map to ASCII across the three pools; kana + 10 symbol/Cyrillic codes stay wide), patch site pinned at the producer queue-fill 0x40DF0 behind two guards (type==1 dispatch at 0x43234 + value-conditional on the 78 codes) so measure and render read the same remapped code from the printer+4 queue; callerscan.py fixes blsites.py's BL pre-filter. STEP 3 scratch proof pending - NarrowRemap resumed on it; pitch rows still UNSHIPPED)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -121,6 +121,28 @@
   new narrow art for the pool codes (the only route that delivers every
   name), (c) accept wide (zero work). Commits 858ce6637c / be56e79295 /
   bac7501a70. §6 proof not attempted (gated); pitch rows UNSHIPPED.
+- **Narrow-name remap run 11 (pass 139, entry + §9 addendum 11)**: user
+  decision (a) = render-time remap. STEP 1: tools/remap_table.py derives the
+  table from the three pools (hiragana 12 / katakana 12 / alnum 87 map;
+  78 unique codes: digits 0x824F-0x8258, A-Z 0x8260-0x8279, a-z 0x8281-0x829A,
+  space 0x8140->0x20, + symbol set); kana and the alnum pool's 10 stay-wide
+  codes (brackets/circle/square/diamond/arrow + Cyrillic A/B/G/V) get no entry.
+  STEP 2: remap site = the producer queue-fill at 0x40DF0, so the measure
+  pass (0x40D0E read / 0x40D1A code<=0xFF branch) and the render pass
+  (0x41212/0x41236) read the SAME remapped code from the {code16,x8,y8}
+  queue at printer+4 -> consistent pitch AND glyph; the queue is render-side
+  scratch, the save keeps full-width codes. Guards: the producer is
+  dispatched only for type==1 (0x43234) and the remap is value-conditional
+  on the 78 codes whose sole source is the name composer (mode byte
+  scene+0x22), so dialogue/bubble icon+kana stubs are untouched. Narrow
+  carrier holds ASCII incl. space (both passes special-case 0x20 beside
+  0x8140). Tooling: tools/callerscan.py corrects blsites.py's
+  lo&0xF000==0xF000 pre-filter (forces J1=1, misses ~half of BL sites ->
+  unsafe "0 callers"); sanity-checked 0x4918->0x726C. Commits d63bcc7 /
+  84f7ea2 / 47fe29c. STEP 3 (scratch proof) pending: LATIN 6-char narrow +
+  no-clip, KANA wide residual, typing-field consistency, pill measure,
+  pitch-row evaluation; type==1 membership and the value-conditional leg
+  need runtime confirmation there. No patch rows yet; §6 proof gates ship.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
