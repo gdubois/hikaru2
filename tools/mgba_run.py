@@ -139,11 +139,14 @@ class Session:
 
 
 def region_bytes(core, name: str) -> bytes:
-    """Whole region buffer. `vramfull` is the CPU-side VRAM region (0x18000: palette,
-    tiles and the BG/OBJ maps at their standard GBA offsets) zero-padded to 0x20000.
-    Pass 130: it used to read mGBA's render-side native image, which is stale mid-run
-    (byte-identical across frames) and only synced at run end; the CPU-side read is
-    live at every frame and equals the real 0x18000 of the native image exactly."""
+    """Whole region buffer. `vramfull` is the shim's CPU-side `vram` window zero-padded
+    to 0x20000. The window base is VRAM 0x400: the 0x400 palette is a separate region
+    and is NOT in this dump, so dump index i is VRAM 0x400+i (base corrected pass 132;
+    the window covers VRAM 0x400-0x18400 - tiles and both maps at standard offsets
+    relative to that base). Pass 130: it used to read mGBA's render-side native image,
+    which is stale mid-run (byte-identical across frames) and only synced at run end;
+    the CPU-side read is live at every frame and equals the window's real bytes
+    exactly."""
     if name == "vramfull":
         region = core.memory.vram
         buf = bytes(bytearray(region.u8[0:region.size]))

@@ -48,3 +48,16 @@ result stays inconclusive-as-stated; post-fix re-runs are now possible.
   `vl_{a,b,c,d}.bin` (mid-run liveness + static window).
 - Pitch rows (7321028, 225542) stay unshipped per the pass-129 ruling; the
   narrow-art RE resumes on the live reader.
+
+## CORRECTED (pass 132): the window base is VRAM 0x400, not 0x0
+NarrowArt's addendum 3 measured the shim's `vram` window: base VRAM 0x06000400 -
+the 0x400 palette is a separate region and is NOT inside the `vramfull` dump, so
+dump index i is VRAM 0x400+i and the window covers VRAM 0x400-0x18400. Every
+offset label this entry (and the first mgba_run docstring / README line) attached
+to dump indices is therefore shifted -0x400 relative to true VRAM: the "first diff
+0xC0CB" of the liveness check is VRAM 0xC4CB, and "BG/OBJ maps at their standard
+GBA offsets inside 0x18000" holds only relative to that base (map 0xC000 = dump
+index 0xBC00). The reader itself was correct from the start - same window, live,
+byte-equal to the native head - only the index-to-VRAM mapping in prose was wrong.
+Docstring, README line and this entry corrected in pass 132; tests and liveness
+verdicts are base-independent and stand.
