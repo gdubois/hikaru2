@@ -665,6 +665,16 @@ Releases are cut on the user's say-so and tracked in Resume here + Done: v0.6 is
 **The current loop is the Resume-here task list** (the user's go for v0.7 -> playtest round 7,
 the small-glyph pick), not generic playtest corrections.
 
+**Queued slices (dispatch as slots free, in order):**
+1. **8-char name extension** (user decision 2026-12-14, "queue it for later"): starts only
+   after the narrow remap (run 11) ships and the user's go. Scope: save-format migration -
+   the fixed-13-byte `name[13]` field (6 full-width + NUL, fixed-length write at accept) must
+   grow to 17 B for 8 full-width, touching every save reader/writer and breaking old saves;
+   the name box/pill geometry for 8 glyphs (the width case improves once narrow latin ships
+   at w=6 advance, but the box cap and the 13 B relocation window `base+0x38..0x44` remain);
+   the f1 overflow guard must be re-derived for the new field. RE pins in
+   `docs/re/name-entry-doubling.md`; do not start before the gate above.
+
 ## Open bugs
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
   and as the Management submenu's title) lettered **white** `FFFFFF` on that bar's own `E7E7E7` face
