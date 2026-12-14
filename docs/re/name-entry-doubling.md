@@ -568,3 +568,21 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   noted for any future repaint: the narrow carrier covers only codes <= 0xFF -
   full-width name codes have no narrow slice in this scheme. Details: pass-137
   entry Probe B section.
+
+  Addendum 10 (2026-12-14, run 10) - LEG A EXPRESSIBILITY: EVERY MODE EMITS
+  CODES > 0xFF, NARROW NAME INEXPRESSIBLE AS AN INDEX/ADVANCE PATCH: leg A
+  reads the three composer pools from the base ROM (tools/composer_pools.py,
+  pass-100 addresses; 98-entry gap span, SJIS lead-byte filter): hiragana
+  @0x086880B4 0x8140..0x82F1, katakana @0x08688178 0x8140..0x8393, alnum
+  @0x0868823C 0x8140..0x8443 (full-width latin + punct) - 97 SJIS codes each,
+  ZERO codes <= 0xFF in any pool. The composer is a single function indexing
+  the active mode table (run 7: code = col+(0x1E)+row+(0x1F)*15; run 7's
+  name-buffer watchpoint 0x0202A9AE confirmed stored code = pool code), so no
+  mode can store a code <= 0xFF. With pin 5's render rule (code > 0xFF -> wide
+  w=h=12 A094(2)+72*bsearch; code <= 0xFF -> narrow w=6 A094(5)+36*code), the
+  narrow carrier never engages for a name: "narrow body art in the pill" is
+  INEXPRESSIBLE as an index/advance patch. Options: (a) render-time code remap
+  - blocked, no narrow art exists for those shapes; (b) author new narrow art
+  - the only real route, new-graphics scope; (c) accept wide - zero work,
+  recommended. §6 scratch proof stays gated (not attempted). The latin/digits
+  watchpoint is subsumed by the static read (pool = exhaustive code source).
