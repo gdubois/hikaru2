@@ -19,9 +19,10 @@ tools/bandbytes.py (staged-band byte extractor + ROM pattern search).
   fill (0x0800A4D4, stm from 0xA4CC) zeroes the whole band each press BEFORE
   the art writes, so a blank cell = clear zeros with no art words over them.
 - Staged art is NOT a verbatim ROM slice. The wa words were searched in the
-  ROM as le / byte-reversed / nibble-swapped / nibble-swapped-reversed /
-  nibble-stream hi+lo / 8bpp unpack both orders / row-major and column-major
-  permutations: NO match anywhere in the 16 MB cart. Also absent from
+  ROM under the 12-permutation set of tools/bandbytes.py (le / reversed /
+  nibble-swapped / nibble-stream / column-major / planar, each x forward and
+  reverse where it matters): NO match anywhere in the 16 MB cart on either
+  press frame. Also absent from
   EWRAM(0x02000000:0x40000) + IWRAM(0x03000000:0x8000) + VRAM(0x06000000:
   0x10000) hexdumps taken at the first (clear-stage) hit - caveat: that
   moment is BEFORE the art read, so an EWRAM-resident decoded copy would only
@@ -84,5 +85,42 @@ tools/bandbytes.py (staged-band byte extractor + ROM pattern search).
   write staging, producer fill rule. OPEN: the art-source read (where the
   decoded pixels come from) - next probes: (a) art-writer-hit memory dump
   (hit index beyond the ~128 clear fills per press), (b) disasm around the
-  bsearch pool ref 0x080435FC, (c) live bankbase catch for the 0x0201D9B4
+  bsearch   pool ref 0x080435FC, (c) live bankbase catch for the 0x0201D9B4
   table. Scratch repaint proof remains gated on both rules.
+- Tail pins closing the trace: the bsearch caller is 0x080435CC (push
+  {r4-r6,lr}; hi = 0x99<<3 = 1224; round-mid loop (lo+hi+sign)>>1; hit ->
+  ldrh [r0,#2] = idx; miss when code > last entry's code or range exhausts) -
+  it is the ONLY reader of 0x08688A44 (single ROM ref at the pool slot
+  0x080435FC), so code->atlas idx is table-driven and its caller chain is
+  the function-1 cache-miss path or a sibling. 0x42CB4 is NOT the source
+  read: full body = occupancy gap walk (outer i < 2*count over bitmask
+  u32[base+8+(i/32)*4] bit i%32; inner r4 < arg1 tests bits i+r4; both-set
+  and both-clear branches jump to 0x42D4E) - it scans free cells, it never
+  touches pixel data. 0x43280 (called at 0x40EEC inside the producer) is a
+  glyph-CLASS predicate, not a queue push: returns 1 iff ((c+0x7F)&0xFF) <=
+  0x1E or ((c+0x20)&0xFF) <= 0x0F, else 0 - a width/kana class flag feeding
+  the producer's half-width gate (the bit1 test at 0x40EA0).
+- Source-leg blocker, stated precisely: the staged wide art words are not a
+  verbatim copy of ANY tested transform of the ROM/atlas data - le
+  (==row-major), byte-reversed, nibble-swapped (+rev), interleaved
+  column-major (+rev), nibble-stream hi+lo (+rev) and planar bitplane
+  streams msb/lsb order x forward/reverse: all 12 permutations search NONE
+  in the 16 MB cart on BOTH press frames (f1275 wa-fill, f1311 tsu-blank;
+  tools/bandbytes.py over the work/run8 logs).
+  Remaining hypotheses, all requiring the art-writer-hit memory dump or a
+  codec trace to separate: (a) the wide atlas is COMPRESSED in ROM (codec
+  untraced; game 1 had none, this cart unscanned); (b) the source nibbles
+  live in a DIFFERENT pixel/palette domain and the writer's stack-word path
+  (mask table 0x08689DA8 + conditional adds) remaps them at staging time,
+  so no verbatim transform exists by construction; (c) the decoded copy is
+  only resident transiently at art-write time (the clear-stage hexdumps
+  predate it). Pin 5's consumer-side tile index (what turns {code16,x8,y8}
+  + printer fields into an atlas tile) is likewise untraced: the disassembled
+  0x40E90-0x40EEC chain is the PRODUCER fill only, and no body-text-surface
+  comparison run has been cut, so "where the pill's art selection diverges
+  from body's" cannot yet be stated even as a negative.
+- Per the run-8 contract (both rules must resolve with evidence to attempt
+  the §6 scratch proof), the repaint proof is NOT attempted: pin 2's
+  formula stops at code->idx (table pinned) and the blank mechanism (empty
+  wide-atlas slice), pin 5 stops at the producer fill + class predicate.
+  Pitch rows 7321028/225542 stay UNSHIPPED; no ROM/text/stage change.

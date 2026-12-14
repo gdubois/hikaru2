@@ -514,3 +514,16 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   dump (hits beyond the ~128 clear fills/press), disasm around the bsearch
   pool ref 0x080435FC (its only ROM ref), live bankbase catch. Repaint proof
   still gated; pitch rows UNSHIPPED.
+  Tail pins (run 8, same commit series): bsearch caller = 0x080435CC (only
+  reader of 0x08688A44; round-mid loop, hit -> ldrh [r0,#2]); 0x42CB4 =
+  occupancy gap walk over u32[base+8+..] (never touches pixels); 0x43280 =
+  glyph-class predicate ((c+0x7F)&0xFF<=0x1E or (c+0x20)&0xFF<=0xF), the
+  half-width gate behind the producer's bit1 test. Source-leg blocker:
+  staged wide art matches NO verbatim transform of ROM data (tools/
+  bandbytes.py 12-perm set: le/rev/nibswap/nibstream/colmajor/planar msb+
+  lsb x fwd+rev: all NONE in the 16 MB cart on f1275 AND f1311); remaining
+  hypotheses = compressed atlas, staging-time palette-domain remap, or
+  transient decoded copy - each needs the art-writer-hit mem dump or a
+  codec trace. Pin 5 consumer index likewise untraced (0x40E90-0x40EEC is
+  producer-only; no body-text comparison run cut). Repaint proof NOT
+  attempted per contract; pitch rows UNSHIPPED.

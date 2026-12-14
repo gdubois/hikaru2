@@ -36,12 +36,39 @@ except OSError:
 if rom is None:
     sys.exit(0)
 def perms(stream):
-    hi = bytes(int(c, 16) for c in stream[0::2])
-    lo = bytes(int(c, 16) for c in stream[1::2])
-    return {'le': bytes.fromhex(stream.replace(' ', '')),
-            'rev': bytes.fromhex(stream.replace(' ', ''))[::-1],
-            'colmajor': b''.join(hi[i] + lo[i] for i in range(len(hi))),
-            'colmajor_rev': b''.join((hi + lo)[i] for i in range(len(hi) * 2 - 1, -1, -1))}
+    raw = bytes.fromhex(stream.replace(' ', ''))
+    hx = stream.replace(' ', '')
+    hi = bytes(int(c, 16) for c in hx[0::2])
+    lo = bytes(int(c, 16) for c in hx[1::2])
+    cm = b''.join(bytes((hi[i], lo[i])) for i in range(len(hi)))
+    ns = bytes((b & 0xF) << 4 | (b >> 4) for b in raw)
+    out = {'le': raw,
+           'rev': raw[::-1],
+          'nibswap': ns,
+          'nibswap_rev': ns[::-1],
+          'colmajor': cm,
+          'colmajor_rev': cm[::-1]}
+    nib = []
+    for w in stream.split():
+        nib += [(int(w, 16) >> s) & 0xF for s in (28, 24, 20, 16, 12, 8, 4, 0)]
+    nib += [0] * (64 - len(nib))
+    def planar(bitorder):
+        buf = bytearray()
+        for b in bitorder:
+            row = 0
+            for i, n in enumerate(nib):
+                row = (row << 1) | ((n >> b) & 1)
+                if i % 8 == 7:
+                    buf += bytes([row & 0xFF])
+                    row = 0
+        return bytes(buf)
+    out['planar_msb'] = planar((3, 2, 1, 0))
+    out['planar_lsb'] = planar((0, 1, 2, 3))
+    out['planar_msb_rev'] = out['planar_msb'][::-1]
+    out['planar_lsb_rev'] = out['planar_lsb'][::-1]
+    out['nibstream'] = bytes([(n >> 4) & 0xF for n in nib]) + bytes([n & 0xF for n in nib])
+    out['nibstream_rev'] = out['nibstream'][::-1]
+    return out
 for f in sorted(cells):
     ws = [cells[f].get(i, 0) for i in range(9)]
     stream = ' '.join('%08X' % w for w in ws)
