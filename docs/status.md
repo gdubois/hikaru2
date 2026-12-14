@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: run 9 complete (pass 137) - pin 2 RESOLVED (source = verbatim ROM nibble window P+6*row+col-4, staging-time +R remap confirmed, R=(rec[0x12]*3+6)&0xF; compressed/transient hypotheses dead), bankbase catch CLOSED (A094 live, 0x087D6C20 DMA-installed), pin 5 consumer rule RESOLVED (code-driven, no surface-class term; pill-vs-body divergence proven negative at code level) but the body leg OPEN (second 1-bit atlas unlocated); repaint gate NOT met - the narrow carrier covers only codes <=0xFF, so full-width name codes have no narrow slice; run 10 dispatched on the name-code class (expressibility) and the 1-bit atlas location)
+## Resume here (2026-12-14: run 10 complete (pass 138) - the narrow-name question is FULLY CHARACTERIZED and the RE is closed: all three composer pools emit only SJIS > 0xFF (97 codes each, zero <= 0xFF) so the narrow carrier never engages for a name (inexpressible as an index/advance patch), and the body's {0,7} regions are period-2 stripe/dither fills - no 1-bit atlas is resident, body leg closed. What remains is a USER DECISION, not more RE: render-time remap to ASCII narrow (latin/digit names only), author new narrow art for the pool codes, or accept wide. No live agent; pitch rows still UNSHIPPED)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -103,6 +103,24 @@
   index/advance patch without locating the 1-bit atlas first. Commits
   cc84638 (interim) + 6b72e04 (final); probes tools/t_binding_run9.py +
   tools/t_u8cons_run9.py. Pitch rows still UNSHIPPED.
+- **Narrow-art run 10 verdicts (pass 138, entry + §9 addendum 10)**: leg A -
+  expressibility INEXPRESSIBLE as an index/advance patch: static read of the
+  three composer pools (tools/composer_pools.py, pass-100 addresses) shows
+  hiragana 0x086880B4 / katakana 0x08688178 / alnum 0x0868823C each emit
+  only SJIS 0x8140..0x8443-class codes (97 each, ZERO <= 0xFF); the composer
+  is a single function indexing the active mode table, so no mode can store
+  a narrow-covered code and with pin 5's render rule the narrow carrier
+  never engages for a name. Leg B - body leg CLOSED: run 9's {0,7}-nibble
+  regions (0xE000 len 0x80, 0xE47C len 0x44, 0x157E1 sparse) are period-2
+  stripe/dither fills (bytes 0x00/0x70), not glyph atlases; NO 1-bit atlas
+  is resident; the map-write route was not needed (pin 5 surface-blind
+  render + leg A all-wide codes close the body leg orthogonally). Evidence
+  is static (base ROM pools + gitignored work/run9/vram_pill.bin); probes
+  tools/composer_pools.py + tools/dump_tones.py committed. Remains a user
+  decision: (a) render-time code remap (latin/digit names only), (b) author
+  new narrow art for the pool codes (the only route that delivers every
+  name), (c) accept wide (zero work). Commits 858ce6637c / be56e79295 /
+  bac7501a70. §6 proof not attempted (gated); pitch rows UNSHIPPED.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
