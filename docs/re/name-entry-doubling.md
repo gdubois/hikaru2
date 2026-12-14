@@ -527,3 +527,20 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   codec trace. Pin 5 consumer index likewise untraced (0x40E90-0x40EEC is
   producer-only; no body-text comparison run cut). Repaint proof NOT
   attempted per contract; pitch rows UNSHIPPED.
+
+  Addendum 8 (2026-12-14, run 9) - PIN 2 RESOLVED: the art-source read is a
+  verbatim ROM nibble window under a staging-time palette remap. Method: writer
+  pc-gated (0x08042C0A) SRC capture on the distinct route (work/run9/
+  a1_src.log, 156 hits). Glyph record on IWRAM stack (rec[0]=x px, rec[2]=y px,
+  rec[4]=w=12, rec[6]=h, rec[8]=P ROM art slice, rec[0xC]=row bound, rec[0x12]=
+  palette parameter); src = P + 6*row + (r9>>4) - 4 (6 = round(w/2) row stride);
+  5-byte window, nibbles lo->hi per byte, hi(b0) discarded; staged nibble =
+  (src nibble != 0 ? src nibble + R : 0), R = (rec[0x12]*3+6)&0xF (=6). Numeric
+  bit-exact check HIT 49-64. Run 8 hypothesis (2) CONFIRMED; (1) compressed
+  atlas and (3) transient decoded copy DEAD (source = ROM cart window-wise).
+  Explains bandbytes NONE (staged = source+6, never verbatim). P triple observed
+  (0x087F7B24/91EC/97D4, all ROM); idx->P walks a table (non-uniform diffs) -
+  thin leg. HARNESS BUG FOUND+FIXED (glyphsrc.py hexdump RAM branch double-
+  indexed s.u8[off+i]; run-7+ RAM hexdumps corrupt from byte 1; rd_u32/ROM
+  dumps/bandbytes word results unaffected). Bankbase catch + pin 5 consumer:
+  in progress, see pass-137 entry.

@@ -59,6 +59,10 @@ def main():
                     help="ADDR:LEN - hex dump this region at every hit")
     ap.add_argument("--slots", default=",".join("%x" % o for o in DEFAULT_SLOTS),
                     help="comma list of hex stack offsets dumped at [sp+off]")
+    ap.add_argument("--src", action="store_true",
+                    help="at each hit with a plausible EWRAM rec, dump the rec object, "
+                         "P=u32[rec+8], and the composite-writer source window "
+                         "(src = P + [sp+58]*([sp+64]+r6-[sp+54]) + rnd(r9/2) - 4)")
     a = ap.parse_args()
 
     rom = open(a.rom, "rb").read()
@@ -82,9 +86,11 @@ def main():
         return None, None, None
 
     def rd_u32(addr):
+        # NOTE: the binding's .u32/.u16 views are corrupt (wrong data, truncated
+        # slices - verified 2026-12-14 in run 9); only .u8 reads correctly.
         name, s, off = seg_of(addr)
-        if s is not None and off % 4 == 0 and off + 4 <= (0x8000 if name == "iwram" else 0x40000):
-            return s.u32[off // 4]
+        if s is not None and off + 4 <= (0x8000 if name == "iwram" else 0x40000):
+            return (s.u8[off] | s.u8[off + 1] << 8 | s.u8[off + 2] << 16 | s.u8[off + 3] << 24)
         if 0x08000000 <= addr < 0x08000000 + len(rom):
             o = addr - 0x08000000
             return rom[o] | rom[o + 1] << 8 | rom[o + 2] << 16 | rom[o + 3] << 24
@@ -96,8 +102,10 @@ def main():
             row = []
             for i in range(min(16, n - base)):
                 name, s, off = seg_of(addr + base + i)
-                if s is not None and off + i < (0x8000 if name == "iwram" else 0x40000):
-                    row.append(s.u8[off + i])
+                # off is already this byte's segment offset (the old off + i
+                # double-indexed: byte i read addr+2i - corrupts every dump).
+                if s is not None and off < (0x8000 if name == "iwram" else 0x40000):
+                    row.append(s.u8[off])
                 elif 0x08000000 <= addr + base + i < 0x08000000 + len(rom):
                     row.append(rom[addr + base + i - 0x08000000])
                 else:
@@ -145,7 +153,7 @@ def main():
             for i in range(16):
                 name, s, off = seg_of(t + i * 2)
                 if s is not None:
-                    u16s.append(s.u16[off // 2])
+                    u16s.append(s.u8[off] | s.u8[off + 1] << 8)
                 else:
                     u16s.append(0)
             print("      T=u32[sp+24]+0xF88=%08X u16: %s" % (t, " ".join("%04X" % v for v in u16s)),
@@ -153,6 +161,23 @@ def main():
         for pa, pn in peeks:
             print("      peek %08X:" % pa, flush=True)
             print(hexdump(pa, pn), flush=True)
+        if a.src and rec is not None and 0x02000000 <= rec < 0x03008000:
+            p = rd_u32(rec + 8)
+            print("      SRC rec=%08X P=%s" % (rec, "%08X" % p if p else "????????"), flush=True)
+            if p:
+                print(hexdump(rec, 0x18), flush=True)
+                print(hexdump(p, 0x40), flush=True)
+                g = core.cpu.gprs
+                s54, s58, s64 = (rd_u32(sp + 0x54), rd_u32(sp + 0x58), rd_u32(sp + 0x64))
+                if None not in (s54, s58, s64):
+                    def rnd(x):
+                        return (x + (x >> 31)) >> 1 if x < 1 << 31 else x >> 1
+                    # r6 at the store hit is post-increment; the source read
+                    # (0x42B98) used r6-1.
+                    src = p + s58 * (s64 + g[6] - 1 - s54) + rnd(g[9]) - 4
+                    print("      src=%08X r6=%d r9=%d s54=%08X s58=%08X s64=%08X s60=%08X"
+                          % (src, g[6], g[9], s54, s58, s64, rd_u32(sp + 0x60) or 0), flush=True)
+                    print(hexdump(src, 0x10), flush=True)
         for ins in dis.disasm(rom[max(0, pc - 0x08000000 - 12):max(0, pc - 0x08000000) + 2],
                               max(0, pc - 0x08000000 - 12)):
             print("        %08X  %s %s" % (ins.address + 0x08000000, ins.mnemonic, ins.op_str),

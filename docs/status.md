@@ -782,3 +782,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-134-2026-12-14-run-6-pins-the-pill-caller-at-0x48e4-and-the-glyph-dst-band-at-0x0600c427-code-to-slice-and-the-narrow-index-stay-blocked.md
 - docs/passes/pass-135-2026-12-14-run-7-resolves-the-pill-band-art-as-code-driven-not-positional-the-exact-slice-formula-and-the-narrow-index-stay-open.md
 - docs/passes/pass-136-2026-12-14-run-8-reproduces-the-blank-pair-rules-out-verbatim-rom-slices-and-pins-the-producer-fill-and-the-composite-writer.md
+- docs/passes/pass-137-2026-12-14-run-9-pins-the-art-source-read-as-verbatim-rom-nibble-windows-under-a-staging-time-palette-remap.md
