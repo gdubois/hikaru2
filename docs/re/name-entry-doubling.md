@@ -255,6 +255,22 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   the *2/14 pitch immediate with 7 and move the caret lsls at 0x37106 with it;
   body text objects keep 7. No gfx stage is needed (art identical); do NOT build the
   atlas-repaint TSV - there is nothing wide to repaint.
+- Pass 129 (2026-12-13) update - STILL BLOCKED on the match-surface pitch writer; no patch
+  shipped. Bounded RE run ruled out the first candidate set:
+  * A ROM-wide search for the pitch-14 template signature `01 00 0e 00 0c 00` (the name
+    template 0x6FB5BC's +6..+11 pattern) found four more rows: 0x6CEDA4, 0x6CEDB4, 0x6D0E40,
+    0x6D0E70. Cross-referencing each row's CPU address (0x08000000+off) as a 32-bit literal:
+    0x6D0E40 has 7 refs forming a stride-24 table at 0x6D1038 (7 records, index N=0..6, all
+    -> 0x6D0E40) = a 7-item selection/menu list, NOT a name row; 0x6CEDA4 / 0x6CEDB4 /
+    0x6D0E70 have 0 refs and sit in 16-byte layout-record arrays whose +8 field varies per
+    record (14,14,12,10 in one; mostly 12 with one 14 in another). +8 is a per-record
+    pitch/width, so none of these is a confirmed match-surface name entry.
+  * The name template 0x6FB5BC itself has exactly one ROM reference (0x6FBC64, name-entry
+    record table), reconfirming "no other screen reads this entry".
+  * Route 1 (trace the blit caller through 0x0201C7A0 computing per-glyph x = col*14) was not
+    completed. Next RE step: finish route 1, or RAM-dump a live match surface (freeplay
+    result/HUD) and watchpoint the name printer object's advance field. Do NOT patch the
+    candidate rows blindly.
 - Pass 129 (2026-12-13) addendum - the narrow-art swap (composer variants + the two pitch rows
   together) is ALSO blocked, no ROM/text/stage change. Pinned by disasm: the pill blit's
   per-glyph source is a code-indexed contiguous 64 B slice of whatever buffer arg5 points at
