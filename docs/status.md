@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: run 6 complete (pass 134) - the pill's glyph caller, CLEAR base and on-screen dst band are pinned; repaint stays blocked on two defined pins (code->slice index rule, composer narrow index) with next probes written; review round closed with fixes in `d7ba31863d` + `274c5a6057`; run 7 dispatched on both probes)
+## Resume here (2026-12-14: run 7 complete (pass 135) - pin 2 resolved code-derived (the staging band is computed from the record field, not a verbatim slice copy; exact code->art-cell formula open at function 1's [r3] source), pin 5 open (control fields ruled out as carrier; read-side fetch-burst harness needed); repaint proof still gated on both pins; run 8 dispatched on both traces)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -29,6 +29,23 @@
   blocker. Pitch rows 7321028/225542 stay UNSHIPPED. Tooling: blitwp.py,
   vramdiff.py; mGBA WRITE watchpoints fire on VRAM (ramwp's are reads-only) -
   that unlocked pins 3/4.
+- **Narrow-art run 7 verdicts (pass 135, entry addendum 6)**: pin 2's
+  positional-vs-code tie broken by the distinct-code route (slot 3 takes two
+  codes at the same position: press 4 わ 0x82ED idx 65, press 5 っ 0x82C1 idx
+  90): the slot-3 cell region 0x02032AFC..0x02032B94 fills with わ art and
+  blanks with っ (26 addresses differ, position constant) => CODE drives the
+  art; but the band is COMPUTED (function 1 packs/masks/accumulates the
+  record field [r3]), not a verbatim ROM-slice copy, so the exact
+  code->art-cell formula stays open at function 1's [r3] source. Staging
+  corrected vs addendum 5: 0x42C0A = art writer (str r0,[r2] x1/press),
+  0xA4D4 = CLEAR fill helper (clear-then-write). Pin 5: of six printer
+  fields watched (+0xC4..+0xCE from 0x0201C8A8) only +0xC8 is written during
+  typing (336 hits, all pc 0x008EE8, constant 0x0C per-frame refresh) =>
+  control fields cannot carry a per-glyph atlas index; the 0x40EA6-0x40EB4
+  candidate neither verified nor refuted; fetch-burst tile index (0x40EBC
+  family) untraced, needs a read-side harness. Repaint proof correctly not
+  attempted. Tools: glyphsrc.py, routes/name_entry_distinct.txt. Evidence
+  logs in gitignored work/run7/. Pitch rows still UNSHIPPED.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
