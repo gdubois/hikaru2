@@ -121,4 +121,75 @@ above is complete and measured).
   A094's 21 calls sit on the pill art path (caret/preview glyphs?) or a side
   path stays a thin leg.
 
-### Probe B (pin 5): consumer tile index - PENDING
+### Probe B (pin 5): consumer tile index - consumer rule RESOLVED (code-class
+### dispatch, surface-blind); body-surface byte comparison stays the open leg
+
+Xref (full-cart Thumb BL immediate decode, 0x0000-0xA00000 step 2): the ONLY
+callers of bsearch `0x080435CC` are `0x08002260`, `0x08028D7C`, `0x080405B2`,
+`0x08040D30`, `0x0804124C`. The last three sit in the printer family: two
+queue-reading passes over the printer+4 `{code16,x8,y8}` stride-4 table - a
+measure/position pass (`0x08040D00-0x08040D90`, same entry-read shape at
+`0x08040D06-0x08040D12`) and the render pass (`0x080411E0-0x080412B2`).
+No other ROM site reads that queue shape or calls the bsearch, so the printer
+queue has a single consumer family.
+
+Render-pass index rule (disassembly, exact):
+
+```
+0x41212-0x4121A  entry read: code16 = u16[entry]; x8 = u8[entry+2]; y8 = u8[entry+3]
+0x4121C-0x41222  code == 0x8140 or code == 0x20 -> width-override branch
+0x41236          code <= 0xFF ? narrow : wide
+  wide  (code > 0xFF):  stack[4] = stack[6] = 0xC        (w = h = 12 px)
+                        A094(r0 = 2)                    (bankbase select)
+                        idx = bsearch(code, 0x08688A44) (bl 0x435CC @0x4124C)
+                        src = base + 72*idx             (lsls#3/adds/lsls#3 = *9*8)
+  narrow(code <= 0xFF): stack[4] = 6, stack[6] = 0xC    (w = 6 px half-width)
+                        A094(r0 = 5)
+                        src = base + 36*code            ((code<<3 + code)<<2)
+  both: [sp+8] = src; slice copied from the stack frame (mov r0,sp @0x4129E)
+0x4127A-0x41290  stack[0xC] = 4 if u8[r6+r8+0x20C] == i16[r6+6] else 3
+0x41292-0x4129C  stack[0x12] = sign-extended u8[r6+r8+0x29D]
+```
+
+The index computation branches ONLY on code range (0xFF gate) and printer flag
+bytes; there is NO surface-class term anywhere in the pass. For identical
+codes, every surface fed by the printer queue therefore gets the identical
+src address and slice dims: the pill-vs-body divergence in the consumer tile
+index is a PROVEN NEGATIVE at code level (one function, one computation, no
+surface branch, xref-verified single consumer family). The visible pill-vs-body
+divergence lives outside the consumer: producer advance/pitch (passes 127/128)
+and the source tone domain (below).
+
+Body-surface comparison leg (attempted on the f1400 distinct-route dump,
+`work/run9/vram_pill.bin`, CPU-side reader per pass 130) - OPEN, tighter
+blocker:
+
+- Tile regions by byte set: pill band chunks at `0xC020`/`0xC060` hold the
+  staged SRCBUF band bytes verbatim (tile 0xC020 = band[0:32], 0xC060 =
+  band[64:96]; tones {0,7,8,9}); a second 1-bit-tone region (bytes only 0x00/
+  0x70 -> nibbles {0,7}) sits at `0xE000-0xE060` + `0xE480`/`0xE4A0` (6 tiles);
+  stray glyph-like tiles at 0x0200/0x0220/0x09C0.
+- Map-grid identification INCONCLUSIVE: scanning all 16 map candidates
+  (0x0000-0x7800 step 0x800) x charbase candidates yields only scattered u16
+  hits (values 257/258/259 spread over rows 9-16 of every candidate), no clean
+  six-run pill row; and the f1400 idle dump no longer contains the 0xC427 band
+  (0xC400-0xC460 all zero), so the idle-displayed pill glyphs are not at the
+  run 6-8 band offset either.
+- Tone-domain anomaly: the {0,7} region is NOT verbatim ROM (cart search NONE)
+  and NOT the pill staging remap of a 4-tone source (a +R remap of {0..3}
+  yields {0,7,8,9}, never {0,7}): it implies a second, 1-bit-source atlas on a
+  path that is not the pill writer. That path (body atlas / body consumer) is
+  NOT located; until it is, the same-code body-vs-pill byte comparison cannot
+  be cut. Blocker stated: map base/screen base undecoded at f1400 (BG2CNT
+  0x1E4C charbase field decodes out of legal range, so either the register-
+  dump offset assumption is wrong or BG2 runs non-4bpp) and no watchpoint was
+  armed on map writes during pill render.
+
+Gate consequence: pin 2 RESOLVED (above); pin 5 consumer index rule RESOLVED
+(surface-blind code-class dispatch) but its body-surface comparison leg stays
+open. Per contract the §6 scratch repaint proof is NOT attempted; pitch rows
+7321028/225542 stay UNSHIPPED. Note for any future repaint attempt: the narrow
+art carrier (w=6, base+36*code) covers ONLY codes <= 0xFF - full-width name
+codes have NO narrow slice in this atlas scheme, so "narrow body art in the
+pill" is not expressible as an index/advance patch on the pinned rules; it
+would need the second (1-bit) atlas located first or new art.

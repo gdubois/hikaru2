@@ -544,3 +544,27 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   indexed s.u8[off+i]; run-7+ RAM hexdumps corrupt from byte 1; rd_u32/ROM
   dumps/bandbytes word results unaffected). Bankbase catch + pin 5 consumer:
   in progress, see pass-137 entry.
+
+  Addendum 9 (2026-12-14, run 9) - PIN 5 CONSUMER RULE RESOLVED, BODY LEG OPEN:
+  full-cart BL-xref: bsearch 0x080435CC has exactly five callers
+  (0x08002260/0x08028D7C/0x080405B2/0x08040D30/0x0804124C); the printer family
+  holds two queue-reading passes over printer+4 {code16,x8,y8} (measure/
+  position 0x08040D00-0x08040D90, render 0x080411E0-0x080412B2) - single
+  consumer family. Render-pass rule: code > 0xFF -> w=h=12, src = A094(2) base
+  + 72*bsearch(code); code <= 0xFF -> w=6,h=12, src = A094(5) base + 36*code;
+  flag bytes stack[0xC]/stack[0x12] from printer u8/i16 fields; copy from the
+  stack frame. NO surface-class term in the index computation: same code on
+  any printer-fed surface gets identical src+dims, so the pill-vs-body tile-
+  index divergence is a proven negative at code level; the visible divergence
+  lives in producer advance/pitch and source tone domain. Body-surface byte
+  comparison OPEN (tighter blocker): f1400 distinct-route dump shows pill band
+  chunks at 0xC020/0xC060 (tones {0,7,8,9}, = staged SRCBUF verbatim) plus a
+  1-bit-tone {0,7} region at 0xE000-0xE060/0xE480/0xE4A0 that is neither
+  verbatim ROM nor a +R remap of a 4-tone source - a second 1-bit atlas on an
+  unlocated path; map-grid identification inconclusive (no clean pill run in
+  any of 16 candidates; 0xC427 band absent from the idle dump; BG2CNT 0x1E4C
+  charbase decodes out of legal range). Repaint gate NOT met (body leg open):
+  §6 scratch proof NOT attempted; pitch rows 7321028/225542 UNSHIPPED. Also
+  noted for any future repaint: the narrow carrier covers only codes <= 0xFF -
+  full-width name codes have no narrow slice in this scheme. Details: pass-137
+  entry Probe B section.
