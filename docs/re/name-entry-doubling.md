@@ -339,3 +339,69 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   caller-side and the caller stays the blocker, with the +base literal, the
   narrow-atlas index semantics and the dst arg values still unpinned. Blocked
   again; zero ROM/text/stage change; pitch rows unshipped.
+
+  Addendum 5 (2026-12-14, run 6): three of the five pins landed. Method: pass-130
+  live vramfull diff (f1100 vs f1180/f1200) over the whole 0x18000 window; VRAM
+  WRITE watchpoints (new fact: mGBA write-watchpoints DO fire on VRAM - the
+  silence in docs/re/ramwp.md is read-watchpoints only); EWRAM write watchpoints
+  on the SRCBUF head; wr1169/wr1180 wram-region dumps for SRCBUF vs VRAM band
+  alignment; frame-boundary DMA scan (tools/dmawatch.py, negative).
+
+  Pin 1 (pill caller) PINNED: the pill glyph rows go to blit 0x726C from the
+  function at 0x48E4 - `bl 0x726C` at 0x4918. The wrapper at 0x4930 calls blit2
+  0x7594 (lr 0x4963, x1 per repaint), not blit1, for the rows; 0x49C4 (F) is not
+  the caller either - F's own DMA loop at 0x4CCA uploads 32 uniform stripe tiles
+  (00 F0 nibbles, EWRAM 0x020319A8+i*64 -> VRAM 0x0600F000+i*64, one burst per
+  press) = plate/keyboard surface, not glyphs. Record object at the blit1 hits:
+  P/rec 0x0201C7E4 at [sp+0x60]/[sp+0x74], srcbuf arg [sp+0x88] = 0x020329B8,
+  arg1 = 0x300, arg3 = 0, row count 2.
+
+  Pin 2 (arg5 provenance + code->slice) NEW BLOCKER, narrowed: SRCBUF = EWRAM
+  0x020329B8, row stride 0x1000, 2 rows; the glyph band is staged at row+0x27..
+  by the input-path word store pc 0x00A4D4 (`stm r0!,{r1}`, lr 0x042C87, frame
+  ROM pointers 0x0803FE77/0x080784E7, IWRAM stack 0x03007D44), x1 per press in
+  an 8-byte window, with a companion printer-side store pc 0x42C0A x1 per press.
+  The VRAM glyph band is byte-identical to SRCBUF+0x27 at both f1169 and f1180
+  (single staging copy; the earlier "double staging" reading was a window
+  artifact). The code->atlas-slice index rule is still unpinned; the search
+  space is now the source load feeding the 0xA4D4 helper chain (helpers 0xA460
+  byte copy / 0xA490 word copy / 0xA4CC word store) plus 0x42C0A. Positional-vs-
+  code is NOT screen-separable on tools/routes/name_entry_type.txt (all six
+  presses are code 0x82CA); the next probe is a distinct-code route (cursor move
+  between presses) watching which band slot changes per press.
+
+  Pin 3 ([blit_sp+0x84] base literal) PINNED (measured): 0 on every one of the
+  17 pill CLEAR hits (f1169). The pill takes the CLEAR path (flag bit7 = 0 ->
+  0x72AE), so the SET path's byte+base remap at 0x7358 never runs on the pill;
+  the base literal is a SET-path-only value and measures 0 here.
+
+  Pin 4 (glyph dst path identity) PINNED on the dst side: the on-screen pill
+  glyph pixels are 4bpp BG tile data in the VRAM band 0x0600C427.. (row-0 span
+  0x0600C000+; row-1 span 0x0600D000+ per the blit1 frame), NOT under the
+  carrier at 0x0600 (the carrier stays irrelevant to tile fetch). The f1100->
+  f1200 vramfull diff is 235 B at 0x0600C427..0x0600C512, nibbles {0,7,8,9},
+  byte-identical to SRCBUF+0x27.. The write channel is a new sub-blocker: VRAM
+  write-watchpoint hits cluster pc 0x732A-0x7342 at halfword addresses stepping
+  2 (C426, C428, ...), but blit1's CLEAR row DMA (linear SAD+i -> DAD+i, SAD =
+  0x020329B8+row*0x1000, DAD = 0x60000000+row*0x1000+0xC000) cannot map
+  SAD+0x27 -> DAD+0x427, the frame-boundary DMA scan finds no DMA with DAD in
+  C000-D000, and the candidate alternate src bases (0x020325B8/0x02032DB8/
+  0x020339B8) are all zero at f1169. Candidates left: blit2 via DMA2, a CPU
+  halfword store from the printer family (0x42C0A), or an unobserved blit1
+  branch. Next probe: watchpoint writes on the 0x020329B8 row at pc 0x42C0A/
+  0x4918 with a VRAM write-watch on C426 armed together (<=4).
+
+  Pin 5 (composer narrow-atlas index semantics) OPEN, blocker defined: the
+  composer family is pinned in docs (composer 0x040744, glyph composer 0x0408F0,
+  pill fetch burst 0x040EBC); docs/re/graphics.md, kana-atlas.md and
+  text-tables.tsv carry no record of the narrow index rule (grep negative). A
+  static window at 0x40EA6-0x40EB4 shows a candidate index computation
+  (sign-extended 16-bit field scaled <<5 then OR-ed into a masked code) but it
+  is unverified and does not name the narrow atlas. Next probe: compare the
+  printer control fields (+0xC8 width-mul, +0xCC pitch, +0xCE y-halved) between
+  a body-text render and a pill render via write-watchpoints on the printer
+  record, then follow the atlas fetch index from the fetch burst.
+
+  Repaint status: unchanged - BLOCKED on pin 2 (code->slice) and pin 5 (narrow
+  index); pin 4's write channel is a sub-blocker but not a repaint blocker (the
+  dst band and its source are known). Pitch rows 7321028/225542 stay UNSHIPPED.
