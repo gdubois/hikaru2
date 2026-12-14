@@ -14,6 +14,12 @@ result and name-entry string is translated, and every piece of in-game text draw
 redrawn; player names take up to six full-width characters. Japanese remains only where it is
 decorative or functional by design - see *Still Japanese, on purpose*.
 
+**v0.7.1** (2026-12-14): text-flow rebalance - 846 multi-line slots repacked at word boundaries
+inside proven surface budgets, so unnecessary line breaks are gone corpus-wide (a pytest
+corpus-balance gate keeps them gone) - and the name-entry run plus caret start further left
+inside the pill. Player names still render at the wide pill pitch; the narrow-art swap is
+RE-blocked and under investigation.
+
 **Just want to play?** See [Install](#install). This repository holds no game data you can play.
 
 **Found a bug?** [Open an issue](../../issues/new): name the screen, say what is still Japanese or
@@ -23,11 +29,11 @@ mis-translated, attach a savestate if you can.
 
 1. Dump **Hikaru no Go 2 (Japan).gba** - 16 MiB, SHA-1
    `c2ba3a59aaa0a6f607d570500f4d085222869908`.
-2. Apply **`Hikaru-no-Go-2-English-v0.7.bps`** from [Releases](../../releases). Any BPS patcher works
+2. Apply **`Hikaru-no-Go-2-English-v0.7.1.bps`** from [Releases](../../releases). Any BPS patcher works
    (LunarIPS, [`fliip/beat`](https://github.com/fliip/beat)).
 
-The current patch is 352,160 bytes, SHA-1 `29577fc8351c9dbef064131212766b0ce071cbf2`; it expects the
-   dump above and produces a ROM with SHA-1 `6e16da7e2920e14fe985ca47ff2f53c1d1c1e733` (crc32 `2f391f2b`).
+The current patch is 352,112 bytes, SHA-1 `356120e85fd508bdd01e827c075fa254ca27d0b3`; it expects the
+   dump above and produces a ROM with SHA-1 `ae5a86fba35e7232d2aef0e7ccaf20a23b78cf04` (crc32 `1374004E`).
 The patch is self-verifying, so a wrong base fails loudly instead of semi-working.
 
 Japanese saves keep working: the save format is untouched by the patch.

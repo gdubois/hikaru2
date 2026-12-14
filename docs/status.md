@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-14: pass 129 addendum 4 - the watchpoint trace pins the name-buffer writer (byte loop 0x00A460, lr 0x036FDD/0x036F31), the pill printer's fetch and record-table build (0x040EBC family, printer+4 stride-4 {code16,x8,y8}, cap 0x2f) and the blit 0x726C internals end to end (set path 0x7358 reads its source POSITIONALLY, [sp+0x58]+i*64, byte+base remap, DMA to 0x06000000+(arg1+arg3+i)*64), so code-indexing is caller-side and the caller stays the blocker; ramwp WPs work on IO/EWRAM but are silent on VRAM reads and saturate past ~4 armed watchpoints; narrow-art stays BLOCKED, zero ROM/text/stage change, pitch rows unshipped; v0.7 remains the published release until a new patch round closes it)
+## Resume here (2026-12-14: pass 133 complete - v0.7.1 published (tag `v0.7.1` at `2e7b96e`): the pass-126 corpus rebalance and the pass-127 name-field-left shift ship as a patch release with the new corpus-balance gate (`tests/test_rebalance.py`); next is the user-funded narrow-name investigation, run 6 - EWRAM read-watchpoints on the printer record fields and the carrier src during typing - dispatched after the release)
+- **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
+  v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
+  `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
+  Scope since v0.7: pass 126 rebalance (846 slots) + pass 127 field-left + the
+  corpus-balance gate (4 tests; check 540/12). Known issue carried in the notes: names
+  still render at the wide pill pitch; the narrow-art swap is RE-blocked (pass-129
+  addenda 1-4) and run 6 resumes on the user's go.
 - **Narrow-art trace pins (addendum 4, 2026-12-14)**: writer/reader/blit pinned
   by EWRAM+IO watchpoints and disasm (entry addendum 4): typed chars land via
   the byte-copy loop ROM 0x00A460-0x00A46C (lr 0x036FDD chars 1-3, lr 0x036F31
@@ -756,3 +763,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-128-2026-12-13-the-wide-name-art-premise-is-void-the-name-renders-body-art-at-a-14-px-pitch-the-blit-fn-and-caret-are-pinned-and-the-pitch-writer-stays-unpinned.md
 - docs/passes/pass-129-2026-12-13-the-narrow-art-swap-is-blocked-the-pill-blit-reads-a-code-indexed-64b-slice-and-the-vram-dump-is-a-static-snapshot.md
 - docs/passes/pass-130-2026-12-14-the-vramfull-dump-read-mgba-s-render-side-buffer-stale-mid-run-now-cpu-side-and-live.md
+- docs/passes/pass-133-2026-12-14-v0-7-1-cut-the-text-flow-rebalance-and-the-name-field-left-shift-ship-as-a-patch-release.md
