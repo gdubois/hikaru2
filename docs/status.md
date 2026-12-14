@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: run 7 complete (pass 135) - pin 2 resolved code-derived (the staging band is computed from the record field, not a verbatim slice copy; exact code->art-cell formula open at function 1's [r3] source), pin 5 open (control fields ruled out as carrier; read-side fetch-burst harness needed); repaint proof still gated on both pins; run 8 dispatched on both traces)
+## Resume here (2026-12-14: run 8 complete (pass 136) - code->atlas idx pinned table-driven (bsearch 0x080435CC over the 1224-pair table 0x08688A44), producer fill + composite writer pinned, verbatim-ROM-slice death proven (12-permutation search NONE on both frames); both rules stay OPEN at the art-source read (compressed / palette-remap / transient-copy) and the consumer tile index; run 9 dispatched on art-source first, then the pin-5 consumer trace + body-surface run)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -46,6 +46,32 @@
   family) untraced, needs a read-side harness. Repaint proof correctly not
   attempted. Tools: glyphsrc.py, routes/name_entry_distinct.txt. Evidence
   logs in gitignored work/run7/. Pitch rows still UNSHIPPED.
+- **Narrow-art run 8 verdicts (pass 136, entry addendum 7)**: pin 2's
+  code->atlas idx is TABLE-driven - bsearch caller 0x080435CC is the sole
+  reader of table 0x08688A44 (1224 (code,idx) u16 pairs: 0x82CA->214,
+  0x82CB->215, 0x82CC->216, 0x82ED->249, 0x82C1->205); idx->cell is
+  positional; staging is clear-then-write per press (0x0800A4D4 zeroes the
+  band, composite writer 0x42BE0-0x42C06 under mask table 0x08689DA8,
+  str at 0x42C06 = run 7's pc 0x42C0A); the blank pair reproduced on the
+  run's own watch (f1275 わ fills slot-3 cell 0x02032AFC.. with 7 art words,
+  f1311 っ writes zeros - tsu's idx 205 is allocated between consecutive
+  neighbors, so the blank is an EMPTY wide-atlas slice for small kana).
+  DEATH PROVEN: the staged words are not a verbatim transform of any ROM
+  data - 12-permutation search (le/rev/nibswap/nibstream/colmajor/planar
+  msb+lsb x fwd+rev) NONE in the 16 MB cart on both frames, absent from
+  clear-stage EWRAM+IWRAM+VRAM dumps (tools/bandbytes.py). OPEN leg: the
+  art-source read - compressed atlas / staging-time palette-domain remap /
+  transient decoded copy each need an art-writer-hit mem dump or a codec
+  trace; A094 (0x0800A094) is NOT live on this path (runtime 0x0201D9B4 =
+  0x00007D20 invalid base - live bankbase catch needed); 0x42CB4 =
+  occupancy-gap walk, never touches pixels. Pin 5: producer fill pinned
+  (x8 = printer[0xC4]+x, y8 = printer[0xC6]+y, r5 = (r5&0xFFFF0000)|code16;
+  cap 0x2f at 0x40EC2; 0x43280 = glyph-class predicate feeding the
+  half-width bit1 gate); 0x40EA6-0x40EB4 REFUTED as atlas index (it is the
+  coordinate-rounding path, round(i16/2) - corrects addendum 6); consumer
+  tile index OPEN and no body-text-surface comparison cut yet. Commits
+  470c48155e (interim) + 39bfafd660 (final) - document-as-you-go ruling in
+  action. Pitch rows still UNSHIPPED.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
