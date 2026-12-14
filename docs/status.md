@@ -1,6 +1,18 @@
 # Status
 
-## Resume here (2026-12-13: pass 129 complete - the narrow-art swap is BLOCKED with pinned facts and no ROM/text/stage change: the pill blit's per-glyph source is a code-indexed contiguous 64 B slice of arg5 (no pointer table to repoint), the palette base is unresolved, and tools/mgba_run.py --dump vramfull is a static snapshot so every VRAM-side probe is void; the pitch rows stay unshipped; pass 128's artifacts remain the record; v0.7 remains the published release until a new patch round closes)
+## Resume here (2026-12-14: pass 130 complete - the vramfull dump fix landed (CPU-side 0x18000 zero-padded to 0x20000, live mid-run; --find scans the same region) and the pass-129 "static snapshot" fact is corrected: the render-side native buffer was stale mid-run AND the 1300-1400 probe window is genuinely static VRAM post-typing; narrow-art RE resumes on the live reader - remaining pins are the pill caller, arg5 provenance, the +base literal and the carrier slice offset rule; the pitch rows stay unshipped; v0.7 remains the published release until a new patch round closes)
+- **vramfull dump fix (pass 130, 2026-12-14)**: `region_bytes("vramfull")` read
+  mGBA's render-side native image (stale mid-run, synced at run end only); it now
+  returns the CPU-side 0x18000 region zero-padded to 0x20000 (byte-equal to the
+  native head, live at every frame), and `--find` scans the same live region.
+  Regression test `tests/test_mgba_vramdump.py` straddles the typing window
+  (1300-1400 is static VRAM and would pass on a broken reader). Pass-129 entry and
+  §9 addendum carry CORRECTED notes. Entry:
+  `docs/passes/pass-130-...-now-cpu-side-and-live.md`. No ROM/text/stage change.
+- **Narrow-art next (post-pass-130)**: resume on the live reader - pin the pill's
+  caller among 0x48E4/0x4930/0x49C4, arg5 provenance, the [blit_sp+0x84] base
+  literal, and the code-indexed slice offset rule in the carrier blob; only then a
+  repaint + the pitch rows (7321028, 225542), or blocked-with-facts again.
 - **Narrow-art swap (pass 129, 2026-12-13)**: blocked, zero ROM/text/stage change. Pinned:
   blit ROM 0x726C set path 0x7358 takes src = arg5 + i*64 per glyph (8 bpp, +base remap
   from [blit_sp+0x84], base unresolved) - code-indexed slice, no per-glyph pointer table;
@@ -9,8 +21,15 @@
   --dump vramfull is byte-identical across f1168/f1200/f1400 (static snapshot) while
   --ramdump wram is live (391 B diff incl. name buffer 0x2A9AC) - VRAM forensics via it
   is void. Next RE: fix the vramfull path or capture arg5/base live. Record §9 addendum;
-  entry `docs/passes/pass-129-...-vram-dump-is-a-static-snapshot.md`.
-- **Narrow-name RE (pass 128, 2026-12-13)**: the name renders the SAME 8x8 4bpp art as
+  entry `docs/passes/pass-129-...-vram-dump-is-a-static-snapshot.md`. CORRECTED
+  (pass 130): mid-run probes were void because the reader took mGBA's render-side
+  buffer (stale mid-run); end-of-run probes were always live, and the 1300-1400
+  window is genuinely static VRAM regardless of the reader.
+- **Narrow-name RE (pass 128, 2026-12-13)**: CORRECTED (passes 129/130): the name does
+NOT render the same art as body text - pill glyphs are 8 px wide + shadow while the
+composer's narrow Latin art is 4-6 px ink at ~7 pitch with gaps, so pitch-only 14->7
+fuses illegibly and the swap needs the art change. Original claim kept below for
+the record: the name renders the SAME 8x8 4bpp art as
 body text - "wide" is the 14 px pitch only, so the fix is advance-only and the atlas
 repaint must NOT be built. Pinned: blit fn ROM 0x726C via the 0x0201C7A0 record
 family, carrier blob contiguous at delta 0xF445E0, caret synthesis 0x370F4-0x3710C
@@ -705,3 +724,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-127-2026-12-13-the-name-run-is-left-anchored-at-the-template-x-origin-so-the-shift-patches-the-template-byte-and-the-caret-base.md
 - docs/passes/pass-128-2026-12-13-the-wide-name-art-premise-is-void-the-name-renders-body-art-at-a-14-px-pitch-the-blit-fn-and-caret-are-pinned-and-the-pitch-writer-stays-unpinned.md
 - docs/passes/pass-129-2026-12-13-the-narrow-art-swap-is-blocked-the-pill-blit-reads-a-code-indexed-64b-slice-and-the-vram-dump-is-a-static-snapshot.md
+- docs/passes/pass-130-2026-12-14-the-vramfull-dump-read-mgba-s-render-side-buffer-stale-mid-run-now-cpu-side-and-live.md

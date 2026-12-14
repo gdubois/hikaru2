@@ -71,3 +71,16 @@ Fix or replace the vramfull dump path, or capture arg5 and base live: ramwp read
 watchpoints on the blit's source reads, or `--find` against the ROM carrier bytes
 (delta 0xF445E0) to locate the runtime copy. Then pin the arg5 buffer provenance and
 the +base literal before any repaint or pitch row is considered.
+
+## CORRECTED (pass 130)
+The "static snapshot" tooling fact stands only for MID-RUN probes made before the
+pass-130 fix: `region_bytes("vramfull")` read mGBA's render-side native buffer,
+which is stale between frames and synced only at run end. End-of-run vramfull
+probes were live all along (f1200 vs f1400 end dumps differ at 198 byte positions,
+f1168 vs f1400 at 298), and the 1300-1400 window probed here is genuinely static
+VRAM (idle post-typing), so those specific scans were void for a second reason,
+reader or not. Pass 130 switched the reader to the CPU-side 0x18000 region
+zero-padded to 0x20000 (live at every frame) and made `--find` scan it; the
+"every VRAM-side probe is void" claim above is therefore narrower than written:
+pre-fix mid-run probes void, post-fix probes valid. The void scans listed above
+stay void as pre-fix artifacts; re-running them on the fixed reader is allowed.

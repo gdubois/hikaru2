@@ -10,7 +10,8 @@ One cold boot per screen, driven by mgba_run's Session, snapshotting each proven
 reference record only: the view can return tile data instead of a register at some frames,
 and the BG layer decode is ppu_regs.py/regscan.py/ss_disp.py's job - screen_crops.py proves
 what is displayed from the shot's pixels instead.
-`vramfull` (0x20000) carries the BG screen maps at 0x18000+, which `vram` (0x18000) misses.
+`vramfull` (0x20000) is the CPU-side `vram` region (0x18000, BG/OBJ maps at the standard
+GBA offsets) zero-padded - live at every frame (pass 130).
 tools/screen_attribute.py / screen_crops.py read the dumps afterwards;
 keep the dumps and this driver (AGENTS.md: never delete a probe).
 """

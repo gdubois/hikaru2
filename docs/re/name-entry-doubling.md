@@ -288,3 +288,16 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   path or capture arg5/base live (ramwp read watchpoints on the blit src reads, or --find
   against the ROM carrier bytes at delta 0xF445E0). Entry:
   docs/passes/pass-129-...-vram-dump-is-a-static-snapshot.md.
+  CORRECTED (pass 130): the "STATIC snapshot" tooling fact is narrower than written.
+  `--dump vramfull` read mGBA's render-side native buffer: stale between frames,
+  synced only at run end - so MID-RUN probes before the pass-130 fix were void, but
+  end-of-run probes were live all along (f1200 vs f1400 end dumps differ at 198 byte
+  positions, f1168 vs f1400 at 298), and the f1168/f1200/f1400 window probed here is
+  genuinely static VRAM (idle post-typing) regardless of the reader. Pass 130 moved
+  the reader to the CPU-side 0x18000 region zero-padded to 0x20000 (live at every
+  frame, byte-equal to the native head) and pointed `--find` at it; the pass-126b
+  carrier result and this pass's tile searches stay inconclusive-as-stated but may
+  now be re-run on the fixed reader. The art comparison stands independently of the
+  dump: pill glyphs are 8 px wide + shadow, the composer's narrow Latin art is 4-6 px
+  ink at ~7 pitch with gaps (rankrec ink runs), so pitch-only 14->7 fuses illegibly
+  and any swap must change the art, not just the advance.

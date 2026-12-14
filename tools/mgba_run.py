@@ -29,7 +29,6 @@ import mgba.core  # noqa: E402
 from PIL import Image
 
 _log.silence()  # the HLE BIOS logs one line per SWI; 8000 lines per run
-from mgba._pylib import ffi  # noqa: E402
 
 # DISPCNT, BGCNT0-3, BGxOFS(4), WIN0H, WIN0V, WININ, MOSAIC, BLDCNT, BLDALPHA,
 # KEYINPUT (active low)
@@ -140,10 +139,15 @@ class Session:
 
 
 def region_bytes(core, name: str) -> bytes:
-    """Whole region buffer. `vramfull` is mGBA's 0x20000-byte VRAM image: the GBA's BG
-    screen maps live at 0x1C000+ in it and `core.memory.vram` (0x18000) misses them."""
+    """Whole region buffer. `vramfull` is the CPU-side VRAM region (0x18000: palette,
+    tiles and the BG/OBJ maps at their standard GBA offsets) zero-padded to 0x20000.
+    Pass 130: it used to read mGBA's render-side native image, which is stale mid-run
+    (byte-identical across frames) and only synced at run end; the CPU-side read is
+    live at every frame and equals the real 0x18000 of the native image exactly."""
     if name == "vramfull":
-        return bytes(bytearray(ffi.buffer(core._native.video.vram, 0x20000)))
+        region = core.memory.vram
+        buf = bytes(bytearray(region.u8[0:region.size]))
+        return buf + b"\0" * (0x20000 - len(buf))
     region = getattr(core.memory, name)
     # the shim's u8[0:] stops one short of the region (palette lands 1023 of 0x400), and a
     # truncated palette breaks every tool that reads it as u16 pairs
@@ -159,7 +163,7 @@ def main():
     ap.add_argument("--find", help="stop when ROM bytes OFF:LEN (default 64) appear in VRAM")
     ap.add_argument("--dump", action="append", default=[],
                     help="REGION[:start:len]=out.bin (wram/iwram/vram/vramfull/palette/"
-                    "oam/rom; vramfull = 0x20000 bytes with the BG maps at 0x18000+)")
+                    "oam/rom; vramfull = 0x20000 bytes, CPU-side VRAM zero-padded)")
     ap.add_argument("--shot", help="comma list of frames at which to write a PNG")
     ap.add_argument("--shot-out", default="work/qa/mgba")
     ap.add_argument("--poke", action="append", default=[],
@@ -193,7 +197,6 @@ def main():
         while not any(rom[off:off + 32]):
             off += 1
         sig = rom[off:off + (parts[1] if len(parts) > 1 else 64)]
-    vbuf = ffi.buffer(core._native.video.vram, 0x18000)
 
     plan = plan_of(a.route) if a.route else []
     probes = {int(x, 0) for x in a.probe.split(",")} if a.probe else set()
@@ -254,8 +257,10 @@ def main():
             p = os.path.join(a.shot_out, "%s_f%06d.png" % (tag, frame))
             fb.to_pil().convert("RGB").save(p)
             print("shot f=%d -> %s" % (frame, p))
-        if sig and sig in vbuf[:]:
-            hit = frame
+        if sig:
+            vram = core.memory.vram
+            if sig in bytes(bytearray(vram.u8[0:vram.size])):
+                hit = frame
 
     for span, key in plan:
         if frame >= a.frames or hit:
