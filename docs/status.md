@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: pass 133 complete - v0.7.1 published (tag `v0.7.1` at `2e7b96e`): the pass-126 corpus rebalance and the pass-127 name-field-left shift ship as a patch release with the new corpus-balance gate (`tests/test_rebalance.py`); next is the user-funded narrow-name investigation, run 6 - EWRAM read-watchpoints on the printer record fields and the carrier src during typing - dispatched after the release)
+## Resume here (2026-12-14: run 6 complete (pass 134) - the pill's glyph caller, CLEAR base and on-screen dst band are pinned; repaint stays blocked on two defined pins (code->slice index rule, composer narrow index) with next probes written; review round closed with fixes in `d7ba31863d` + `274c5a6057`; run 7 dispatched on both probes)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -8,20 +8,34 @@
   corpus-balance gate (4 tests; check 540/12). Known issue carried in the notes: names
   still render at the wide pill pitch; the narrow-art swap is RE-blocked (pass-129
   addenda 1-4) and run 6 resumes on the user's go.
-- **Narrow-art trace pins (addendum 4, 2026-12-14)**: writer/reader/blit pinned
-  by EWRAM+IO watchpoints and disasm (entry addendum 4): typed chars land via
-  the byte-copy loop ROM 0x00A460-0x00A46C (lr 0x036FDD chars 1-3, lr 0x036F31
-  overflow); the printer fetch burst 0x040EBC/0x040EFA/0x040FB0/0x040FF4 builds
-  the {code16,x8,y8} stride-4 table at printer+4 (cap 0x2f, pitch halfword at
-  +0xCC, width helper 0x43280) and holds no dispatch bl; blit 0x726C's set path
-  0x7358 slices its source POSITIONALLY ([sp+0x58]+i*64, byte+base remap, DMA
-  64 B to 0x06000000+(arg1+arg3+i)*64), so the code->slice rule lives caller-side
-  and stays unpinned, with the +base literal, the narrow-atlas index semantics
-  and the dst arg values still open. Tooling: ramwp WPs fire on IO/EWRAM, are
-  silent on VRAM reads, and saturate past ~4 armed watchpoints (ARM:LEN:STEP =
-  LEN watchpoints spaced STEP). On this route all six presses land as 0x82 x4 +
-  0xCA, so positional-vs-code slicing is not screen-separable with it. Blocked;
-  zero ROM/text/stage change; pitch rows unshipped.
+- **Narrow-art run 6 verdicts (pass 134, entry addendum 5)**: pill caller
+  pinned - glyph rows feed blit 0x726C from the fn at 0x48E4 (`bl 0x726C` at
+  0x4918); 0x49C4 is the plate-stripe uploader (32 uniform tiles EWRAM
+  0x020319A8+i*64 -> VRAM 0x0600F000+i*64), not the caller. SRCBUF = EWRAM
+  0x020329B8, row stride 0x1000, 2 rows; glyph band staged at row+0x27 by the
+  input-path word store pc 0x00A4D4 (x1/press) + printer store 0x42C0A
+  (x1/press); single staging copy (the +0x427 band is zero at f1169).
+  [blit_sp+0x84] base measured 0 on all 17 pill CLEAR hits (flag bit7=0 ->
+  0x72AE; the SET-path byte+base remap at 0x7358 never runs on the pill).
+  On-screen glyph pixels = 4bpp BG tiles at VRAM 0x0600C427.. (row spans
+  C000/D000), byte-identical to SRCBUF+0x27 at f1169/f1180. BLOCKERS: pin 2
+  code->slice index rule (positional-vs-code not separable on
+  name_entry_type - all six presses land 0x82CA; next probe = distinct-code
+  route + source load of the 0xA4D4 helper chain 0xA460/0xA490/0xA4CC and
+  0x42C0A) and pin 5 composer narrow index (candidate 0x40EA6-0x40EB4
+  unverified; next probe = printer control fields +0xC8/+0xCC/+0xCE
+  body-vs-pill write-watchpoints, then the fetch-burst atlas index). Pin 4's
+  write channel (src+0x27 -> dst+0x427) is a sub-blocker, not a repaint
+  blocker. Pitch rows 7321028/225542 stay UNSHIPPED. Tooling: blitwp.py,
+  vramdiff.py; mGBA WRITE watchpoints fire on VRAM (ramwp's are reads-only) -
+  that unlocked pins 3/4.
+- **Review round closed (2026-12-14)**: two-axis code review of
+  `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
+  + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
+  heads, `--find` single-source read, EOL normalize, patch-header
+  attribution); the 4 record-cap-blocked + 234 left slots stand as documented
+  leave-classes (merge exceeds the 64-record layout buffer / unmeasured
+  surface). Report chat-only; commits local, push pending the user.
 - **vramfull dump fix (pass 130, 2026-12-14)**: `region_bytes("vramfull")` read
   mGBA's render-side native image (stale mid-run, synced at run end only); it now
   returns the CPU-side 0x18000 region zero-padded to 0x20000 (byte-equal to the
@@ -30,51 +44,6 @@
   (1300-1400 is static VRAM and would pass on a broken reader). Pass-129 entry and
   §9 addendum carry CORRECTED notes. Entry:
   `docs/passes/pass-130-...-now-cpu-side-and-live.md`. No ROM/text/stage change.
-- **Narrow-art next (addendum 3, 2026-12-14)**: still blocked, now with the
-  carrier residency and glyph geometry corrected. Pinned this segment: the
-  vram/vramfull window base is VRAM 0x06000400 (palette excluded from the vram
-  object; p132 and p133 dumps byte-identical), so addendum-2's offset labels were
-  shifted +0x400; the palette region is live and identical f1000==f1400 (gray82 =
-  BG 66/82, OBJ 10/244, white = 0); the carrier copy is resident at VRAM
-  0x06000600 as a contiguous stride-64 run starting at blob slice 8 (slice 16's
-  slot unmatched, slices 0-7 absent) - addendum 2's "delta 0 at VRAM 0x400" was a
-  ramp self-similarity artifact of the blob head; the on-screen pill glyph unit is
-  a 16x16 screen box (ink 13x12) at advance 24 px from x141 - template+8's 14 is
-  NOT the on-screen advance, an independent reason the pitch row 7321028 cannot
-  ship alone; and a face-mask/window-corrected scan (exact-gray face, measured
-  16x16 boxes, all 4bpp/8bpp families both flips, plus x2-downscaled 8x8-art
-  variant) finds no VRAM tile block reproducing the typed glyphs at all, so the
-  glyph dst/rendering path is unidentified by VRAM scan (OAM says BG-rendered,
-  and the resident carrier at 0x600 sits below the tile region, unreachable by
-  tile fetch). Remaining pins before any repaint: the pill's caller among
-  0x48E4/0x4930/0x49C4, arg5 provenance / code->slice rule, the [blit_sp+0x84]
-  base literal, the glyph dst path identity, and the composer narrow-atlas index
-  semantics; only then a repaint + pitch rows (7321028, 225542). Pitch rows stay
-  unshipped.
-- **Narrow-art swap (pass 129, 2026-12-13)**: blocked, zero ROM/text/stage change. Pinned:
-  blit ROM 0x726C set path 0x7358 takes src = arg5 + i*64 per glyph (8 bpp, +base remap
-  from [blit_sp+0x84], base unresolved) - code-indexed slice, no per-glyph pointer table;
-  callers 0x48E4/0x4930/0x49C4, pill's caller unpinned. The on-screen glyph tile matches
-  no 32/64 B block under a single value->class function in ROM/WRAM/IWRAM. Tooling fact:
-  --dump vramfull is byte-identical across f1168/f1200/f1400 (static snapshot) while
-  --ramdump wram is live (391 B diff incl. name buffer 0x2A9AC) - VRAM forensics via it
-  is void. Next RE: fix the vramfull path or capture arg5/base live. Record §9 addendum;
-  entry `docs/passes/pass-129-...-vram-dump-is-a-static-snapshot.md`. CORRECTED
-  (pass 130): mid-run probes were void because the reader took mGBA's render-side
-  buffer (stale mid-run); end-of-run probes were always live, and the 1300-1400
-  window is genuinely static VRAM regardless of the reader.
-- **Narrow-name RE (pass 128, 2026-12-13)**: CORRECTED (passes 129/130): the name does
-NOT render the same art as body text - pill glyphs are 8 px wide + shadow while the
-composer's narrow Latin art is 4-6 px ink at ~7 pitch with gaps, so pitch-only 14->7
-fuses illegibly and the swap needs the art change. Original claim kept below for
-the record: the name renders the SAME 8x8 4bpp art as
-body text - "wide" is the 14 px pitch only, so the fix is advance-only and the atlas
-repaint must NOT be built. Pinned: blit fn ROM 0x726C via the 0x0201C7A0 record
-family, carrier blob contiguous at delta 0xF445E0, caret synthesis 0x370F4-0x3710C
-(lsls @ 0x37106). Blocker: the per-surface pitch writer is unpinned (+0x11C advance
-hypothesis unconfirmed; the two u16==14 EWRAM sites are init-zeroed). Record §9 of
-docs/re/name-entry-doubling.md; tool tools/gfx_carrier_map.py. Entry:
-`docs/passes/pass-128-...-pitch-writer-stays-unpinned.md`.
 - **Name run left-anchored (pass 127, 2026-12-13)**: the user's "the beginning of the
 entry field, with the cursor has to be moved left within the pill" - template x
 origin + caret base shifted one pitch left (0x6FB5BC / 0x37108); stage line
