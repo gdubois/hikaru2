@@ -1,5 +1,11 @@
 ## Pass 128 (2026-12-13): the wide-name-art premise is void - the name renders body art at a 14 px pitch, the blit fn and caret are pinned, and the pitch writer stays unpinned
 
+> **Corrected by pass 129 and the §9 addenda.** The "name renders body art at a 14 px
+> pitch, fix is advance-only" premise below is void: the pill glyphs are 8 px ink in a
+> 16x16 screen box at a 24 px advance, while the composer's narrow Latin art is 4-6 px
+> ink at ~7 pitch - a pitch-only 14->7 change fuses illegibly, so the swap needs the art
+> change. See docs/re/name-entry-doubling.md §9 addenda 1-4.
+
 ## What happened
 The narrow-name run (subagent, resumed with the register-dump watchpoint it had
 identified as its unblock step) voided its own premise and stopped correctly. The

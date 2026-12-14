@@ -1,4 +1,4 @@
-# pass 126: name-entry left-shift - the typed run and its caret start 14 px further left in
+# pass 127: name-entry left-shift - the typed run and its caret start 14 px further left in
 # the pill. Measured on the v0.7 scratch (work/qa/namedouble + work/nfld): run ink starts at
 # x=145 at 1/3/6 chars (left-anchored, NOT centered - the centering flag obj+0xD2 bits 0-1 are
 # clear so the layout fn 0x40DF0 takes the left path at 0x40E32), caret x = 0x90 + 14*counter

@@ -61,6 +61,7 @@ stayed and why (inventory `docs/re/seam.tsv`).
 - `gfx_shotfind.py` - invert a shot by colour class: every tile window in a VRAM dump whose decoded pixels equal a colour the glyph owns (the yellow card `9`, the badge red). Strict rules can also reject the right tile when a neighbour shares the colour - 0 hits is not proof of absence (`work/gfx/fileselect/NOTES.md` §1)
 - `gfx_tilefind.py` - which 4bpp tile content matches this screen box, colour-bijection rule; same caveat as `gfx_shotfind.py`
 - `gfx_present.py` - ROM canvas ranges x frame VRAM dumps -> which canvases are live in which frame, and the VRAM address they land at. Stands in for `vramtilewatch.py --sig`, which chunky->planar-converts its signature and so misses art that is already planar in ROM.
+- `gfx_carrier_map.py` - carrier-blob <-> VRAM mapper + tile shape search for the name-pill carrier: which stride-64 blob slices are resident in a live vramfull window and at which VRAM offset (pass-126B/129 RE tooling, kept per AGENTS.md)
 - `bgrom.py` / `bgcells.py` / `bgmap.py` - screen -> VRAM -> ROM through the real BG map + PPU regs (GBATEK bit maps, cross-checked by `regscan.py` enable-bit toggles)
 - `ppu_regs.py` - DISPCNT/BGCNT/scroll/mosaic snapshot at a route frame, GBATEK bit maps. End-of-frame values, and the `io.u16` and bus-address views can disagree by a bit, so a snapshot cannot attribute art - use `regscan.py`.
 - `regscan.py` - kill one display register for one frame, or clear one DISPCNT enable bit (`DISPCNT!BG0` rows): the box of pixels that moves says which layer owns that art (f9500: BG0 = archive plate, OBJ = its labels, BG1-3 nothing).
@@ -176,6 +177,7 @@ is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 - `enwidth.py` - column-budget audit against MEASURED per-surface geometry (INLINE_SURFACES / LOW_FIELDS tables; cp932 widths, name-token billing, 64-record layout buffer)
 - `textfit.py` - EN vs JP line-budget sweep with generic budgets (CLIP/MIDWORD/CHOICE?/PAGE+); triage by stream before acting
 - `rewrap.py` - re-flow problem-region English into the 22-cell / 3-line bubble: `--report` dry run, `--apply` rewrites slots.tsv; gated by tests/test_rewrap.py
+- `rebalance.py` - corpus-wide line rebalance: repacks every multi-line slot at word boundaries inside measured per-surface budgets (story 30 / lesson 22 / label 10; problem region and low-band fields keep their line count; inline band caps at the string's proven native width); greedy max-fill, minimum line count; `--apply` rewrites slots.tsv; gated by tests/test_rebalance.py
 
 ## QA
 - `qa_tour.py`, `qa_shots.py` - route tours + shots vs the baseline; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate

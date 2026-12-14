@@ -261,8 +261,9 @@ def main():
             fb.to_pil().convert("RGB").save(p)
             print("shot f=%d -> %s" % (frame, p))
         if sig:
-            vram = core.memory.vram
-            if sig in bytes(bytearray(vram.u8[0:vram.size])):
+            # one source for the CPU-side window read: region_bytes("vram") is
+            # byte-identical to the old inline read (no zero-pad boundary artifact)
+            if sig in region_bytes(core, "vram"):
                 hit = frame
 
     for span, key in plan:
