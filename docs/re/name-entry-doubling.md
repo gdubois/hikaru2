@@ -597,3 +597,17 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   pin 5 (no surface-class term) + leg A (all name codes wide) close the body
   leg regardless of any second atlas; run 9's map-write route was not needed.
   Details: pass-138 entry.
+
+  Addendum 11 (2026-12-14, run 11) - USER RULING: RENDER-TIME REMAP. The user
+  chose addendum 10's option (a), reframed: remap the name surface's full-width
+  latin/digit/symbol codes to ASCII at render, so latin names render in the body
+  narrow font (w=6, A094(5)+36*code); kana stay wide (accepted residual); the save
+  keeps full-width codes. STEP 1: tools/remap_table.py derives 78 full-width->ASCII
+  codes from the three composer pools (hiragana/katakana 12 map + 85 kana stay each,
+  alnum 87 map + 10 symbol stay; dedup 78). STEP 2 site: remap code16 at the
+  producer queue-fill (0x40DF0, type==1 dispatch 0x43234) so the measure
+  (0x40D0E/0x40D1A) and render (0x41212/0x41236) passes read the remapped code from
+  the same queue; gate = type==1 + value-conditional (only the 78 codes, sole source
+  = name composer). Narrow-carrier ASCII evidence: both passes special-case
+  code==0x20 (ASCII space) beside 0x8140. tools/callerscan.py corrects blsites.py's
+  J1=0 blind spot. STEP 3 scratch proof PENDING (next run). Details: pass-139 entry.
