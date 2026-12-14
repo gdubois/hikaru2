@@ -44,6 +44,23 @@ three-tile scene-start verification. `--ramdump wram/iwram` IS live. The OAM dum
 holds 22 active entries but no position layout was pinned; the vramfull image's map
 region (0x16000-0x20000) reads all-zero despite a rendered UI.
 
+## Addendum (continued probes, same pass)
+- Static snapshot re-confirmed in-run: one route run dumped at f1300, f1350 and f1400 -
+  all three vramfull images byte-identical, unlike the live `--ramdump wram` (391 B diff
+  across runs, above). The snapshot is per-process, not per-frame-timing.
+- The palette region is NOT inside the vramfull image (its first 0x200 bytes read zero
+  although the frame's colors are live); `--dump palette` IS live (439 nonzero colors at
+  f1400). Index->color semantics must therefore be read via `--dump palette`, never from
+  the vramfull image.
+- Strongest void scan: the on-screen run is six identical glyphs (8 px white ink + magenta
+  shadow, pitch 14, cols 145-152 rows 26-35); its 8x8 masks match no 4bpp 8x16 or 8bpp 8x8
+  block at ANY byte offset of the static image under all four flips and both polarities.
+- The ROM carrier head at delta 0xF445E0 decodes (8 bpp strip) as a gradient/ramp table,
+  not glyph art: the code-indexed 64 B slice sits deeper in the blob and its offset rule
+  stays unpinned with it.
+- Blit tail finished: the remapped 64 B is DMA'd from the stack through mailbox 0x40000D4
+  (0x73C2-0x7420), closing the set path's data flow; nothing new repinable fell out.
+
 ## Ruled out (stands)
 - Pitch-only patch (14 -> 7 without the art swap): fused illegible run with magenta
   shadow bleed on the f1400 shot. Do not retry.
