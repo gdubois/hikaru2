@@ -1,6 +1,20 @@
 # Status
 
-## Resume here (2026-12-14: pass 129 addendum 3 - the carrier copy IS resident in VRAM but at 0x06000600 starting at blob slice 8, not delta 0 (addendum 2's copy rule was a ramp self-similarity artifact); the vram/vramfull window base is VRAM 0x06000400 (palette excluded), so every addendum-2 offset label was shifted +0x400; pill glyph unit re-measured as a 16x16 screen box at pitch 24 (not the 14 of template+8), and a mask/window-corrected all-family tile scan (4/8 bpp x 8x8..16x16, both flips, x2-downscaled variant, palette-exact face sets) still finds no VRAM tile reproducing the typed glyphs - the glyph dst/rendering path is unidentified by VRAM scan; narrow-art stays BLOCKED, zero ROM/text/stage change, pitch rows unshipped; v0.7 remains the published release)
+## Resume here (2026-12-14: pass 129 addendum 4 - the watchpoint trace pins the name-buffer writer (byte loop 0x00A460, lr 0x036FDD/0x036F31), the pill printer's fetch and record-table build (0x040EBC family, printer+4 stride-4 {code16,x8,y8}, cap 0x2f) and the blit 0x726C internals end to end (set path 0x7358 reads its source POSITIONALLY, [sp+0x58]+i*64, byte+base remap, DMA to 0x06000000+(arg1+arg3+i)*64), so code-indexing is caller-side and the caller stays the blocker; ramwp WPs work on IO/EWRAM but are silent on VRAM reads and saturate past ~4 armed watchpoints; narrow-art stays BLOCKED, zero ROM/text/stage change, pitch rows unshipped; v0.7 remains the published release until a new patch round closes it)
+- **Narrow-art trace pins (addendum 4, 2026-12-14)**: writer/reader/blit pinned
+  by EWRAM+IO watchpoints and disasm (entry addendum 4): typed chars land via
+  the byte-copy loop ROM 0x00A460-0x00A46C (lr 0x036FDD chars 1-3, lr 0x036F31
+  overflow); the printer fetch burst 0x040EBC/0x040EFA/0x040FB0/0x040FF4 builds
+  the {code16,x8,y8} stride-4 table at printer+4 (cap 0x2f, pitch halfword at
+  +0xCC, width helper 0x43280) and holds no dispatch bl; blit 0x726C's set path
+  0x7358 slices its source POSITIONALLY ([sp+0x58]+i*64, byte+base remap, DMA
+  64 B to 0x06000000+(arg1+arg3+i)*64), so the code->slice rule lives caller-side
+  and stays unpinned, with the +base literal, the narrow-atlas index semantics
+  and the dst arg values still open. Tooling: ramwp WPs fire on IO/EWRAM, are
+  silent on VRAM reads, and saturate past ~4 armed watchpoints (ARM:LEN:STEP =
+  LEN watchpoints spaced STEP). On this route all six presses land as 0x82 x4 +
+  0xCA, so positional-vs-code slicing is not screen-separable with it. Blocked;
+  zero ROM/text/stage change; pitch rows unshipped.
 - **vramfull dump fix (pass 130, 2026-12-14)**: `region_bytes("vramfull")` read
   mGBA's render-side native image (stale mid-run, synced at run end only); it now
   returns the CPU-side 0x18000 region zero-padded to 0x20000 (byte-equal to the

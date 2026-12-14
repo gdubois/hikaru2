@@ -166,3 +166,43 @@ Corrected reader geometry, pinned by two dumps:
   location and index semantics; and now the glyph dst/rendering path identity.
   Mechanism (a) unspecifiable, (b) unplaceable. Blocked, again; zero
   ROM/text/stage change; pitch rows unshipped.
+
+## Addendum 4 (2026-12-14): the watchpoint trace pins the writer, the reader and the blit internals; the caller-side slice rule stays the blocker
+- Tooling fact first: ramwp watchpoints DO fire on IO (read WP on 0x4000130:
+  1228 hits with PC) and on EWRAM (write WP on 0x0202A9AE: hits with PC); they
+  are silent on VRAM reads (0x06000600: 0 hits), so VRAM read-side tracing is
+  impossible on this shim. The earlier "WP mechanism dead" reading was two
+  self-inflicted errors: the address was in the wrong space (0x2002xxxx is BIOS
+  space; EWRAM is 0x02000000+) and over-arming saturates (grammar ARM:LEN:STEP
+  = LEN watchpoints spaced STEP; 44 armed -> only ~4 addresses ever report).
+- Writer of the name-buffer pair (base 0x0202A9A8): scene-init blank fill at
+  f775, pc 0x07E040/0x07B014 (lr 0x07D70F, byte loops off 0x081C28/0x08128C)
+  seeds slots with 0x81/0x83; the counter slot +4 (0x2A9AC) ticks every frame at
+  pc 0x037132/0x03713E; typed chars land via the byte-copy loop ROM
+  0x00A460-0x00A46C, lr 0x036FDD (chars 1-3 -> 0x2A9AE/B0/B2 at f1166/1184/1202)
+  and lr 0x036F31 (overflow char -> 0x2A9B8 at f1238, value 0xCA). On this route
+  all six composer presses land as codes 0x82 x4 + 0xCA, so run glyph identity
+  cannot separate positional from code-indexed slicing on-screen with this route.
+- Reader (the pill printer's fetch): per-frame read bursts at pc
+  0x040EBC/0x040EFA/0x040FB0/0x040FF4 (lr 0x043259/0x040EF1) plus 0x043286 inside
+  the width helper 0x43280: walks the name-buffer codes and builds a per-glyph
+  record {code16, x8, y8} at printer+4, stride 4, cap 0x2f. Printer fields:
+  +0xC4 x-base byte, +0xC6 y-base byte, +0xC8 width-mul halfword, +0xCC pitch
+  halfword (the template+8 copy), +0xCE y halved. Width helper 0x43280: a
+  2-byte code iff ((b+0x7f)&0xFF) <= 0x1e or ((b+0x20)&0xFF) <= 0xf. The
+  layout-fn family 0x40DF0-0x40EA0 contains no dispatch bl: dispatch stays
+  indirect (addendum 2 holds).
+- Blit 0x726C internals, disassembled end to end: record slot = the 28 B object
+  record at 0x0201C7A0 + idx*28, idx from the search (bl 0x79618) of arg0-12;
+  path flag = bit 7 of rec[rec[+0xc]*4+0x7c]. Set path 0x7358 requires nonzero
+  [sp+0x84] (the base): per-glyph i loop (i = 0..arg2-1): source bytes read from
+  [sp+0x58] + i*64, remapped byte+base into a stack tile, DMA'd 64 B to
+  0x06000000 + (arg1+arg3+i)*64. Clear path = bulk DMA of the [sp+0x58] buffer
+  to VRAM. So the 64 B block index is POSITIONAL inside the blit call; any
+  code-indexing must live caller-side (the src base handed per call), which
+  keeps the caller the blocker.
+- Blockers unchanged: the caller's src-base / code->slice rule, the +base
+  literal, the composer narrow-atlas location and index semantics, and the
+  glyph dst/render path identity (the set path's dst formula is now disassembled
+  but its arg1/arg3 values are live and unpinned). Mechanism (a)/(b) still
+  unspecifiable. Blocked; zero ROM/text/stage change; pitch rows unshipped.

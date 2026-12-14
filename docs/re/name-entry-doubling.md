@@ -324,3 +324,18 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   0x600 (unreachable by tile fetch), the glyph dst/rendering path is unidentified
   by any VRAM scan. Blockers unchanged plus that one: arg5 provenance / code->slice
   rule, the +base literal, the narrow-atlas index semantics, the glyph dst path.
+  Addendum 4 (2026-12-14), the watchpoint trace: ramwp WPs fire on IO and EWRAM
+  (the earlier dead-WP reading was a wrong address space plus over-arming
+  saturation; VRAM read WPs are silent, so VRAM read tracing is void here). The
+  name-buffer writer is the byte-copy loop ROM 0x00A460-0x00A46C (lr 0x036FDD
+  chars 1-3, lr 0x036F31 overflow; scene-init blank fill pc 0x07E040/0x07B014 at
+  f775; counter slot +4 ticks pc 0x037132). The pill printer's fetch is the read
+  burst pc 0x040EBC/0x040EFA/0x040FB0/0x040FF4 (+0x043286 in width helper
+  0x43280): it builds the {code16, x8, y8} stride-4 record table at printer+4
+  (cap 0x2f; fields +0xC4/+0xC6 x/y base, +0xC8 width-mul, +0xCC pitch, +0xCE
+  y-halved) and holds no dispatch bl. The blit 0x726C set path 0x7358 reads its
+  source POSITIONALLY - [sp+0x58] + i*64 per loop index, byte+base([sp+0x84])
+  remap, DMA 64 B to 0x06000000+(arg1+arg3+i)*64 - so any code-indexing is
+  caller-side and the caller stays the blocker, with the +base literal, the
+  narrow-atlas index semantics and the dst arg values still unpinned. Blocked
+  again; zero ROM/text/stage change; pitch rows unshipped.
