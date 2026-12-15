@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-15: run 13 blocker report - the producer-queue remap site is proven INVALID on three grounds (type-1 dispatch is generic per-object, not name-scoped; the no-op trampoline still perturbs the UI; queue-offset mismatch: producer stores count u32 at [record+0] and fills via a moving r10, measure reads record+4, render reads record+0xC), plus new RE facts (pipeline driver 0x42E60 gates stages on a per-object byte, render 0x41100 jump-tables on [record+0] modes 0-4, pill caller 0x48E4 is a static blit wrapper, not the text path). Proof NOT met and run 13's findings are not yet in the docs; run 14 dispatched BOUNDED: commit run 13's findings first (pass-140), then runtime watchpoints to resolve the queue truth and the trampoline side effect with the no-op control as regression gate, then the narrow-stage blank; halt-and-report if the site cannot be made safe - the re-site RE vs new narrow art vs accept-wide fork is reserved for the user)
+## Resume here (2026-12-15: run 14 in progress - STEP 0 landed (pass-140 + §9 addendum 12 + this bullet): run 13's three-ground invalidity verdict + RE facts (producer epilogue 0x40FFE count-u32 at [record+0] + bit2 dirty; queue via moving r10; driver 0x42E60; measure record+4 vs render record+0xC; pill caller 0x48E4 static blit) are now in the docs, plus the unverified cnt==0 trampoline guard. NOW: STEP 1 mGBA WRITE watchpoints on the record region during a name press - (a) queue start + consumer count (record+4 vs record+0xC), (b) the no-op third-state side effect, (c) [record+0] count semantics; then STEP 2 fix + no-op regression gate, STEP 3 the blank (composite 0x41C60 / art-writer 0x42C0A / advance 0x43280), STEP 4 full proof set. HALT: if STEP 1 evidence says the site cannot be made side-effect-free + correct, stop and document - no scene-object RE; the fork goes to the userfect with the no-op control as regression gate, then the narrow-stage blank; halt-and-report if the site cannot be made safe - the re-site RE vs new narrow art vs accept-wide fork is reserved for the user)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -158,6 +158,26 @@
   blank narrow stage). Re-site the remap (measure read 0x40D0E / render read
   0x4121A, queues record+4 vs record+0xC) or de-side-effect the trampoline; then
   watchpoint composite 0x41C60 / art-writer 0x42C0A / advance 0x43280. Proof NOT
+  met; pitch rows UNSHIPPED.
+- **Narrow-name remap run 13 verdict (pass 140, entry + §9 addendum 12)**:
+  the producer-queue remap site is INVALID on three grounds - (1) the type==1
+  dispatch (0x43254 -> producer 0x40DF0) is generic per-object-type, not
+  name-scoped (gates [r4+8] bit0 / [record+0xF4] bit0; the pill caller 0x48E4
+  is a static blit wrapper via 0x79618 -> 0x726C, not the text path, so no
+  name-specific caller-side copy exists to hook without scene-object RE);
+  (2) even the zeroed-table no-op trampoline flips the name-entry UI to a
+  third state (no Name bar + empty pill) - site fragility, prime suspect the
+  [record+0] count walk; (3) queue-offset mismatch - the producer epilogue
+  0x40FFE stores the glyph count u32 at [record+0] (+ bit2 dirty) and fills
+  the queue via a moving r10 (+4/glyph), while measure reads record+4 and
+  render reads record+0xC (driver 0x42E60; render 0x41100 jump-tables on
+  [r6+0] modes 0-4). Candidate fix landed with pass-140: cnt==0 guard
+  (cmp/beq) in the trampoline walk - the do-while underflows when the
+  producer fills no entries and still returns 1 - UNVERIFIED. Run 14
+  BOUNDED: STEP 1 WRITE-watchpoint evidence (queue truth / no-op root cause
+  / count semantics), STEP 2 fix + no-op regression gate, STEP 3 the blank
+  (0x41C60 / 0x42C0A / 0x43280), STEP 4 full proof set; HALT if the site
+  cannot be made side-effect-free + correct (fork to the user). Proof NOT
   met; pitch rows UNSHIPPED.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
@@ -882,3 +902,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-137-2026-12-14-run-9-pins-the-art-source-read-as-verbatim-rom-nibble-windows-under-a-staging-time-palette-remap.md
 - docs/passes/pass-138-2026-12-14-run-10-narrow-name-art-is-inexpressible-as-an-index-patch-all-modes-emit-codes-above-0xff-and-the-body-leg-closes.md
 - docs/passes/pass-139-2026-12-14-run-11-remap-table-78-codes-pinned-and-producer-queue-site-selected-scratch-proof-pending.md
+- docs/passes/pass-140-2026-12-15-run-13-verdict-the-producer-queue-remap-site-is-invalid-on-three-grounds-run-14-dispatched-bounded.md

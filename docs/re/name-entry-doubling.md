@@ -616,5 +616,29 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
    WRAM narrowing: narrow-carrier Latin art CONFIRMED present (A094(5) base 0x0880C57C,
    slot 0x41 has glyph nibbles, space 0x20 blank) and glyph-table set idx2 narrow fields
    SET (6x12/36/C5) and the trampoline table-index verified, so the blank localizes to
-   the narrow render/stage/pitch path (measure 0x40CBC / composite 0x41C60 / pill stage
-   SRCBUF+0x27 stride / producer advance 0x43280) - proof NOT met. Details: pass-139 entry.
+   the narrow render/stage/pitch path (measure 0x40CBC / composite   0x41C60 / pill stage SRCBUF+0x27 stride / producer advance 0x43280) - proof NOT met. Details: pass-139 entry.
+
+  Addendum 12 (2026-12-15, run 13) - THE PRODUCER-QUEUE REMAP SITE IS INVALID
+  ON THREE GROUNDS; run 14 dispatched bounded on watchpoint evidence: run 13
+  re-sited the trampoline and found (disasm): the producer 0x40DF0 gates on
+  bit0 of [record+0xF4], its epilogue 0x40FFE stores the glyph count u32 at
+  [record+0] + sets bit2 dirty, and fills the queue via a moving r10 (+4/glyph);
+  the pipeline driver 0x42E60 gates stages on bit0 of [r4+8], loads the record
+  from [r4+4], dispatching measure 0x40CBC / render 0x41100; render 0x41100
+  jump-tables on [r6+0] modes 0-4, and measure reads record+4 while render
+  reads record+0xC; the pill caller 0x48E4 is a static blit wrapper (stride-28
+  table via 0x79618 -> blit 0x726C), not the text path. Invalidity grounds:
+  (1) the dispatch is generic per-object-type, not name-scoped - no
+  name-specific caller-side copy exists to hook without scene-object RE;
+  (2) even the zeroed-table no-op trampoline perturbs the UI to a third state
+  (no Name bar + empty pill) - site fragility, prime suspect the [record+0]
+  count walk; (3) queue-offset mismatch - the remap at record+4 may never
+  reach the render's queue at record+0xC. Candidate fix landed: cnt==0 guard
+  in the trampoline walk (cmp/beq; the do-while underflows 0 -> 0xFFFFFFFF
+  when the producer fills no entries and still returns 1) - unverified, run
+  14 STEP 1 watchpoints settle the queue truth + no-op root cause + count
+  semantics before STEP 2 fixes to the evidence; no-op must return to the
+  unpatched state as the regression gate. HALT condition: if the site still
+  cannot be made side-effect-free and correct after STEP 1 evidence, stop -
+  the re-site / new narrow art / accept-wide fork goes to the user. Details:
+  pass-140 entry.
