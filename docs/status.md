@@ -905,3 +905,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-140-2026-12-15-run-13-verdict-the-producer-queue-remap-site-is-invalid-on-three-grounds-run-14-dispatched-bounded.md
 - docs/passes/pass-141-2026-12-15-run-14-verdict-the-hook-path-itself-is-the-poison-every-trampoline-form-table-and-cave-diverges-halt-and-the-fork-goes-to-the-user.md
 - docs/passes/pass-142-2026-12-15-run-15-interim-in-place-printer-window-remap-is-a-pill-no-op-two-encoder-bugs-fixed-and-the-queue-proves-unread-while-the-pill-shows.md
+- docs/passes/pass-143-2026-12-15-run-16-consumer-chain-pinned-fill-to-producer-to-queue-to-measure-pool-data-resite-is-name-scoped-but-structurally-blocked-by-the-verbatim-2-byte-copy.md

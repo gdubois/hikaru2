@@ -688,3 +688,23 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   and render 0x411E0-0x412B2 are a different printer instance, off the pill's
   consumption path. Re-site per the status "Resume here": composer output fill,
   name-scoped. Details: pass-142 entry.
+  Addendum 15 (2026-12-15, run 16) - CONSUMER CHAIN PINNED; POOL-DATA RESITE IS
+  NAME-SCOPED BUT STRUCTURALLY BLOCKED. Chain: composer caller 0x08036F80 (ONE
+  literal ref per pool = single reader; ROM-wide scan) -> byte-copy helper
+  0x00A464 copies the pool entry's TWO bytes verbatim per press into the input
+  slot STRING 0x0202A9AE (write pc 0x00A46C lr 0x037009) -> producer
+  0x40E90-0x40FB8 parses the string (non-lead byte = 1-byte glyph, SJIS lead
+  pair = 2 bytes, 0x00 = terminator; ldrb 0x40EBC/0x40EFA/0x40FB0 + predicate
+  0x43280) -> queue 0x0202FFB8 (strh 0x40FB8 per press) -> measure window reads
+  the queue per press (0x40D12/0x40D32, lr 0x42E93): run 15's "queue unread" is
+  VOID - ramwp --from N fails to arm, all run-16 watches use --from 0. bsearch
+  0x08688A44 = 0 hits on the name route; fn1 reads neither slot nor queue; its
+  input is the idx cache printer+0xF88 (fill site unwatched - run 17). Pool-data
+  remap (111 entries, tools/pool_remap.py: alnum 87 + 12+12 fullwidth-space per
+  NFKC rule) is name-scoped (static single reader + menu-route pool read watch
+  0 hits) but BLOCKED: the fixed 2-byte-per-press copy cannot emit a
+  1-byte-per-press ASCII string - a 0x00 second byte terminates the name
+  (on-screen: ONE glyph + cursor, f1270) and any other second byte adds a
+  spurious glyph. The value-conditional remap needs a CODE edit at helper
+  0x00A464 or caller tail 0x36FD4-0x37008: room audit + bl-caller scan of the
+  helper = run 17's first bounded step. Details: pass-143 entry.
