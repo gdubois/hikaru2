@@ -713,3 +713,18 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   spurious glyph. The value-conditional remap needs a CODE edit at helper
   0x00A464 or caller tail 0x36FD4-0x37008: room audit + bl-caller scan of the
   helper = run 17's first bounded step. Details: pass-143 entry.
+  Addendum 16 (2026-12-15, run 17) - IN-PLACE EDIT SITES RULED OUT; THE
+  TRUNCATION IS ROOT-CAUSED. Helper 0x0800A460 is SHARED (>=4 BL callers:
+  0x080002F2 / 0x08003000 / 0x08018F32 / 0x0801D9BA+, scan truncated) ->
+  helper edit dead; the composer-caller tail 0x36FD4-0x37008 is densely packed
+  (~0x34 B across three mode tails) -> in-place edit dead; and conditional-
+  length alone is insufficient: the DST stride is hardcoded cursor*2 (lsls #1
+  in all three mode blocks), so a 1-byte write leaves a 0x00 odd-offset byte
+  that the producer's NUL-terminated byte-string parse (0x40E90-0x40FB8,
+  predicate 0x43280) reads as terminator -> one glyph + cursor (run 16's
+  observation, root-caused here). Addendum 15's proposed edit sites (helper /
+  caller tail) are SUPERSEDED. Viable forms left: a variable-stride free-space
+  hook at the composer caller 0x36F80 (byte-offset counter, +1 mapped / +2
+  kana), or a queue-level code16 remap now that the measure window is confirmed
+  on-path (0x40D12/0x40D32) - but the idx-cache fill link (printer+0xF88, fn1's
+  input) is still unwatched. Details: pass-144 entry.

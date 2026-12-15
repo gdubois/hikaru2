@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-15: run 16 halt verdict (pass-143) - consumer chain pinned fill -> producer -> queue -> measure; run 15's "queue unread while the pill shows" is VOID (ramwp --from N fails to arm; the measure window READS the queue per press at 0x40D12/0x40D32); the pool-data resite (111 entries, tools/pool_remap.py) is name-scoped BY PROOF (single literal reader per pool + menu-route read watch 0 hits) but STRUCTURALLY BLOCKED: the fill copies the pool entry's 2 bytes verbatim per press while consumers parse the slot as a byte string (non-lead = 1-byte glyph, 0x00 = terminator), so a 1-byte-per-press ASCII string is inexpressible from pool bytes (on-screen: one glyph + cursor); value-conditional length needs a code edit at helper 0x00A464 or caller tail 0x36FD4-0x37008; run 17 approved BOUNDED: room audit + bl-caller scan of the helper, the conditional-length edit, then the full proof set)
+## Resume here (2026-12-15: run 17 verdict (pass-144 + §9 addendum 16) - the in-place edit forms are DEAD: the shared byte-copy helper 0x0800A460 has >=4 BL callers, the composer-caller tail 0x36FD4-0x37008 is densely packed, and a 1-byte write under the hardcoded cursor*2 stride leaves a 0x00 gap byte the producer's NUL-terminated parse reads as terminator (root-causing run 16's one-glyph+cursor); viable forms left: variable-stride free-space hook at the composer caller 0x36F80, or a queue-level code16 remap now that the measure window is confirmed on-path - the idx-cache fill link (printer+0xF88, fn1's input) is still unwatched; run 18 dispatched: close that link on evidence, choose the form, zeroed-table no-op regression gate, then the proof set)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -179,6 +179,24 @@
   (0x41C60 / 0x42C0A / 0x43280), STEP 4 full proof set; HALT if the site
   cannot be made side-effect-free + correct (fork to the user). Proof NOT
   met; pitch rows UNSHIPPED.
+- **Narrow-name run 17 verdict (pass 144, entry + §9 addendum 16)**: the
+  in-place edit forms are ruled out and run 16's one-glyph+cursor is
+  root-caused. Bl-caller scan: the shared byte-copy helper 0x0800A460 has
+  >=4 BL callers (0x080002F2 / 0x08003000 / 0x08018F32 / 0x0801D9BA+, scan
+  truncated) -> helper edit dead; the composer-caller tail 0x36FD4-0x37008 is
+  densely packed (~0x34 B across three mode tails) -> in-place edit dead; and
+  conditional-length alone is INSUFFICIENT: the DST stride is hardcoded
+  cursor*2 (lsls #1 in all three mode blocks), so a 1-byte write leaves a 0x00
+  odd-offset byte that the producer's NUL-terminated byte-string parse
+  (0x40E90-0x40FB8, predicate 0x43280) reads as terminator -> one glyph +
+  cursor. Viable forms left: (i) variable-stride free-space hook at the
+  composer caller 0x36F80 (byte-offset counter, +1 mapped / +2 kana) - scene
+  code, not the run-14 poison printer dispatch; (ii) queue-level code16
+  remap, re-evaluated now the measure window is confirmed on-path
+  (0x40D12/0x40D32) - would leave buffer/save wide (old-save compat moot) -
+  but the idx-cache fill link (printer+0xF88, fn1's input) is still unwatched.
+  Run 18 dispatched: close that link on evidence, choose the form, zeroed-table
+  no-op regression gate before any proof.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129
@@ -906,3 +924,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-141-2026-12-15-run-14-verdict-the-hook-path-itself-is-the-poison-every-trampoline-form-table-and-cave-diverges-halt-and-the-fork-goes-to-the-user.md
 - docs/passes/pass-142-2026-12-15-run-15-interim-in-place-printer-window-remap-is-a-pill-no-op-two-encoder-bugs-fixed-and-the-queue-proves-unread-while-the-pill-shows.md
 - docs/passes/pass-143-2026-12-15-run-16-consumer-chain-pinned-fill-to-producer-to-queue-to-measure-pool-data-resite-is-name-scoped-but-structurally-blocked-by-the-verbatim-2-byte-copy.md
+- docs/passes/pass-144-2026-12-15-run-17-verdict-the-shared-helper-and-the-packed-caller-tail-rule-the-in-place-edits-and-a-1-byte-write-under-stride-2-truncates-the-name-variable-stride-hook-or-queue-level-remap-remain.md
