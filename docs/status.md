@@ -935,3 +935,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-143-2026-12-15-run-16-consumer-chain-pinned-fill-to-producer-to-queue-to-measure-pool-data-resite-is-name-scoped-but-structurally-blocked-by-the-verbatim-2-byte-copy.md
 - docs/passes/pass-144-2026-12-15-run-17-verdict-the-shared-helper-and-the-packed-caller-tail-rule-the-in-place-edits-and-a-1-byte-write-under-stride-2-truncates-the-name-variable-stride-hook-or-queue-level-remap-remain.md
 - docs/passes/pass-145-2026-12-15-run-18-verdict-the-idx-cache-is-the-producer-queue-and-the-queue-level-code16-remap-renders-narrow-on-the-pill-with-the-no-op-gate-green.md
+- docs/passes/pass-146-2026-12-15-run-19-verdict-doubling-patched-english-scratch-proof-six-narrow-glyphs-dialog-name-line-already-narrow-file-select-and-rank-record-residual.md
