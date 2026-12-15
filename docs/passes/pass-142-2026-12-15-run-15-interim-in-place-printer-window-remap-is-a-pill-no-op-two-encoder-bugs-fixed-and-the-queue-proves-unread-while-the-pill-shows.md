@@ -1,5 +1,16 @@
 ## Pass 142 (2026-12-15): Run 15 interim - in-place printer-window remap is a pill no-op - two encoder bugs fixed; and the queue proves unread while the pill shows
 
+> **SUPERSEDED IN PART (run 16, pass-143):** this entry's two negative
+> conclusions - "the queue proves unread while the pill shows" and "the
+> measure/render window is a different printer instance off the pill's
+> consumption path" - are VOID: `ramwp --from N` fails to arm, so the
+> 0-hit watch was an artifact; the measure window READS the queue per press
+> (0x40D12/0x40D32) and the consumer chain is fill -> producer -> queue ->
+> measure. What stands: the two encoder fixes (T1 BL hw2 = 0xF800|imm11;
+> helper literal-pool imm8x4 scaling) and the 111-code table. The real
+> structural block is the fill's verbatim 2-byte-per-press copy (pass-143).
+> The filename slug is historical; do not re-cite this entry's no-op verdict.
+
 Interim entry, documented as the trace proceeds (standing instruction). No ROM/text/
 stage change; nothing shipped. Scratch builds live in gitignored work/nameremap/
 (bisect/scratch_r15*.gba, pill sheets, wram dumps). Probes: tools/render_remap_patch.py

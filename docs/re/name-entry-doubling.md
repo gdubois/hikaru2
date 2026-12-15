@@ -688,6 +688,11 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   and render 0x411E0-0x412B2 are a different printer instance, off the pill's
   consumption path. Re-site per the status "Resume here": composer output fill,
   name-scoped. Details: pass-142 entry.
+  (Banner, run 16: addendum 14's two negatives - "queue is unread while the
+  pill displays" and "measure/render window is a different printer instance off
+  the pill's consumption path" - are VOID; ramwp --from N fails to arm and the
+  measure window reads the queue per press (0x40D12/0x40D32). See addendum 15
+  and pass-143. The encoder fixes and the 111-code table stand.)
   Addendum 15 (2026-12-15, run 16) - CONSUMER CHAIN PINNED; POOL-DATA RESITE IS
   NAME-SCOPED BUT STRUCTURALLY BLOCKED. Chain: composer caller 0x08036F80 (ONE
   literal ref per pool = single reader; ROM-wide scan) -> byte-copy helper
