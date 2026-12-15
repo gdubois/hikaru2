@@ -610,4 +610,11 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   the same queue; gate = type==1 + value-conditional (only the 78 codes, sole source
   = name composer). Narrow-carrier ASCII evidence: both passes special-case
   code==0x20 (ASCII space) beside 0x8140. tools/callerscan.py corrects blsites.py's
-  J1=0 blind spot. STEP 3 scratch proof PENDING (next run). Details: pass-139 entry.
+   J1=0 blind spot. STEP 3 scratch proof ATTEMPTED - tools/name_remap_patch.py builds
+   trampoline 0x08FF26C8 + 772-entry table 0x08FF27C8 + hook 0x08043254 and applies to a
+   scratch ROM, but the patched pill renders BLANK vs the baseline wide glyphs. Static +
+   WRAM narrowing: narrow-carrier Latin art CONFIRMED present (A094(5) base 0x0880C57C,
+   slot 0x41 has glyph nibbles, space 0x20 blank) and glyph-table set idx2 narrow fields
+   SET (6x12/36/C5) and the trampoline table-index verified, so the blank localizes to
+   the narrow render/stage/pitch path (measure 0x40CBC / composite 0x41C60 / pill stage
+   SRCBUF+0x27 stride / producer advance 0x43280) - proof NOT met. Details: pass-139 entry.

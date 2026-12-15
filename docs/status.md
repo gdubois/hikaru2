@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-14: run 11 complete through STEP 2 (pass 139) - user decision (a) render-time remap: table derived (78 unique codes map to ASCII across the three pools; kana + 10 symbol/Cyrillic codes stay wide), patch site pinned at the producer queue-fill 0x40DF0 behind two guards (type==1 dispatch at 0x43234 + value-conditional on the 78 codes) so measure and render read the same remapped code from the printer+4 queue; callerscan.py fixes blsites.py's BL pre-filter. STEP 3 scratch proof pending - NarrowRemap resumed on it; pitch rows still UNSHIPPED)
+## Resume here (2026-12-15: run 11 STEP 3 attempted (pass 139) - user decision (a) render-time remap: table derived (78 codes), patch site pinned at the producer queue-fill 0x40DF0 (type==1 dispatch 0x43234 + value-conditional); tools/name_remap_patch.py built trampoline 0x08FF26C8 + table 0x08FF27C8 + hook 0x08043254 and applied to a scratch ROM, but the patched pill renders BLANK vs baseline wide glyphs. Narrow-carrier Latin art (0x0880C57C) + glyph-table narrow fields (idx2 6x12/36/C5) confirmed present and the trampoline verified, so the blank localizes to the narrow render/stage/pitch path - proof NOT met; next run watchpoints the composite 0x41C60 / art-writer 0x42C0A narrow branch / advance gate 0x43280. Pitch rows still UNSHIPPED)
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
@@ -139,10 +139,17 @@
   0x8140). Tooling: tools/callerscan.py corrects blsites.py's
   lo&0xF000==0xF000 pre-filter (forces J1=1, misses ~half of BL sites ->
   unsafe "0 callers"); sanity-checked 0x4918->0x726C. Commits d63bcc7 /
-  84f7ea2 / 47fe29c. STEP 3 (scratch proof) pending: LATIN 6-char narrow +
-  no-clip, KANA wide residual, typing-field consistency, pill measure,
-  pitch-row evaluation; type==1 membership and the value-conditional leg
-  need runtime confirmation there. No patch rows yet; §6 proof gates ship.
+  84f7ea2 / 47fe29c / 91158d3. STEP 3 (scratch proof) ATTEMPTED:
+  tools/name_remap_patch.py builds trampoline 0x08FF26C8 + 772-entry table
+  0x08FF27C8 + hook 0x08043254 (type==1 producer dispatch) and applies to a
+  scratch ROM, but the patched pill renders BLANK (baseline shows the 6 wide
+  glyphs). Static+WRAM narrowing: narrow-carrier Latin art CONFIRMED present
+  (A094(5) base 0x0880C57C, slot 0x41 glyph nibbles, space 0x20 blank),
+  glyph-table set idx2 narrow fields SET (6x12/36/C5), trampoline table-index
+  verified - so the blank is in the narrow render/stage/pitch path, not
+  missing art/fields/index. Proof NOT met; next run watchpoints composite
+  0x41C60 + art-writer 0x42C0A narrow branch + advance gate 0x43280. Patch
+  rows in work/nameremap/patch_rows.txt (unshipped); §6 proof gates ship.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129

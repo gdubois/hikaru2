@@ -66,15 +66,44 @@ blsites-verified bit layout; sanity-checked against the known BL 0x4918 -> 0x726
 finds the real callers: producer 0x40DF0 <- 0x43254 (type==1 dispatch), measure 0x40CBC
 <- 0x42E8E, render 0x41100 <- 0x42EAE.
 
-### STEP 3 - scratch patch + on-screen proof: PENDING (next run)
+### STEP 3 - scratch patch + on-screen proof: ATTEMPTED, blank regression (proof NOT met)
 
-Not attempted this run (budget). Plan: build the patch on a scratch ROM
-(tools/gfx_scratch.py), shots via tools/mgba_run.py - type a 6-char LATIN name -> confirm
--> save -> reload -> rank record: the pill/field must show narrow latin glyphs (body
-font), no clip at 6 chars; a KANA name shot shows wide (residual, expected); the
-name-entry typing field must look consistent with the committed display. Measure the pill
-layout at narrow advance; if 6 chars clip or the cursor/field geometry breaks, evaluate
-the unshipped pitch rows (7321028/225542).
+Patch built by tools/name_remap_patch.py (commit 91158d3): free-space trampoline at
+0x08FF26C8 (cave via tools/freespace.py) + 772-entry remap table at 0x08FF27C8 (78 codes
+*2 + pad) + hook at file 0x0043254 (CPU 0x08043254, the type==1 producer dispatch
+`bl 0x40DF0`) redirected to the trampoline. Trampoline DECODED + VERIFIED:
+`push {r4-r8,lr}; mov r4,r0; bl 0x40DF0` (producer fills the queue) `; cmp r0,#0; beq
+epi; push {r0}; ldr r5,[r4]` (count=[record+0]) `; add r4,#4` (queue base) loop:
+`ldrh r0,[r4]; subs r1,r0,#0x8140; cmp r1,#0x304; bhs skip; lsls r2,r1,#1; add r2,r6`
+(table) `ldrh r1,[r2]; cmp r1,#0; beq skip; strh r1,[r4]` skip: `adds r4,#4; subs r5,#1;
+bne loop; pop {r0}; epi`. Table index uses code-0x8140 (CORRECT); the literal pool
+resolves to table=0x08FF27C8, lo=0x8140, size=0x304. Patch rows: work/nameremap/
+patch_rows.txt (NOT shipped - coordinator reviews after the proof).
+
+On-screen result (mgba_run, work/nameremap/): the BASELINE pill shows the 6-char name as
+WIDE glyphs (pillzoom_baseline.png / crops/pill_baseline.png); the PATCHED pill is BLANK -
+pill frame + cursor circle render, glyphs absent (pillzoom_patched.png /
+crops/pill_patched.png). The hook fires and the remap changes rendering, but the narrow
+glyphs do not appear.
+
+Narrowing (static + WRAM evidence, this run):
+- The narrow carrier DOES hold Latin art: A094 decoded (`page=arg>>28`,
+  `index=arg&0x0FFFFFFF`, `table=[0x0201D9B4+page*4]`, `ret=table+[table+index*4]`);
+  A094(5) base = 0x0880C57C (carrier table 0x087D6C20 entry[5]). Slot 0x41 'A' = 25
+  nonzero nibble bytes, 0x30 '0' = 26, space 0x20 = all-zero (correct). Art present.
+- The glyph table (0x08688A08) holds 3 sets; set idx2 (body) narrow fields are SET:
+  narrowC=5, w=6, h=12, stride=36 (wide 12x12/72/C2). Dims/stride present.
+- Trampoline + table index verified correct (above).
+=> The blank is NOT missing art, missing narrow fields, or a bad table index. It is in
+the narrow RENDER/STAGE path for the name surface - measure 0x40CBC narrow branch /
+composite 0x41C60 / the pill band stage at SRCBUF+0x27 (wide row stride round(12/2)=6 vs
+narrow round(6/2)=3), or the producer x8 pitch (wide advance) vs the narrow glyph width.
+Next run: mGBA WRITE watchpoints on the composite writer 0x41C60 + the art writer
+0x42C0A narrow branch and the producer advance gate 0x43280 on the patched scratch, to
+see whether narrow entries stage zeros / a wrong pitch.
+
+Layout/clip verdict: not measurable - the patched pill shows no glyphs to clip; the
+unshipped pitch rows (7321028/225542) are NOT needed until narrow glyphs render.
 
 ### Residuals (accepted)
 - Kana names stay WIDE (no NFKC->ASCII mapping) - accepted per user ruling.
