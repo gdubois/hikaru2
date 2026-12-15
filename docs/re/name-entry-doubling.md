@@ -787,3 +787,49 @@ the same on base too (pre-existing), composite commit6+LOAD nav landed on Campai
 menu. Named risk if closed later: a wide-printer file-select over wide save codes
 would show pill-narrow + file-select-wide on patched builds (base showed wide+wide).
 Not shipped.
+
+> **RESOLVED (run 20, pass-147):** both legs answered with a save present: the
+> file-select/LOAD list renders the saved name NARROW on base and patched alike
+> (case i - consistent, no extension needed; the named wide-printer risk did not
+> materialize), and the rank-record screen carries no player-name field at all
+> (leg void). The reload_load "misfire" was save-content dependent: with a recorded
+> save the route body verbatim reaches FILE SELECT at f2400. See addendum 19.
+
+### 19. Pass 147 (run 20, 2026-12-15): run 20 verdict - file-select name line NARROW on both ROMs (case i): residual (c) CLOSED; rank record has no player-name field (leg void); save protocol + --sav write-back gotcha
+
+Save-creation protocol on the patched scratch (`scratch_en19_real.gba`): name_commit6
+writes the name save, then freeplay_quit (in-match 中断 auto-save) writes a recorded
+save. `mgba_run --sav` WRITES THE SRAM BACK AT EXIT, so every leg must run on a
+byte-kept copy of the input save (work/nameremap/r20: savA3_keep / savB3_p / savB3_b);
+the first protocol iteration shared one file across legs and cross-contaminated it -
+rerun clean.
+
+LOAD / file-select leg: `reload_load.txt` body verbatim WITH a recorded save reaches
+the FILE SELECT list at f2400. Map pinned (cumulative from boot): title f240; menu
+live ~f1200 (CAMPAIGN ring); FREE GAME highlight ~f1400; freeplay entry ~f1800
+(NEW GAME cursor); LOAD ~f2000-2200; A ~f2300; FILE SELECT f2400-f2600. The record
+name line = 8 narrow body-W cells (8 px cell: 7 px ink + 1 px shadow; references:
+wide W = 16 px cell on the base pill, dialog narrow row = same 8 px cell). Patched
+vs unpoked base: pixel-identical at f2400/f2600 AND at the interrupt-slot variant
+f7500 (diff bbox = (195,113,214,132), the slot-badge region only) -> CASE (i): this
+surface renders the saved name NARROW natively on both ROMs; the queue remap neither
+changes nor needs to touch it; pill-narrow + dialog-narrow + file-select-narrow is
+CONSISTENT. Residual leg CLOSED, no hook extension.
+
+Rank-record leg: rankrec body verbatim with a save present reaches RECORDS by f2800.
+The screen carries NO player-name field at all - opponent VS rows + HOLOOO lines +
+right panel (portrait / RANK / TOTAL / W-D-L) only - so the leg is VOID: nothing to
+observe, nothing to fix (shots r20/rk_p f2800 + right-panel zoom).
+
+Process gotchas that burned this run, now documented in docs/skill-gotchas.md:
+(1) `--sav` write-back at exit (above); (2) `work/nameremap/scratch_en19.gba` is the
+PLAIN English copy - the patched builds carry the `_noop` / `_real` suffixes (remap
+table at file offset 0xE2246C: zero vs `40812000...`); the first sweep of this run
+ran the plain file by mistake and read its base-identical frames as evidence. Always
+verify the table bytes before trusting a "patched" shot.
+
+Verdict: the narrow-name feature is proven end-to-end on every surface that renders
+the name - entry pill (narrow via the queue remap), confirm dialog (natively narrow),
+file-select/LOAD list (natively narrow), rank record (no name field). Save side stays
+wide by design; old wide saves render through the same chain. Not shipped (ship =
+the user's call).

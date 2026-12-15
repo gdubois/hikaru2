@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-15: run 18 verdict (pass-145 + §9 addendum 17) - the idx cache IS the producer queue (0x0202FFB8, per-press strh 0x40FB8, sole writer), so the queue-level code16 remap (tools/queue_hook.py) is the chosen form: dispatcher kind-1 BL swap at 0x08043254 into a cave that tail-calls the producer and rewrites the 6 queue records in place; no-op gate GREEN (pixel-identical f1400 + queue pattern identical) and the entry pill renders NARROW on the scratch ROM (pill-band-only diff vs base; kana route pixel-identical = wide by ruling); cave mechanics pinned: Thumb BL range is +/-2MB (keystone long-range bl is an undefined-instruction form) and cave+ldr-pool must be word-aligned (cave 0x0816AC88, table 0x08E2246C ldr-reached); residual: commit-dialog / save-reload / rank-record legs unobserved on this 3-slot scratch (commit route never reaches the dialog inside 2400 frames) and 6-glyph scope needs a doubling-patched scratch; NOT shipped)
+## Resume here (2026-12-15: run 20 verdict (pass-147 + §9 addendum 19) - residual (c) CLOSED: the file-select/LOAD list renders the saved name NARROW on base and patched alike (case i: pixel-identical f2400/f2600 on the pinned reload_load map with a recorded save, and at the interrupt-slot screen f7500; diff = the (195,113,214,132) badge region only), the same native-narrow ruling as the confirm dialog, so no hook extension; the rank-record screen has NO player-name field at all (leg void; RECORDS reached f2800 with a save present, route body verbatim); the narrow-name feature is now proven end-to-end on every surface that renders the name (entry pill via the queue remap, dialog + file-select natively narrow, rank record no field); save side stays wide by design and old saves render through the same chain; gotchas landed: mgba_run --sav writes the SRAM back at exit (copy the save between legs) and work/nameremap/scratch_en19.gba is the PLAIN copy (patched builds carry _noop/_real; verify the table bytes at file offset 0xE2246C before trusting a "patched" shot); ship decision remains the user's; NOT shipped)
+- **Narrow-name remap run 20 verdict (pass-147 + §9 addendum 19)**: file-select/LOAD
+  list name line NARROW on both ROMs (case i): patched vs unpoked pixel-identical at
+  f2400/f2600 (reload_load map pinned with a recorded save: FILE SELECT f2400) and at
+  the interrupt-slot screen f7500 (diff = (195,113,214,132) badge region only); the
+  name row = 8 narrow W cells (8 px cell vs the 16 px wide-W reference); rank-record
+  leg VOID (the RECORDS screen carries no player-name field; f2800 shot with a save
+  present); save-protocol gotcha: --sav writes the SRAM back at exit (copy saves
+  between legs) and scratch_en19.gba is the plain copy (real = scratch_en19_real);
+  feature proven end-to-end; not shipped.
 - **Narrow-name remap run 19 verdict (pass-146 + §9 addendum 18)**: doubling-patched
   English-scratch proof green - six narrow glyphs on the entry pill with cursor, the
   confirm dialog's name line already NARROW on the English ROM and pixel-identical
@@ -936,3 +945,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-144-2026-12-15-run-17-verdict-the-shared-helper-and-the-packed-caller-tail-rule-the-in-place-edits-and-a-1-byte-write-under-stride-2-truncates-the-name-variable-stride-hook-or-queue-level-remap-remain.md
 - docs/passes/pass-145-2026-12-15-run-18-verdict-the-idx-cache-is-the-producer-queue-and-the-queue-level-code16-remap-renders-narrow-on-the-pill-with-the-no-op-gate-green.md
 - docs/passes/pass-146-2026-12-15-run-19-verdict-doubling-patched-english-scratch-proof-six-narrow-glyphs-dialog-name-line-already-narrow-file-select-and-rank-record-residual.md
+- docs/passes/pass-147-2026-12-15-run-20-verdict-file-select-name-line-narrow-on-both-roms-case-i-closes-the-residual-rank-record-has-no-player-name-field-save-protocol-and-write-back-gotcha.md

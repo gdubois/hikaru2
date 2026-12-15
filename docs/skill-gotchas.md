@@ -101,3 +101,13 @@
   with the REWRITTEN argv (ensure_env replays sys.argv) - the tool re-runs the wrapper with the
   callee-style arguments and dies in argparse. Pass argv to the callee instead (`main(argv=None)`
   -> `parse_args(argv[1:])`; parse_args does not skip a prog name) (game-1 pass 73).
+- platform-gba: `tools/mgba_run.py --sav` loads the SRAM before the run and WRITES IT BACK
+  AT EXIT - the file you pass is overwritten in place. A save-creation protocol that shares
+  one file across legs silently cross-contaminates the later legs (run 20, work/nameremap/
+  r20: three legs wrote back over one file mid-protocol); copy the save to a kept name
+  before each leg that must read it.
+- platform-gba: scratch ROM copies under `work/nameremap/` carry the patch in the FILENAME
+  SUFFIX (`_noop` / `_real`; the unsuffixed `scratch_en19.gba` is PLAIN) - verify the remap
+  table bytes (file offset 0xE2246C: zero vs `40812000...`) before trusting a "patched"
+  shot; run 20's first sweep ran the plain file and read its base-identical frames as
+  evidence of "no effect" (hikaru2 pass 147).

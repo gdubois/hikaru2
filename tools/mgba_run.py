@@ -175,7 +175,8 @@ def main():
                     help="FRAME:VAL print EWRAM/IWRAM addresses holding that u32")
     ap.add_argument("--ramdump", action="append", default=[],
                     help="FRAME:REGION=out.bin write a RAM region at that frame")
-    ap.add_argument("--sav", help="SRAM save file: loaded before the run, written back after")
+    ap.add_argument("--sav", help="SRAM save file: loaded before the run, written back after "
+                                  "(OVERWRITES the file in place - copy it first if you need the pre-run bytes)")
     ap.add_argument("--state", help="raw state file (from --save-state): warp into it at f=0")
     ap.add_argument("--save-state", help="write the raw state stream at the end of the run")
     a = ap.parse_args()

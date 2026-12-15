@@ -1,5 +1,12 @@
 # reload_load: --sav boot -> menu -> FREE GAME -> LOAD. Probe whether LOAD opens a save
 # file select that draws the player name (the saved 6-W name) - the post-reload proof.
+# Frame map WITH A RECORDED SAVE (proven run 20, work/nameremap/r20/rl_sheet.png, base
+# English ROM; patched pixel-identical at f2400/f2600): title f240; menu live ~f1200
+# (CAMPAIGN ring); FREE GAME highlight ~f1400; freeplay entry ~f1800 (NEW GAME cursor);
+# LOAD ~f2000-2200; A ~f2300; FILE SELECT list f2400-f2600 (record name line = 8
+# narrow W cells). The run-19 "misfire to name entry" was save-content dependent: with
+# a name-only save (no record) the LOAD list is empty and the route's presses land in
+# name entry (~f1300); with a recorded save the body above works verbatim.
 240 -
 2 start
 400 -
