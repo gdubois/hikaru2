@@ -728,3 +728,27 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   kana), or a queue-level code16 remap now that the measure window is confirmed
   on-path (0x40D12/0x40D32) - but the idx-cache fill link (printer+0xF88, fn1's
   input) is still unwatched. Details: pass-144 entry.
+
+### 17. Pass 145 (run 18, 2026-12-15): the idx cache IS the producer queue; the queue-level code16 remap is the form and renders narrow on the pill
+
+STEP 0 closed the link: the "idx cache" at printer 0x0202F030 + 0xF88 = 0x0202FFB8 is
+the producer 0x08040DF0's queue, written per press by `strh r1,[r0]` at 0x08040FB8 (the
+only writer ROM-side; measure window 0x08040D00 reads the same records). So idx-cache
+<- queue code16 -> the queue-level remap is viable: buffer/save stay WIDE, zero
+save-side change, old saves render narrow through the same chain. Hook = BL-target swap
+at the dispatcher kind-1 leg 0x08043254 (the producer has no BL caller ROM-wide) into
+a cave that tail-calls the producer (r0=r2), parks its return flag in the verified-free
+scratch word 0x0202A9E0 (base+0x38 = relocated confirmed-copy window; the live input
+slots are base+0x06..0x0D), then walks 6 records x 2B rewriting table hits to ASCII.
+Cave mechanics pinned on hardware: Thumb BL range is +/-2MB (keystone's long-range bl
+is an undefined-instruction form; game samples pin hw1=0xF000|(S<<10)|imm10,
+hw2=0xF800|imm11), and cave/pool starts must be word-aligned (odd start straddles a
+halfword; 2-mod-4 start truncates ldr-literal word imms -> pool ldr points mid-code).
+Final: cave 0x0816AC88 (4-aligned 390B zero run, 0 refs), table 0x08E2246C (inert
+freespace region, ldr-reached). Zeroed-table no-op gate GREEN (pixel-identical f1400 +
+queue pattern identical). Real table (78 pairs deduped): pill renders NARROW glyphs,
+diff vs base = pill band only; kana route pixel-identical (wide by ruling). Residual:
+commit-dialog / save-reload / rank-record legs unobserved on this 3-slot scratch
+(commit route never reaches the dialog inside 2400 frames); the dialog/save source is
+the confirmed buffer and stays WIDE by design of this form - whether the dialog line
+reads buffer or queue needs a doubling-patched scratch ROM. Not shipped.
