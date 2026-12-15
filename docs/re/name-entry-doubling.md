@@ -752,3 +752,38 @@ commit-dialog / save-reload / rank-record legs unobserved on this 3-slot scratch
 (commit route never reaches the dialog inside 2400 frames); the dialog/save source is
 the confirmed buffer and stays WIDE by design of this form - whether the dialog line
 reads buffer or queue needs a doubling-patched scratch ROM. Not shipped.
+
+> **VOID IN PART (run 19, pass-146):** the dialog half of the residual above is
+> answered and voided: on the doubling-patched English scratch the confirm dialog's
+> name line renders NARROW on base and patched alike (pixel-identical at f1460) -
+> the English dialog name field was already narrow and is not a queue consumer at
+> draw time, so pill-narrow + dialog-narrow is consistent and no second hook is
+> needed. The save half stands: confirmed buffer / save codes stay WIDE, untouched.
+> See pass-146 for the 6-glyph entry proof and the file-select/rank-record residual.
+
+### 18. Pass 146 (run 19, 2026-12-15): doubling-patched English scratch - six narrow glyphs end to end; the dialog name line was already NARROW (consistent); file-select/rank-record residual
+
+Scratch = `build/Hikaru no Go 2 (English).gba` copy + queue_hook pokes (real table).
+Pre-poke asserts green on the English ROM: site 0x08043254 = fdf7ccfd; producer
+0x40DF0-0x40FC0 / measure 0x40D00-0x40D90 / dispatcher 0x43234-0x43260 byte-identical
+to Japan; cave 0x0816AC88+390 and table 0x08E2246C+7776 still zero with 0 xrefs
+(overlay tail 0xFB4488 + gfx stages did not touch them); pools identical -> 78 pairs
+transfer. No-op gate GREEN on the English ROM (pixel-identical f1400 vs unpoked).
+
+Proof legs: (a) entry name_alnum6 f1400 = SIX narrow glyphs + cursor, no truncation;
+(b) confirm dialog (name_commit6 frame map: typed ~f1274, OK light f1314-f1344, dialog
+~f1414, name line f1440-f1500, accept f1506, flash f1530-f1580, menu ~f1650): the
+name line renders NARROW on base AND patched, pixel-identical between them -> dialog
+name field already narrow on the English ROM, not a queue consumer at draw time,
+pill-narrow + dialog-narrow CONSISTENT, no second hook; (c) kana leg pixel-identical
+glyphs (wide by ruling) with a 1-frame BOY-ring blink-phase drift from the hook's
+cycle cost (harmless, recorded); (d) overflow7_confirm pixel-identical to base (f1
+halfword guard unchanged, save side untouched); (e) save side wide by design, r15.sav
+boots clean on the patched scratch.
+
+Residual: file-select + rank-record name fields UNOBSERVED - reload_load --sav lands
+in name entry (route menu nav misfires with a save present), rankrec --sav misfires
+the same on base too (pre-existing), composite commit6+LOAD nav landed on Campaign
+menu. Named risk if closed later: a wide-printer file-select over wide save codes
+would show pill-narrow + file-select-wide on patched builds (base showed wide+wide).
+Not shipped.

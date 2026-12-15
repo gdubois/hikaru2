@@ -1,5 +1,15 @@
 ## Pass 145 (2026-12-15): run 18 verdict - the idx cache is the producer queue and the queue-level code16 remap renders narrow on the pill with the no-op gate green
 
+> **SUPERSEDED IN PART (run 19, pass-146):** this entry's residual framing - "by
+> design the queue-level form leaves the dialog/save source (confirmed buffer)
+> WIDE; whether the dialog line renders from the buffer or the queue is the open
+> question" - is VOID in its dialog half: on the doubling-patched scratch the
+> confirm dialog's name line renders NARROW on the UNPOKED ROM too (pixel-identical
+> base-vs-patched at f1460), i.e. the English dialog name field was already narrow
+> and is not a queue consumer at draw time. Pill narrow + dialog narrow =
+> consistent; no second hook needed. What stands: the queue-level form itself, the
+> no-op gate, kana wide, and the save side (confirmed buffer) untouched/wide.
+
 Run 18 closed the last open link of the name-pill chain and chose the remap form on
 evidence, then gated and proved it on a scratch ROM (`work/nameremap/r18/`).
 

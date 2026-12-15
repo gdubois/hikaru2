@@ -1,6 +1,15 @@
 # Status
 
 ## Resume here (2026-12-15: run 18 verdict (pass-145 + §9 addendum 17) - the idx cache IS the producer queue (0x0202FFB8, per-press strh 0x40FB8, sole writer), so the queue-level code16 remap (tools/queue_hook.py) is the chosen form: dispatcher kind-1 BL swap at 0x08043254 into a cave that tail-calls the producer and rewrites the 6 queue records in place; no-op gate GREEN (pixel-identical f1400 + queue pattern identical) and the entry pill renders NARROW on the scratch ROM (pill-band-only diff vs base; kana route pixel-identical = wide by ruling); cave mechanics pinned: Thumb BL range is +/-2MB (keystone long-range bl is an undefined-instruction form) and cave+ldr-pool must be word-aligned (cave 0x0816AC88, table 0x08E2246C ldr-reached); residual: commit-dialog / save-reload / rank-record legs unobserved on this 3-slot scratch (commit route never reaches the dialog inside 2400 frames) and 6-glyph scope needs a doubling-patched scratch; NOT shipped)
+- **Narrow-name remap run 19 verdict (pass-146 + §9 addendum 18)**: doubling-patched
+  English-scratch proof green - six narrow glyphs on the entry pill with cursor, the
+  confirm dialog's name line already NARROW on the English ROM and pixel-identical
+  base-vs-patched (the dialog is not a queue consumer at draw time; run-18's "dialog
+  stays WIDE by design" is VOID, banner in pass-145 + addendum 17), no-op gate green
+  on the English ROM, kana wide, overflow guard identical, save side untouched (wide
+  codes; r15.sav boots clean). Residual: file-select + rank-record name fields
+  unobserved (route/sav navigation misfires; named risk: a wide-printer file-select
+  would show pill-narrow + file-select-wide). Not shipped.
 - **v0.7.1 published (pass 133, 2026-12-14)**: release "Hikaru no Go 2 (GBA) English -
   v0.7.1 (2026-12-14)", Latest; body `dist/notes-v0.7.1.md`; asset
   `Hikaru-no-Go-2-English-v0.7.1.bps` 352,112 B (sha1 `356120e8...`, sha256 `c0b945f5...`).
