@@ -53,6 +53,12 @@ TABLE_OFF_IN_CAVE = 0x100                    # table placed cave+0x100 (trampoli
 SCAN_BASE = 0x0FB4488   # JP game data ends 0x0FB4487; the text overlay relocates English text
                         # into the tail, so auto-find scans up from here for a free (all-zero) cave.
 
+# run-13 fix: the queue walk is guarded against cnt==0. The producer writes
+# record+0 = 0 when it fills no entries (empty/committed buffer) and still returns
+# 1; the old do-while (subs r5,#1 / bne) then underflowed 0 -> 0xFFFFFFFF and walked
+# ~4G entries past the queue - reading (no-op control) or writing remapped codes
+# (patched) far out of bounds. That walk overrun is the no-op scene break and the
+# blank-pill cause. cmp/beq (Thumb-1, ARMv4T-safe) skips the walk when cnt==0.
 TRAMP = """
     push {r4, r5, r6, r7, r8, lr}
     mov r4, r0
@@ -61,6 +67,8 @@ TRAMP = """
     beq .Ldone
     push {r0}
     ldr r5, [r4]
+    cmp r5, #0
+    beq .Lpop
     add r4, #4
     ldr r6, .Ltable
     ldr r7, .Lbase
@@ -80,6 +88,7 @@ TRAMP = """
     adds r4, #4
     subs r5, #1
     bne .Lloop
+.Lpop:
     pop {r0}
 .Ldone:
     pop {r4, r5, r6, r7, r8, pc}
