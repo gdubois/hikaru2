@@ -150,6 +150,15 @@
   missing art/fields/index. Proof NOT met; next run watchpoints composite
   0x41C60 + art-writer 0x42C0A narrow branch + advance gate 0x43280. Patch
   rows in work/nameremap/patch_rows.txt (unshipped); §6 proof gates ship.
+  Run-11bis bisect (2026-12-15): a no-op control (hook+trampoline kept, table
+  zeroed, work/nameremap/scratch_noop.gba) shows a THIRD name-entry state - no
+  committed Name bar + empty top pill - vs unpatched (wide+bar) and full-remap
+  (blank+bar), frame-stable at f1274/1440/1640. So the producer-queue trampoline
+  perturbs the scene independent of the remap value (two defects: site fragility +
+  blank narrow stage). Re-site the remap (measure read 0x40D0E / render read
+  0x4121A, queues record+4 vs record+0xC) or de-side-effect the trampoline; then
+  watchpoint composite 0x41C60 / art-writer 0x42C0A / advance 0x43280. Proof NOT
+  met; pitch rows UNSHIPPED.
 - **Review round closed (2026-12-14)**: two-axis code review of
   `v0.7...20e2bf1` (fixed point the user supplied); fixes in `d7ba31863d`
   + `274c5a6057` (tool-map lines, superseded banners on the pass-128/129

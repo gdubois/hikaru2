@@ -105,6 +105,24 @@ see whether narrow entries stage zeros / a wrong pitch.
 Layout/clip verdict: not measurable - the patched pill shows no glyphs to clip; the
 unshipped pitch rows (7321028/225542) are NOT needed until narrow glyphs render.
 
+**Run-11bis bisect (2026-12-15, same route name_entry_type, frames 1274/1440/1640):**
+a no-op control was built by zeroing the 772-entry table in the patched scratch
+(work/nameremap/scratch_noop.gba; hook+trampoline kept, table all-zero so the remap
+loop never writes). Result at f1440/f1640 (frame-stable, not drift): the no-op shows
+the name-entry keyboard WITHOUT the committed bottom Name bar and an EMPTY top pill -
+a THIRD state, distinct from unpatched (wide pill + Name bar, work/nameremap/
+proof_nr/) and full-remap (blank pill + Name bar, proof_p/). So the producer-queue
+trampoline perturbs the name-entry UI state independent of the remap value: with the
+hook present but remapping disabled the committed display vanishes, and with the remap
+enabled it reappears blank. The chosen hook site (type==1 producer dispatch 0x43254)
+is therefore not safe as-is - the trampoline's queue walk / producer re-entry changes
+scene flow, and separately the narrow stage path yields no glyphs. Two independent
+defects, not one. Next: (i) re-site the remap away from the producer dispatch (e.g.
+inline at the measure read 0x40D0E and render read 0x4121A, which use different queue
+offsets record+4 vs record+0xC) or make the trampoline side-effect-free; (ii) runtime
+WRITE watchpoints on composite 0x41C60 / art-writer 0x42C0A / advance 0x43280 to see
+the narrow stage write. Proof still NOT met; pitch rows UNSHIPPED.
+
 ### Patch rows (for the coordinator; NOT shipped - §6 proof gates)
 
 Built by tools/name_remap_patch.py (same rows in work/nameremap/patch_rows.txt;
