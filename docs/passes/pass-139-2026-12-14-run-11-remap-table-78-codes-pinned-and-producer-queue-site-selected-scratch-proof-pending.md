@@ -1,4 +1,4 @@
-## Pass 139 (2026-12-14): Run 11 - the user-chosen render-time remap. STEP 1 table (78 full-width->ASCII codes) pinned + committed; STEP 2 site (producer queue-fill, type==1 + value gate) + evidence pinned; STEP 3 scratch proof PENDING (next run).
+## Pass 139 (2026-12-14): Run 11 - remap table 78 codes pinned and producer queue site selected, scratch proof pending
 
 User ruling (2026-12-14, ask form): the player-name pill renders full-width wide art
 because every composer pool emits only SJIS > 0xFF codes and the narrow carrier covers
