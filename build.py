@@ -43,7 +43,8 @@ GFX_STAGES = ("patches/gfx_matchbars.tsv", "patches/gfx_menu_bars.tsv",
               "patches/code_storypaging.tsv",
               "patches/code_kanaoff.tsv",
               "patches/code_namedouble.tsv",
-              "patches/code_namefield.tsv")
+              "patches/code_namefield.tsv",
+              "patches/code_queuehook.tsv")
 
 os.makedirs("build", exist_ok=True)
 shutil.copyfile(BASE, OUT)

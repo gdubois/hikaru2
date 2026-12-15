@@ -218,12 +218,23 @@ def build(rom, table):
     t += b"\x00\x00\x00\x00"  # sentinel: pair code 0 (pool codes are never 0)
     assert len(t) <= 682, len(t)
     n[TABLE - BASE:TABLE - BASE + len(t)] = t
-    return bytes(n), old
+    # (off, old, new) rows for patches/code_queuehook.tsv (build.py GFX_STAGES):
+    # site = the BL swap; cave + table land in proven-zero runs, so old = same-length
+    # zeros, asserted here so a region that stopped being zero fails at generation.
+    rows = [
+        (SITE - BASE, old, bytes(enc)),
+        (CAVE - BASE, bytes(rom[CAVE - BASE:CAVE - BASE + len(cbytes)]), cbytes),
+        (TABLE - BASE, bytes(rom[TABLE - BASE:TABLE - BASE + len(t)]), bytes(t)),
+    ]
+    for off, o, nw in rows:
+        if off != SITE - BASE:
+            assert o == b"\0" * len(o), f"run at {off:#x} is no longer zero"
+    return bytes(n), old, rows
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "pairs"])
+    ap.add_argument("cmd", choices=["build", "pairs", "tsv"])
     ap.add_argument("--noop", action="store_true")
     ap.add_argument("--out", default="work/nameremap/r18/scratch_r18_queue.gba")
     ap.add_argument("rom", nargs="?", default="rom/Hikaru no Go 2 (Japan).gba")
@@ -234,7 +245,13 @@ def main():
         for w, x in tab:
             print("%04X -> %02X" % (w, x))
         return
-    out, old = build(rom, tab)
+    out, old, rows = build(rom, tab)
+    if a.cmd == "tsv":
+        # build.py apply_tsv parses the off field with int() = DECIMAL (all other
+        # patches/*.tsv stages are decimal too); hex here once drifted the site to 0xa8f6.
+        for off, o, nw in rows:
+            print("%d\t%s\t%s" % (off, o.hex(), nw.hex()))
+        return
     Path(a.out).write_bytes(out)
     print("site %08x: %s -> bl %08x | %d pairs -> %s"
           % (SITE, old.hex(), CAVE | 1, len(tab), a.out))
