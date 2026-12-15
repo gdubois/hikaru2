@@ -642,3 +642,36 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   cannot be made side-effect-free and correct after STEP 1 evidence, stop -
   the re-site / new narrow art / accept-wide fork goes to the user. Details:
   pass-140 entry.
+
+  Addendum 13 (2026-12-15, run 14) - HALT: THE HOOK PATH ITSELF IS THE
+  POISON; the producer-queue site is invalid on a fourth ground: run 14 ran
+  the bounded dispatch to its HALT condition. STEP 1 watchpoints: the queue
+  region (0x0202FA68 x64 wp) store-PC family is IDENTICAL base vs full
+  (0x00A4D4 stm fill x64, 0x40696 strh +4 x30, 0x40A9E x21, 0x405F2 x5,
+  0x404F2/F4 x2, 0x40B44, 0x402CE str +0xC, 0x4066E/0x40672) - the guarded
+  walk adds/removes no queue store sites; the divergence is upstream of
+  queue content. The source-buffer watch (0x0202A9F8 x32) shows identical
+  press-driven copy families. The glyph-band watch (0x020329DC) gives the
+  per-press composite signature: base = 8 hits (4 presses x [stm clear
+  0x00A4D4 lr=0x042C87 + art word 0x79000000 0x042C0A lr=0x041CF3]); min2 =
+  2 hits (render-copy family, wrong frames); min3 = 0 hits (the composite
+  never runs). STEP 2: the cnt==0 guard fix still renders the BLANK pill.
+  STEP 3: the zero-table no-op control FAILS the regression gate (blank
+  pill vs base wide) - the hook's presence alone perturbs the scene. The
+  form ladder (full-guarded / no-op / min / min2 / min3-tail / min3 re-hooked
+  to a second dead cave 0x08FC0000) ALL diverge: lr eliminated (min3 is
+  fully register-transparent - hook bl leaves lr=0x43259|1 = base value,
+  tail b writes nothing, producer epilogue returns to 0x43258 base-identical
+  - and still diverges); cave bytes/location eliminated (0x08FF26C8 is dead
+  zero in JP, zero run 0xFB4488..end; no LE/BE ref to it; cave-move
+  discriminator diverges identically); hook bytes as data eliminated (no
+  LE/BE ref to 0x08043253-58). The only remaining axis = the fetch path /
+  cycle count at the dispatch (extra bl-to-cave + branch per type-1
+  dispatch): the site is PATH-SENSITIVE; no in-place hook at 0x43254 can be
+  made side-effect-free. Verdict: site invalid on four grounds; pass-139/140
+  patch rows RETIRED (the 0x43254 hook must not ship); no scene-object RE
+  (HALT-forbidden); fork to the user: (A) re-site the remap (render-read
+  record+0xC consumer / scene-object copy), (B) new narrow-art leg (body
+  narrow carrier confirmed present, pass-139), (C) accept-wide residual.
+  Probe: tools/tramp_probe_build.py (min2/min3 builder + --rehook cave-move
+  discriminator). Details: pass-141 entry.
