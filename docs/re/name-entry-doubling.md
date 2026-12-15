@@ -675,3 +675,16 @@ FILE offsets unless stated; measured on scratch.gba (EN stage replay) + the JP b
   narrow carrier confirmed present, pass-139), (C) accept-wide residual.
   Probe: tools/tramp_probe_build.py (min2/min3 builder + --rehook cave-move
   discriminator). Details: pass-141 entry.
+  Addendum 14 (2026-12-15, run 15 interim) - THE IN-PLACE PRINTER-WINDOW SITE IS
+  A PILL NO-OP. Two encoder bugs fixed en route (T1 BL has no J bits: hw2 =
+  0xF800|imm11; helper literal loads are imm8*4-scaled - the pairs ldr was
+  reading the END word, so every code passed through). With both fixed, pat3
+  pill crops are pixel-identical to base and the producer queue 0x0202FFB8
+  ({0x8276, x 0x83+0xE*i, y 0x19} x6, wide pitch) shows NO write-back; a f1300
+  poke of the queue to code 0x57 is overwritten by the producer and changes
+  nothing; ramwp READ watch on 0x0202FFB8 over f1150-1350 = 0 hits => the queue
+  is unread while the pill displays. The pill band is static VRAM staged on
+  dirty by fn1 0x0804293C + writer 0x08042BE0 (pass-136); measure 0x40D00-0x40D90
+  and render 0x411E0-0x412B2 are a different printer instance, off the pill's
+  consumption path. Re-site per the status "Resume here": composer output fill,
+  name-scoped. Details: pass-142 entry.

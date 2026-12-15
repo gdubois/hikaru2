@@ -1,0 +1,34 @@
+# name_mode_probe: which key writes the composer mode byte (scene+0x22)?
+# Boot prefix identical to name_entry.txt (settled f1015; +96 idle -> f1112). Then one
+# press of each candidate key with 40f idle between: l r b select down left right up a.
+# ramwp write-watchpoint on 0x0202AAAA armed from f1100: any hit's frame maps to the
+# key pressed at that point; hit pc pins the mode-write site. Expect ONE hit per mode
+# change; zero hits = no candidate key switches mode (mode set elsewhere).
+240 -
+2 a
+60 -
+2 a
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 l
+40 -
+2 r
+40 -
+2 b
+40 -
+2 select
+40 -
+2 down
+40 -
+2 left
+40 -
+2 right
+40 -
+2 up
+40 -
+2 a
+40 -

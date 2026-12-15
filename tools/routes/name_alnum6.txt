@@ -1,0 +1,37 @@
+# name_alnum6: settle -> up (row 6, mode row) -> select x2 (mode 0->1->2 = alnum; the
+# mode-write site is 0x36DF0 strh [r6+0x22], SELECT-gated, pinned run 15 probe 3) ->
+# up x2 (row 4, composer zone) -> a x6 types six alnum keys. Slot fills land at
+# base+6+counter*2 (0x0202A9AE..). Purpose: an alnum-mode typing route for the
+# composer-fill remap proof (run 15).
+240 -
+2 a
+60 -
+2 a
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+20 -
+2 select
+20 -
+2 select
+20 -
+2 up
+20 -
+2 up
+20 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+60 -
