@@ -807,6 +807,14 @@ the small-glyph pick), not generic playtest corrections.
    `docs/re/name-entry-doubling.md`; do not start before the gate above.
 
 ## Open bugs
+- OPEN (2026-12-16, round-8 bug 2): the player name still renders at DOUBLE horizontal pitch on
+  every surface (pill, dialogue, layout) although the glyphs are narrow (pass 150). Measured live
+  on the v0.8.1 build: the queue records' x halfwords step 14 px (131/145/159/173/187/201 at f1500
+  of `name_entry_type`) while body text steps 7 px; the layout records step 12 vs 6. The pitch
+  writers (pill caret `lsls` 0x37106, the producer's queue-x arithmetic, the layout advance) are
+  the unpinned leg (pass 126B/128 "the pitch writer stays unpinned"). (Round-8 bug 1, the entry
+  bound mismatch, was fixed the same day in pass 152.) Carried in the v0.8.1 notes' Known Issues
+  and the Resume-here next work.
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
   and as the Management submenu's title) lettered **white** `FFFFFF` on that bar's own `E7E7E7` face
   (1.24:1) because its JP katakana are a white body (index 15, 141 px) inside a dark outline (4 and
