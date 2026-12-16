@@ -1,6 +1,24 @@
 # Status
 
-## Resume here (2026-12-16: pass 153 - round-8 bug 2 ROOT CAUSE PINNED (docs only): the shipped queue-hook cave (patches/code_queuehook.tsv) remaps the code16 at record+0 but NEVER writes the X byte at record+2, which the producer's record builder sets at the wide 14 px pitch (x = 0x83 + 0xE*i, strb [r2,#2] = printer[0xC4]+offset) - so the glyphs go narrow (pass 150) but the advance stays doubled; fix plan (cave X-adjust X_i = base + i*7) + the two gating open legs (read-back: does measure/render consume the queue X byte or recompute; centering: narrowing may shift the name left unless base re-centres) in docs/re/name-entry-doubling.md §20, scratch-proof gated, NOT shipped. v0.8.1 (tag 8bb8a02) stays the published patch release; the pass-152 bound fix (guard cave patches/code_nameguard.tsv, build stage 37, composer 0x37004 memcpy, on-screen proven via tools/routes/name_entry_7press.txt, suite green 546/12) is NOT yet released - BPS + GitHub wait for the user's go. NEXT: attempt the cave X-adjustment on a scratch ROM, prove on name_entry_type f1500 (queue X stride + pill crop vs base) with the pass-141 no-op control.)
+## Resume here (2026-12-16: pass 154 - round-8 bug 2 FIXED: the queue-hook cave's CAVE_CODE now re-lays every remapped record at the body's narrow pitch via a cave X-adjustment (X_i = base + i*7, base = record 0's producer X = 131, left-anchored, read once); patches/code_queuehook.tsv regenerated, build.py run from this tree. Proven at the byte level (queue 0x0202FFB8 X stride 14 -> 7: base 131/145/159/173/187/201, fix 131/138/145/152/159/166, code16 identical 0x0057 - pass 150 fixed the art, this fixes the advance) and on-screen (shipping f1500 pill fuses the six glyphs narrow vs v0.8.1 stretched, work/qa/namebug2/pill_compare.png). Both pass-153 gating legs resolved: read-back (measure 0x40D00/render 0x411E0 consume the X byte, the rewrite lands) + centering (rec0 stays 131, no re-centering). Scope = composer queue (pill + cursor measure); the layout/dialog surface is a separate producer (records step 12 vs 6) whose pitch writer stays unpinned (pass 128/129) = the next name-work item if a dialogue still shows doubled advance. v0.8.1 (tag 8bb8a02) stays the published patch release; the pass-152 bound fix + this pass-154 pitch fix are NOT yet released - BPS + GitHub wait for the user's go. Suite green under WSL.)
+- **Pass 154 (2026-12-16)**: round-8 bug 2 FIXED - the queue cave's X-adjustment re-lays every
+  remapped record at the body's narrow pitch (X_i = base + i*7). Pass 153 pinned that the
+  shipped cave remaps the code16 but never writes the X byte, so the pass-150 narrow glyphs
+  keep the producer's wide 14 px advance. Fix: a few Thumb-1 instructions in
+  tools/queue_hook.py CAVE_CODE recompute each remapped record's X as base + i*7 (base =
+  record 0's producer X = 131, read once before the loop; i = slot_offset/4); the strb sits
+  inside the match branch, so only remapped (name) records are re-laid - body/keyboard/kana
+  keep the producer's X. patches/code_queuehook.tsv regenerated, build.py run from this tree.
+  Proof (byte + pixel): queue 0x0202FFB8 WRAM at f1500 - base X stride 14
+  (131/145/159/173/187/201), fix stride 7 (131/138/145/152/159/166), code16 identical 0x0057
+  both sides (pass 150 already fixed the art; this fixes the advance); on-screen the shipping
+  f1500 pill fuses the six glyphs narrow vs v0.8.1 stretched (work/qa/namebug2/pill_compare.png).
+  Both pass-153 gating legs resolved: read-back (measure 0x40D00/render 0x411E0 consume the X
+  byte, the rewrite lands) + centering (left-anchored, rec0 stays 131, no re-centering term).
+  Scope = composer queue (pill + cursor measure); layout/dialog is a separate producer instance
+  (records step 12 vs 6, pass 153) whose pitch writer stays unpinned (pass 128/129) - a
+  non-composer surface still showing doubled advance needs its own pin + X-adjustment (next
+  name-work item). Suite green under WSL. Entry: the pass-154 file in docs/passes/.
 - **Pass 153 (2026-12-16)**: round-8 bug 2 ROOT CAUSE PINNED (docs only) - the shipped
   queue-hook cave remaps the code16 at record+0 but NEVER writes the X byte at record+2;
   the producer's record builder sets X at the wide 14 px pitch (x = 0x83 + 0xE*i,
@@ -816,22 +834,24 @@ the small-glyph pick), not generic playtest corrections.
    `docs/re/name-entry-doubling.md`; do not start before the gate above.
 
 ## Open bugs
-- OPEN (2026-12-16, round-8 bug 2, ROOT CAUSE PINNED pass 153 - docs only, fix not yet attempted):
-  the player name renders narrow glyphs at DOUBLE horizontal pitch on every surface (pill,
-  dialogue, layout). Root cause: the shipped queue-hook cave (patches/code_queuehook.tsv)
-  remaps the code16 at record+0 but NEVER writes the X byte at record+2 - the producer's record
-  builder sets X at the wide 14 px pitch (`strb [r2,#2]` = printer[0xC4] x-base + offset,
-  x = 0x83 + 0xE*i), so the code goes narrow (art swaps to the w=6 carrier) but the advance
-  stays wide. Fix plan (docs/re/name-entry-doubling.md §20): a cave X-adjust loop
-  `X_i = base + i*7`; two open legs gate shipping - (1) READ-BACK: whether measure
-  (0x40D00-0x40D90)/render (0x411E0-0x412B2) consume the queue X byte or recompute it (if they
-  recompute, the knob is the upstream producer pitch arithmetic, §9's unpinned leg), (2) CENTERING
-  (narrowing the advance may shift the name left unless base re-centres). Measured: the queue
-  records' x halfwords step 14 px (131/145/159/173/187/201 at f1500 of `name_entry_type`) while
-  body text steps 7 px; the layout records step 12 vs 6 (a different producer instance, same
-  record shape - needs its own pin if the queue fix lands). (Round-8 bug 1, the entry bound
-  mismatch, was fixed the same day in pass 152.) Carried in the v0.8.1 notes' Known Issues and
-  the Resume-here next work.
+- RESOLVED (2026-12-16, pass 154, round-8 bug 2): the player name rendered narrow glyphs at
+  DOUBLE horizontal pitch on the composer queue (pill). Root cause (pass 153): the shipped
+  queue-hook cave (patches/code_queuehook.tsv) remaps the code16 at record+0 but never writes
+  the X byte at record+2, so the pass-150 narrow glyphs keep the producer's wide 14 px advance.
+  Fix (pass 154): a cave X-adjustment in `tools/queue_hook.py` CAVE_CODE re-lays every remapped
+  record at `X_i = base + i*7` (base = record 0's producer X = 131, left-anchored, read once;
+  the `strb` sits inside the match branch so only remapped name records are re-laid);
+  `patches/code_queuehook.tsv` regenerated, build.py run from this tree. Proven at the byte
+  level (queue `0x0202FFB8` X stride 14 -> 7: base 131/145/159/173/187/201, fix
+  131/138/145/152/159/166, code16 identical `0x0057` both sides) and on-screen (fused pill vs
+  v0.8.1 stretched, `work/qa/namebug2/pill_compare.png`). Both pass-153 gating legs resolved:
+  read-back (measure 0x40D00/render 0x411E0 consume the X byte, the rewrite lands) + centering
+  (rec0 stays 131, no re-centering term). SCOPE: composer queue (pill + cursor measure) only -
+  the layout/dialog surface is a separate producer instance (records step 12 vs 6, pass 153)
+  whose pitch writer stays unpinned (pass 128/129); a dialogue/bubble still showing the doubled
+  name advance needs its own pin + X-adjustment (next name-work item). The fix is unreleased -
+  it rides the next patch (BPS + GitHub wait for the user's go). (Round-8 bug 1, the entry bound
+  mismatch, was fixed in pass 152.)
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
   and as the Management submenu's title) lettered **white** `FFFFFF` on that bar's own `E7E7E7` face
   (1.24:1) because its JP katakana are a white body (index 15, 141 px) inside a dark outline (4 and
@@ -1013,3 +1033,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-151-2026-12-16-v0-8-1-cut-the-cave-fixed-build-ships-as-a-patch-release-and-the-round-8-report-carries-two-open-bugs.md
 - docs/passes/pass-152-2026-12-16-round-8-bug-1-fixed-a-guard-cave-at-the-composer-memcpy-rejects-every-name-press-past-the-6-glyph-bound.md
 - docs/passes/pass-153-2026-12-16-round-8-bug-2-root-cause-the-queue-cave-remaps-the-code16-but-never-the-x-byte-so-the-narrow-glyphs-keep-the-producer-wide-pitch.md
+- docs/passes/pass-154-2026-12-16-round-8-bug-2-fixed-the-queue-cave-x-adjustment-re-lays-every-remapped-name-record-at-the-narrow-body-pitch-the-pill-is-proven-narrow-on-scratch-and-the-shipping-build.md

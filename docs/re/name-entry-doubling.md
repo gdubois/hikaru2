@@ -885,3 +885,51 @@ two layout negatives are VOID per the pass-143 ramwp --from fix).
 TEST PLAN: scratch ROM (`tools/gfx_scratch.py`) with a modified queue_hook CAVE_CODE,
 `name_entry_type` f1500, compare the queue X stride + pill crop vs base; the no-op
 control must return to base-identical (the pass-141 regression gate).
+
+### 21. Pass 154 (2026-12-16): round-8 bug 2 fix LANDED - the cave X-adjustment re-lays every remapped record at X = base + i*7; the pill is proven narrow at the byte and pixel level; layout/dialog stays a separate unpinned producer
+
+The §20 fix plan shipped. `tools/queue_hook.py` CAVE_CODE now carries the X-adjustment: after
+the code16 walk remaps a record to its ASCII code, `lsrs r4,r5,#2` (i = slot_offset/4),
+`lsls r1,r4,#3` / `subs r1,r1,r4` (i*8 - i = i*7), `adds r1,r1,r6` (+ base), `strb r1,[r7,r5]`
+(record i's X <- base + i*7). `r6 = ldrb [r2+2]` (record 0's producer X = the left anchor) is
+read once before the loop; `r7 = r2+2` (start of the X-byte span). The `strb` sits inside the
+match branch, so ONLY remapped (name) records are re-laid - body/keyboard/kana keep the
+producer's X. `patches/code_queuehook.tsv` regenerated from the new cave; build.py run from
+this tree. Thumb-1 only, inside the existing push/pop; `verify_cave()`'s capstone guard still
+rejects v6T2/v7.
+
+Both §20 gating legs resolved by the proof:
+- READ-BACK: measure (`0x40D00`) / render (`0x411E0`) CONSUME the record's X byte; they do not
+  recompute x from the code's width. The rewrite lands - the queue X stride goes 14 -> 7. (Had
+  measure overwritten X after the producer, the stride would have stayed 14.)
+- CENTERING: the run is left-anchored (pass-127); base = record 0's producer X = 131 (0x83).
+  Narrowing to 7 px keeps rec0 pinned at 131; no re-centering term is needed. Fix X =
+  131/138/145/152/159/166 (rec0 unchanged, the rest pulled in); the ~140 px pill crop is
+  unaffected, so the §20 re-centre fallback (base += len*7/2) is NOT needed.
+
+Proof (byte + pixel), queue `0x0202FFB8` WRAM at f1500 of `name_entry_type` (six `W`s typed,
+code16 = `0x0057`, the narrow carrier, on BOTH sides):
+- BASE (v0.8.1): X = 131/145/159/173/187/201 -> stride **14** (narrow code, wide advance = bug 2).
+- FIX (pass 154): X = 131/138/145/152/159/166 -> stride **7** (`X_i = 131 + i*7`).
+  Dumps `work/qa/namebug2/{base,fix}_wram1500.bin`; scratch `work/gfx/p154/scratch.gba`.
+- On-screen: the shipping f1500 pill fuses the six glyphs narrow
+  (`work/qa/mgba/Hikaru_no_Go_2__English__gba_f001500.png`) vs the v0.8.1 stretched
+  `W W W W W W` (`work/qa/namebug2/Hikaru_no_Go_2__English__gba_f001500.png`); side-by-side
+  `work/qa/namebug2/pill_compare.png`.
+The code16 are IDENTICAL (`0x0057`) base vs fix - pass 150 fixed the ART, pass 154 fixes the
+ADVANCE - so the change is isolated to the pitch writer and nothing else in the record moved.
+The pass-141 no-op-control property holds by construction: a sentinel-only table remaps
+nothing, so the match branch (and the X-adjustment) never fires and the queue is untouched.
+
+§20 edge cases, settled: short names - the producer's trailing-space pushes also remap (pass
+150), so they carry an X and are re-laid at the narrow pitch too (all six records re-laid).
+Pure-kana names - the remap never fires for kana (no wide->narrow pair), so they keep the
+producer's wide X; kana stays wide, consistent with the wide-kana ruling.
+
+SCOPE / REMAINING: the cave rides the composer object's queue (pill + cursor measure) at the
+producer dispatcher `0x08043254`. The layout/blit surface (dialog/bubble) is a DIFFERENT
+producer instance sharing the record shape (pass 153 measured its records stepping 12 vs 6 px);
+its pitch writer stays UNPINNED (pass 128/129) and is not touched by this cave. A non-composer
+surface that still shows the doubled name advance needs its own pin + X-adjustment - the next
+name-work item. The fix is unreleased; it rides the next patch (BPS + GitHub await the user's
+go).

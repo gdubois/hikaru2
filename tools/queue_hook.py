@@ -96,16 +96,28 @@ def pairs(rom):
 # The walk is register-only; r4-r7 are saved/restored by a T1 push {r4-r7,lr} /
 # pop {r4-r7,pc} pair (T1 legal; keystone emits T2 ldr-literal 0x4Cxx for high-Rt
 # [pc] loads - never let those into the cave: bounce via r0 + mov instead).
-# regs: r0 qcode/narrow + pool bounce, r2 queue ptr, r3 pair ptr, r4 SCRATCH shadow,
-# r5 queue slot offset (0..20 step 4: the 6 code16 slots of the 4-byte queue records
-# - code u16 then an x,y byte pair; stepping 2 walked the xy halfwords as codes and
-# stopped at rec2, leaving rec3-5 wide and the producer's trailing-space pushes
-# unremapped: pass-150 root cause of the 3-glyph pill and the wide name). The
-# producer return rides in the verified-free scratch word at SCRATCH. The cave is
+# regs: r0 qcode/narrow + pool bounce, r2 queue ptr, r3 pair ptr, r4 SCRATCH shadow
+# then the match-branch record index, r5 queue slot offset (0..20 step 4: the 6
+# code16 slots of the 4-byte queue records - code u16 then an x,y byte pair;
+# stepping 2 walked the xy halfwords as codes and stopped at rec2, leaving rec3-5
+# wide and the producer's trailing-space pushes unremapped: pass-150 root cause of
+# the 3-glyph pill and the wide name), r6 = rec0's producer x (the left-anchored
+# base, pass-127), r7 = the queue x-byte span. The producer return rides in the
+# verified-free scratch word at SCRATCH. The cave is
 # assembled by keystone (Thumb mode) and then GUARDED: verify_cave()
 # capstone-disassembles it and rejects any v6T2/v7 form
 # (push.w 0xE92D, T3 str/ldr sp 0xF84D/0xF85D, movw/movt, ldrd/strd, .w branches)
 # that the ARM7TDMI executes as garbage - the run-18 bisect hangs were exactly this.
+#
+# bug-2 pitch fix: the producer lays the 6 records at the wide 14 px pitch
+# (x = base + i*14, the caret constant), so the remapped narrow glyphs land a full
+# pitch apart - the name renders double-width (the user's "double the width of the
+# rest of the text"). The per-surface pitch writer stays unpinned (pass 128/129),
+# so the cave overrides the record x directly instead: each remapped record gets
+# x = base + i*7 (the body narrow pitch), left-anchored at rec0's producer x
+# (pass-127: the run is left-anchored, no recentering). Table-gated - only records
+# the code walk remaps are re-laid, so body/keyboard text (a different queue) is
+# untouched. r4 is free once the strh consumes the ascii code; r1 is walk-free.
 CAVE_CODE = """
 push {{r4-r7, lr}}
 ldr r0, [pc, #0]
@@ -114,6 +126,8 @@ mov r0, r2
 bl {PROD}
 str r0, [r4]
 ldr r2, [pc, #0]
+ldrb r6, [r2, #2]
+adds r7, r2, #2
 movs r5, #0
 loop:
 ldr r3, [pc, #0]
@@ -126,6 +140,11 @@ cmp r4, r0
 bne pskip
 ldrh r4, [r3, #2]
 strh r4, [r2, r5]
+lsrs r4, r5, #2
+lsls r1, r4, #3
+subs r1, r1, r4
+adds r1, r1, r6
+strb r1, [r7, r5]
 b pnext
 pskip:
 adds r3, #4
