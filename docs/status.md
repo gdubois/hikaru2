@@ -381,17 +381,17 @@ Smoke ok. One-off pass-122 fixers moved to `tools/oneoff/`. Entry:
   26-cell briefing bubble). Dialogue-flow audit: `enwidth.py` default + `--inline` both
   report **0 over-budget slots corpus-wide**; rewrap 754/754 ok; textfit CLIP=0. No text
   changed, so the pass-118 build (sha1 `37c19498...`) and its battery/smoke results stand.
-- **Next**: (1) The narrow-name pitch-writer follow-up (pass-129 candidate): trace the
-blit caller through the 0x0201C7A0 record table or watchpoint the pill printer object's
-x field; patch shape in docs/re/name-entry-doubling.md §9; scratch-proven or blocked.
-(2) Playtest round 7 on the v0.7 build (the user has the BPS on the release page;
-the local build is `build/Hikaru no Go 2 (English).gba`, sha1 `6e16da7e...`). (3) The
-  small-glyph question still awaits the user's pick - pass 115: no smaller glyph set exists,
-  the printer is at the CJK floor; A status quo (recommended) / B targeted per-surface /
-  C full redesign. Gender toggle stays PARKED: the unselected pill kanji draws from shared
-  tile `0x8156C0` (~17x re-blit, 254 px collateral); the only route left is a risky engine
-  code-patch - do NOT re-attempt without a dedicated scratch-proven pass and the user's
-  say-so (decision 14).
+- **Next**: round 8 is CLOSED - both bugs fixed (pass 152 entry bound; passes 154/155 the
+  doubled name pitch, pill + dialogue halves), committed + pushed (e289a91), UNRELEASED
+  (the pass-152/154/155 fixes ride the next patch on the user's go). The narrow-name
+  pitch-writer follow-up is DONE - pass 155 pinned the layout producer's full-width cursor
+  advance at 0x40AA0 and trampolined it to cave 0x08FFFE38. Remaining work is all
+  user-gated: the next patch release, the 8-char name extension (Queued slices below), and
+  the small-glyph pick - pass 115: no smaller glyph set exists, the printer is at the CJK
+  floor; A status quo (recommended) / B targeted per-surface / C full redesign. Gender
+  toggle stays PARKED: the unselected pill kanji draws from shared tile `0x8156C0` (~17x
+  re-blit, 254 px collateral); the only route left is a risky engine code-patch - do NOT
+  re-attempt without a dedicated scratch-proven pass and the user's say-so (decision 14).
 - **Vision is wired and verified**: `~/.omp/agent/models.yml` registers `spark/qwen4-35b-a3b-ud-q4_k_xl`
   (Qwen4, `input: [text, image]`) as `modelRoles.vision`. Do NOT re-edit models.yml/config.yml.
 - **Standing constraints**: text in `text/EN/slots.tsv` is FINAL - do not rewrite strings,
@@ -829,10 +829,11 @@ passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translatio
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
-Releases are cut on the user's say-so and tracked in Resume here + Done: v0.6 is published
-(2026-12-11, pass 113); v0.7 (the overflow round) is built and gate-green locally, unpublished.
-**The current loop is the Resume-here task list** (the user's go for v0.7 -> playtest round 7,
-the small-glyph pick), not generic playtest corrections.
+Releases are cut on the user's say-so and tracked in Resume here + Done: v0.8.1 is published
+(2026-12-16, pass 151); the round-8 fixes (pass 152 bound + passes 154/155 pitch) are built,
+gate-green and pushed, UNRELEASED - the next patch waits for the user's go.
+**The current loop is the Resume-here task list** (the user's go for the next patch ->
+playtest round 9, the 8-char extension, the small-glyph pick), not generic playtest corrections.
 
 **Queued slices (dispatch as slots free, in order):**
 1. **8-char name extension** (user decision 2026-12-14, "queue it for later"): starts only
