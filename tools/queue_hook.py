@@ -97,11 +97,13 @@ def pairs(rom):
 # pop {r4-r7,pc} pair (T1 legal; keystone emits T2 ldr-literal 0x4Cxx for high-Rt
 # [pc] loads - never let those into the cave: bounce via r0 + mov instead).
 # regs: r0 qcode/narrow + pool bounce, r2 queue ptr, r3 pair ptr, r4 SCRATCH shadow,
-# r5 queue slot offset (0..10 step 2: 6 name records x 2B; a wider walk would match
-# stray codes in the adjacent EWRAM and rewrite them). The producer return rides in
-# the verified-free scratch word at SCRATCH. The cave is assembled by keystone (Thumb
-# mode) and then
-# GUARDED: verify_cave() capstone-disassembles it and rejects any v6T2/v7 form
+# r5 queue slot offset (0..20 step 4: the 6 code16 slots of the 4-byte queue records
+# - code u16 then an x,y byte pair; stepping 2 walked the xy halfwords as codes and
+# stopped at rec2, leaving rec3-5 wide and the producer's trailing-space pushes
+# unremapped: pass-150 root cause of the 3-glyph pill and the wide name). The
+# producer return rides in the verified-free scratch word at SCRATCH. The cave is
+# assembled by keystone (Thumb mode) and then GUARDED: verify_cave()
+# capstone-disassembles it and rejects any v6T2/v7 form
 # (push.w 0xE92D, T3 str/ldr sp 0xF84D/0xF85D, movw/movt, ldrd/strd, .w branches)
 # that the ARM7TDMI executes as garbage - the run-18 bisect hangs were exactly this.
 CAVE_CODE = """
@@ -122,15 +124,15 @@ cmp r4, #0
 beq pnext
 cmp r4, r0
 bne pskip
-ldrh r4, [r3, #4]
+ldrh r4, [r3, #2]
 strh r4, [r2, r5]
 b pnext
 pskip:
 adds r3, #4
 b ploop
 pnext:
-adds r5, #2
-cmp r5, #12
+adds r5, #4
+cmp r5, #24
 blo loop
 ldr r0, [pc, #0]
 mov r4, r0
