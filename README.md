@@ -20,6 +20,12 @@ corpus-balance gate keeps them gone) - and the name-entry run plus caret start f
 inside the pill. Player names still render at the wide pill pitch; the narrow-art swap is
 RE-blocked and under investigation.
 
+**v0.8.1** (2026-12-16): player names render in the narrow body font on every surface -
+pill, confirm dialog, story bubble - via a render-time code remap in the print queue, with
+the remap cave's walk bugs fixed (one glyph per keypress; typed == pill == registered).
+Known issues carried to the next patch: the entry panel accepts one more character than is
+recorded, and the name still advances at double the body pitch.
+
 **Just want to play?** See [Install](#install). This repository holds no game data you can play.
 
 **Found a bug?** [Open an issue](../../issues/new): name the screen, say what is still Japanese or
@@ -29,11 +35,11 @@ mis-translated, attach a savestate if you can.
 
 1. Dump **Hikaru no Go 2 (Japan).gba** - 16 MiB, SHA-1
    `c2ba3a59aaa0a6f607d570500f4d085222869908`.
-2. Apply **`Hikaru-no-Go-2-English-v0.7.1.bps`** from [Releases](../../releases). Any BPS patcher works
+2. Apply **`Hikaru-no-Go-2-English-v0.8.1.bps`** from [Releases](../../releases). Any BPS patcher works
    (LunarIPS, [`fliip/beat`](https://github.com/fliip/beat)).
 
-The current patch is 352,112 bytes, SHA-1 `356120e85fd508bdd01e827c075fa254ca27d0b3`; it expects the
-   dump above and produces a ROM with SHA-1 `ae5a86fba35e7232d2aef0e7ccaf20a23b78cf04` (crc32 `1374004E`).
+The current patch is 352,588 bytes, SHA-1 `edd8829357b3c0163dacf88847dc40e717fa7a5a`; it expects the
+   dump above and produces a ROM with SHA-1 `884ddfdc7747bb6cb0e27f5fef2d19ea5d340ac6` (crc32 `C799032E`).
 The patch is self-verifying, so a wrong base fails loudly instead of semi-working.
 
 Japanese saves keep working: the save format is untouched by the patch.

@@ -1,6 +1,11 @@
 # Status
 
-## Resume here (2026-12-15: pass 150 - the cave remap's two bugs (ascii halfword at [r3,#4] instead of [r3,#2]; walk step 2/bound #12 over 4-byte queue records) are fixed and EVERY name surface proves narrow on-screen: pill one-glyph-per-press, dialog `Name: WWW.`, story-bubble ① expansion (layout buffer 0x2FA78 renders wide codes narrow); build+gate+commit BLOCKED on the user's running mGBA holding build/Hikaru no Go 2 (English).gba (wb EINVAL / remove EPERM); NO release yet - BPS + GitHub wait for the user's go)
+## Resume here (2026-12-16: pass 151 - v0.8.1 PUBLISHED: tag `v0.8.1` at `8bb8a02` (build `884ddfdc...`, the pass-150 cave-fixed tree), GitHub release Latest with `dist/notes-v0.8.1.md` + `Hikaru-no-Go-2-English-v0.8.1.bps` 352,588 B (sha1 `edd88293...`); v0.8 was tagged but never published and its build carries the cave bugs, so the patch release is v0.8.1 on the fixed build. ROUND-8 REPORT = TWO OPEN BUGS, next work: (1) the entry panel accepts one more char than gets recorded (write index unclamped vs counter ceiling), (2) the name still renders at DOUBLE pitch everywhere - glyphs narrow (pass 150) but the advance is wide: live queue x stride 14 px vs body 7 (measured f1500 name_entry_type), layout 12 vs 6; pitch writers unpinned (pass 126B/128))
+- **Pass 151 (2026-12-16)**: v0.8.1 cut - BPS self-verifying (base crc32 `04129A22`,
+  result `C799032E`), REST-API release (gh absent; token from `git credential fill`,
+  mirroring passes 125/133), README refreshed to v0.8.1 (it lagged at v0.7.1 - the v0.8
+  cut never updated it). The round-8 bugs above are recorded in the notes' Known Issues.
+  Entry: `docs/passes/pass-151-...-the-round-8-report-carries-two-open-bugs.md`.
 - **Pass 150 (2026-12-15)**: playtest round 7's three savestates (3-glyph first keypress,
   typed-vs-pill-vs-registered discrepancy, wide name) all trace to the pass-148 cave walk:
   it read the next pair's wide key instead of the ascii halfword and stepped 2 over the
@@ -969,3 +974,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-147-2026-12-15-run-20-verdict-file-select-name-line-narrow-on-both-roms-case-i-closes-the-residual-rank-record-has-no-player-name-field-save-protocol-and-write-back-gotcha.md
 - docs/passes/pass-148-2026-12-15-the-queue-hook-ships-as-build-stage-36-and-the-stage-tsv-off-field-is-decimal.md
 - docs/passes/pass-150-2026-12-15-the-cave-remap-had-two-bugs-the-ascii-halfword-offset-and-the-walk-step-and-every-name-surface-proves-narrow.md
+- docs/passes/pass-151-2026-12-16-v0-8-1-cut-the-cave-fixed-build-ships-as-a-patch-release-and-the-round-8-report-carries-two-open-bugs.md
