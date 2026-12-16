@@ -1,0 +1,44 @@
+# name_entry_7press: cold boot -> name entry -> type 8 characters at row 4 (composer zone);
+# proves the pass-152 guard (patches/code_nameguard.tsv) rejects every press past the bound.
+# Boot prefix identical to name_entry.txt (proven frame map: A f240, A f302, START f364,
+# START f606 10f hold, START f706 10f hold; screen by f830; settled f1015).
+# +96 idle -> f1112. up x3 walks phase 1 -> row 6 col 2 -> row 5 -> row 4; the handler at
+# 0x371B4 resets the zone to 0 (composer) on the way to row 4, so the a presses type.
+# a x8: eight composer presses against the bound-6 buffer. Presses 1-6 fill slots 0-5
+# (base+6..base+16, counter ends at 6); presses 7-8 reach the guard cave at 0x16AD40, which
+# skips the memcpy while the pre-increment counter (scene+0x18) is already >= 6, so the NUL
+# terminator (base+0x12) is never clobbered and the recorded length stays 6. Without the
+# guard, press 7 writes base+6+12 = base+18 = the NUL slot (typed/pill/registered disagree).
+# Proof on the built ROM: 6 glyph slots + NUL intact, recorded 6, presses 7-8 are no-ops.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+120 -

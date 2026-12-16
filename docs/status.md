@@ -1,6 +1,17 @@
 # Status
 
-## Resume here (2026-12-16: pass 151 - v0.8.1 PUBLISHED: tag `v0.8.1` at `8bb8a02` (build `884ddfdc...`, the pass-150 cave-fixed tree), GitHub release Latest with `dist/notes-v0.8.1.md` + `Hikaru-no-Go-2-English-v0.8.1.bps` 352,588 B (sha1 `edd88293...`); v0.8 was tagged but never published and its build carries the cave bugs, so the patch release is v0.8.1 on the fixed build. ROUND-8 REPORT = TWO OPEN BUGS, next work: (1) the entry panel accepts one more char than gets recorded (write index unclamped vs counter ceiling), (2) the name still renders at DOUBLE pitch everywhere - glyphs narrow (pass 150) but the advance is wide: live queue x stride 14 px vs body 7 (measured f1500 name_entry_type), layout 12 vs 6; pitch writers unpinned (pass 126B/128))
+## Resume here (2026-12-16: pass 152 - round-8 bug 1 FIXED: a guard cave (patches/code_nameguard.tsv, build stage 37) at the composer's 0x37004 memcpy skips the glyph copy once the pre-increment counter is at the 6-glyph bound, so every name press past the bound is a no-op; built + on-screen proven (tools/routes/name_entry_7press.txt: 6 glyph slots + NUL intact, recorded 6, presses 7-8 rejected), text-index e12 + full suite green (546 passed / 12 skipped). v0.8.1 (tag 8bb8a02) stays the published patch release; THIS fix is NOT yet released - BPS + GitHub wait for the user's go. ROUND-8 bug 2 STILL OPEN, next work: the name still renders at DOUBLE pitch everywhere (glyphs narrow per pass 150 but the advance is 14 px vs body 7, measured f1500 name_entry_type, layout 12 vs 6; pitch writers unpinned, passes 126B/128/129) - pin the pitch writers.)
+- **Pass 152 (2026-12-16)**: round-8 bug 1 - the name-entry panel allowed one more char than
+  it recorded. Root cause: the mode-2 composer writes the glyph at base+6+counter*2 (bl
+  memcpy, 0x37004) BEFORE the increment+clamp, so with bound 6 press 7 lands the glyph in
+  the NUL slot (base+0x12) while the recorded length stays 6 - typed/pill/registered
+  disagree. Fix: a guard cave at 0x16AD40 (patches/code_nameguard.tsv, build stage 37)
+  intercepts the memcpy and skips the copy when the pre-increment counter (scene+0x18) is
+  already >= 6; the increment+clamp path is untouched, so the counter still clamps to 6.
+  The cave bound 6 must equal code_namedouble's bound. On-screen proof (built ROM,
+  mgba_run, tools/routes/name_entry_7press.txt): 6 glyph slots + NUL intact, recorded 6,
+  presses 7-8 no-ops, pill shows exactly six glyphs. Suite green (546 passed / 12 skipped).
+  Entry: the pass-152 file in docs/passes/.
 - **Pass 151 (2026-12-16)**: v0.8.1 cut - BPS self-verifying (base crc32 `04129A22`,
   result `C799032E`), REST-API release (gh absent; token from `git credential fill`,
   mirroring passes 125/133), README refreshed to v0.8.1 (it lagged at v0.7.1 - the v0.8
@@ -975,3 +986,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-148-2026-12-15-the-queue-hook-ships-as-build-stage-36-and-the-stage-tsv-off-field-is-decimal.md
 - docs/passes/pass-150-2026-12-15-the-cave-remap-had-two-bugs-the-ascii-halfword-offset-and-the-walk-step-and-every-name-surface-proves-narrow.md
 - docs/passes/pass-151-2026-12-16-v0-8-1-cut-the-cave-fixed-build-ships-as-a-patch-release-and-the-round-8-report-carries-two-open-bugs.md
+- docs/passes/pass-152-2026-12-16-round-8-bug-1-fixed-a-guard-cave-at-the-composer-memcpy-rejects-every-name-press-past-the-6-glyph-bound.md

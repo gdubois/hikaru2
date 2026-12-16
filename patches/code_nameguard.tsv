@@ -1,0 +1,26 @@
+# pass 152: round-8 bug 1 - the entry panel accepts one more char than gets recorded.
+# RE (pass 152, disasm 0x36FC0-0x37070 + the pass-121 pins): the mode-2 (alnum, the
+# name-entry composer locked in by code_kbddefault/code_kanaoff) writes the pressed glyph
+# at dst = base + 6 + counter*2 (counter = scene+0x18, PRE-increment) via bl memcpy(0xa460)
+# at 0x37004, THEN increments + bounds-checks + clamps at 0x37008..0x3705a (bound 6 from
+# code_namedouble). Trace with bound 6: presses 1-6 fill slots 0-5 (base+6..base+16), the
+# counter ends at 6. Press 7: counter=6 -> the composer writes to base+6+12 = base+18 = the
+# NUL slot (base+0x12), clobbering the terminator, and only THEN does the bound check clamp
+# the counter back to 6. So the 7th glyph lands in the buffer (the pill shows it) while the
+# recorded length stays 6 -> typed vs pill vs registered disagree.
+# Fix: intercept the 0x37004 bl memcpy with a guard cave that skips the copy when the
+# pre-increment counter is already >= 6, so the 7th press is a no-op (the increment+clamp
+# path is untouched and still runs). The cave's 6 MUST stay equal to the code_namedouble
+# bound (both are the name-entry ceiling). r0/r1/r2 (dst/src/n) are set by the composer
+# before 0x37004 and pass straight through; r3 is dead there (last used at 0x36FFA) and
+# memcpy would clobber it anyway; r6 (scene base) is callee-saved and survives the memcpy,
+# as the original 0x37008 ldrb r0,[r6,#0x18] already relies on. Stack stays balanced:
+# push {lr}/pop {pc} around the call, bare bx lr on the skip path.
+# Cave 0x0816AD40 sits in the pass-145-verified 0-ref run 0x16AC85..0x16AE12, 0x70 B past
+# the code_queuehook cave (0x16AC88+72=0x16ACD0); BL range from 0x37004 is ~1.26 MB (< 2 MB).
+# Every halfword below was decoded with capstone and its old bytes matched the base ROM.
+#
+# site: the mode-2 composer's memcpy call (0x37004) -> guard cave
+225284	d3f72cfa	33f19cfe
+# cave (0x16AD40): ldrb r3,[r6,#0x18]; cmp r3,#6; bge skip; push{lr}; bl 0xa460; pop{pc}; skip: bx lr
+1486144	00000000000000000000000000000000	337e062b03da00b59ff68afb00bd7047
