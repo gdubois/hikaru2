@@ -833,3 +833,55 @@ the name - entry pill (narrow via the queue remap), confirm dialog (natively nar
 file-select/LOAD list (natively narrow), rank record (no name field). Save side stays
 wide by design; old wide saves render through the same chain. Not shipped (ship =
 the user's call).
+
+### 20. Pass 153 (2026-12-16): round-8 bug 2 root cause - the cave remaps the CODE but never the X byte; the producer's wide-pitch advance is the remaining knob
+
+Round-8 playtest (after the pass-150 narrow art + the pass-152 6-glyph bound fix): the
+name glyphs are narrow body art but the horizontal advance is still doubled - the name
+reads stretched. Measured live on the v0.8.1 build (`name_entry_type` f1500): the queue
+records' X bytes step 14 px (131/145/159/173/187/201 = `0x83 + 0xE*i`) while body text
+steps 7 px; the layout records step 12 vs 6. Addendum 14 already observed
+`x = 0x83 + 0xE*i` in the producer queue; this pass pins WHY the shipped cave does not
+narrow it, and the fix shape.
+
+PINNED - the blind spot (re-verified against the shipped `tools/queue_hook.py`
+CAVE_CODE): the cave's walk (`r5 = 0..20 step 4`, bound `#24` = 6 records) does
+`ldrh r0,[r2,r5]` -> table lookup -> `strh r4,[r2,r5]`: it rewrites the code16 at
+record+0 and NEVER stores `[r2,r5+2]` (the X byte) or `[r2,r5+3]` (Y). The X byte is
+written upstream by the producer's record builder (`0x08040E40-0x08040EE6`:
+`strb r0,[r2,#2]` = printer[0xC4] x-base + offset - addendum 7's producer fill) at the
+wide 14 px pitch. So the code goes narrow (art swaps to the w=6 carrier) but the advance
+stays at the producer's wide 14 px. That single fact IS bug 2 on the queue (pill)
+surface: narrow glyphs, doubled spacing. The record shape `{code u16 @+0, X byte @+2,
+Y byte @+3}`, stride 4, queue `0x0202FFB8`, is addendum 7/14/17's, re-confirmed here.
+
+FIX SHAPE (hypothesis, scratch-proof gated - do NOT ship on analysis alone, pass 116):
+add an X-adjust to the cave that rewrites the advance to the narrow pitch. Simplest
+form: after the code walk, a second loop `X_i = base + i*7` (`base` = record 0's
+original X byte read once with `ldrb r6,[r2,#2]`; per record `strb` to `[r2+r5+2]`),
+keeping the r4-r7 save/restore and the T1-only discipline (verify_cave guard). Two open
+legs gate shipping:
+1. READ-BACK - do the measure (0x40D00-0x40D90) / render (0x411E0-0x412B2) passes
+   CONSUME the record's X byte, or recompute x? The observation (narrow code, wide
+   pitch) already proves pitch is NOT derived from the remapped code's width, so the
+   wide advance comes from the X byte the producer wrote (or a fixed pitch field the
+   cave never touches). If render consumes the queue X byte the cave rewrite lands; if
+   measure overwrites X after the producer, the knob is upstream (the producer pitch
+   arithmetic, §9's unpinned leg) and the cave rewrite is a no-op. The scratch proof
+   decides.
+2. CENTERING - if the producer centers the name at wide pitch, `base` is the wide
+   centered start; narrowing the advance to 7 px leaves the name shifted left by
+   ~len*3.5 px unless base is re-centered. Whether the pill name is centered or
+   left-aligned is NOT pinned (x=0x83=131 is neither an obvious left edge nor a computed
+   centre for a ~140 px pill) - the proof's crop decides; a re-centre term
+   (base += len*7/2) is the fallback.
+Edge cases for the proof: short names (the producer pushes trailing spaces that also
+remap - pass 150 - so all 6 records carry an X), pure-kana names (wide by ruling -
+decide whether kana pitch narrows too or stays), and the layout/blit surface
+(dialog/bubble, records step 12 vs 6) is a DIFFERENT producer instance sharing the same
+record shape; if the queue fix lands, its pitch writer needs its own pin (addendum 14's
+two layout negatives are VOID per the pass-143 ramwp --from fix).
+
+TEST PLAN: scratch ROM (`tools/gfx_scratch.py`) with a modified queue_hook CAVE_CODE,
+`name_entry_type` f1500, compare the queue X stride + pill crop vs base; the no-op
+control must return to base-identical (the pass-141 regression gate).
