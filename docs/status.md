@@ -864,6 +864,13 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   name advance needs its own pin + X-adjustment (next name-work item). The fix is unreleased -
   it rides the next patch (BPS + GitHub wait for the user's go). (Round-8 bug 1, the entry bound
   mismatch, was fixed in pass 152.)
+- RE-VERIFIED on-screen (2026-12-16, fresh vision pass on the current 38-stage build): the
+  round-7/8 name fixes hold under direct look - first press lands exactly 1 narrow glyph (no
+  3-glyph phantom), presses past the bound are no-ops (6 glyphs hold at presses 7/8/end, no
+  clip flash), and both the pill and the confirm-dialog name ("Name: WWWWWW") render at the
+  narrow body pitch, matching the surrounding text. Shots `work/qa/mgba/...f001175/1212`
+  (press 1/3), `f001360/1440/1476/1590` (bound + guard), `f001500/1660/1700` (alnum pill +
+  confirm dialog); before/after `work/qa/namebug2/pill_compare.png`.
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
   and as the Management submenu's title) lettered **white** `FFFFFF` on that bar's own `E7E7E7` face
   (1.24:1) because its JP katakana are a white body (index 15, 141 px) inside a dark outline (4 and
