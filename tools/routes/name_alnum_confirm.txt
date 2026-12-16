@@ -1,0 +1,55 @@
+# name_alnum_confirm: name_alnum6 (alnum mode, six W keys typed) + name_commit's OK dance
+# -> the confirm dialog composed from the typed name (pass 117: the dialog synthesis reads
+# the confirmed buffer and appends the gender honorific). Purpose: prove the pass-155
+# pitch-writer fix (code_namepitch.tsv) on a dialog surface - the name in the confirm
+# bubble must lay out at the narrow (half) pitch, not the doubled wide pitch.
+# Frame map (prefix = name_alnum6, proven run 15 / pass 154):
+#   A f240, A f302, START f544 2f, START f786 10f hold, START f886 10f hold;
+#   300 idle -> settled f1196; +96 idle -> f1292.
+#   up f1292 (row 6 mode row); select f1312 (mode 0->1); select f1332 (mode 1->2 alnum);
+#   up f1352, up f1372 (row 4 composer); a x6 f1392/1410/1428/1446/1464/1482 (six W
+#   glyphs, slots base+6+counter*2); typed by ~f1500.
+#   Tail = name_commit's proven dance: +40 idle -> f1540; 30f START hold f1540-f1570
+#   lights OK; +60 -> f1630; a f1630 opens the confirm dialog (~f1640-1698);
+#   +100 -> f1732; a f1732 accepts -> commit writes ~f1732-1790; +210 idle -> f1944 end.
+#   Shot frames: 1500 (pill, regression), 1660/1700 (confirm dialog with the name).
+240 -
+2 a
+60 -
+2 a
+240 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+20 -
+2 select
+20 -
+2 select
+20 -
+2 up
+20 -
+2 up
+20 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+40 -
+30 start
+60 -
+2 a
+100 -
+2 a
+210 -

@@ -933,3 +933,52 @@ its pitch writer stays UNPINNED (pass 128/129) and is not touched by this cave. 
 surface that still shows the doubled name advance needs its own pin + X-adjustment - the next
 name-work item. The fix is unreleased; it rides the next patch (BPS + GitHub await the user's
 go).
+
+### 22. Pass 155 (2026-12-16): round-8 bug 2, dialogue half FIXED - the layout producer's full-width cursor advance at 0x40AA0 halves for table-hit codes; the dialog queue steps 6, not 12; the pill queue is byte-identical
+
+Pass 154 fixed the composer queue (the pill). This pass pins and fixes the OTHER surface the
+user's round-8 report carried ("name rendering is still double the width ... for dialogues as
+an example"): the layout/dialog producer whose records pass 153 measured stepping 12 px vs the
+body's 6 - the pitch writer that §21 left UNPINNED.
+
+PIN - two sites in the layout routine (same function family; identical 6-byte prologue
+`8e204000504400`):
+- `0x4093A` = the wrap-check pitch writer: the 10-byte pitch sequence (movs/lsls/add/movs/
+  ldrsh; old bytes `8e20400050440022805e`) computes the advance the x+advance-vs-limit compare
+  uses. Trampolined (`014b184700bf01feff08`: ldr r3,[pc,#4]; bx r3; nop; pool 0x08FFFE01) to
+  the cave at `0x08FFFE00` (ROM offset 0xFFFE00, the very end of the text tail): table scan +
+  `(pitch+sign)>>1`. BUILT AND MEASURED ALONE: inert for layout - the halving reaches the
+  compare, never the records' X (the dialog still stepped 12). Kept: it makes the wrap check's
+  advance agree with the halved layout below. Not the fix by itself.
+- `0x40AA0` = the full-width path's own pitch load: the per-glyph advance leaves this site in
+  r0 and the cursor add lands at `0x40AA8`; THIS writes the records' X byte. 8-byte window,
+  old bytes `8e20400050440088` verified against the base ROM. The half-width path already
+  rounds `(v+sign)>>1` at `0x40ACE-0x40AD2` - the fix mirrors that exact rounding.
+
+PATCH (`patches/code_namepitch.tsv` rows 3-4): trampoline `004b184739feff08` at 0x40AA0 =
+`ldr r3,[pc,#0]` (pool word at `0x40AA4` - the 8-byte window is an exact fit) + `bx r3` +
+`.word 0x08FFFE39`. Cave 2 at `0x08FFFE38` (ROM offset 0xFFFE38, free zeros) = byte-identical
+copy of cave 1: branches are PC-relative and self-contained so they shift uniformly with the
+base, the table address 0x08E2246C is an absolute pool word that stays, and only the return
+pool word changes (`0x08040945` -> `0x08040AA9` = the instruction after the window). Codes
+with no table key exhaust the scan and keep the full pitch.
+
+PROOF (route `tools/routes/name_alnum_confirm.txt`: six W's typed -> START -> A -> confirm
+prompt; WRAM dumps + shots `work/qa/namepitch2/`):
+- Dialog queue `0x0202FA90`, f1660 + f1722: X = 44/50/56/62/68/74 (+ '.' at 80) -> stride
+  **6** (pass 153: 12). Line 2 "Is that OK?" X = 8..68 -> stride 6 (the ASCII body was already
+  6 on the half-width path): the name line now matches the body exactly. Y-constant per line
+  (101/114). f1722 on-screen: the composed prompt "Name: WWWWWW / Is that OK?" with the name
+  line fused at body pitch.
+- Pill queue `0x0202FFB8`, f1500: X = 131/138/145/152/159/166, stride **7**, code16 0x0057 -
+  BYTE-IDENTICAL to the pass-154 fix. The pill's X is re-laid by the e11 queue cave (pass
+  154), not here; this site changes nothing on the pill's path (no double-halving).
+
+VERIFICATION: suite green (546 passed / 12 skipped - after regenerating docs/text-index.md
+for the e13 row); battery green (26/26 baseline rows, kana 49 counts match). Zero drift was
+predicted and observed: English dialogs are ASCII (half-width path, never hits the table) and
+kept-JP lines carry kanji/kana codes with no table key (full pitch, wide-kana ruling stands).
+
+SCOPE: the layout producer's full-width path halves for table-hit codes only. Unreleased -
+rides the next patch (BPS + GitHub await the user's go). Cave design + disassembly:
+patches/code_namepitch.tsv header comments.

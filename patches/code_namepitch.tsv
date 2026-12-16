@@ -1,0 +1,32 @@
+# pass 155: the composer's wide pitch writer halves the advance for every code in
+# the game's internal full-width->ASCII remap table (0x08E2246C, the same 78-pair
+# table e11's queue cave consults). The trampoline at 0x4093A diverts the 10-byte
+# pitch sequence (movs/lsls/add/movs/ldrsh) to the cave at 0x08FFFE00 - the very
+# end of the text tail, so corpus growth (textins places sequentially from
+# 0xFB4488) would have to consume 99.8% of the 310,136 B tail to collide, and the
+# row's old-bytes assert fails loudly long before that. The cave loads the pitch,
+# composes the source SJIS pair (lead<<8|second), scans the table, and on a key
+# match returns (pitch+sign)>>1 - the half-width path's exact rounding
+# (0x40ACE-0x40AD2) - so a remapped name char lays out at half the wide pitch.
+# Codes with no key (kana 0x82A0+, punctuation outside the table) exhaust the scan
+# and keep the full wide pitch. Register contract: r1 (prev x) untouched, r10
+# (printer) read-only, r4 (source ptr) and r5-r7 pushed/popped, r0 = advance out.
+# RE: docs/re/name-entry-doubling.md (pitch-writer section); disassembly of
+# 0x40928-0x40944 + 0x40AC4-0x40AD2 + loop head 0x40B28-0x40B34.
+264506	8e20400050440022805e	014b184700bf01feff08
+16776704	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	f0b48e20400050440022805e2278637812021a43064d2e88002e06d0964201d00435f8e7c30fc0184010f0bc014b18476c24e20845090408
+# pass 155 (cont.): the halving above feeds only the x+advance-vs-limit wrap
+# compare - the record's per-glyph cursor advance is the full-width path's own
+# pitch load at 0x40AA0 (8-byte window; the advance leaves in r0 and the cursor
+# add lands at 0x40AA8). Measured: the dialog/layout producer's records step
+# 12 px vs the body's 6 (pass 153) - the user-visible double width the pill fix
+# (pass 154) left behind. The half-width path already rounds (v+sign)>>1 at
+# 0x40ACE-0x40AD2, so the second trampoline re-runs the same table scan at
+# 0x08FFFE38: a byte-identical copy of cave 1 (branches are PC-relative and
+# shift with the base; only the return pool word changes, 0x08040AA9) whose
+# ldr r3,[pc,#0] pool word sits at 0x40AA4 - the window is an exact fit. Codes
+# with no key keep the full pitch. The pill (queue 0x2FFB8) is untouched: its
+# X is re-laid by the e11 queue cave (pass 154), not here. Disassembly around
+# 0x40AA0; RE addendum in docs/re/name-entry-doubling.md.
+264864	8e20400050440088	004b184739feff08
+16776760	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	f0b48e20400050440022805e2278637812021a43064d2e88002e06d0964201d00435f8e7c30fc0184010f0bc014b18476c24e208a90a0408

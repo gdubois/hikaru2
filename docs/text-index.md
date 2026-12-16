@@ -32,7 +32,7 @@ g25 | free-play opponent-select board: the win/draw counter labels beside each p
 g26 | free-play match: the nigiri parity pill during the black/white animation (f3300-f3750) | OBJ tile art | raw 4bpp tiles blitted verbatim into OBJ VRAM 0x17300, no container | 奇数 | ODD | OBJ pal 14 (0x3C0): ink 1 white, body 6 pill green, antialias 2/4/5 | pill ring x10-38 y139-153; repainted interior x12-35 y141-151 | patches/gfx_matchpill.tsv | 0xB6D29C+0x80,0xB6D45C+0x80 | painted
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 
-## shipped (16)
+## shipped (17)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -52,6 +52,7 @@ e09 | name entry: player name buffer capacity - 3 to 6 full-width chars | engine
 e10 | name entry: the typed run and caret inside the name pill | engine code patch | - | run ink starts x=145, caret base 0x90 - the run sits right of the pill's left slack | run ink starts x=131, caret base 0x82 - one glyph pitch (14) left, caret still glued | - | pill inner face x~122-229 y~22-38; run ink 11 px at pitch 14; caret writer 0x370F4-0x3710C (base halfword 0x37108, pitch 0x37102); scene-init copier 0x40BC0 copies the printer template from ROM 0x202FFB4 +0xC4 (x origin) / +0xC6 (y) / +0xCC (pitch); run layout left path 0x40E32 (obj+0xD2 bits 0-1 clear - never centered) | patches/code_namefield.tsv | * | shipped
 e11 | name entry: the typed run renders NARROW body art in the pill (queue code remap) | engine code patch | - | - | - | - | - | patches/code_queuehook.tsv | * | shipped
 e12 | name entry: the 7th full-width glyph press is rejected - the pill matches the recorded name | engine code patch | - | - | - | - | - | patches/code_nameguard.tsv | * | shipped
+e13 | name entry/confirm dialog: the wide name chars lay out at the narrow body pitch - the dialogue double-width is gone | engine code patch | - | - | - | - | - | patches/code_namepitch.tsv | * | shipped
 
 ## nothing (3)
 

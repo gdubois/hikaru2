@@ -1,6 +1,17 @@
 # Status
 
-## Resume here (2026-12-16: pass 154 - round-8 bug 2 FIXED: the queue-hook cave's CAVE_CODE now re-lays every remapped record at the body's narrow pitch via a cave X-adjustment (X_i = base + i*7, base = record 0's producer X = 131, left-anchored, read once); patches/code_queuehook.tsv regenerated, build.py run from this tree. Proven at the byte level (queue 0x0202FFB8 X stride 14 -> 7: base 131/145/159/173/187/201, fix 131/138/145/152/159/166, code16 identical 0x0057 - pass 150 fixed the art, this fixes the advance) and on-screen (shipping f1500 pill fuses the six glyphs narrow vs v0.8.1 stretched, work/qa/namebug2/pill_compare.png). Both pass-153 gating legs resolved: read-back (measure 0x40D00/render 0x411E0 consume the X byte, the rewrite lands) + centering (rec0 stays 131, no re-centering). Scope = composer queue (pill + cursor measure); the layout/dialog surface is a separate producer (records step 12 vs 6) whose pitch writer stays unpinned (pass 128/129) = the next name-work item if a dialogue still shows doubled advance. v0.8.1 (tag 8bb8a02) stays the published patch release; the pass-152 bound fix + this pass-154 pitch fix are NOT yet released - BPS + GitHub wait for the user's go. Suite green under WSL.)
+## Resume here (2026-12-16: pass 155 - round-8 bug 2 FULLY fixed, both halves: the pill (pass 154) AND the dialogue. The layout producer's full-width cursor advance at 0x40AA0 - the record's X byte writer, 8-byte window, advance leaves in r0, cursor add at 0x40AA8 - is trampolined to a second cave at 0x08FFFE38: a byte-identical copy of the 0x08FFFE00 table-scan cave (PC-relative branches shift with the base; only the return pool word changes, 0x08040AA9), so a table-hit name char advances (pitch+sign)>>1, the half-width path's exact rounding, instead of the full pitch. patches/code_namepitch.tsv (4 rows: the 0x4093A wrap-check writer + the 0x40AA0 cursor advance), build green (38 stages). Proof: dialog queue 0x0202FA90 records step 12 -> 6 (X=44..80, route name_alnum_confirm, f1660/f1722, WRAM dumps + shots work/qa/namepitch2); pill queue 0x0202FFB8 byte-identical (X=131..166 stride 7 - the e11 queue cave owns it, no double-halving). Suite green (546 passed / 12 skipped, docs/text-index.md regenerated for the e13 row); battery green: 26/26 baseline rows + kana 49 counts, zero drift as predicted (English dialogs are ASCII = half-width path, kept-JP has no table keys). v0.8.1 (tag 8bb8a02) stays the published patch release; the pass-152 bound fix + the pass-154/155 pitch fixes are NOT yet released - BPS + GitHub wait for the user's go.)
+- **Pass 155 (2026-12-16)**: round-8 bug 2, dialogue half FIXED - the confirm dialog's name line
+  now lays out at the body's narrow pitch (stride 6, matching the ASCII body line). Root cause:
+  the layout producer's full-width path writes the record X from its own pitch load at 0x40AA0
+  (the 0x4093A wrap-check writer, pinned first, only feeds the x+advance-vs-limit compare -
+  measured inert for layout). Fix: second trampoline at 0x40AA0 -> cave 0x08FFFE38, a
+  byte-identical copy of the 0x08FFFE00 table-scan cave (only the return pool word changes,
+  0x08040AA9) - table-hit name chars advance (pitch+sign)>>1 like the half-width path. Proof:
+  dialog queue 0x0202FA90 stride 12 -> 6 (X=44..80, f1660/f1722, work/qa/namepitch2); pill
+  queue byte-identical (stride 7 - pass 154's X adjustment owns it). Suite green (546/12,
+  text-index.md regenerated for e13); battery 26/26 rows + kana 49 counts, zero drift.
+  Unreleased - rides the next patch. Entry: the pass-155 file in docs/passes/.
 - **Pass 154 (2026-12-16)**: round-8 bug 2 FIXED - the queue cave's X-adjustment re-lays every
   remapped record at the body's narrow pitch (X_i = base + i*7). Pass 153 pinned that the
   shipped cave remaps the code16 but never writes the X byte, so the pass-150 narrow glyphs
@@ -1034,3 +1045,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-152-2026-12-16-round-8-bug-1-fixed-a-guard-cave-at-the-composer-memcpy-rejects-every-name-press-past-the-6-glyph-bound.md
 - docs/passes/pass-153-2026-12-16-round-8-bug-2-root-cause-the-queue-cave-remaps-the-code16-but-never-the-x-byte-so-the-narrow-glyphs-keep-the-producer-wide-pitch.md
 - docs/passes/pass-154-2026-12-16-round-8-bug-2-fixed-the-queue-cave-x-adjustment-re-lays-every-remapped-name-record-at-the-narrow-body-pitch-the-pill-is-proven-narrow-on-scratch-and-the-shipping-build.md
+- docs/passes/pass-155-2026-12-16-round-8-bug-2-dialogue-half-fixed-the-full-width-cursor-advance-at-0x40aa0-steps-the-dialog-name-records-6-not-12-and-the-pill-is-byte-identical.md
