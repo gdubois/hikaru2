@@ -28,7 +28,9 @@ controller saves it.
   budget: English ink wider than the JP ink is a finding even if it stays inside the box.
 - **Evidence.** A cold-route pair sheet proves the screen; a savestate warp or a poked-ROM shot proves only
   what a record would draw. State which the dispatch used, and flag a trigger claim that rests on the
-  weaker kind.
+  weaker kind. Rendered-text claims are held to `docs/coding-standards.md` "Rendered-text proof": a
+  byte/VRAM-only, savestate-only, or step-shot-without-a-vision-read claim is an Important bounce, never an
+  approval.
 - **Things users caught that reviewers missed:** a term disagreeing with an adjacent screen; an honourific
   dropped from an address line; a colour family (red for an error) that the JP original did not use;
   lettering that reads as Japanese because a luminance mask counted the plate gloss as ink; a scene label

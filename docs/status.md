@@ -1,6 +1,23 @@
 # Status
 
-## Resume here (2026-12-17: pass 157 - v0.8.2 PUBLISHED. Both known v0.8.1 bugs are fixed and shipped: name entry records exactly what it displays (pass 152 guard cave, bound 6 == recorded bound), and the player name advances at the narrow body pitch everywhere - pill stride 7 (pass 154 queue X-adjust) and confirm dialog stride 6 (pass 155 layout cursor-advance 0x40AA0 trampoline) - both pinned by pass 156's 7 capstone tests. Build 6311d96476a82d8706954e6f21cd50d5e473619c, crc32 EFA3606A, 38 gfx stages; tag v0.8.2 at 3133059 (build commit), release-docs commit follows. BPS Hikaru-no-Go-2-English-v0.8.2.bps 352,777 B, sha1 4b24ed2cb21198a813ddf510178fe408698fdd76, self-verifying (base crc32 04129A22, result EFA3606A); GitHub release "Hikaru no Go 2 (GBA) English - v0.8.2 (2026-12-17)" cut via the REST API (gh absent; token from git credential fill, mirrors passes 125/133/151). Suite green 553/12; on-screen name fixes + 26-row battery zero-drift verified in the round-8 closure (vision pass 1ffcbb3) against this byte-identical build; clean rebuild reproduces the sha1.)
+## Resume here (2026-12-17: pass 159 - the "VRAM is not a test" ruling lands (AGENTS.md Rulings + coding-standards "Rendered-text proof" with the reviewer bounce clause + reviewer-brief cross-ref); the problem-course quiz feedback pair is proven on-screen = 0x6DF5CC/0x6DF60C via the new cold route tools/routes/quiz_feedback.txt (shots f33692 both sides; wake-press input mapping pinned: a/b no-op, down moves the pill cursor, a confirms); 0x6DEBBC/0x6DEBC8 attribution stays OPEN per the rule (byte repoint only, drawing context unreached). Pass 158's 13-slot sweep rides the same commits; its battery is still PENDING. v0.8.2 remains the published release; passes 158-159 ride the next patch.)
+- **Pass 158 (2026-12-17)**: round 9's two JP screens - the Management / Options / Rename
+  confirmation (`cramped_name.ss0`) and the problem course's 正解です。 - trace to one tool gap:
+  `textex.py`'s inline pass claimed a string start only after a NUL byte, but this ROM's pools
+  also start strings behind embedded `0x08xxxxxx` pointer words (rename confirm `0x6FDFB8`, slot
+  `0x6FEA1C`) and behind `TAG000000` opcode words (正解です。 `0x6DE960`, slot `0x6DEBBC`; its
+  不正解です。 twin follows a NUL, which is why only one of the pair leaked). `string_start` now
+  accepts all three layouts and rejects text/data words; a fresh extract claims 13 more slots
+  (216/216 streams byte-exact, inline 5,944 -> 5,957, rows 7,395, targets 6,954): 6 rank-record
+  arrows (streams `01B9D8` + the re-keyed `01CC34`, all `0x080FDC` `↓`, EN == JP), the hiragana
+  palette row `0x036FB4` (JP-keep via `LOW_KEEP` 22), and 6 translated display strings
+  (`0x6C767C` / `0x6D32A8` / `0x6DEBBC` / `0x6F0894` (Cyrillic button glyphs kept) / `0x6FA208`
+  / `0x6FEA1C`). Two regression tests pin the rule and the 13 claims; pins updated (jptwin
+  SANCTIONED += `0x036FB4`, overlay 7,396 rows). Gate WSL **555 passed / 12 skipped** (+2).
+  Build `a449801b...` (38 stages); the 8 repointed slots verified in the built ROM; rename
+  confirm on-screen English via the new route `tools/routes/rename_confirm.txt` (f2750).
+  Battery: PENDING. Unreleased - rides the next patch. Entry: the pass-158 file in
+  docs/passes/.
 - **Pass 157 (2026-12-17)**: v0.8.2 cut - the user ordered push + a patch release. Both known
   v0.8.1 bugs (entry bound, pass 152; name pitch, pass 154/155) are fixed and pinned by pass 156's
   7 capstone tests, so the current build (6311d964..., crc32 `EFA3606A`, 38 stages) ships as v0.8.2.
@@ -811,7 +828,8 @@ Smoke ok. One-off pass-122 fixers moved to `tools/oneoff/`. Entry:
   (サーバイバル entry), `warp_menu.txt` (main menu via `--poke 800:0x0202A9A8:6`, skips the
   name-entry dance), and the in-match set `freeplay_game.txt` (setup -> live goban + start dialogue),
   `freeplay_menu.txt` (SELECT action menu), `freeplay_resign.txt` (投了 -> result screen),
-  `freeplay_quit.txt` (中断 -> save -> ファイルセレクト -> main menu).
+  `freeplay_quit.txt` (中断 -> save -> ファイルセレクト -> main menu), and
+  `rename_confirm.txt` (Management -> Options -> RENAME confirmation dialog, pass 158).
 
 ## Next
 The standing plan (rewritten 2026-11-28, pass 69) is **closed** - every item below landed or was
@@ -867,6 +885,25 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
    `docs/re/name-entry-doubling.md`; do not start before the gate above.
 
 ## Open bugs
+- OPEN (2026-12-17, pass 159): the problem-course feedback pair's second family - `0x6DEBBC`
+  "Correct." / `0x6DEBC8` "Incorrect." (stream `0x6DEAA0`) - draws in a context no route
+  reaches yet. Pass 158 closed the round-9 JP feedback sighting on a byte repoint alone, and
+  the quiz's rendered pair is proven on-screen to be `0x6DF5CC`/`0x6DF60C` (route
+  `tools/routes/quiz_feedback.txt`, shots f33692 both sides; "Wrong." pins the wrong side by
+  unique string), so the `0x6DEBBC` repoint's drawing context is unattributed. Under the
+  "VRAM is not a test" ruling this stays open until rendered-text proof: read-watchpoint the
+  two slot words on the feedback frames (`docs/re/ramwp.md` recipe) or reach the context.
+  The marker-scratch attempt diverged (textins-only ROM shifts the frame map - trap recorded
+  in the route header).
+- RESOLVED (2026-12-17, pass 158): the Management / Options / Rename confirmation and the
+  problem course's correct-answer feedback (正解です。) rendered Japanese in the English build
+  (round 9, `cramped_name.ss0`). The gap was in the extraction tool, not the translation:
+  `textex.py`'s inline pass claimed only strings starting after a NUL byte; these two start
+  behind an embedded pointer word (`0x086FE060`) and an opcode-tag word (`0x11000000`)
+  respectively, so they never entered the corpus. The rule now accepts all three pool layouts
+  (+ 2 regression tests); the hunt it enabled claimed 13 slots, 6 translated. Rename confirm
+  on-screen English (route `tools/routes/rename_confirm.txt`, f2750). Full slot list: the
+  pass-158 entry.
 - RESOLVED (2026-12-16, pass 154, round-8 bug 2): the player name rendered narrow glyphs at
   DOUBLE horizontal pitch on the composer queue (pill). Root cause (pass 153): the shipped
   queue-hook cave (patches/code_queuehook.tsv) remaps the code16 at record+0 but never writes
@@ -1076,3 +1113,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-155-2026-12-16-round-8-bug-2-dialogue-half-fixed-the-full-width-cursor-advance-at-0x40aa0-steps-the-dialog-name-records-6-not-12-and-the-pill-is-byte-identical.md
 - docs/passes/pass-156-2026-12-16-round-8-regression-tests-pin-the-nameguard-bound-and-the-narrow-pitch-stride.md
 - docs/passes/pass-157-2026-12-17-v0-8-2-cut-both-known-name-bugs-fixed-pinned-by-tests-and-shipped-as-a-patch-release.md
+- docs/passes/pass-158-2026-12-17-the-string-start-rule-now-reads-all-three-pool-layouts-and-the-corpus-claims-13-more-slots.md
+- docs/passes/pass-159-2026-12-17-the-vram-is-not-a-test-rule-lands-the-quiz-feedback-pair-is-re-identified-on-screen.md

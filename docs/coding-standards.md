@@ -24,6 +24,23 @@ calls the reviewer makes. Nothing here is a style preference the suite does not 
   sheet: the JP control shot and the EN build shot of the same frame, in `docs/re/graphics/`. A savestate
   warp freezes RAM, not ROM, so it never proves a stage.
 
+## Rendered-text proof
+
+- **VRAM is not a test** (AGENTS.md ruling, 2026-12-17). A rendering bug - text that draws as Japanese,
+  clipped, mis-wrapped or in the wrong place - is closed only by rendered-text proof: a cold-boot key route
+  (`tools/mgba_run.py --route tools/routes/<name>.txt`, never a savestate), a `--shot` at every step's
+  settled frame, and an LLM vision read of every step shot. The reads, not the route's exit code, are the
+  evidence.
+- Byte and VRAM checks are insertion and coverage evidence, never closure: a repointed slot word, a
+  byte-exact reassemble, a `vramsum`/`lzmatch` verdict or a coverage pad count all say a byte moved, not
+  that the screen draws it. A rendering-bug claim closed on any of them is unproven.
+- Save-state warps (`.ss0`, `ss_warp`) and poked-ROM lookers are triage: they reach a screen fast to look
+  at it. They never close a rendering bug, and a shot from one is labeled a looker wherever an entry cites it.
+- **Reviewer bounce clause.** A rendered-text claim whose evidence is byte/VRAM-only, savestate-only, or
+  missing a vision read for any step shot is bounced as Important (the "trigger claim without a cold run"
+  finding, extended to text) and never approved. The pair sheet of "The patch is the product" remains the
+  graphics-stage counterpart; a pass that redraws art and rewrites text must satisfy both.
+
 ## Python under `tools/`
 
 - No venv, no manifest, no package installs: stdlib plus numpy and PIL on the machine's interpreter, run

@@ -1,0 +1,447 @@
+# quiz_feedback: the campaign_tutorial prologue (below, unchanged) + the problem-course
+# quiz answer window. Proven cold 2026-12-17 (pass 159) on the v0.8.2+ build: the
+# 39-press window reaches the A-C illegal-point question by ~f31600; the choice pill
+# takes input only after wake presses - a at f32500 and b at f32800 are visible no-ops,
+# down at f33100 moves the pill cursor (A->B), a at f33400 confirms; the feedback bubble
+# settles by f33692. Command:
+#   python3 -X utf8 tools/mgba_run.py "build/Hikaru no Go 2 (English).gba" --frames 33800 \
+#     --route tools/routes/quiz_feedback.txt --poke 800:0x0202A9A8:6 --shot 32798,33096,33692
+# Frame map: f32798 question + pill (post-wake), f33096 unchanged (post-b), f33692 the
+# feedback bubble + a red X on the chosen point (B = centre = the illegal point -> "Correct.").
+# Wrong-answer variant (proven 2026-12-17, not in this file's body): after the two wake
+# presses, down down at 148-frame spacing (A->C) then a -> "Wrong." bubble at f33692.
+# The pair drawn here is 0x6DF5CC "Correct." / 0x6DF60C "Wrong." (unique-string
+# elimination: "Wrong." exists nowhere else in the corpus); the 0x6DEAA0-stream pair
+# 0x6DEBBC/0x6DEBC8 draws in an unreached context - see the pass-159 entry, OPEN.
+# TRAP: a textins-only scratch ROM (no gfx/engine-code stages) shifts this frame map - the
+# marker run still showed lesson 1-3 dialogue at f33692 - so route frame maps are
+# build-specific and never reuse across a scratch without that stage set.
+# campaign_tutorial: cold boot -> main menu -> キャンペーンモード -> ニューゲーム -> the
+# campaign story and its tutorial. No save, no poke. Proven 2026-11-25 on the EN scratch
+# (work/tut/w1 = tools/scenewalk.py over this route).
+# Frame map (cumulative, work/tut/w1 shots):
+#   f2920 キャンペーンモード entry: ニューゲーム / ロード, engine line 始めからプレイ;
+#   f4720-f4880 葉瀬中 理科室 (the school science room): the character sprites and the BLUE
+#         speech bubble (JP 「筒井さん！」);
+#   f8440-f8680 the same room, two characters; f9040 the room at dusk;
+#   f12040 ヒカルの部屋 (Hikaru's room); f14600-f14680 Sai arrives, blue bubble 「ええ」;
+#   f17640-f18240 the TUTORIAL goban: the 13x13 practice board, the lesson label box
+#         「1-1 / 関わりどまる」 (top right, 10 cells/line) and the PURPLE commentary
+#         bubble (「まずは」, 「囲」, 「これがスミ。」);
+#   f20200 f21200 f22240 lesson 1-2 「囲われ取る」, more purple bubbles.
+# f25604-f31454 the quiz window (appended pass 120): 39 'a' presses at
+# 150-frame spacing walk lesson 1-1's content into the A-C question
+# ("Where may Black not play (an illegal point): A, B or C?", 0x783220).
+# Probe work/qa/quizprobe/r39: the question is fully revealed by ~f31600
+# and stable through f33400; the campaign_quiz row shoots f32000, inside
+# that idle window.
+# NOTE (pass-120, replaces the pass-14 note): these streams ARE in the
+# extracted corpus now - the record + inline passes folded them in - and the
+# EN build renders the blue story bubble, the purple lesson commentary, the
+# lesson label box and the A-C quiz in English (on-screen probe 2026-12-12).
+# The parlour / 問題コース choice lists (75C600/75C618/75C640) and the
+# analysis tables (75D120+) are NOT on this stretch.
+# Name entry skipped via warp: qa_tour pokes 800:0x0202A9A8:6; OK-light + confirm-dialog dance removed; menu live ~f1060. See warp_menu.txt.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+240 -
+2 a
+1600 -
+2 a
+200 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+2 a
+148 -
+1046 -
+2 a
+298 -
+2 b
+298 -
+2 down
+298 -
+2 a
+298 -
