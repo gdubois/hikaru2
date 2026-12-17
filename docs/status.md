@@ -849,10 +849,11 @@ passes 63-64: `work/hgscan2/VERDICTS.md` + shortlist/crops), the text translatio
 EN rows shipped in batches 1-4, `text/EN/slots.tsv`; the remainder is the documented KEEP-JP set
 `LOW_KEEP` in `tests/test_enwidth.py` - the queue's remaining loop is user playtest corrections).
 
-Releases are cut on the user's say-so and tracked in Resume here + Done: v0.8.1 is published
-(2026-12-16, pass 151); the round-8 fixes (pass 152 bound + passes 154/155 pitch) are built,
-gate-green and pushed, UNRELEASED - the next patch waits for the user's go.
-**The current loop is the Resume-here task list** (the user's go for the next patch ->
+Releases are cut on the user's say-so and tracked in Resume here + Done: v0.8.2 is published
+(2026-12-17, pass 157), shipping the round-8 fixes (pass 152 bound + passes 154/155 pitch);
+it supersedes v0.8.1 (2026-12-16, pass 151). The 8-char extension's width gate (narrow latin
+advance) shipped at v0.8.2 (passes 154/155), so that slice waits only on the user's go.
+**The current loop is the Resume-here task list** (the user's go ->
 playtest round 9, the 8-char extension, the small-glyph pick), not generic playtest corrections.
 
 **Queued slices (dispatch as slots free, in order):**
@@ -881,9 +882,8 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   (rec0 stays 131, no re-centering term). SCOPE: composer queue (pill + cursor measure) only -
   the layout/dialog surface is a separate producer instance (records step 12 vs 6, pass 153)
   whose pitch writer stays unpinned (pass 128/129); a dialogue/bubble still showing the doubled
-  name advance needs its own pin + X-adjustment (next name-work item). The fix is unreleased -
-  it rides the next patch (BPS + GitHub wait for the user's go). (Round-8 bug 1, the entry bound
-  mismatch, was fixed in pass 152.)
+  name advance needs its own pin + X-adjustment (next name-work item). The pitch fix shipped at
+  v0.8.2 (2026-12-17, pass 157). (Round-8 bug 1, the entry bound mismatch, was fixed in pass 152.)
 - RE-VERIFIED on-screen (2026-12-16, fresh vision pass on the current 38-stage build): the
   round-7/8 name fixes hold under direct look - first press lands exactly 1 narrow glyph (no
   3-glyph phantom), presses past the bound are no-ops (6 glyphs hold at presses 7/8/end, no
