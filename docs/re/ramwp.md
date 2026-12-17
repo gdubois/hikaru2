@@ -21,6 +21,13 @@ IWRAM `0x03000000+`). The pass reference says where each was proven.
 
 ## Negative results worth not repeating
 
+- **mGBA read watchpoints do not trap cart data reads** (pass 161):
+  `tools/shared/tools/ramwp.py --type read --addr 0x086DF5CC` - a ROM slot word PROVEN
+  live on-screen the same day - prints `0 hits` over the quiz feedback frames, while
+  `--type write` controls on RAM (`0x0202FA78`, `0x0202FFB8`) fire normally in the same
+  runs. The watchpoint machinery covers the RAM bus, not the cart bus. Never read
+  "watchpoint silent" on a ROM address as absence evidence; for ROM strings use
+  on-screen vision (unique-string discrimination) or the layout buffer above.
 - No poke enters a course directly: `--poke 4800:0x0202C2C0:1`, `4800:0x0202C2C4:4` and
   `4800:0x0202D004:4` all leave the ladder on EASY (the staged name at `0x02020BE0` stays
   `Fukui Yuta`). The course is committed by the A press itself, so the d-pad press stays in the
