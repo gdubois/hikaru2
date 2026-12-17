@@ -14,6 +14,7 @@ without PNG); it re-execs the script once.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import os
 import sys
 from collections.abc import Iterator, Sequence
@@ -21,6 +22,7 @@ from typing import NamedTuple
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
 from mgba_env import parse_pokes, poke, KEYS, plan_of  # noqa: E402  (boot seam + the shared poke/route grammars)
+from screenkeys import SCREENKEYS, load_screenkeys, parse_window, save_screenkey  # noqa: E402,F401  (screen table data side)
 from mgba import log as _log  # noqa: E402
 import mgba.image  # noqa: E402
 
@@ -157,6 +159,48 @@ def region_bytes(core, name: str) -> bytes:
     return bytes(bytearray(region.u8[0:region.size]))
 
 
+def window_bytes(core, spec: str) -> bytes:
+    """The window's region slices concatenated from the live core."""
+    return b"".join(region_bytes(core, r)[o:o + n] for r, o, n in parse_window(spec))
+
+
+def repin(screen: str, side: str, frame: int, route: str, rom: str,
+          window: str | None = None, pokes: Sequence[str] = ()) -> str:
+    """Run ROUTE on ROM to FRAME, hash the window there, write it into the table.
+
+    `side` is only the table column (jp/en); the bytes always come from ROM as given.
+    Poke specs are applied at their frames, the way the tour applies them: the write
+    lands after that frame's render, before the run continues.
+    Returns the digest written.
+    """
+    table = load_screenkeys()
+    spec = window or table.get(screen, {}).get("window")
+    if not spec:
+        raise ValueError("screen %s has no window spec (pass --window)" % screen)
+    regions = sorted({r for r, _o, _n in parse_window(spec)})
+    poke_at: dict[int, list[tuple[int, int]]] = {}
+    for fr, addr, val, _w in parse_pokes(list(pokes)):
+        poke_at.setdefault(fr, []).append((addr, val))
+    got = None
+    plan = plan_of(route)
+    idle = frame - sum(span for span, _ in plan)
+    if idle > 0:  # the shot may trail the route's last keypress (qa_tour does the same)
+        plan.append((idle, "-"))
+    run = Session(rom, plan)
+    for fr in run.run(sorted(set(poke_at) | {frame}), regions):
+        for addr, val in poke_at.get(fr.number, ()):
+            run.poke32(addr, val)
+        if fr.number == frame:
+            got = fr
+    if got is None:
+        raise RuntimeError("route %s never reached frame %d" % (route, frame))
+    blob = b"".join(got.memory[r][o:o + n] for r, o, n in parse_window(spec))
+    digest = hashlib.sha1(blob).hexdigest()
+    save_screenkey(screen, side, digest, window=window)
+    print("repin %s %s f=%d window=%s sha1=%s" % (screen, side, frame, spec, digest))
+    return digest
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("rom")
@@ -167,8 +211,17 @@ def main():
     ap.add_argument("--dump", action="append", default=[],
                     help="REGION[:start:len]=out.bin (wram/iwram/vram/vramfull/palette/"
                     "oam/rom; vramfull = 0x20000 bytes, CPU-side VRAM zero-padded)")
-    ap.add_argument("--shot", help="comma list of frames at which to write a PNG")
+    ap.add_argument("--shot", help="comma list of frames or screen names; a name resolves "
+                                   "through the screen table: the first frame whose window "
+                                   "hash matches is shot as NAME_fNNNNNN.png")
+    ap.add_argument("--repin", help="screen name: hash its window at --repin-frame and write "
+                                    "that side's hash into the screen table")
+    ap.add_argument("--side", choices=("jp", "en"), help="table column for --repin")
+    ap.add_argument("--repin-frame", type=int, help="frame at which --repin hashes the window")
+    ap.add_argument("--window", help="window spec region:off:len,... for --repin")
     ap.add_argument("--shot-out", default="work/qa/mgba")
+    ap.add_argument("--winhash", type=int,
+                    help="debug: print the window digest (from --window) at this frame")
     ap.add_argument("--poke", action="append", default=[],
                     help="FRAME:ADDR:VAL write a u32 into EWRAM/IWRAM at that frame")
     ap.add_argument("--findram", action="append", default=[],
@@ -182,16 +235,8 @@ def main():
     a = ap.parse_args()
 
     core = mgba.core.load_path(a.rom)
-    core.reset()
-    if a.sav and os.path.exists(a.sav):
-        # cold runs start with blank SRAM, so rank points/wins reset every run;
-        # this carries them over so a rank-up can be reached without a real session
-        sram = core.memory.sram
-        for i, b in enumerate(open(a.sav, "rb").read()):
-            sram.u8[i] = b
-        print("loaded %s into SRAM (%d bytes)" % (a.sav, i + 1))
-    print("title:", core.game_title, "| logo word:",
-          "%08X" % core.memory.rom.u32[0xC0])
+    # the reset below lands after the video-buffer decision so a shot run binds then
+    # resets exactly like Session.run does (pass 133)
 
     sig = None
     if a.find:
@@ -202,15 +247,43 @@ def main():
             off += 1
         sig = rom[off:off + (parts[1] if len(parts) > 1 else 64)]
 
+    if a.repin:
+        if a.repin_frame is None or not a.route or not a.side:
+            sys.exit("--repin needs --route, --repin-frame and --side")
+        repin(a.repin, a.side, a.repin_frame, a.route, a.rom, a.window, a.poke)
+        return 0
+
     plan = plan_of(a.route) if a.route else []
     probes = {int(x, 0) for x in a.probe.split(",")} if a.probe else set()
-    shots = {int(x, 0) for x in a.shot.split(",")} if a.shot else set()
+    shots, names = set(), []
+    for tok in (a.shot.split(",") if a.shot else []):
+        try:
+            shots.add(int(tok, 0))
+        except ValueError:
+            names.append(tok)
+    table = load_screenkeys()
+    pending: dict[str, dict] = {}
+    for n in names:
+        if n not in table:
+            sys.exit("screen %s is not in the screen table %s" % (n, SCREENKEYS))
+        pending[n] = {"window": table[n]["window"],
+                      "digests": {h for h in table[n]["hashes"].values() if h}}
     fb = None
-    if shots:
+    if shots or names:
         fb = mgba.image.Image(*core.desired_video_dimensions())
         core.set_video_buffer(fb)
-        core.reset()  # the software renderer is bound to the core at reset
+    core.reset()  # the software renderer is bound to the core at reset
+    if a.sav and os.path.exists(a.sav):
+        # cold runs start with blank SRAM, so rank points/wins reset every run;
+        # this carries them over so a rank-up can be reached without a real session
+        sram = core.memory.sram
+        for i, b in enumerate(open(a.sav, "rb").read()):
+            sram.u8[i] = b
+        print("loaded %s into SRAM (%d bytes)" % (a.sav, i + 1))
+    if shots or names:
         os.makedirs(a.shot_out, exist_ok=True)
+    print("title:", core.game_title, "| logo word:",
+          "%08X" % core.memory.rom.u32[0xC0])
 
 
     if a.state:
@@ -261,6 +334,16 @@ def main():
             p = os.path.join(a.shot_out, "%s_f%06d.png" % (tag, frame))
             fb.to_pil().convert("RGB").save(p)
             print("shot f=%d -> %s" % (frame, p))
+        if a.winhash and frame == a.winhash and a.window:
+            print("winhash f=%d %s" % (frame, hashlib.sha1(window_bytes(core, a.window)).hexdigest()))
+        for name in list(pending):
+            entry = pending[name]
+            if hashlib.sha1(window_bytes(core, entry["window"])).hexdigest() in entry["digests"]:
+                del pending[name]
+                tag = "".join(c if c.isalnum() else "_" for c in name)
+                p = os.path.join(a.shot_out, "%s_f%06d.png" % (tag, frame))
+                fb.to_pil().convert("RGB").save(p)
+                print("shot %s f=%d -> %s" % (name, frame, p))
         if sig:
             # one source for the CPU-side window read: region_bytes("vram") is
             # byte-identical to the old inline read (no zero-pad boundary artifact)
@@ -282,6 +365,8 @@ def main():
     while frame < a.frames and not hit:
         step(0)
     print("ran", frame, "frames", ("| VRAM signature hit at f=%d" % hit) if hit else "| no signature hit")
+    if pending:
+        sys.exit("screenkeys never held over %d frames: %s" % (frame, sorted(pending)))
     if a.save_state:
         os.makedirs(os.path.dirname(a.save_state) or ".", exist_ok=True)
         open(a.save_state, "wb").write(bytes(core.save_raw_state()))

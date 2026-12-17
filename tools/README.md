@@ -180,7 +180,8 @@ is the seam for the shared tool package ruled in `docs/decisions.md` 29 + 30.
 - `rebalance.py` - corpus-wide line rebalance: repacks every multi-line slot at word boundaries inside measured per-surface budgets (story 30 / lesson 22 / label 10; problem region and low-band fields keep their line count; inline band caps at the string's proven native width); greedy max-fill, minimum line count; `--apply` rewrites slots.tsv; gated by tests/test_rebalance.py
 
 ## QA
-- `qa_tour.py`, `qa_shots.py` - route tours + shots vs the baseline; a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
+- `qa_tour.py`, `qa_shots.py` - route tours + shots vs the baseline; `qa_shots` shoots each row by screen NAME through the resolver (the resolved frame is the baseline's frame column); a DIFF row also writes `<screen>_pair.png` (package `shotpair`); `smoke.py` does the boot gate
+- `screenwin.py` - declares every screen's screenkey window (whole VRAM minus palette + OAM) and repins both sides via `mgba_run --repin`; ends with a pairwise collision report over the table
 - `splitstatus.py` - keep `docs/status.md` to the standing state: move the pass log into `docs/passes/` (one file per entry) and check the split is still complete
 - `romdiff.py` - what a patch changed, by region
 - `audit.py` - whole-build byte audit: every changed byte must be a declared write (record span, pointer slot, free area or gfx run), no text record overlaps another or the free area, no gfx run lands on a text record, all pointers and in-place records decode to their EN. Gated by `tests/test_audit.py`.

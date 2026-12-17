@@ -17,6 +17,7 @@ mismatch prints the baseline->run diff per row and exits 1.
 """
 import hashlib
 import os
+import re
 import subprocess
 import sys
 
@@ -41,18 +42,28 @@ def sha1(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
-def shot(rom, route, f, out, pokes=()):
+def shot(rom, route, name, bound, out, pokes=()):
+    """Shot the screen NAME (screenkey-resolved, not a pinned frame) up to BOUND.
+
+    The resolver takes the shot at the first frame whose window hash equals the row's, so
+    a frame-number drift between builds moves the shot instead of failing it. Returns the
+    resolved frame, which is what the baseline's frame column records.
+    """
     # one subprocess per row on purpose: a crashing mGBA boot costs one row, not the whole battery
     env = dict(os.environ, LD_PRELOAD=os.path.join(TOOLS, "mgba-build", "mgba-shim.so"))
     cmd = [sys.executable, os.path.join(TOOLS, "mgba_run.py"), rom,
-           "--route", route, "--frames", str(f + 1), "--shot", str(f),
+           "--route", route, "--frames", str(bound + 1), "--shot", name,
            "--shot-out", OUT]
     for spec in pokes:
         cmd += ["--poke", spec]
-    subprocess.run(cmd, check=True, env=env, stdout=subprocess.DEVNULL)
-    p = os.path.join(OUT, "%s_f%06d.png" % ("".join(
-        c if c.isalnum() else "_" for c in os.path.basename(rom)), f))
+    proc = subprocess.run(cmd, check=True, env=env, capture_output=True, text=True)
+    hit = re.search(r"shot %s f=(\d+) ->" % re.escape(name), proc.stdout)
+    if not hit:
+        raise RuntimeError("%s never resolved: %s" % (name, proc.stdout.strip()[-300:]))
+    f = int(hit.group(1))
+    p = os.path.join(OUT, "%s_f%06d.png" % (name, f))  # the resolver names shots by screen
     os.replace(p, out)
+    return f
 
 
 def diff_stats(a, b):
@@ -114,10 +125,10 @@ def main():
     print("ROM sha1  jp %s\n          en %s" % (start[JP], start[EN]))
     rows = []
     for name, route, shots, pokes in tour(only or None):
-        f = shots[-1]
+        bound = shots[-1]
         a, b = os.path.join(OUT, name + "_jp.png"), os.path.join(OUT, name + "_en.png")
-        shot(JP, route, f, a, pokes)
-        shot(EN, route, f, b, pokes)
+        f = shot(JP, route, name, bound, a, pokes)
+        shot(EN, route, name, bound, b, pokes)
         row = dict(screen=name, frame=f, **diff_stats(a, b))
         rows.append(row)
         extra = ""

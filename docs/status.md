@@ -1,6 +1,20 @@
 # Status
 
-## Resume here (2026-12-17: pass 159 - the "VRAM is not a test" ruling lands (AGENTS.md Rulings + coding-standards "Rendered-text proof" with the reviewer bounce clause + reviewer-brief cross-ref); the problem-course quiz feedback pair is proven on-screen = 0x6DF5CC/0x6DF60C via the new cold route tools/routes/quiz_feedback.txt (shots f33692 both sides; wake-press input mapping pinned: a/b no-op, down moves the pill cursor, a confirms); 0x6DEBBC/0x6DEBC8 attribution stays OPEN per the rule (byte repoint only, drawing context unreached). Pass 158's 13-slot sweep rides the same commits; its battery is still PENDING. v0.8.2 remains the published release; passes 158-159 ride the next patch.)
+## Resume here (2026-12-17: pass 160 complete - the battery shoots by screen NAME through the screenkey resolver (whole VRAM minus palette + OAM window, repinned both sides, zero collisions), baseline rewritten on resolved frames (26 rows, kana 53), compare-mode reproducibility re-run PENDING; passes 158-160 ride the next patch on top of published v0.8.2. The killed Name8Char subagent's half-finished 8-char work is archived in work/name8/ (tree back at HEAD); 8-char name entry stays QUEUED per the user ("6 is ok").)
+- **Pass 160 (2026-12-17)**: name-keyed battery - mgba_run scans frames until the screen's
+  screenkey holds and shoots there; qa_shots shoots by screen name; the baseline frame column
+  is the resolved frame. Window = whole VRAM minus the 0x400 palette + OAM (maps are
+  JP/EN-identical by construction - the engine uploads glyph tiles to the same indices on
+  both ROMs). tools/screenwin.py declares + repins; collision report clean. Bugs fixed on
+  the way: resolver hexdigest comparison, ROM-tagged shot names, bind/reset order, repin
+  idle span. tests/test_resolver.py + tests/test_screenkeys.py pin it. On-screen proof:
+  options f2279 + title f4108, both vision-confirmed. Update run exit 0; compare run
+  pending. Entry: the pass-160 file in docs/passes/.
+- **Pass 159 (2026-12-17)**: the "VRAM is not a test" ruling lands (AGENTS.md Rulings +
+  coding-standards "Rendered-text proof" with the reviewer bounce clause + reviewer-brief
+  cross-ref); the problem-course quiz feedback pair proven on-screen = 0x6DF5CC/0x6DF60C via
+  the new cold route tools/routes/quiz_feedback.txt; 0x6DEBBC/0x6DEBC8 attribution stays
+  OPEN per the rule. Entry: the pass-159 file in docs/passes/.
 - **Pass 158 (2026-12-17)**: round 9's two JP screens - the Management / Options / Rename
   confirmation (`cramped_name.ss0`) and the problem course's 正解です。 - trace to one tool gap:
   `textex.py`'s inline pass claimed a string start only after a NUL byte, but this ROM's pools
@@ -1123,3 +1137,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-157-2026-12-17-v0-8-2-cut-both-known-name-bugs-fixed-pinned-by-tests-and-shipped-as-a-patch-release.md
 - docs/passes/pass-158-2026-12-17-the-string-start-rule-now-reads-all-three-pool-layouts-and-the-corpus-claims-13-more-slots.md
 - docs/passes/pass-159-2026-12-17-the-vram-is-not-a-test-rule-lands-the-quiz-feedback-pair-is-re-identified-on-screen.md
+- docs/passes/pass-160-2026-12-17-the-battery-shoots-by-screen-name-and-the-screenkey-window-is-whole-vram-minus-the-palette.md
