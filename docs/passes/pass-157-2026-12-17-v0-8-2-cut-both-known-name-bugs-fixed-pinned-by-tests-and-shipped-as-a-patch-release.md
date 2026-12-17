@@ -14,8 +14,10 @@ the buggy v0.8.1 artifact.
 - Tag `v0.8.2` at `3133059` (the tree the shipped ROM built from); the release-docs
 commit follows, mirroring pass 151's v0.8.1 placement.
 - GitHub release "Hikaru no Go 2 (GBA) English - v0.8.2 (2026-12-17)", not a prerelease,
-holds Latest; body = `dist/notes-v0.8.2.md`; asset `Hikaru-no-Go-2-English-v0.8.2.bps`
-352,777 B, sha1 `4b24ed2cb21198a813ddf510178fe408698fdd76` (self-verifying: base crc32
+holds Latest (release id `486045952`); body = `dist/notes-v0.8.2.md`; asset
+`Hikaru-no-Go-2-English-v0.8.2.bps` 352,777 B (asset id `894810013`, sha256
+`17ad1989bf76973b026f5a4050d7f6e0faacadddcccabe0d42d171d2fd802d79`, byte-identical to the
+local file), sha1 `4b24ed2cb21198a813ddf510178fe408698fdd76` (self-verifying: base crc32
 `04129A22`, result crc32 `EFA3606A`).
 - `gh` is installed nowhere on this host; the release is cut through the GitHub REST API
 with the OAuth token from `git credential fill` (helper: manager), per the pass 125/133/151
