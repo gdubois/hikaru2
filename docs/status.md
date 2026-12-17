@@ -927,7 +927,15 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   clip flash), and both the pill and the confirm-dialog name ("Name: WWWWWW") render at the
   narrow body pitch, matching the surrounding text. Shots `work/qa/mgba/...f001175/1212`
   (press 1/3), `f001360/1440/1476/1590` (bound + guard), `f001500/1660/1700` (alnum pill +
-  confirm dialog); before/after `work/qa/namebug2/pill_compare.png`.
+   confirm dialog); before/after `work/qa/namebug2/pill_compare.png`.
+- RE-PROVEN on-screen 2026-12-17 (fresh vision reads on the current build, post-pass-159):
+  the yellow cursor sits exactly at the slot the next glyph will land (`name_entry_type.txt`:
+  f1171 one narrow glyph + cursor slot 2, f1203 three glyphs + cursor slot 4, `work/qa/cursorproof`);
+  the science-room transition banner reads as two legible house-caps lines ("HAZE JUNIOR HIGH /
+  SCIENCE ROOM") at f3060 on `campaign_tutorial.txt` + the `800:0x0202A9A8:6` warp
+  (`work/qa/roomproof6`), and the scene bubbles' two lines complete inside the bubble (f3700-f4880;
+  the f4760 clipped look is the typewriter mid-reveal, complete at f4820). The route headers'
+  pre-pass-123 frame maps drift on the 38-stage build - the banner window is ~f2950-3200.
 - RESOLVED (2026-11-29, pass 97): the MANAGEMENT title bar (pair `0xF71140`, drawn at the main menu
   and as the Management submenu's title) lettered **white** `FFFFFF` on that bar's own `E7E7E7` face
   (1.24:1) because its JP katakana are a white body (index 15, 141 px) inside a dark outline (4 and
