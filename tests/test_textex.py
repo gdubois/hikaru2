@@ -28,13 +28,13 @@ def corpus(tmp_path_factory):
     stats, rstats, istats = textex.extract(ROM, TABLES, str(out))
     assert len(stats) == 103
     assert len(rstats) == 13
-    assert len(istats) == 99
+    assert len(istats) == 100
     return str(out)
 
 
 def test_roundtrip_is_byte_exact_on_every_table(corpus):
     n, problems, holes = textex.reassemble(ROM, corpus)
-    assert n == 215, "103 tables + 13 record streams + 99 inline streams"
+    assert n == 216, "103 tables + 13 record streams + 100 inline streams"
     assert problems == [], problems[:5]
     assert holes == [], ["%06X@%06X" % (b, ts) for ts, b in holes[:5]]
 
@@ -112,7 +112,7 @@ def test_inline_streams_carry_the_story_and_lesson_text(corpus):
         for kind, entry, off, _raw in rs:
             if kind == "inline":
                 rows[entry] = off
-    assert len(rows) == 5944, "inline slots"
+    assert len(rows) == 5957, "inline slots"
     for slot, off in want.items():
         assert rows.get(slot) == off, "no inline row %06X -> %06X" % (slot, off)
 
@@ -127,3 +127,40 @@ def test_dropped_inline_row_leaves_a_detectable_hole(corpus, tmp_path):
     victim.write_text("\n".join(lines[:i] + lines[i + 1:]) + "\n", encoding="utf-8")
     _, problems, holes = textex.reassemble(ROM, str(work))
     assert holes, "a removed inline row left its string bytes unaccounted"
+
+
+def test_string_start_accepts_every_pool_layout():
+    """pass-158: the inline pass used to accept only NUL-preceded starts and so
+    missed the ROM's other two pool layouts - the rename confirmation sits behind
+    an embedded 0x08xxxxxx pointer word (pass 122) and 正解です。 behind an opcode
+    tag word 0x11000000 - and both displayed untranslated Japanese while their
+    twins translated fine. Pin all three acceptances plus the rejects."""
+    s = b"test\x00"
+    assert textex.string_start(b"\x00" + s, 1)                # plain NUL-preceded pool
+    assert textex.string_start(b"\x60\xe0\x6f\x08" + s, 4)    # embedded 0x086FE060 pointer
+    assert textex.string_start(b"\x00\x00\x00\x11" + s, 4)    # opcode tag word 0x11000000
+    assert not textex.string_start(b"A" + s, 1)               # ordinary text byte
+    assert not textex.string_start(b"\x78\x56\x34\x12" + s, 4)  # data word, low bits set
+    assert not textex.string_start(s, 0)                      # nothing before offset 0
+
+
+def test_fresh_extract_claims_the_pass_158_misses(corpus):
+    """The 13 slots the relaxation claimed, pinned at the corpus level: the six
+    rank-record arrows, the hiragana palette row and the six display strings -
+    the two headline misses (正解です。 opcode-tag layout, rename confirmation
+    pointer-word layout) plus their twins."""
+    claimed = {}
+    for _, rows in textex.read_text(corpus):
+        for kind, entry, _off, raw in rows:
+            if kind == "inline" and entry is not None:
+                claimed.setdefault(entry, raw)
+    arrow = b"\x81\xab"
+    for slot in (0x01BA70, 0x01BA98, 0x01BACC, 0x01CC34, 0x01CC5C, 0x01CC90):
+        assert claimed.get(slot) == arrow, hex(slot)
+    assert claimed.get(0x036FB4, b"")[:4] == bytes.fromhex("82A082A2")  # あいう
+    assert claimed.get(0x6C767C) == "１Ｐとして接続されました。".encode("cp932")
+    assert claimed.get(0x6D32A8) == "セーブして中断しますか？".encode("cp932")
+    assert claimed.get(0x6DEBBC) == "正解です。".encode("cp932")
+    assert claimed.get(0x6F0894) == "   Д：着手↓   Е：戻す↓  ЗИ：終了".encode("cp932")
+    assert claimed.get(0x6FA208) == "↓上書きしてもよろしいですか".encode("cp932")
+    assert claimed.get(0x6FEA1C) == "自分の名前を変更します↓よろしいですか？".encode("cp932")

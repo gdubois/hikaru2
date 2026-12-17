@@ -1,0 +1,41 @@
+# rename_confirm: options.txt prefix (cold boot -> main menu -> A on MANAGEMENT ->
+# down*3 -> A on OPTIONS) + wait for the options screen draw-in + A on RENAME
+# (first item, the default cursor) -> the confirmation dialog "Change your name /
+# Is that OK?" (slot 0x6FEA1C -> EN overlay; JP original 自分の名前を変更します、
+# string 0x6FDFB8 behind the pointer word 0x086FE060, the pass-158 pointer-word
+# layout claim). Needs the qa_tour warp poke 800:0x0202A9A8:6.
+# Empirical frame map (2026-12-17 diagnostic shots on the built ROM): main menu
+# live ~f1060 with MANAGEMENT highlighted after down*3 (~f1560); the tail downs +
+# A at f1856 open the OPTIONS screen, which draws in until ~f2550 (f2000 is
+# mid-animation, f2550 fully drawn with RENAME highlighted); A on RENAME at
+# ~f2558; dialog settled ~f2758. Run: --frames 2900 --shot 2650,2750.
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+344 -
+240 -
+2 down
+60 -
+2 down
+60 -
+2 down
+120 -
+2 a
+120 -
+2 down
+60 -
+2 down
+60 -
+2 down
+60 -
+2 a
+700 -
+2 a
+200 -

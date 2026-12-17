@@ -21,9 +21,9 @@ def test_overlay_parse_snapshot():
     grammar - a comment rule, the tab split, a stripped space - changes this."""
     rows = read_slots(SLOTS)
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
-    assert len(rows) == 7384
+    assert len(rows) == 7396
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "6a7425866bddcde5e90405d96bb9ee56055b4127214003068b18538aa71bf1d1"  # 2026-12-13: pass-126 - rebalance.py repacked 846 multi-line slots at word boundaries inside proven surface budgets (greedy max-fill, 1-column orphan pull-down); 4 record-cap-blocked slots left as-is; 7384 rows, grammar unchanged
+        "b4a54e23494850a3fcb38145f22b5ba52c8ad8537c72cb92b12699f9371a819d"  # 2026-12-17: pass-158 - the string_start relaxation claimed 13 slots; 12 gained EN rows (the 6 rank-record arrows are EN==JP, the kana palette row 0x036FB4 stays JP via LOW_KEEP); 7396 rows, grammar unchanged
 
 
 
@@ -67,7 +67,7 @@ def test_comment_blank_and_duplicate_rows(tmp_path):
 def test_sanctioned_sets_moved_verbatim():
     """The three batch lists kept their ids and membership when they moved out of
     tests/test_enwidth.py (pass-28 names LOW_KEEP as the sanctioned remainder)."""
-    assert len(LOW_KEEP) == 21 and len(set(LOW_KEEP)) == 21
+    assert len(LOW_KEEP) == 22 and len(set(LOW_KEEP)) == 22
     assert len(BLOCK_TABLES) == 37 and len(set(BLOCK_TABLES)) == 37
     assert len(TUTORIAL_TABLES) == 53 and len(set(TUTORIAL_TABLES)) == 53
     assert LOW_KEEP[:3] == ["011E2C", "011F18", "011FFC"]

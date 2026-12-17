@@ -2,7 +2,7 @@
 """textgap.py - extracted slots with no EN overlay, minus sanctioned exclusions.
 
 Every ptr/rec/inline row in text/*.tsv with non-empty jp must carry a row in
-text/EN/slots.tsv, except the sanctioned keep-JP classes: the 21 LOW_KEEP rows
+text/EN/slots.tsv, except the sanctioned keep-JP classes: the 22 LOW_KEEP rows
 (tests/test_enwidth.py), the 35 label-pool rows of 687404 (digits, kanji
 counters, 洪秀英 - pass-21 controller ruling), the 3 nigiri rows 6D0498 (the JP
 ROM already ships them in English) and the 6D7774 single-control-byte stubs.

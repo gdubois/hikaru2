@@ -10,8 +10,10 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 import jptwin  # noqa: E402
 
 # Deliberate Japanese: the three bullet/blank rows in slots.py's LOW_KEEP (width
-# class) and the two name-entry keyboard keys (rulings 13/23 keep that panel JP).
-SANCTIONED = {0x029DA0, 0x029E28, 0x036FE0, 0x6875F0, 0x6875F4}
+# class) and the name-entry keyboard keys (rulings 13/23 keep that panel JP;
+# 0x036FB4 is the hiragana palette row the pass-158 string_start relaxation
+# claimed from the same table).
+SANCTIONED = {0x029DA0, 0x029E28, 0x036FB4, 0x036FE0, 0x6875F0, 0x6875F4}
 
 
 def test_no_pointer_left_on_japanese():

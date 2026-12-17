@@ -29,8 +29,12 @@ ptr rows, so reassemble covers their hulls byte-exactly too.
 The inline pass folds in the streams the record pass never looked at (it only
 tested slots/targets inside the pad universe, and the campaign/tutorial streams
 sit outside every table hull): a 4-aligned slot is an `inline` row when its
-target is an unclaimed NUL-terminated texty string that starts right after a
-NUL, and the slot is (op) the operand word of a script opcode `TAG000000` with
+target is an unclaimed NUL-terminated texty string that starts at a genuine
+string boundary (string_start: a NUL before it, an embedded 0x08xxxxxx pointer
+word before it - the pool's pointer-then-string layout, pass 122 - or an
+opcode tag word `TAG000000` before it - the script stream's embedded-pool
+layout, pass 158),
+and the slot is (op) the operand word of a script opcode `TAG000000` with
 TAG in OP_TAGS - the story/commentary/lesson stream proven in disasm; or
 (table) part of a run of >= TABLE_MIN consecutive such slots, the short-label
 tables txtmap's >= 4-slot SJIS-run detector misses; or (lit) a Thumb
@@ -272,6 +276,31 @@ def cluster_recs(recs):
         out.append(cur)
     return out
 
+def string_start(rom, t):
+    """True when offset t is a genuine string START, by any of the ROM's three
+    pool layouts:
+    - the byte before it is NUL (the plain NUL-terminated pool);
+    - the word before it is an embedded 0x08xxxxxx pointer (the pool's
+      pointer-then-string layout; the rename confirmation 0x6FDFB8 sits behind
+      the word 0x086FE060 at 0x6FDFB4 - pass 122);
+    - the word before it is an opcode tag word `TAG000000` (the script stream's
+      embedded-pool layout: string data sits right behind an opcode word.
+      正解です。 at 0x6DE960 follows the OP11 word 0x11000000, while its twin
+      不正解です。 at 0x6DE96B follows a NUL and was always accepted - so the
+      correct-answer feedback displayed untranslated Japanese while the
+      incorrect one displayed "Incorrect." - pass 158)."""
+    if t < 1:
+        return False
+    if rom[t - 1] == 0:
+        return True
+    if t < 4:
+        return False
+    w = int.from_bytes(rom[t - 4:t], "little")
+    if 0x08000000 <= w < 0x09000000:
+        return True
+    return not w & 0xFFFFFF
+
+
 def texty_str(rom, t):
     """End (NUL) offset if t starts a real string: <= STR_MAX, decodes fully as
     cp932, no C0/DEL bytes, and carries at least one SJIS lead pair."""
@@ -312,7 +341,8 @@ def code_literals(rom):
 def inline_pass(rom, claimed):
     """The strings outside every table hull that the record pass never tested.
     A 4-aligned slot is accepted when its target is an unclaimed string START
-    (the byte before it is NUL) that texty_str accepts, and the slot is:
+    (string_start: a NUL before it, an embedded pointer word before it, or an
+    opcode tag word before it) that texty_str accepts, and the slot is:
       op    the operand word of a script opcode `TAG000000`, TAG in OP_TAGS -
             the story/commentary/lesson stream (0x3B700 dispatches the opcode
             word, 0x3B74C `ldr r1,[r1,#4]` loads this operand);
@@ -326,7 +356,7 @@ def inline_pass(rom, claimed):
         if not 0x08000000 <= v < 0x09000000:
             continue
         t = v - 0x08000000
-        if t == 0 or a in claimed or t in claimed or rom[t - 1]:
+        if t == 0 or a in claimed or t in claimed or not string_start(rom, t):
             continue
         if texty_str(rom, t) is None:
             continue
@@ -597,15 +627,72 @@ def coverage(rom_path, tables_path, text_dir):
     return len(unaccounted) == 0 and balanced
 
 
+def scan(rom_path, tables_path, text_dir):
+    """Miss/drift report + review tier. Re-runs the accept pipeline in memory
+    and diffs it against the inline rows on disk (exit 1 on any drift), then
+    lists the review tier: unclaimed texty targets the start rule rejects even
+    with the pointer-word relaxation, that op- or lit-qualification WOULD take.
+    Those are candidates for a future rule widening - printed, never accepted
+    (pass 122: the relaxed rule's review tier is mid-data slots whose target
+    starts inside binary, correctly rejected)."""
+    rom = open(rom_path, "rb").read()
+    tbls = tables(tables_path)
+    parsed, claimed = table_claims(rom, tbls)
+    recs = rec_pass(rom, claimed, pad_runs(rom, tbls, parsed, claimed))
+    inls = inline_pass(rom, claimed | claim_spans(rom, recs))
+    disk = {}
+    for _ts, rows in read_text(text_dir):
+        for kind, entry, off, _raw in rows:
+            if kind == "inline":
+                disk[entry] = off
+    mem = dict(inls)
+    missing = [(a, t) for a, t in inls if disk.get(a) != t]
+    extra = [(a, o) for a, o in sorted(disk.items()) if mem.get(a) != o]
+    for a, t in missing:
+        z = rom.find(b"\x00", t)
+        jp, _ = walk(rom[t:z])
+        print("MISSING %06X -> %06X  %s" % (a, t, jp[:60]))
+    for a, o in extra:
+        t = mem.get(a)
+        print("STALE   %06X  disk %06X  memory %s" %
+              (a, o, ("%06X" % t) if t else "-"))
+    allclaim = claimed | claim_spans(rom, recs) | claim_spans(rom, inls)
+    lits = {p for p, _ in code_literals(rom)}
+    review = []
+    for a in range(0, len(rom) - 3, 4):
+        v = int.from_bytes(rom[a:a + 4], "little")
+        if not 0x08000000 <= v < 0x09000000:
+            continue
+        t = v - 0x08000000
+        if t == 0 or a in allclaim or t in allclaim:
+            continue
+        if texty_str(rom, t) is None or string_start(rom, t):
+            continue
+        w = int.from_bytes(rom[a - 4:a], "little") if a >= 4 else 0
+        op = (not w & 0xFFFFFF) and (w >> 24) in OP_TAGS
+        if op or a in lits:
+            review.append((a, t))
+    print("review tier: %d (start rule rejects, op/lit would take)" % len(review))
+    for a, t in review:
+        z = rom.find(b"\x00", t)
+        jp, _ = walk(rom[t:z])
+        print("  %06X -> %06X  %s" % (a, t, jp[:60]))
+    print("scan: %d missing, %d stale" % (len(missing), len(extra)))
+    return not (missing or extra)
+
+
 def main():
     ap = argparse.ArgumentParser(prog="textex.py")
-    ap.add_argument("cmd", choices=["extract", "reassemble", "coverage"])
+    ap.add_argument("cmd",
+                    choices=["extract", "reassemble", "coverage", "scan"])
     ap.add_argument("--rom", default=ROM_DEFAULT)
     ap.add_argument("--tables", default=TABLES_DEFAULT)
     ap.add_argument("--text", default=TEXT_DEFAULT)
     a = ap.parse_args()
     if a.cmd == "coverage":
         raise SystemExit(0 if coverage(a.rom, a.tables, a.text) else 1)
+    if a.cmd == "scan":
+        raise SystemExit(0 if scan(a.rom, a.tables, a.text) else 1)
     if a.cmd == "extract":
         stats, rstats, istats = extract(a.rom, a.tables, a.text)
         print("extracted %d tables  %d slots  %d strings  hull %d B  pad %d B" %
