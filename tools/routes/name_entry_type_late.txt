@@ -1,0 +1,46 @@
+# name_entry_type_late: name_entry_type with the walk+typing shifted +96 frames later.
+# Why: on the English build the name-entry keyboard's input-enable moment lands late
+# (measured 2026-12-17, pass 164: phase 1 -> 2 settle around f1200-1290; press bytes
+# before it are ignored - the count byte 0x0202A9C0 stays 0 and row/col never move).
+# name_entry_type's presses land ~f1052-1182, i.e. pre-activation, so on a settle-slow
+# build that route types nothing. This variant doubles the idle (96+96 -> f1208) so the
+# up x3 walk and the a x8 presses land after activation: measured on the reverted
+# build (pass 164) count 3 by f1300, count 5 by f1350, row 4 col 4 (composer zone).
+# Activation frame varies a few tens of frames between builds/stage sets; if this route
+# ever types 0 chars, re-measure the activation frame (ramdump 0x0202A9A8 phase, then
+# shift the idle after the first 96 -) and re-pin this header.
+# Boot prefix identical to name_entry.txt (proven frame map: A f240, A f302, START f364,
+# START f606 10f hold, START f706 10f hold; screen by f830; settled f1015).
+240 -
+2 a
+60 -
+2 a
+60 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+96 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -

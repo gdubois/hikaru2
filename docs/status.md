@@ -1,6 +1,21 @@
 # Status
 
-## Resume here (2026-12-17: pass 162 complete AND published - v0.8.3 cut on the user's go: tag `v0.8.3` at `3c76e6d`, release-docs commit follows, GitHub release holds Latest with `dist/notes-v0.8.3.md` + the self-verifying 353,006 B BPS (base crc32 `04129A22`, result `4C162ADE`); the ROM is the pass-158 byte-identical image `a449801b...` that the pass-160 battery and the f2750/f33692 vision proofs ran on. Pass 161's attribution hunt keeps the 0x6DEBBC twin OPEN: read watchpoints are blind to cart reads (proven-live control silent, RAM-write controls fire), the twin table's context is the league-match frontier pass 34 left open, and the campaign warp grammar cannot arm A's 0x63-tagged entries; the killed Name8Char subagent's half-finished 8-char work is archived in work/name8/; 8-char name entry stays QUEUED per the user ("6 is ok").)
+## Resume here (2026-12-17: pass 164 complete - the pass-163 cursorstride NOP is REVERTED (it kills name-entry keyboard input: perfect correlation across 12+ runs, mechanism unexplained), TSV quarantined in docs/re/rejected/, tests/test_name_cursorstride.py rewritten as a revert pin; the cursor-position complaint re-opens OPEN with measured facts (circle writer 0x370FC at 130+14n vs slots at 7n) and a preferred consumer-side cave fix gated on pinning the circle's consumer; new route tools/routes/name_entry_type_late.txt pins the late keyboard-activation recipe; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 164 (2026-12-17)**: cursorstride revert. `patches/code_cursorstride.tsv` (NOP of
+  the `lsls r1,r1,#1` at 0x37106, circle stride 130+14n -> 130+7n) killed name-entry
+  keyboard input on the proof harness: count byte 0x0202A9C0 stays 0 and row/col never
+  move on every route and press variant, while the same build minus the stage types
+  (perfect correlation, 12+ runs; mechanism still unexplained - the press path is the
+  only 2-byte difference). Stage removed from build.py, TSV moved to
+  `docs/re/rejected/code_cursorstride.tsv` with a REJECTED header, the test rewritten as
+  a revert pin (4 tests: no stage lists/writes 0x37106, doubling survives staging,
+  quarantine marked), rebuild + proof on `tools/routes/name_entry_type_late.txt` (new
+  route: keyboard activation on this build lands ~f1200-1290, presses before it are
+  ignored): six narrow fused glyphs in the pill, count 5 by f1350, keyboard ring moves.
+  Cursor-position complaint re-opens OPEN (Open bugs). ramwp write-watchpoints are
+  corrupted in this environment (dump prints constant 0x69) - `--ramdump` byte reads at
+  0x2A9C0/0x2A9C6/0x2A9C7/0x2A9AE substitute. Name-test suite 14 passed. Unreleased -
+  rides the next patch. Entry: the pass-164 file in docs/passes/.
 - **Pass 162 (2026-12-17)**: v0.8.3 published on the user's go (push + release + continue):
   tag `v0.8.3` at `3c76e6d`; body `dist/notes-v0.8.3.md`; asset
   `Hikaru-no-Go-2-English-v0.8.3.bps` 353,006 B sha1 `7c3b7e60...` sha256 `dc29cf07...`,
@@ -917,6 +932,28 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
    `docs/re/name-entry-doubling.md`; do not start before the gate above.
 
 ## Open bugs
+- REOPENED (2026-12-17, user playtest of v0.8.3; reproduced on the shipping build same day):
+  two name bugs the round-8 passes 154/155 claimed closed are still visible. Repro = cold-boot
+  key route + per-step frames + vision (the "VRAM is not a test" ruling):
+  (1) **Composer cursor stride**: on `tools/routes/name_entry_type.txt` the entered glyphs
+  advance at ~7 px pitch (slash columns x=132/139/146/153 for 1-4 chars) but the yellow
+  cursor circle's center advances +14 px per glyph (x=137/151/165/179 for 0-3 chars, span
+  measured f1150-f1240, `work/qa/name_reopen/`), so from the 2nd character the circle no
+  longer sits over the next glyph's slot and by the 4th it is at x~207 where the next slot
+  is x~160. Passes 154/155 re-laid the glyph pitch, not the cursor marker's advance.
+  (2) **Name glyph source**: the name record renders from a compressed glyph set on every
+  surface - the entry pill shows ~3 px slashes, the confirm dialog body line (`Name: ...`)
+  shows squashed slanted blobs (`work/qa/name_reopen_confirm_zoom.png`, f1440) - while the
+  body font next to them (`Name:`, the menu rows) is the upright half-width set. Same
+  record, two wrong renderings; neither matches the body tiles. The pitch fix shipped; the
+  tile source never moved.
+  Both stay open until fixed and re-proven per the ruling (route + step shots + vision read).
+  Pass 164 (2026-12-17): the pass-163 cursorstride NOP shipped against (1) is REVERTED -
+  it kills name-entry keyboard input (pass-164 entry, bisect evidence); (1) stays open,
+  now with the producer measured (circle x writer 0x370FC: 130+14n; glyph slots step 7n)
+  and a preferred consumer-side cave fix (draw the circle at 130+7n) gated on pinning
+  the circle's consumer. The revert build types via `tools/routes/name_entry_type_late.txt`
+  (activation ~f1200-1290 on this build; pre-activation presses are ignored).
 - OPEN (2026-12-17, pass 159): the problem-course feedback pair's second family - `0x6DEBBC`
   "Correct." / `0x6DEBC8` "Incorrect." (stream `0x6DEAA0`) - draws in a context no route
   reaches yet. Pass 158 closed the round-9 JP feedback sighting on a byte repoint alone, and
@@ -1168,3 +1205,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-160-2026-12-17-the-battery-shoots-by-screen-name-and-the-screenkey-window-is-whole-vram-minus-the-palette.md
 - docs/passes/pass-161-2026-12-17-the-0x6debbc-attribution-hunt-the-read-watchpoint-branch-is-blind-to-cart-reads-and-the-twin-table-s-context-is-beyond-the-frontier.md
 - docs/passes/pass-162-2026-12-17-v0-8-3-cut-the-string-start-rule-fix-and-the-feedback-twins-ride-the-next-patch.md
+- docs/passes/pass-164-2026-12-17-the-cursorstride-nop-kills-name-entry-input-stage-reverted-quarantined-pinned-the-cursor-position-complaint-re-opens-open.md

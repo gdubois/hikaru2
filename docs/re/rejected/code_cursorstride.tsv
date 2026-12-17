@@ -1,0 +1,23 @@
+# REJECTED (pass 164, 2026-12-17): this patch kills name-entry keyboard input.
+# The 2-byte NOP at 0x37106 (lsls r1,r1,#1 in the cursor-x writer at 0x370FC)
+# stops every press registering in the proof harness: count byte 0x0202A9C0
+# stays 0 and the cursor row/col never move, while the identical route on the
+# same build minus this stage types (count 3 by f1300). Perfect correlation
+# across 12+ runs (up3/up4/up5/a-only/delayed/late routes, pair bisects).
+# Mechanism still unexplained; the cursor-position complaint (circle at 130+14n
+# vs slots at 7n) stays OPEN until a fix is proven with live typing.
+# Kept as a worked example of a rejected stage. Do not re-add to build.py.
+# REJECTED - see header notes; never re-add to build.py without a live-typing proof.
+# pass 163: the composer cursor circle advances +14 px per entered glyph while the
+# glyph slots step +7 (narrow pitch, pass 155) - from the 2nd character the circle
+# no longer sits over the next slot. RE: the name-entry scene handler at 0x370FC
+# loads the typed count n (S8 at state+0x18), computes x = 0x82 + ((n*8 - n) << 1)
+# = 130 + 14n and hands it to the record setter 0x00B310 (record stride 0x34 at
+# 0x0201D9D8+0xC, x u16 at +0x10, y u16 at +0x12). The <<1 is a wide-era leftover:
+# 7 px is already the half-width advance, so the doubling is removed and the
+# circle tracks 130 + 7n, left edge 2 px before slot n (132 + 7n), which is where
+# it sat for n=0 before the pitch fix. Watchpoint proof: write watch on the record
+# slot 0x0201DAC4 fires at pc=0x00B340 from lr=0x37111 once per press with
+# old/new x stepping +14 (f1166/1184/1202/1220/1238 on tools/routes/name_entry_type.txt).
+# Site is 2 bytes (thumb lsls r1,r1,#1 = 49 00); NOP = bf00.
+225542	4900	00bf

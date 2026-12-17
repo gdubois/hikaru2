@@ -13,9 +13,10 @@ tree (`3c76e6d`, build `a449801b0092df1559d2d8d1bef3f4d68a952243`, crc32 `4C162A
 - Tag `v0.8.3` at `3c76e6d` (the tree the shipped ROM built from); the release-docs
   commit follows, mirroring pass 157's v0.8.2 placement.
 - GitHub release "Hikaru no Go 2 (GBA) English - v0.8.3 (2026-12-17)", not a prerelease,
-  holds Latest; body = `dist/notes-v0.8.3.md`; asset
-  `Hikaru-no-Go-2-English-v0.8.3.bps` 353,006 B (ids + hashes below in this entry's
-  commit-time addendum are filled from the API response).
+  holds Latest (release id `487027346`); body = `dist/notes-v0.8.3.md`; asset
+  `Hikaru-no-Go-2-English-v0.8.3.bps` 353,006 B (asset id `897836085`, sha256
+  `dc29cf076d15f2a1aa6f1d1f4a2678b6ee11481052559d514a06570c213ff062` as uploaded,
+  byte-identical to the local file).
 - `gh` is installed nowhere on this host; the release is cut through the GitHub REST API
   with the OAuth token from `git credential fill` (helper: manager), per the
   pass 125/133/151/157 precedent.
