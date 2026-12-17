@@ -1,6 +1,15 @@
 # Status
 
-## Resume here (2026-12-16: pass 156 - round-8 regression tests land (7 capstone tests, two files, pin the nameguard bound + the narrow pitch stride); the fixes themselves are unchanged - bug 1's guard cave (pass 152) rejects presses past the 6-glyph bound, bug 2's pitch caves (pass 154/155) lay the name at the body's narrow pitch on both the pill AND the dialogue. Bug 2 detail (pass 155): the layout producer's full-width cursor advance at 0x40AA0 - the record's X byte writer - is trampolined to a second cave at 0x08FFFE38, a byte-identical copy of the 0x08FFFE00 table-scan cave (only the return pool word changes, 0x08040AA9), so a table-hit name char advances (pitch+sign)>>1, the half-width path's exact rounding. patches/code_namepitch.tsv (4 rows: the 0x4093A wrap-check writer + the 0x40AA0 cursor advance), build green (38 stages). Proof: dialog queue 0x0202FA90 records step 12 -> 6 (X=44..80, route name_alnum_confirm, f1660/f1722); pill queue 0x0202FFB8 byte-identical (X=131..166 stride 7 - the e11 queue cave owns it, no double-halving). Suite green (553 passed / 12 skipped under WSL, docs/text-index.md regenerated for the e13 row); battery green: 26/26 baseline rows + kana 49 counts, zero drift. v0.8.1 (tag 8bb8a02) stays the published patch release; the pass-152 bound fix + the pass-154/155 pitch fixes + the pass-156 tests are NOT yet released - BPS + GitHub wait for the user's go.)
+## Resume here (2026-12-17: pass 157 - v0.8.2 PUBLISHED. Both known v0.8.1 bugs are fixed and shipped: name entry records exactly what it displays (pass 152 guard cave, bound 6 == recorded bound), and the player name advances at the narrow body pitch everywhere - pill stride 7 (pass 154 queue X-adjust) and confirm dialog stride 6 (pass 155 layout cursor-advance 0x40AA0 trampoline) - both pinned by pass 156's 7 capstone tests. Build 6311d96476a82d8706954e6f21cd50d5e473619c, crc32 EFA3606A, 38 gfx stages; tag v0.8.2 at 3133059 (build commit), release-docs commit follows. BPS Hikaru-no-Go-2-English-v0.8.2.bps 352,777 B, sha1 4b24ed2cb21198a813ddf510178fe408698fdd76, self-verifying (base crc32 04129A22, result EFA3606A); GitHub release "Hikaru no Go 2 (GBA) English - v0.8.2 (2026-12-17)" cut via the REST API (gh absent; token from git credential fill, mirrors passes 125/133/151). Suite green 553/12; on-screen name fixes + 26-row battery zero-drift verified in the round-8 closure (vision pass 1ffcbb3) against this byte-identical build; clean rebuild reproduces the sha1.)
+- **Pass 157 (2026-12-17)**: v0.8.2 cut - the user ordered push + a patch release. Both known
+  v0.8.1 bugs (entry bound, pass 152; name pitch, pass 154/155) are fixed and pinned by pass 156's
+  7 capstone tests, so the current build (6311d964..., crc32 `EFA3606A`, 38 stages) ships as v0.8.2.
+  Tag `3133059` (build commit); release-docs commit follows (pass 151's placement). BPS
+  self-verifying (base crc32 `04129A22`, result `EFA3606A`), 352,777 B sha1 `4b24ed2c...`; GitHub
+  release via the REST API (gh absent; token from `git credential fill`, mirrors passes 125/133/151);
+  README refreshed to v0.8.2 (it lagged at v0.8.1). Clean rebuild reproduces sha1 `6311d964...`;
+  suite green 553/12; on-screen + battery verified in the round-8 closure against this
+  byte-identical build. Entry: the pass-157 file in docs/passes/.
 - **Pass 156 (2026-12-16)**: round-8 regression tests land - the user's "create a test around
   every bug fix" instruction. `tests/test_name_entry_bounds.py` (2: the guard cave skips the copy
   once the counter is at the bound; guard bound == recorded bound == 6) +
@@ -1066,3 +1075,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-154-2026-12-16-round-8-bug-2-fixed-the-queue-cave-x-adjustment-re-lays-every-remapped-name-record-at-the-narrow-body-pitch-the-pill-is-proven-narrow-on-scratch-and-the-shipping-build.md
 - docs/passes/pass-155-2026-12-16-round-8-bug-2-dialogue-half-fixed-the-full-width-cursor-advance-at-0x40aa0-steps-the-dialog-name-records-6-not-12-and-the-pill-is-byte-identical.md
 - docs/passes/pass-156-2026-12-16-round-8-regression-tests-pin-the-nameguard-bound-and-the-narrow-pitch-stride.md
+- docs/passes/pass-157-2026-12-17-v0-8-2-cut-both-known-name-bugs-fixed-pinned-by-tests-and-shipped-as-a-patch-release.md

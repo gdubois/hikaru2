@@ -26,6 +26,12 @@ the remap cave's walk bugs fixed (one glyph per keypress; typed == pill == regis
 Known issues carried to the next patch: the entry panel accepts one more character than is
 recorded, and the name still advances at double the body pitch.
 
+**v0.8.2** (2026-12-17): both of v0.8.1's known issues are fixed. Name entry now records exactly
+what it displays - the panel no longer accepts one more character than is recorded - and the player
+name advances at the same narrow pitch as the rest of the text everywhere: pill, confirm dialog and
+story bubble. The input buffer and save file still hold the full-width codes, so existing saves
+render narrow through the same chain.
+
 **Just want to play?** See [Install](#install). This repository holds no game data you can play.
 
 **Found a bug?** [Open an issue](../../issues/new): name the screen, say what is still Japanese or
@@ -35,11 +41,11 @@ mis-translated, attach a savestate if you can.
 
 1. Dump **Hikaru no Go 2 (Japan).gba** - 16 MiB, SHA-1
    `c2ba3a59aaa0a6f607d570500f4d085222869908`.
-2. Apply **`Hikaru-no-Go-2-English-v0.8.1.bps`** from [Releases](../../releases). Any BPS patcher works
+2. Apply **`Hikaru-no-Go-2-English-v0.8.2.bps`** from [Releases](../../releases). Any BPS patcher works
    (LunarIPS, [`fliip/beat`](https://github.com/fliip/beat)).
 
-The current patch is 352,588 bytes, SHA-1 `edd8829357b3c0163dacf88847dc40e717fa7a5a`; it expects the
-   dump above and produces a ROM with SHA-1 `884ddfdc7747bb6cb0e27f5fef2d19ea5d340ac6` (crc32 `C799032E`).
+The current patch is 352,777 bytes, SHA-1 `4b24ed2cb21198a813ddf510178fe408698fdd76`; it expects the
+   dump above and produces a ROM with SHA-1 `6311d96476a82d8706954e6f21cd50d5e473619c` (crc32 `EFA3606A`).
 The patch is self-verifying, so a wrong base fails loudly instead of semi-working.
 
 Japanese saves keep working: the save format is untouched by the patch.
@@ -49,7 +55,7 @@ Japanese saves keep working: the save format is untouched by the patch.
 | Part | Status |
 |---|---|
 | Dialogue, story text, menus, system messages | Translated - every pointer-referenced string in the cart is English; the overlay (`text/EN/slots.tsv`) carries 7,384 slot overrides over 103 pointer tables plus the record and inline streams |
-| Text drawn as graphics (menu chrome, tabs, mode cards, panels, banners, marquee, story speaker cards) | Redrawn in English, 33 build stages |
+| Text drawn as graphics (menu chrome, tabs, mode cards, panels, banners, marquee, story speaker cards) | Redrawn in English, 38 build stages |
 | Name entry | Latin A-Z grid with a whole `OK`, up to six full-width characters; the kana-toggle pill is blanked (the keypad never switches to kana) |
 | Match-record names | Western name order; honorifics dropped, so a character is `Hikaru`, never `Hikaru-kun` |
 | Title logo, brush-kanji name splashes, decorative background kanji | Left in Japanese (deliberate) |
