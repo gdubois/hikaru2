@@ -7493,3 +7493,19 @@
 0xAEDF04	Fill dame
 0xB524B0	Remove↓dead stones
 0xB52780	PRO EXAM FINAL
+# pass 158: the inline string-start relaxation (pointer-word and opcode-tag pool
+# layouts) claimed 13 more strings; 12 get English lines here, the hiragana
+# palette row 0x036FB4 stays JP via LOW_KEEP. The six arrows are the rank-record
+# decoration glyph 0x81AB kept byte-identical (EN == JP).
+0x01BA70	↓
+0x01BA98	↓
+0x01BACC	↓
+0x01CC34	↓
+0x01CC5C	↓
+0x01CC90	↓
+0x6C767C	Connected as Player 1.
+0x6D32A8	Save and pause?
+0x6DEBBC	Correct.
+0x6F0894	   Д: Play↓   Е: Undo↓  ЗИ: Quit
+0x6FA208	↓Overwrite the save?
+0x6FEA1C	Change your name↓Is that OK?

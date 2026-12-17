@@ -1,4 +1,5 @@
 build/a_lot_of_japanese.ss0	0
+build/cramped_name.ss0	3
 build/freeplay.ss0	0
 build/line feed 2.ss0	0
 build/line feed 4.ss0	0
@@ -10,14 +11,17 @@ build/more_jap.ss0	0
 build/more_jap2.ss0	0
 build/name_discrepancy.ss0	9
 build/name_discrepancy_2.ss0	9
+build/name_render.ss0	0
 build/new window error.ss0	0
 build/not_narrow_render.ss0	0
+build/rename_jap.ss0	0
 build/science room.ss0	0
 build/shindo.ss0	0
 build/truncated_text.ss0	0
 build/u-kun.ss0	0
 build/w_instead_of_white.ss0	0
 build/w_instead_of_white_2_new_line.ss0	0
+build/wrong_rendering.ss0	0
 work/qa/shots/boot_en.png	0
 work/qa/shots/campaign_quiz_en.png	0
 work/qa/shots/campaign_story_en.png	0

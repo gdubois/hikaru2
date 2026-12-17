@@ -11,11 +11,11 @@ translatable text.
 
 | code | glyph | Unicode name | shift_jis | count |
 |---|---|---|---|---|
-| `81AB` | ↓ | DOWNWARDS ARROW | yes | 3779
+| `81AB` | ↓ | DOWNWARDS ARROW | yes | 3789
 | `8740` | ① | CIRCLED DIGIT ONE | **no (cp932 only)** | 1042
 | `8741` | ② | CIRCLED DIGIT TWO | **no (cp932 only)** | 218
 | `81A2` | △ | WHITE UP-POINTING TRIANGLE | yes | 211
-| `8160` | ～ | FULLWIDTH TILDE | yes | 138
+| `8160` | ～ | FULLWIDTH TILDE | yes | 139
 | `8742` | ③ | CIRCLED DIGIT THREE | **no (cp932 only)** | 40
 | `8743` | ④ | CIRCLED DIGIT FOUR | **no (cp932 only)** | 34
 | `8744` | ⑤ | CIRCLED DIGIT FIVE | **no (cp932 only)** | 34
