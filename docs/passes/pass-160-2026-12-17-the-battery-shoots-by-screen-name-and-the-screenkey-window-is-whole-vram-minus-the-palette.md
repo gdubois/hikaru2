@@ -53,6 +53,15 @@ report over the table is clean (zero collisions across 26 screens).
   regressions (pre-fix run exits "screenkeys never held").
 - `tests/test_screenkeys.py`: 5 logic tests over the table module (parse/save
   roundtrip, window declaration, collision scan).
+- **Bug-state vision sweep (15:17, this pass, current build)**: every screen the
+  playtester flagged was re-shot on its own route and read with LLM vision -
+  typed pill + cursor at the next-glyph slot (name_entry_type f1171/f1203, narrow
+  half-width glyphs), confirm-dialog name line at body pitch (name_commit f1380,
+  "Name: WW" matches the body font), rename confirmation English (rename_confirm
+  f2750, "Change your name / Is that OK?"), science-room banner legible two-line
+  house caps (campaign_tutorial f3060, "HAZE JUNIOR HIGH / SCIENCE ROOM"), plus the
+  battery rows for entry initial state, gender pill, story and tutorial bubble fit.
+  Shots: work/qa/bugproof/.
 
 ## Battery
 - **Update run** (exit 0): 26 rows re-measured, `tools/qa_baseline.tsv` rewritten with the
@@ -62,7 +71,11 @@ report over the table is clean (zero collisions across 26 screens).
   5128 -> 5106, rankrec 5356 -> 3041 (x-extent 8..232 -> 8..97: the old pin caught a later
   animation frame), freeplay_menu 4968 -> 4996. That drift is the point of the conversion:
   the shot follows the screen, not a number.
-- **Compare run**: reproducibility re-run in compare mode (no rewrite) - result below.
+- **Compare run** (exit 0, 15:35): reproducibility re-run in compare mode over the
+  rewritten baseline - **26/26 rows match**, kana counts match at 53 shots
+  (`tools/qa_kana.tsv`). The name-keyed resolver re-resolves every screen to the
+  same frame it pinned minutes earlier, so the baseline's frame column is stable
+  and the window hashes are collision-free both directions. Verdict: green.
 
 ## Leftovers from the killed 8-char subagent
 The Name8Char subagent (killed this pass; its goal - 8 full-width name chars - the

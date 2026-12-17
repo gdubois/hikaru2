@@ -1,6 +1,6 @@
 # Status
 
-## Resume here (2026-12-17: pass 160 complete - the battery shoots by screen NAME through the screenkey resolver (whole VRAM minus palette + OAM window, repinned both sides, zero collisions), baseline rewritten on resolved frames (26 rows, kana 53), compare-mode reproducibility re-run PENDING; passes 158-160 ride the next patch on top of published v0.8.2. The killed Name8Char subagent's half-finished 8-char work is archived in work/name8/ (tree back at HEAD); 8-char name entry stays QUEUED per the user ("6 is ok").)
+## Resume here (2026-12-17: pass 160 complete AND proven - the battery shoots by screen NAME through the screenkey resolver (whole VRAM minus palette + OAM window, repinned both sides, zero collisions), baseline rewritten on resolved frames (26 rows, kana 53), compare-mode re-run GREEN 26/26 rows + kana match; bug-state vision sweep re-proves every flagged screen on the current build; passes 158-160 ride the next patch on top of published v0.8.2. The killed Name8Char subagent's half-finished 8-char work is archived in work/name8/ (tree back at HEAD); 8-char name entry stays QUEUED per the user ("6 is ok").)
 - **Pass 160 (2026-12-17)**: name-keyed battery - mgba_run scans frames until the screen's
   screenkey holds and shoots there; qa_shots shoots by screen name; the baseline frame column
   is the resolved frame. Window = whole VRAM minus the 0x400 palette + OAM (maps are
@@ -8,8 +8,12 @@
   both ROMs). tools/screenwin.py declares + repins; collision report clean. Bugs fixed on
   the way: resolver hexdigest comparison, ROM-tagged shot names, bind/reset order, repin
   idle span. tests/test_resolver.py + tests/test_screenkeys.py pin it. On-screen proof:
-  options f2279 + title f4108, both vision-confirmed. Update run exit 0; compare run
-  pending. Entry: the pass-160 file in docs/passes/.
+  options f2279 + title f4108, both vision-confirmed. Update run exit 0; compare re-run
+  GREEN 26/26 rows + kana 53 (exit 0, 15:35). Bug-state vision sweep 15:17: typed pill +
+  cursor (name_entry_type f1171/f1203), confirm-dialog name line (name_commit f1380),
+  rename confirm (rename_confirm f2750), science-room banner (campaign_tutorial f3060),
+  story/tutorial bubble fit - all LLM-vision-verified on this build. Entry: the pass-160
+  file in docs/passes/.
 - **Pass 159 (2026-12-17)**: the "VRAM is not a test" ruling lands (AGENTS.md Rulings +
   coding-standards "Rendered-text proof" with the reviewer bounce clause + reviewer-brief
   cross-ref); the problem-course quiz feedback pair proven on-screen = 0x6DF5CC/0x6DF60C via
