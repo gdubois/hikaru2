@@ -1,6 +1,20 @@
 # Status
 
-## Resume here (2026-12-17: pass 161 complete - the 0x6DEBBC attribution hunt ran the ruling's two closure branches and documented why neither closes it today: mGBA read watchpoints do not trap cart data reads (the proven-live B slot `0x086DF5CC` is silent on the feedback frames while RAM-write controls fire), A's twin table is match-banter text whose context sits beyond pass 34's HINT-driven frontier, and the campaign say-record warp grammar (`0x54000000` at slot-4) cannot arm A's `0x63`-tagged entries; f33692 re-confirms B on the current build. The bug stays OPEN with refined evidence. Passes 158-161 ride the next patch on top of published v0.8.2; the killed Name8Char subagent's half-finished 8-char work is archived in work/name8/; 8-char name entry stays QUEUED per the user ("6 is ok").)
+## Resume here (2026-12-17: pass 162 complete AND published - v0.8.3 cut on the user's go: tag `v0.8.3` at `3c76e6d`, release-docs commit follows, GitHub release holds Latest with `dist/notes-v0.8.3.md` + the self-verifying 353,006 B BPS (base crc32 `04129A22`, result `4C162ADE`); the ROM is the pass-158 byte-identical image `a449801b...` that the pass-160 battery and the f2750/f33692 vision proofs ran on. Pass 161's attribution hunt keeps the 0x6DEBBC twin OPEN: read watchpoints are blind to cart reads (proven-live control silent, RAM-write controls fire), the twin table's context is the league-match frontier pass 34 left open, and the campaign warp grammar cannot arm A's 0x63-tagged entries; the killed Name8Char subagent's half-finished 8-char work is archived in work/name8/; 8-char name entry stays QUEUED per the user ("6 is ok").)
+- **Pass 162 (2026-12-17)**: v0.8.3 published on the user's go (push + release + continue):
+  tag `v0.8.3` at `3c76e6d`; body `dist/notes-v0.8.3.md`; asset
+  `Hikaru-no-Go-2-English-v0.8.3.bps` 353,006 B sha1 `7c3b7e60...` sha256 `dc29cf07...`,
+  self-verifying (base crc32 `04129A22`, result `4C162ADE`); clean rebuild reproduces the
+  pass-158 image `a449801b...` byte for byte; `tools/check.py` 561 passed / 12 skipped;
+  battery GREEN 26/26 + kana 53 and the f2750/f33692 vision proofs ran on this same
+  image. Entry: the pass-162 file in docs/passes/.
+- **Pass 161 (2026-12-17)**: the 0x6DEBBC attribution hunt - read watchpoints blind to
+  cart reads (proven-live `0x086DF5CC` control silent on the feedback frames; RAM-write
+  controls fire), no literal references to either family, A's `[ptr][0x11000000]
+  [0x63000000]` table shape also wraps live rec slot `0x6D7B08`, warp grammar mismatched,
+  A's neighbors are match banter -> context beyond pass 34's HINT-driven frontier. Bug
+  stays OPEN with refined evidence + the pass-119 rewrap width gate as mitigation.
+  Negative result in `docs/re/ramwp.md`. Entry: the pass-161 file in docs/passes/.
 - **Pass 160 (2026-12-17)**: name-keyed battery - mgba_run scans frames until the screen's
   screenkey holds and shoots there; qa_shots shoots by screen name; the baseline frame column
   is the resolved frame. Window = whole VRAM minus the 0x400 palette + OAM (maps are
@@ -1153,3 +1167,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-159-2026-12-17-the-vram-is-not-a-test-rule-lands-the-quiz-feedback-pair-is-re-identified-on-screen.md
 - docs/passes/pass-160-2026-12-17-the-battery-shoots-by-screen-name-and-the-screenkey-window-is-whole-vram-minus-the-palette.md
 - docs/passes/pass-161-2026-12-17-the-0x6debbc-attribution-hunt-the-read-watchpoint-branch-is-blind-to-cart-reads-and-the-twin-table-s-context-is-beyond-the-frontier.md
+- docs/passes/pass-162-2026-12-17-v0-8-3-cut-the-string-start-rule-fix-and-the-feedback-twins-ride-the-next-patch.md
