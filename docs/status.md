@@ -1,6 +1,7 @@
 # Status
 
-## Resume here (2026-12-18: pass 165 complete - round-8 bug 1 (cursor position) FIXED consumer-side: the draw call at 0x0800BD26 is hooked to a cave that halves x before the call, so x' = (x >> 1) + 65 = 130 + 7n (narrow pitch); the keyboard path is untouched (pass 163's producer-side NOP is rejected); 11 regression tests in tests/test_circle_track.py; suite green 576/12; v0.8.3 remains the published release - the next cut rides the user's go)
+## Resume here (2026-12-18: pass 166 complete - round-8 bug 2 (name glyph source) forensics: a one-press VRAM diff catches only cursor staging (0x0600C024 window decodes to fragments under both geometries), the glyph fill is not CPU-watchable (WP silent on the window and on DMA3 SRC 0x040000D4; read WPs blind to cart reads), static carrier decode exhausted under four mappings, pass-139 count-only art claim withdrawn; corrected next-run recipe recorded in the pass entry; bug 1 (cursor) shipped fixed in pass 165; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 166 (2026-12-18)**: open bug (2) forensics only, no ROM/text/stage change. A one-press vramfull diff (f1403 -> f1422) catches only cursor staging: a 36-byte window at 0x0600C024-0x0600C06F that decodes to cursor-like fragments under both candidate geometries (4-byte-stride 8 px rows and 3-byte-stride 6x12 rows), plus four odd-nibble FB singleton bytes; the glyph fill itself is not CPU-watchable (write WP silent on the window and on the DMA3 SRC register 0x040000D4; read WPs blind to cart reads per pass 161) and the 0x0600C400 band receives only per-press zero-clears (pass 134's 0x0600C427 unconfirmed as fill dst); four static mappings of the narrow carrier base 0x0880C57C all decode garbage and the carrier table holds deltas, not bases; the pass-139 "slot 0x41 = 25 nonzero nibble bytes" art claim was count-only and is withdrawn. Next-run recipe: (a) disassemble past the literal pool (0x080072C6-0x080072D2) from a caller boundary, (b) corrected per-press VRAM diff windows (press -> press+30, cursor subtracted via post-fill windows; a window decoding to neither glyph nor cursor is misaligned), (c) geometry decides build-time repaint vs stage-pointer repoint. Entry: docs/passes/pass-166-*.md.
 - **Pass 165 (2026-12-18)**: round-8 bug 1 FIXED - the circle cursor tracks the narrow pitch. Root cause: the cursor-x writer at 0x370FC computes x = 0x82 + 14n (wide-era pitch) while the glyph slots step +7 px (narrow pitch, pass 155), so the circle drifts 7 px right per character. Pass 163's producer-side NOP (0x37106) broke keyboard input (pass 164 reverted). Fix: hook the consumer's draw call at 0x0800BD26 to a cave at 0x0816AD50 that transforms x' = (x >> 1) + 65 before the call. Transform identity: 130 + 14n -> 130 + 7n for n in 0..6. No stack drift (push/pop {lr}/{pc}), no T2 instructions. Proof: arithmetic identity + on-screen shots f1170-f1205 (circle advances +7 px/char, aligned with glyph slots). Files: patches/code_circletrack.tsv (2 rows), tools/circle_track.py (generator), tests/test_circle_track.py (11 assertions), docs/text-index.tsv e14. Suite green 576 passed / 12 skipped. Unreleased - rides the next patch. Entry: the pass-165 file in docs/passes/.
 - **Pass 164 (2026-12-17)**: cursorstride revert. `patches/code_cursorstride.tsv` (NOP of
   the `lsls r1,r1,#1` at 0x37106, circle stride 130+14n -> 130+7n) killed name-entry
@@ -948,8 +949,19 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   shows squashed slanted blobs (`work/qa/name_reopen_confirm_zoom.png`, f1440) - while the
   body font next to them (`Name:`, the menu rows) is the upright half-width set. Same
   record, two wrong renderings; neither matches the body tiles. The pitch fix shipped; the
-  tile source never moved.
-  Both stay open until fixed and re-proven per the ruling (route + step shots + vision read).
+  tile source never moved. Pass 166 (2026-12-18) forensics: a one-press VRAM diff
+  catches only cursor staging (a 36-byte window at 0x0600C024-0x0600C06F decoding to
+  cursor-like fragments under both candidate geometries, plus four FB singleton bytes);
+  the glyph fill is not CPU-watchable (WP silent on the window and on the DMA3 SRC
+  register 0x040000D4; read WPs blind to cart reads per pass 161) and the 0x0600C400
+  band gets only per-press zero-clears (pass 134's 0x0600C427 unconfirmed); four static
+  mappings of the narrow carrier base 0x0880C57C all decode garbage - the pass-139
+  "art present" claim was count-only and is withdrawn. Next-run recipe in
+  docs/passes/pass-166-*.md: (a) caller-boundary disasm past the literal pool, (b)
+  corrected per-press VRAM diff windows as analysis (never closure), (c) geometry
+  decides repaint-vs-repoint.
+  (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
+  (route + step shots + vision read).
   Pass 164 (2026-12-17): the pass-163 cursorstride NOP shipped against (1) is REVERTED -
   it kills name-entry keyboard input (pass-164 entry, bisect evidence); (1) stays open,
   now with the producer measured (circle x writer 0x370FC: 130+14n; glyph slots step 7n)
@@ -1209,3 +1221,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-162-2026-12-17-v0-8-3-cut-the-string-start-rule-fix-and-the-feedback-twins-ride-the-next-patch.md
 - docs/passes/pass-164-2026-12-17-the-cursorstride-nop-kills-name-entry-input-stage-reverted-quarantined-pinned-the-cursor-position-complaint-re-opens-open.md
 - docs/passes/pass-165-2026-12-18-the-circle-cursor-tracks-the-narrow-pitch-round-8-bug-1-fixed-consumer-side.md
+- docs/passes/pass-166-2026-12-18-the-name-glyph-source-hunt-exhausts-static-carrier-mapping-withdraws-the-pass-139-art-claim-and-corrects-the-fill-dst-recipe.md
