@@ -94,10 +94,14 @@ def test_results_merge_latest_verdict_per_key_wins(tmp_path):
     vq.write_results(old, p)
     vq.write_results([("s", "1", "q", True, "fixed", "m2", "omp-judge", sha, 2),
                       ("s", "2", "q", True, "ok", "m2", "omp-judge", sha, 2)], p)
+    # record() takes frames from JSON as ints; the file's are strings. The
+    # merge must key on one shape, not die in sorted() on int-vs-str.
+    vq.write_results([("s", 1, "q", True, "int frame", "m3", "omp-judge", sha, 3)], p)
     rows = vq.read_results(p)
     assert len(rows) == 2
     by = {r[0] + "@" + r[1]: r for r in rows}
-    assert by["s@1"][3] == "true" and by["s@1"][6] == "omp-judge"
+    assert by["s@1"][3] == "true" and by["s@1"][4] == "int frame"
+    assert by["s@1"][6] == "omp-judge"
 
 
 def test_judge_hits_backend_and_records_verdicts(tmp_path):

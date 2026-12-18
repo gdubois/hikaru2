@@ -232,11 +232,13 @@ def write_results(new, path=RESULTS):
     """Merge `new` rows (screen, frame, question, verdict, note, model, provenance,
     rom_sha, ts) over the existing file; a key's latest run wins."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    keep = {(r[0], r[1], r[2]): r for r in read_results(path)
+    keep = {(r[0], str(r[1]), r[2]): r for r in read_results(path)
             if os.path.exists(path)}
-    keep.update({(r[0], r[1], r[2]): (r[0], r[1], r[2],
-                                      "true" if r[3] in (True, "true") else "false",
-                                      r[4], r[5], r[6], r[7], r[8]) for r in new})
+    # New rows may carry an int frame (record takes it from JSON); the file's
+    # are strings. One key shape, or sorted() over the merge dies on int-vs-str.
+    keep.update({(r[0], str(r[1]), r[2]): (r[0], str(r[1]), r[2],
+                                           "true" if r[3] in (True, "true") else "false",
+                                           r[4], r[5], r[6], r[7], r[8]) for r in new})
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\t".join(COLS) + "\n")
         for key in sorted(keep):
