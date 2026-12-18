@@ -982,3 +982,34 @@ kept-JP lines carry kanji/kana codes with no table key (full pitch, wide-kana ru
 SCOPE: the layout producer's full-width path halves for table-hit codes only. Unreleased -
 rides the next patch (BPS + GitHub await the user's go). Cave design + disassembly:
 patches/code_namepitch.tsv header comments.
+
+## 10. Pass 172 addendum (2026-12-18): narrow-carrier forensics for bug 2 (name-glyph art != body text)
+Pitch is fixed (passes 153-155); what remains wrong is the GLYPH ART the pill draws: the
+narrow carrier holds JP-era entries at ASCII codes, not Latin body-font art. Probes this
+session (all black-box, mGBA + paint/decode on a scratch copy; no ROM change):
+- Slice geometry: the narrow consumer chain (A094(5) base `0x0880C57C`, file offset
+  `0x80C57C`, stride `code*36`) indexes a 36 B slice per code. 36 B = 6x12 4bpp row-major
+  (3 B/row) fits the stride exactly; decoding the 'W' slice (code 0x57) at that geometry
+  yields alternating-column vertical stripes that MATCH the on-screen pill mark band
+  (x133-171, y24-36 at f1500), and the 0x20 (space) slice is all-zero = blank cell -
+  consistent with a glyph-cell atlas. Candidate alternative that also fits 36 B: 12x12
+  2bpp; not yet discriminated.
+- The slice FEEDS the pill but is NOT raw-blitted: a position-encoded paint (byte i ->
+  nibbles (i&0xF)<<4 | ((i+8)&0xF)) lands as a stripe/checker band inside the pill glyph
+  band; a uniform 0xEE paint yields thin bars plus a diff bbox (84,24,233,141) that reaches
+  the keyboard rows - degenerate codec-stream behavior. Conclusion: per-press staging
+  DECODES the carrier bytes (the same staging that overwrote mid-frame pokes); the
+  raw-blit hypothesis is dead.
+- Body/keyboard cell measured from the f1500 shot + a live palette dump: glyph strokes are
+  palette idx 0 with an immediate shadow idx 98 to the right, 1 px strokes, ~7-8 px tall
+  (an 8-class cell, 8bpp-class indexing since idx 98 > 15). The pill cell is 6x12: the two
+  surfaces do NOT share a cell geometry. "Render the name exactly like the rest of the
+  text" therefore means body-font Latin art fitted into the narrow cell, not a pitch fix.
+- The JP base carries the same bytes at 0x80C57C (no gfx stage writes there) - the carrier's
+  ASCII-code entries are JP placeholders (JP narrow text is kana); repainting the ASCII
+  slices with body-font Latin art is the fix shape.
+- Next bounded step: disassemble the per-press staging writer + the consumer chain
+  0x40598-0x405DA to name the codec (LZ11 via tools/gbagfx.py lz is the first candidate)
+  and the index->palette map; then build the carrier-repaint gfx stage TSV, prove on a
+  scratch ROM with per-step shots + LLM vision per the "Rendered-text proof" rule
+  (docs/coding-standards.md). Do NOT repaint before the codec and cell geometry are named.
