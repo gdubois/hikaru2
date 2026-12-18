@@ -936,12 +936,13 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
 - REOPENED (2026-12-17, user playtest of v0.8.3; reproduced on the shipping build same day):
   two name bugs the round-8 passes 154/155 claimed closed are still visible. Repro = cold-boot
   key route + per-step frames + vision (the "VRAM is not a test" ruling):
-  (1) **Composer cursor stride**: on `tools/routes/name_entry_type.txt` the entered glyphs
-  advance at ~7 px pitch (slash columns x=132/139/146/153 for 1-4 chars) but the yellow
-  cursor circle's center advances +14 px per glyph (x=137/151/165/179 for 0-3 chars, span
-  measured f1150-f1240, `work/qa/name_reopen/`), so from the 2nd character the circle no
-  longer sits over the next glyph's slot and by the 4th it is at x~207 where the next slot
-  is x~160. Passes 154/155 re-laid the glyph pitch, not the cursor marker's advance.
+  (1) **Composer cursor stride**: **FIXED by pass 165** (2026-12-18). The cursor-x writer at
+  0x370FC computes x = 0x82 + 14n (wide pitch) while glyph slots step +7 px (narrow pitch).
+  Fix: hook the draw call at 0x0800BD26 to a cave at 0x0816AD50 that transforms
+  x' = (x >> 1) + 65 = 130 + 7n before the call. Proof: on-screen shots f1170/f1200/f1230
+  show cursor tracking with text progression. Files: patches/code_circletrack.tsv,
+  tools/circle_track.py, tests/test_circle_track.py (11 assertions). Suite green 576/12.
+  Entry: docs/passes/pass-165-*.md.
   (2) **Name glyph source**: the name record renders from a compressed glyph set on every
   surface - the entry pill shows ~3 px slashes, the confirm dialog body line (`Name: ...`)
   shows squashed slanted blobs (`work/qa/name_reopen_confirm_zoom.png`, f1440) - while the
