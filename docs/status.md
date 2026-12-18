@@ -1,6 +1,18 @@
 # Status
 
-## Resume here (2026-12-18: pass 171 CLOSED - dialogcode trampoline reverted with on-screen proof (box + pill intact, build byte-identical to nopatch), bug 2 narrowed to instruction level: printer/set path stages row glyphs from `code + stride*row` (code as base pointer) with copy-dst 63 B vs descriptor-src 4096 B stride disagreement, and the live glyph-record table at 0x0201C7A0 is ALL ZEROS at the proof frame so the pill's staged bytes are not staged through it; next slice = find the per-press staged-glyph writer (WRAM 0x020329B8 band) + string producer 0x08040DF0; pass 170's vision gate stands red on exactly bug 2 by design; v0.8.3 remains the published release - the next cut rides the user's go)
+## Resume here (2026-12-18: pass 173 - bug 2 (name pill render) fully diagnosed end-to-end and the fix DISPATCHED: the carrier slices are clean 6x12 2bpp Latin art (low nibble = left pixel), the narrow stager stages them 3 B/row into band 0x020329B8, and the pill blit is a raw DMA3 band copy in 8x8 8bpp wide-kana geometry (drawer 0x726C, mailbox 0x40000D4) - the 8 B DMA rows straddle the narrow rows = the striped "cramped font" the user sees; JP never types ASCII in the pill so the mismatch never surfaced there; subagent PillNarrowBlit owns the drawer-side narrow-blit surgery + scratch proof; pass 170's vision gate stands red on exactly bug 2 by design; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 173 (2026-12-18)**: bug 2 diagnosis closed (docs only + dispatch). Corrects two
+  pass-172 claims: the carrier is NOT JP-era placeholder art (offline decode of 0x41/0x42/
+  0x6F/0x57 at 6x12 2bpp low-nibble-first yields readable letters) and the "staged band is
+  zero" reads were 0-byte dump files (`--ramdump` rejects `:start:len`; gotcha logged).
+  Chain pinned: consumer 0x405C2 -> 0x41C60 param-3 -> 0x41CC2 -> stager 0x422C4 -> band
+  0x020329B8; pill blit = DMA3 row copy SAD=band+row<<12 / DAD=0x60000000+...<<6+row<<12
+  (read-WP pc 0x7330 lr 0x728D = busy-poll during the DMA controller's band read). JP band
+  at the same address = 8 B rows + cleanぬぬぬぬ pill; EN band = 3 B/row + striped bars.
+  Fix dispatched to subagent PillNarrowBlit (drawer-side narrow blit at 6 px pitch,
+  scratch proof + regression test); record in docs/re/name-entry-doubling.md §11.
+- **Pass 172 (2026-12-18)**: narrow-carrier forensics addendum (docs only, superseded in
+  part by 173): 36 B slice geometry, decode-not-raw-blit, body cell is 8-class.
 - **Pass 171 (2026-12-18, closed)**: dialogcode trampoline REVERTED (TSV to
   `docs/re/rejected/code_dialogcode.tsv` with REJECTED header; build.py at HEAD - the
   row was uncommitted debris; rebuild byte-identical to nopatch sha1 6d9868ce...).

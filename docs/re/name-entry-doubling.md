@@ -1013,3 +1013,43 @@ session (all black-box, mGBA + paint/decode on a scratch copy; no ROM change):
   and the index->palette map; then build the carrier-repaint gfx stage TSV, prove on a
   scratch ROM with per-step shots + LLM vision per the "Rendered-text proof" rule
   (docs/coding-standards.md). Do NOT repaint before the codec and cell geometry are named.
+
+## 11. Pass 173 addendum (2026-12-18): the mismatch is the BLIT geometry, not the art; drawer fix dispatched
+§10's two live conclusions are corrected, and the bug is fully pinned end-to-end.
+- **The carrier slices are clean Latin body-font art, not JP placeholders.** The slice format
+  is 6 px x 12 rows, 2 px/byte, **low nibble = left pixel**, 3 B/row (= 36 B, stride-exact).
+  Decoded offline: 0x41 'A', 0x42 'B', 0x6F 'o' and 0x57 'W' all come out readable in the
+  6x12 cell. §10's "stripes that match the pill mark" was a high-nibble-first decode
+  artifact; §10's "JP-era placeholder entries" claim is withdrawn.
+- **The empty-band conclusions were tool artifacts.** `tools/mgba_run.py --ramdump` takes a
+  BARE region name only (`FRAME:wram=out.bin`); a `:start:len` suffix reaches
+  `region_bytes()` and throws after the 0-byte file is opened, so every "band is zero"
+  read this session's first half were empty files. `--dump` writes at run end, not
+  frame-synced. Frame-synced sub-ranges = whole-region `--ramdump` + offline slicing
+  (gotcha logged in docs/skill-gotchas.md).
+- **The chain, pinned.** Narrow consumer `0x405C2`: record {w=6 @+4, h=12 @+6, slice ptr
+  @+8, param 3 @+0xc} -> `0x41C60` jump-table param-3 handler `0x41CC2` -> stager
+  `0x422C4` (bit loop `0x42374-0x423AC`: byte = slice + rowstride + (x>>1), even x = low
+  nibble) -> staged band EWRAM `0x02031220 + 0x1798 = 0x020329B8` (intermediate
+  `+0xF88 = 0x020321A8`). Narrow glyphs stage as 12 rows x 3 B art; wide kana (code >
+  0xFF, `0x405A2` record 12x12) stage as 8 B rows.
+- **The pill blit is a raw DMA3 band copy in wide geometry.** Drawer `0x726C` (reached
+  indirectly - a capstone bl-scan of the whole ROM finds no direct call site) programs
+  DMA3 through the `0x40000D4` mailbox (SAD@+0, DAD@+4, LEN@+8) in the row loop
+  `0x72E4-0x7340`: SAD = band + row<<12, DAD = `0x60000000 + (arg1+arg3)<<6 + row<<12`.
+  Read watchpoint (`tools/ramwp.py --type read` on 0x020329B8 at the press frames) hits at
+  pc `0x7330` lr `0x728D` = the DMA busy-poll while the DMA controller reads the band.
+  JP ROM's band at the same address shows 8 B rows and the JP pill rendersぬぬぬぬ clean
+  (f1250 shot); the English band holds 3 B/row narrow art and the pill shows 6 striped
+  bars (f1356 shot, `work/qa/mgba/`). The 8 B DMA rows straddle the narrow glyph rows =
+  the user's "cramped / wrong font / not narrow". JP never types ASCII in the pill, so
+  the mismatch never surfaced there.
+- **Fix shape:** drawer-side narrow blit at 6 px pitch (CPU blit of the staged narrow rows,
+  or restage into a narrow layout the existing copy consumes) - art and carrier stay as
+  they are. Dispatched 2026-12-18 as subagent PillNarrowBlit with scratch-ROM proof
+  acceptance (per-step shots + LLM vision, save/reload leg, regression test); the
+  coordinator owns build/battery/BPS.
+- **Reusable probes from this pass:** whole-wram frame-synced dump + offline band sweep for
+  "who owns this RAM" (`--ramdump F:wram=out.bin`, slice at 0x2000000 base); `ramwp --type
+  read` names DMA-source owners even when the read is the DMA controller's; JP-vs-EN band
+  comparison at the same address discriminates staged formats.

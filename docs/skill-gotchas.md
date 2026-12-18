@@ -111,3 +111,11 @@
   table bytes (file offset 0xE2246C: zero vs `40812000...`) before trusting a "patched"
   shot; run 20's first sweep ran the plain file and read its base-identical frames as
   evidence of "no effect" (hikaru2 pass 147).
+- platform-gba: `tools/mgba_run.py --ramdump` accepts a BARE region name only
+  (`FRAME:wram=out.bin`); a `:start:len` suffix reaches `region_bytes()` and raises AFTER
+  the 0-byte output file is opened - the run dies mid-ramdump and every later spec in the
+  same call never runs. The surviving 0-byte file reads as "all-zero memory" and has
+  already produced wrong RE conclusions once (hikaru2 pass 173: "the staged band is zero
+  at every frame"). `--dump REGION:start:len` writes at RUN END, not frame-synced. For a
+  frame-synced sub-range: whole-region `--ramdump F:wram=out.bin` + slice offline, and
+  `ls -la` the dump before concluding anything is zero.
