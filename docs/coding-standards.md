@@ -40,6 +40,11 @@ calls the reviewer makes. Nothing here is a style preference the suite does not 
   missing a vision read for any step shot is bounced as Important (the "trigger claim without a cold run"
   finding, extended to text) and never approved. The pair sheet of "The patch is the product" remains the
   graphics-stage counterpart; a pass that redraws art and rewrites text must satisfy both.
+- **Unbypassable vision gate** (AGENTS.md ruling, 2026-12-18). Every flagged screen - `docs/re/vision-screens.tsv`
+  - must carry a PASS LLM-vision verdict per build before the change ships: `tools/vision_qa.py gate` exits 1 on
+  any missing, stale (built against another ROM sha) or failed row. Code tests cover insertion and coverage;
+  they never close a rendered-text claim in place of the vision read, and the gate reads verdicts only from
+  `work/qa/vision/results.tsv`, whose rows carry model + provenance.
 
 ## Python under `tools/`
 

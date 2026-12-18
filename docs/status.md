@@ -1222,3 +1222,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-164-2026-12-17-the-cursorstride-nop-kills-name-entry-input-stage-reverted-quarantined-pinned-the-cursor-position-complaint-re-opens-open.md
 - docs/passes/pass-165-2026-12-18-the-circle-cursor-tracks-the-narrow-pitch-round-8-bug-1-fixed-consumer-side.md
 - docs/passes/pass-166-2026-12-18-the-name-glyph-source-hunt-exhausts-static-carrier-mapping-withdraws-the-pass-139-art-claim-and-corrects-the-fill-dst-recipe.md
+- docs/passes/pass-169-2026-12-18-the-unbypassable-vision-gate-lands-as-tooling-and-the-inventory-loses-its-mid-animation-frames.md
