@@ -1,4 +1,4 @@
-# Pass 174 - the name pill restages narrow ASCII at 6 px pitch
+## Pass 174 (2026-12-18): the-name-pill-restages-narrow-ascii-at-six-p-pitch
 
 ## What broke
 
