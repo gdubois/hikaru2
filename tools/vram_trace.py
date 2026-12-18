@@ -98,8 +98,9 @@ def main():
         if now == want and before != want:
             code = rom[pc:pc + 4] if pc < len(rom) else b""
             ins = next(dis.disasm(code, pc), None)
-            print("STORE at step %d: %06X %s" % (
-                step, pc, "%s %s" % (ins.mnemonic, ins.op_str) if ins else "?"))
+            print("STORE at step %d: %08X %s" % (
+                step, core.cpu.pc & 0xFFFFFFFF,
+                "%s %s" % (ins.mnemonic, ins.op_str) if ins else "?"))
             seen, uniq = set(), []
             for p in reversed(pcs[-a.context:]):
                 if p not in seen:

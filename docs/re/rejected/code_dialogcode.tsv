@@ -1,0 +1,45 @@
+# REJECTED (pass 171, 2026-12-18): the 0x40594 trampoline empties the confirm dialog box.
+# Three cave forms proved it on-screen (route name_alnum_confirm, shots f1660/f1700):
+#   var1 (scan+rewrite, immediate bug), var2 (mechanism-only: ldrh/cmp/ldr/bx), v4 (scan+rewrite+writeback).
+# var2 is logically identical to nopatch at the site yet the box renders EMPTY (label gone)
+# and var2 == build pixel-identical at every frame: the trampoline mechanism itself is the poison,
+# not the scan or the rewrite. Same verdict class as pass 141 (hook path is poison; every
+# trampoline form diverges). The narrow name is delivered by the shipped queue hook
+# (code_queuehook.tsv, pass 148/150/154) + name pitch (code_namepitch.tsv, pass 155); the
+# bug-2 residual (glyph art = bars/zigzags) lives in the DMA fill SOURCE (pass 166 recipe a),
+# not at this site. Do not re-add to build.py without a cold-boot proof of the confirm box.
+# pass 165: the dialog composer's layout loop (0x40584) reads each queue record's
+# code16 at 0x40594 and branches on it: codes <= 0xFF take the narrow path at
+# 0x405C2 (6 px pitch, narrow atlas), codes > 0xFF take the wide path (12 px
+# pitch, wide art). The player name arrives as SJIS full-width (e.g. W = 0x8276),
+# so the loop lays it out wide - the pass-155 pitch trampolines halved the advance
+# but left the wide codes, which is why the name rendered as overlapping bars at
+# narrow pitch (round-8 bug 2, save states name_render.ss0 / wrong_rendering.ss0).
+# The queue hook (code_queuehook.tsv) remaps the pill queue at fill time; the
+# dialog queue (0x2FA70, printer instance +0xA40) is filled directly by the
+# composer (ramwp write-watch 2026-12-18: pc 0x080405F2 counter, 0x0800A4D4
+# memcpy - never through the hooked producer 0x08040DF0), so the pill-only
+# remap never reaches it. Fix: trampoline the loop's first compare (0x40596,
+# 2 halfwords: cmp r0,r9 / beq 0x405EA) to a cave at 0x0816ACE0 - the next
+# zero halfword after the 88-byte queue cave in the proven 392 B run at
+# 0x0816AC86, inside the +/-2 MB Thumb BL range. The cave scans the game's
+# internal full-width->ASCII table (0x08E2246C, the same 78-pair table the
+# queue cave consults) with the code in r0; on a key hit it swaps in the ASCII
+# value, rewrites the record's code16 in place (strh r0,[r5] - the narrow
+# path re-reads [r5] at 0x405D0 for the glyph offset, so a register-only
+# remap would push a garbage glyph pointer; same rewrite the queue hook does
+# for the pill queue), restores the original compare (cmp r0,r9) and returns
+# through the pool word to the untouched beq at 0x40598, so the remapped
+# code falls into the loop's own narrow path: 6 px pitch, narrow art, cursor. Codes
+# with no table key (kana, punctuation) keep the wide path unchanged.
+# The trampoline window is 0x40594-0x40597 (ldrh r0,[r5] + cmp r0,r9), not
+# 0x40596: a 4-byte BL there would eat the beq halfword at 0x40598, so the
+# cave re-executes the code load itself and the beq stays in place.
+# Register contract at the site: r0 = code (in/out), r9 = 0x8140 read-only,
+# r1/r2/r3 dead across 0x40584-0x4059C (r1 last used at 0x40582, r2/r3 first
+# set at 0x405AE/0x405B6). Cave is 36 bytes: 26 code + 2 pad + 2 pool words
+# (TABLE, return address 0x40599). Disassembly: 0x40584-0x405A0 (loop head),
+# 0x405EA-0x405F2 (record counter), ramwp watchpoints on 0x2FA70 at f1626-1660.
+# RE: docs/re/name-entry-doubling.md (dialog-composer section).
+263572	28884845	2af1a4fb
+1486048	000000000000000000000000000000000000000000000000000000000000000000000000	288806490a88002a03d0824204d1488828804845024b18470431f3e76c24e20899050400

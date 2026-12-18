@@ -1,6 +1,21 @@
 # Status
 
-## Resume here (2026-12-18: pass 170 complete - the vision inventory re-rooted to proven settled frames (story row off the stale campaign_story map onto campaign_tutorial 4835/4900; tutorial 18100; quiz split into three single-surface rows; endgame one settled frame), all 12 rows re-driven on the current build and session-judged: 38 true / 3 false, the three false being bug 2 (name glyph source, OPEN) - the gate is red on exactly those by design; write_results int/str frame merge fixed + regression test; bug 2 forensics continues under Bug2Re; v0.8.3 remains the published release - the next cut rides the user's go)
+## Resume here (2026-12-18: pass 171 CLOSED - dialogcode trampoline reverted with on-screen proof (box + pill intact, build byte-identical to nopatch), bug 2 narrowed to instruction level: printer/set path stages row glyphs from `code + stride*row` (code as base pointer) with copy-dst 63 B vs descriptor-src 4096 B stride disagreement, and the live glyph-record table at 0x0201C7A0 is ALL ZEROS at the proof frame so the pill's staged bytes are not staged through it; next slice = find the per-press staged-glyph writer (WRAM 0x020329B8 band) + string producer 0x08040DF0; pass 170's vision gate stands red on exactly bug 2 by design; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 171 (2026-12-18, closed)**: dialogcode trampoline REVERTED (TSV to
+  `docs/re/rejected/code_dialogcode.tsv` with REJECTED header; build.py at HEAD - the
+  row was uncommitted debris; rebuild byte-identical to nopatch sha1 6d9868ce...).
+  Proof: name_entry_type_late f1500/f1660/f1700 - pill six narrow marks + caret, confirm
+  box full (label + name + typewriter); trampoline var2 had rendered the box empty and
+  var2 == build pixel-identical => mechanism poison (pass 141/164 class). Bug 2 forensics:
+  caller 0x080048E4 clean (record = table 0x0201C7A0 + 28*code; fields 0x16/0x18/0x1A/
+  0x1E; printer 0x0800726C); printer frame [sp+0x84]=rec1E, [sp+0x88]=code; set path
+  0x08007358 copies 63 B/row from `code + 64*row` into stack then descriptors src =
+  sp+4096*row (stride disagreement); wide path row src = code+4096*row - code used as
+  base pointer in BOTH paths; recipe (a) invalid (no bl into 0x0800728C, garbage decode);
+  A094 chain live-resolved: base_narrow = 0x0880C57C confirmed; uniform paint of the 'W'
+  slice gives thin bars + wide diff => blit not a uniform cell blit; record table live
+  ALL ZEROS at f1500 => pill bytes not staged through the record table. The two
+  mid-pass agents (NametailRE/PokeBox) died without results; slices re-queued below.
 - **Pass 170 (2026-12-18)**: vision-inventory row repair + re-drive + judge bridge.
   Four rows shot frames that no longer show their surface on the current build:
   campaign_story f5150-5450 is the name composer now (stale map) -> story row re-rooted
@@ -971,9 +986,25 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   "art present" claim was count-only and is withdrawn. Next-run recipe in
   docs/passes/pass-166-*.md: (a) caller-boundary disasm past the literal pool, (b)
   corrected per-press VRAM diff windows as analysis (never closure), (c) geometry
-  decides repaint-vs-repoint.
+  decides repaint-vs-repoint. Pass 171 (PokeBox, black-box, 14 runs): the input is the
+  source stack EWRAM 0x0202A9AE+2n (wide-code u16 pairs; W = 82 76); the queue
+  0x0202FFB8 and the staged band 0x020329D8+ are derived from ONE sample at settle
+  ~f1492-94 (post-settle pokes invisible). Art follows the source code per slot
+  (stack pokes to A-F render legible on pill AND dialog). Trigger map: {W x6} garbles
+  every surface; {A x6}, {A,B,C,D,E,W}, {A,W,W,W,W,W}, {W,A,A,A,A,W}, {A,A,A,W,W,A}
+  all legible - six-of-a-kind killed, the trigger is W-specific. Bad band rows carry
+  triple-repeat nibbles (90 97 97 00 / 07 79 79 79 / 08 89 89 89), good rows vary per
+  pixel. Per-glyph W lookup proven functional (mixed runs legible) - the broken path is
+  a W-indexed/W-value-dependent fetch taken only on the all-W settled name. Work product:
+  work/bug2b/pokebox/findings.md. NametailRE (static tail) running on the same facts.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
-  (route + step shots + vision read).
+  (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
+  LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
+  byte decodes are triage and forensics only, never closure, and code tests complement
+  but never replace the vision read. Post-fix proof = cold boot + key route +
+  per-step frames + an LLM vision read of every step shot on every surface that shows
+  the name (typing pill, confirm dialog, story-bubble expansion, file select, rank
+  record), then the gate green on the bug-2 rows on a current-build verdict.
   Pass 164 (2026-12-17): the pass-163 cursorstride NOP shipped against (1) is REVERTED -
   it kills name-entry keyboard input (pass-164 entry, bisect evidence); (1) stays open,
   now with the producer measured (circle x writer 0x370FC: 130+14n; glyph slots step 7n)
@@ -1236,3 +1267,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-166-2026-12-18-the-name-glyph-source-hunt-exhausts-static-carrier-mapping-withdraws-the-pass-139-art-claim-and-corrects-the-fill-dst-recipe.md
 - docs/passes/pass-169-2026-12-18-the-unbypassable-vision-gate-lands-as-tooling-and-the-inventory-loses-its-mid-animation-frames.md
 - docs/passes/pass-170-2026-12-18-the-vision-inventory-loses-its-stale-frame-maps-one-surface-per-row-and-the-gate-re-drives-red-only-on-bug-2.md
+- docs/passes/pass-171-2026-12-18-the-dialogcode-trampoline-is-reverted-and-the-name-glyph-set-path-uses-the-code-as-its-row-base.md
