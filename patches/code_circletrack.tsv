@@ -1,0 +1,4 @@
+# code_circletrack.tsv - pass 165: cursor-x pitch fix (14px -> 7px)
+# hook 0x0800BD26: bl 0x8600 -> bl cave; cave transforms x then calls draw
+48422	fcf76bfc	5ff113f8
+1486160	000000000000000000000000000000000000	00b50868400841300860a8689df650fc00bd

@@ -32,7 +32,7 @@ g25 | free-play opponent-select board: the win/draw counter labels beside each p
 g26 | free-play match: the nigiri parity pill during the black/white animation (f3300-f3750) | OBJ tile art | raw 4bpp tiles blitted verbatim into OBJ VRAM 0x17300, no container | 奇数 | ODD | OBJ pal 14 (0x3C0): ink 1 white, body 6 pill green, antialias 2/4/5 | pill ring x10-38 y139-153; repainted interior x12-35 y141-151 | patches/gfx_matchpill.tsv | 0xB6D29C+0x80,0xB6D45C+0x80 | painted
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 
-## shipped (17)
+## shipped (18)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -53,6 +53,7 @@ e10 | name entry: the typed run and caret inside the name pill | engine code pat
 e11 | name entry: the typed run renders NARROW body art in the pill (queue code remap) | engine code patch | - | - | - | - | - | patches/code_queuehook.tsv | * | shipped
 e12 | name entry: the 7th full-width glyph press is rejected - the pill matches the recorded name | engine code patch | - | - | - | - | - | patches/code_nameguard.tsv | * | shipped
 e13 | name entry/confirm dialog: the wide name chars lay out at the narrow body pitch - the dialogue double-width is gone | engine code patch | - | - | - | - | - | patches/code_namepitch.tsv | * | shipped
+e14 | name entry: the flashing circle cursor tracks the narrow glyph pitch (14px -> 7px) | engine code patch | - | - | - | - | consumer bl 0x0800BD26 hooks to cave 0x0816AD50; cave halves x (>>1)+65 before the draw call | patches/code_circletrack.tsv | * | shipped
 
 ## nothing (3)
 
