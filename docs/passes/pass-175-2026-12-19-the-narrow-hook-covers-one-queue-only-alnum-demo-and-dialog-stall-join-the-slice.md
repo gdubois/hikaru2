@@ -1,4 +1,4 @@
-# Pass 175 (2026-12-19): the narrow hook covers one queue only - alnum, demo and a dialog stall join the slice
+## Pass 175 (2026-12-19): the-narrow-hook-covers-one-queue-only-alnum-demo-and-dialog-stall-join-the-slice
 
 ## What happened
 Pass 174 landed the drawer-side narrow restage (hook at 0x405C2, cave, carrier slices) and
