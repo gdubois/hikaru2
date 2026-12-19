@@ -1,6 +1,20 @@
 # Status
 
 ## Resume here (2026-12-19: pass 193 - the free-tail-cave slot stops under the new stop clause: the composite-writer chain (pack from the rec/P source window, maskA[s44] & maskB[sl], per-nibble tone add v = 3*rec[0x12]+6, additive store) replays 15 of 27 JP band stores bit-exact, the EWRAM r3 dump proves r3 at store time is a scratch register and not the read pointer, and the residual 12 stores split into a mask-edge family and an additive-fire family that no tested hypothesis (maskB index sl vs sl-1, additive gated on old dst) closes; no cave authored, no build, no surface proof. The pinned band layout and the pass-191 7 px sliced-advance fingerprint stand; any retarget must start from the sim harness and dumps, not from a live r3 read.)
+- **Pass 192 (2026-12-19)**: the vision gate gains its video channel and the whole inventory is
+  re-adjudicated on the current build. `tools/vclip.py` clips a route frame range to mp4 (ffmpeg
+  bundle in `work/venv`, imageio-ffmpeg) and decimates it to a frame sequence (`seq_cmd`, ffmpeg 9
+  `-fps_mode passthrough`); inventory rows take an optional 7th column `F0-F1[@step]`; `drive`
+  records clip + sequence onto the manifest row, `judge` reads the sequence as multiple images in
+  order (the temporal proof stills cannot give), `gate` requires the `v<f0>` verdicts like the
+  stills. `name_entry_pill` declares `1100-1300@25`: the sequence proves the pass-165 cursor-stride
+  fix holds temporally - the circle steps ~7 px per glyph (narrow pitch) and sits immediately after
+  the last typed glyph, i.e. at the slot where the next character appears. All 12 inventory rows
+  re-driven cold on the current build; 33 session-judge verdicts bridged through
+  `record --answers` (provenance `omp-judge`). Gate is green except the four glyph-source FAILs
+  (`name_entry_pill` f1220/f1300/v1100, `name_confirm_dialog` f1700) - defect 2 open per pass 193;
+  the ship gate stays red until that fix lands and the verdicts are re-run. Entry: the pass-192
+  file.
 - **Pass 193 (2026-12-19)**: defect 2 stops a fourth time, under the stop clause Main attached to
   the free-tail-cave slot. Step 1 landed `tools/glyphsrc.py --r3dump LEN` (hexdump of r3 at every
   hit; argparse + live-line tests in tests/test_wp_harness.py) and re-ran the JP name_commit route
