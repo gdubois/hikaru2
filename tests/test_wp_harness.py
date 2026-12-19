@@ -113,3 +113,67 @@ def test_sanity_watchpoint_on_the_live_queue_reports_hits():
         assert "armed" in r.stdout, r.stdout
         assert _hits(r.stdout) > 0, \
             "%s: 0 hits on a provably-live address - the attach is dead" % tool
+
+
+def test_glyphsrc_advertises_the_pc_only_option():
+    # pass 195 gate 2: --pc-only emits the detail dump for hits at one pc only
+    # (the pc/addr counters still total every hit), so a stager-entry sweep
+    # spends its --max budget on the target pc instead of hot-loop noise.
+    r = _run(GLYPHSRC, "--help")
+    assert r.returncode == 0, r.stderr
+    assert "--pc-only" in r.stdout, r.stdout
+
+
+@pytest.mark.skipif(not os.path.exists(ROM), reason="base ROM not in this checkout")
+def test_glyphsrc_pc_only_filters_the_detail_dump_to_one_pc():
+    # Two runs on the live queue window (pass 195 gate 2): first harvests a
+    # firing pc from a HIT line, second asks --pc-only for it. Only that pc's
+    # detail blocks may print - the filter sits right after the counters, so
+    # non-matching hits are still counted but spend no --max and dump nothing.
+    first = _run(GLYPHSRC, ROM, "--route", ROUTE, "--from", "1200", "--frames", "1500",
+                 "--addr", "0x0202FFB8", "--max", "5")
+    assert first.returncode == 0, first.stderr
+    pcs = [l.split("pc=")[1].split()[0] for l in first.stdout.splitlines()
+           if l.startswith("HIT ")]
+    assert pcs, first.stdout
+    pc_arg = "0x" + pcs[0]
+    r = _run(GLYPHSRC, ROM, "--route", ROUTE, "--from", "1200", "--frames", "1500",
+             "--addr", "0x0202FFB8", "--max", "20", "--pc-only", pc_arg)
+    assert r.returncode == 0, r.stderr
+    detail = [l.split("pc=")[1].split()[0] for l in r.stdout.splitlines()
+              if l.startswith("HIT ")]
+    assert detail, r.stdout  # the harvested pc must fire again
+    assert all(p == pcs[0] for p in detail), r.stdout  # filtered to the one pc
+    assert ("--pc-only %s" % pc_arg) in r.stdout, r.stdout  # summary line
+
+
+def test_sim_chain_census_pins_the_refire_rule(tmp_path):
+    # pass 195 gate 1: the JP band census is 36 composite stores = 24 initial-
+    # pass + 12 re-staging. A re-fire reads old = the initial pass's new value
+    # (additive chain), NOT gated on old being non-zero and NOT always an
+    # identical rewrite. census() accepts a rule-obeying re-staging and rejects
+    # a re-fire whose old diverges from the initial pass's new.
+    sim = os.path.join(ROOT, "tools", "sim_chain.py")
+    good = tmp_path / "good.log"
+    # 0x020329DC = BAND+4 (initial only); 0x020329FC = BAND+36 (re-staged,
+    # re-fire old == initial new == 0x22222222, an identical rewrite).
+    good.write_text(
+        "HIT 1 f=1167 pc=08042C0A lr=08041CF3 addr=020329DC old=00000000 new=11111111 access=1\n"
+        "HIT 2 f=1167 pc=08042C0A lr=08041CF3 addr=020329FC old=00000000 new=22222222 access=1\n"
+        "HIT 3 f=1167 pc=08042C0A lr=08041CF3 addr=020329FC old=22222222 new=22222222 access=1\n",
+        encoding="utf-8")
+    r = _run(sim, str(good), "--census")
+    assert r.returncode == 0, r.stderr
+    assert "3 composite stores = 2 initial-pass + 1 re-staging" in r.stdout
+    assert "re-fire rule (re-fire old == initial new): 1/1 words" in r.stdout
+
+    bad = tmp_path / "bad.log"
+    # same re-staged word, but the re-fire's old (0xDEADBEEF) diverges from the
+    # initial pass's new (0x22222222): the additive-chain rule is violated.
+    bad.write_text(
+        "HIT 1 f=1167 pc=08042C0A lr=08041CF3 addr=020329FC old=00000000 new=22222222 access=1\n"
+        "HIT 2 f=1167 pc=08042C0A lr=08041CF3 addr=020329FC old=DEADBEEF new=22222222 access=1\n",
+        encoding="utf-8")
+    r = _run(sim, str(bad), "--census")
+    assert r.returncode == 0, r.stderr
+    assert "re-fire rule (re-fire old == initial new): 0/1 words" in r.stdout

@@ -67,6 +67,10 @@ def main():
     ap.add_argument("--pc-show", metavar="HEX",
                     help="summary line with the hit count for exactly this pc "
                         "(hex); the top-12 table hides rare pcs under hot noise")
+    ap.add_argument("--pc-only", metavar="HEX",
+                    help="only emit detail blocks for hits at exactly this pc "
+                        "(hex); every hit still counts in the totals, and the "
+                        "--max budget applies to emitted blocks only")
     ap.add_argument("--r3dump", type=int, default=0, metavar="LEN",
                     help="at each hit, hexdump LEN bytes at r3 (the live read pointer "
                          "of the composite writer, EWRAM art row + pad window)")
@@ -125,8 +129,10 @@ def main():
     slots = [int(x, 16) for x in a.slots.split(",") if x.strip()]
 
     hits = [0]
+    shown = [0]
     per_pc = collections.Counter()
     per_addr = collections.Counter()
+    pc_only = int(a.pc_only, 16) if a.pc_only else None
 
     def entered(dbg, reason, info):
         pc = core.cpu.pc
@@ -135,10 +141,13 @@ def main():
         per_pc[pc] += 1
         per_addr[info.address] += 1
         hits[0] += 1
-        if hits[0] > a.max:
+        if pc_only is not None and pc != pc_only:
+            return  # counted in the totals; no detail block, no --max spend
+        shown[0] += 1
+        if shown[0] > a.max:
             return
         print("HIT %-3d f=%-6d pc=%08X lr=%08X addr=%08X old=%08X new=%08X access=%d"
-              % (hits[0], core.frame_counter, pc, lr, info.address,
+              % (shown[0], core.frame_counter, pc, lr, info.address,
                  info.type.wp.oldValue, info.type.wp.newValue,
                  info.type.wp.accessType), flush=True)
         # libmgba gprs come back as signed c_int; mask to u32 so high-bit-set
@@ -245,6 +254,8 @@ def main():
             frame += 1
         core.set_keys(raw=0)
     print("ran %d frames, %d hits (%s)" % (frame, hits[0], a.type))
+    if pc_only is not None:
+        print("  --pc-only %s: %d detail block(s) emitted" % (a.pc_only, shown[0]))
     for ad, n in sorted(per_addr.items()):
         print("  addr %08X x%d" % (ad, n))
     if a.pc_show:

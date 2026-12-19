@@ -1,26 +1,37 @@
-"""Composite-writer chain simulator over a glyphsrc probe log (pass 192;
-converged 36/36 in pass 194 - the pass-193 "residual families" were slot-
-regex artifacts: SL lacked \s+, so s44 always read 0).
+"""Composite-writer chain simulator over a glyphsrc probe log.
 
-Run against a probe log (tools/glyphsrc.py --src --r3dump), e.g.
-work/p192/jp2_glyphsrc.log (scratch): python tools/sim_chain.py <log>.
+Converged 36/36 on the JP band census (work/p192/jp2_glyphsrc.log): the
+pass-193 "residual families" were slot-regex artifacts (the SL regex was too
+strict, so s44 always read 0), and the pass-194 "27 stores" was a census
+undercount (the reg regex dropped 9 of 36; glyphsrc now masks gprs to u32).
 
-Parses the per-hit blocks of a glyphsrc run (--src --r3dump) and replays the
-0x08042B6C-0x08042C0A synthesis chain per stager store (pc=08042C0A):
+Run against a probe log (tools/glyphsrc.py --src --r3dump):
+    python tools/sim_chain.py <log>            # hypothesis matrix
+    python tools/sim_chain.py <log> --census   # + first-fire/re-fire split
+
+Replays the 0x08042B6C-0x08042C0A synthesis chain per stager store
+(pc=08042C0A):
 
     pack  = s60 ? u32le(b[0:4]) : (u32le(b[0:4]) >> 4) | b[4] << 28
     w     = pack & maskA[s44] & maskB[sl]          # s44 = [sp+0x44], sl = r10
-    w    += (3*x+6) << 4*(s44+i)  for every masked-ink nibble i, x = i16[rec+0x12]
+    tone  = native loop 0x08042BEA-0x08042BFE: w += v << 4k for each masked
+            ink nibble k (gate tbl[k] & w, addend v << 4k, same index k)
     new   = old + w
 
 `b` is the source window (6 B) the probe reconstructed as src = P + delta with
 P = u32[rec+8] (the r3 register at the store PC is a scratch value, NOT the
-read pointer - measured; see pass 192). The hypothesis matrix at the bottom
-sweeps the two residual-edge models (maskB index, additive gate on old dst)
-that did NOT converge the last 12 of 27 JP band stores; result: stop clause.
+read pointer - measured; see pass 192).
+
+--census splits the 36 stores into the initial pass (24 stores, offsets
+4..28/36..80/96..112, all from a zero dst) and the re-staging pass (12
+stores, offsets 36-60 + 96-112, which rewrite the initial pass's output). The
+re-fire rule is pinned: a re-fire reads old = the initial pass's new value
+(additive chain), is NOT gated on old being non-zero (offsets 36/40 re-stage
+from old=0), and is NOT always identical (offsets 52/56 add top-nibble ink).
 """
 import re
 import sys
+from collections import OrderedDict
 
 HIT = re.compile(r"HIT (\d+)\s+f=\d+\s+pc=([0-9A-F]+) lr=[0-9A-F]+ addr=([0-9A-F]+) "
                  r"old=([0-9A-F]+) new=([0-9A-F]+)")
@@ -104,10 +115,55 @@ def simulate(h, mb_index=lambda s: s, gate_old=False):
     return (h["old"] + w) & 0xFFFFFFFF
 
 
+BAND = 0x020329D8
+
+
+def census(hits):
+    """Split the composite census into the initial pass and the re-staging
+    pass and pin the first-fire/re-fire rule (pass 195 gate 1).
+
+    hits: composite stores (pc=08042C0A) in log order. The initial pass
+    writes each band word once from a zero dst; the re-staging pass then
+    rewrites a fixed subset (offsets 36-60 + 96-112) reading the initial
+    pass's output as `old` (additive chain). A re-fire is therefore NOT gated
+    on the native old dst being non-zero (offsets 36/40 re-stage from old=0)
+    and is NOT always an identical rewrite (offsets 52/56 add top-nibble
+    ink). Returns True when every re-fire obeys old == initial new.
+    """
+    byaddr = OrderedDict()
+    for h in hits:
+        byaddr.setdefault(h["addr"], []).append(h)
+    initial = sorted((a - BAND, hs[0]) for a, hs in byaddr.items())
+    restaged = sorted((a - BAND, hs) for a, hs in byaddr.items() if len(hs) > 1)
+    print("census: %d composite stores = %d initial-pass + %d re-staging"
+          % (len(hits), len(byaddr), len(restaged)))
+    print("  initial-pass offsets (%2d): %s"
+          % (len(initial), " ".join(str(o) for o, _ in initial)))
+    print("  re-staging offsets  (%2d): %s"
+          % (len(restaged), " ".join(str(o) for o, _ in restaged)))
+    rule = sum(1 for _, hs in restaged
+               if all(h["old"] == hs[0]["new"] for h in hs[1:]))
+    ident = add = 0
+    for _, hs in restaged:
+        for h in hs[1:]:
+            if h["new"] == hs[0]["new"]:
+                ident += 1
+            else:
+                add += 1
+    print("  re-fire rule (re-fire old == initial new): %d/%d words"
+          % (rule, len(restaged)))
+    print("  re-fire outcome: %d identical (w=0), %d additive (w!=0)"
+          % (ident, add))
+    return rule == len(restaged)
+
+
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else "jp2_glyphsrc.log"
-    hits = [h for h in parse(path)
-            if h["pc"] == "08042C0A" and h["regs"] and h["sb"]]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    path = args[0] if args else "jp2_glyphsrc.log"
+    comp = [h for h in parse(path) if h["pc"] == "08042C0A"]
+    if "--census" in sys.argv:
+        census(comp)
+    hits = [h for h in comp if h["regs"] and h["sb"]]
     for name, mb, gate in [("mb=sl", lambda s: s, False),
                            ("mb=sl-1", lambda s: s - 1, False),
                            ("mb=sl gate_old", lambda s: s, True),
