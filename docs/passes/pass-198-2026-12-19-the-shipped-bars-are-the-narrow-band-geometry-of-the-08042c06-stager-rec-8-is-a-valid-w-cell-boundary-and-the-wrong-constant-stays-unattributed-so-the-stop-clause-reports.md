@@ -1,4 +1,4 @@
-## Pass 198 (2026-12-19): the shipped bars are the 08042c06 stager staging a mis-based rec-8 art window verbatim through the dma3 drawer and the rec-8 write site stays unattributed so the stop clause reports
+## Pass 198 (2026-12-19): the shipped bars are the narrow band geometry of the 08042c06 stager - rec-8 is a valid W-cell boundary - and the wrong constant stays unattributed so the stop clause reports
 
 ## What this pass was
 Defect-2 pill-geometry slot (work/p198/). Two jobs: (1) attribute the writer of the shipped pill
@@ -28,7 +28,12 @@ rec=03007DAC P=u32[rec+8]=0880D1B8 with rec+4 stride=3; line 22 dumps D1B8:
 23 00 23 23 00 23 23 00 23 23 23 23 23 23 23 23. Back-solving the window from the band words:
 row-1 needs art bytes [23,30,2x] at P+0..P+2 and row-4 needs [23,32,3x] at P+9..P+11; no 3 B/row
 or 6 B/row cell alignment at D1B8 produces those triples (the dump is not a clean glyph cell at
-either stride). So rec+8 points mid-region, not at a cell: the kind-1 leg's e11 queue cave
+either stride). Correction (re-run, same slot): rec+8 = 0x0880C57C + 36x0x57 is exactly the W-cell
+boundary and its bytes match the patched clean W (gfx_nameatlas_w.tsv) - rec+8 IS a valid cell;
+whether W is the right character hinges on the typed char's code, which stays unattributed. The
+bars are the stager's narrow band geometry: the EN band decodes as a tone-9 column running down
+consecutive rows (wram_en1700.bin @ 0x020329B8, rows 0x24-0x38, col 2 all 9) where JP stages
+varied glyph strokes from the same window form. So the kind-1 leg's e11 queue cave
 (0x43254, pass 154) remaps code16 0x8276->0x0057 and re-lays X but leaves rec+8 stale, and e15's
 cave (0x81BD850) re-bases the narrow carrier correctly but hooks 0x405C2, off the pill's running
 path (kind-1 leg 0x43252 -> producer 0x40DF0) - consistent with the bars persisting on the
