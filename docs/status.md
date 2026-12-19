@@ -1,6 +1,20 @@
 # Status
 
-## Resume here (2026-12-19: pass 186 - the name atlas decodes as the clean body font except a barcode W (direct ROM decode of 0x0880C57C+36*code, 6x12 2bpp low-nibble-left), but the composer pill distorts even the clean glyphs (all-A = compressed bars-with-hats); bug (2) splits into a W data defect + a narrow band-geometry defect; option A (repoint P) is engine-computed and a no-op on clean slices, option B (store-site cave) needs the unpinned band format - reported per clause 3; the all-A leg route lands; v0.8.3 remains the published release)
+## Resume here (2026-12-19: pass 187 - bug (2) defect 1 lands: the narrow atlas W slice (0x0880D1B8) repaints from a vertical barcode to a legible hand-authored 6x12 W (patches/gfx_nameatlas_w.tsv + build.py GFX_STAGES + text-index g28 + tests/test_gfx_nameatlas_w.py); defect 2 (the narrow band geometry, EN 4 B/row word vs JP 8 B/row clean, DMA blit copies flat in wide geometry) is measured and reported as NOT bounded to one store-site/band-write constant, so it stops per clause 3 and the pill still bars; no drawer/printer hook touched; WSL suite 599/12; v0.8.3 remains the published release)
+- **Pass 187 (2026-12-19)**: bug (2) defect 1 lands as a gfx stage. The narrow atlas (base
+  0x0880C57C, P=base+36*code, 6x12 2bpp low-nibble-left) decodes clean for all ASCII except W
+  (0x57 = barcode at 0x0880D1B8). Repaint = patches/gfx_nameatlas_w.tsv (one 36 B row, old =
+  barcode, new = hand-authored 6x12 W in the font's 2 px stroke convention; the 6 px cell can't
+  hold the 9 px proportional body W so this is the nearest legible variant, delta documented),
+  registered in build.py GFX_STAGES + docs/text-index.tsv row g28 (0x80D1B8+0x24) + md regen;
+  regression tests/test_gfx_nameatlas_w.py pins the barcode defect + the legible-W fix. Defect 2
+  measured on settled frames: JP clean path stages 8 B/pixel-row, EN narrow path stages one
+  4-byte word/pixel-row (store 0x08042C06 cursor +4/word) and the DMA3 blit copies the band flat
+  in wide geometry, so narrow rows mis-stride -> bars on every even glyph; not bounded to one
+  constant (needs re-staging 6 px art into the wide cell across the row loop), drawer-side is
+  off-limits (reverted x2), so reported + stopped per clause 3. Scratch all-A f1600/f1800: bars
+  persist (defect 2 open), keyboard clean, non-W glyphs untouched by the stage. WSL pytest 599
+  passed / 12 skipped. No build.py run, no build/ write, no push. Entry: the pass-187 file.
 - **Pass 186 (2026-12-19)**: the patch-design slot pass 185 deferred. Direct ROM decode of the narrow carrier (base 0x0880C57C, P=base+36*code, 6x12 2bpp low-nibble-left) shows a clean correct body font for all ASCII 0x20..0x7E EXCEPT W (0x57 = vertical barcode at 0x0880D1B8, unpatched original data); vision crops show the pill bars even the clean glyphs (all-A = compressed bars-with-hats, all-W = bars + magenta cap) while the keyboard renders the same font clean. Bug (2) splits: defect 1 = corrupt W slice data, defect 2 = narrow band packing/blit geometry distorting every glyph (pass 173's EN 3 B/row striped vs JP 8 B/row clean). Option A unavailable (P engine-computed in IWRAM; atlas already body font); option B not cleanly scoped (band format unpinned; pass 174/178/183 drawer-side attempts reverted). Reported per clause 3; leads: repaint the W slice + dump the all-A band to pin the narrow geometry. All-A leg route (tools/routes/name_alnum_all_a.txt) lands with frame map. Docs + route only; no TSV/build/push. Entry: the pass-186 file.
 - **Pass 185 (2026-12-19)**: WP harness root-caused and revived: every p184 "0 hits" reading
   was a never-armed watchpoint (--frames is the TOTAL run length; --from >= --frames or past
@@ -1406,3 +1420,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-184-2026-12-19-the-0x6debbc-reachability-verdict-the-reachable-quiz-draws-the-b-family-and-the-match-draws-start-banter-while-the-problem-course-tutor-feedback-stays-beyond-the-frontier.md
 - docs/passes/pass-185-2026-12-19-the-zero-hits-were-never-armed-not-a-dead-harness-the-band-writer-re-derived-as-the-composer-store-0x08042c06-reading-per-code-rom-art-slices.md
 - docs/passes/pass-186-2026-12-19-the-atlas-decodes-as-the-clean-body-font-except-a-barcode-w-but-the-pill-bars-even-clean-glyphs-bug-2-splits-into-a-data-defect-and-a-band-geometry-defect-both-options-unclean-reported-per-clause.md
+- docs/passes/pass-187-2026-12-19-the-atlas-w-slice-repaints-as-a-legible-6x12-w-and-the-narrow-band-geometry-is-reported-as-unbounded.md

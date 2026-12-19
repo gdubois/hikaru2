@@ -1,0 +1,10 @@
+# Repaint the narrow body-font atlas W slice (bug 2, defect 1).
+# The narrow atlas (base 0x0880C57C, per-code slice P = base + 36*code, 6x12 2bpp
+# low-nibble-left, 3 bytes/row over 12 rows) decodes as a CLEAN body font for every ASCII
+# 0x20..0x7E EXCEPT W: the slice at 0x0880D1B8 (code 0x57) still holds the unpatched
+# original data, a vertical barcode (@#@#@# columns), not a W. This row repaints those 36
+# bytes with a hand-authored 6x12 W built from the font's own stroke convention (2px tones
+# @/+) and the body-W topology (outer verticals + converging middle). The 6px cell cannot
+# hold the on-screen 9px proportional body W exactly, so this is the nearest legible W;
+# the delta is documented in docs/passes/ (pass 187).
+8442296	131313232323232323232323232323232323323222303202303202303202202202000000	230023230023230023232323232323232323303202303202002300002300000000000000

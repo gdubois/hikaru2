@@ -126,3 +126,7 @@
   known-hot address still reads 0 - the arm never happened). mgba_env.check_arm_window now
   fails loudly on `--from >= --frames` and on an arm frame past the route-plan end, in all
   armed probes; tests/test_wp_harness.py gates both the trap and a live sanity WP.
+- Narrow name atlas (hikaru2 bug 2): gfx stage TSV offsets are decimal FILE offsets, and the
+  atlas's GBA base 0x0880C57C is file offset 0x80C57C (subtract 0x08000000), so the W slice
+  (code 0x57, P = base + 36*code) is file offset 0x80D1B8 - indexing the ROM with the GBA
+  address reads the wrong bytes and "decodes" garbage. (pass 187)
