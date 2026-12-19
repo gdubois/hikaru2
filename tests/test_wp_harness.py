@@ -60,6 +60,34 @@ def test_glyphsrc_advertises_the_r3dump_option():
     assert "--r3dump" in r.stdout, r.stdout
 
 
+def test_glyphsrc_advertises_the_pc_show_option():
+    # pass 194: the top-12 pc table hides rare pcs under hot-loop noise (a
+    # 21-hit stager entry vances under 240k-hit IWRAM writes); --pc-show
+    # prints the exact count for one pc so a sweep can ask "did this pc fire".
+    r = _run(GLYPHSRC, "--help")
+    assert r.returncode == 0, r.stderr
+    assert "--pc-show" in r.stdout, r.stdout
+
+
+@pytest.mark.skipif(not os.path.exists(ROM), reason="base ROM not in this checkout")
+def test_glyphsrc_pc_show_reports_the_exact_count():
+    # Two runs on the live queue window: first harvests a firing pc from a HIT
+    # line, second asks --pc-show for it and must report count >= 1.
+    first = _run(GLYPHSRC, ROM, "--route", ROUTE, "--from", "1200", "--frames", "1500",
+                 "--addr", "0x0202FFB8", "--max", "5")
+    assert first.returncode == 0, first.stderr
+    pcs = [l.split("pc=")[1].split()[0] for l in first.stdout.splitlines()
+           if l.startswith("HIT ")]
+    assert pcs, first.stdout
+    r = _run(GLYPHSRC, ROM, "--route", ROUTE, "--from", "1200", "--frames", "1500",
+             "--addr", "0x0202FFB8", "--max", "0", "--pc-show", "0x" + pcs[0])
+    assert r.returncode == 0, r.stderr
+    lines = [l for l in r.stdout.splitlines() if l.startswith("  pc 0x" + pcs[0] + " x")]
+    assert lines, r.stdout
+    n = int(lines[0].rsplit("x", 1)[1])
+    assert n >= 1, r.stdout
+
+
 @pytest.mark.skipif(not os.path.exists(ROM), reason="base ROM not in this checkout")
 def test_glyphsrc_r3dump_prints_the_r3_window_at_each_hit():
     # Same live band window as the sanity test, two hits, --r3dump 8: every

@@ -1,6 +1,18 @@
 # Status
 
-## Resume here (2026-12-19: pass 193 - the free-tail-cave slot stops under the new stop clause: the composite-writer chain (pack from the rec/P source window, maskA[s44] & maskB[sl], per-nibble tone add v = 3*rec[0x12]+6, additive store) replays 15 of 27 JP band stores bit-exact, the EWRAM r3 dump proves r3 at store time is a scratch register and not the read pointer, and the residual 12 stores split into a mask-edge family and an additive-fire family that no tested hypothesis (maskB index sl vs sl-1, additive gated on old dst) closes; no cave authored, no build, no surface proof. The pinned band layout and the pass-191 7 px sliced-advance fingerprint stand; any retarget must start from the sim harness and dumps, not from a live r3 read.)
+## Resume here (2026-12-19: pass 194 - the fifth stop: the JP band census is 36 composite stores not 27 (the sim regex dropped 9 and a same-frame re-staging pass conflated both residual families; mid-run the chain replayed all 36 bit-exact but the first-fire/re-fire split is unpinned), and the 4-byte bl hook at 0x08042C06 drops the stager's name-screen run from 21 band stores to 1 on EN scratch builds while tail-only stubs stay harmless, so the hook mechanism and the corrected family split are the two named missing measurements; the unproven cave stage is quarantined to work/p194/drafts/ and out of GFX_STAGES. The pinned band layout and the pass-191 7 px sliced-advance fingerprint stand.)
+- **Pass 194 (2026-12-19)**: defect 2 stops a fifth time with the census corrected and the hook
+  falsified as shipped. 36 composite stores at pc=08042C0A (not 27: the sim regex dropped 9;
+  a 12-store re-staging pass in frame f=1167 conflates pass 193's two residual families);
+  mid-run the chain replayed all 36 JP stores bit-exact with the converged rule but the
+  first-fire/re-fire split was never re-derived. The bl hook over the inner-loop pair kills
+  the stager on EN scratch (x21 -> x1 stores, band window zero, pills empty; tail-only stubs
+  harmless, different stub target identical break) so no cave on it can be proven on-screen.
+  Coordinator ruling: the draft cave stage (TSV + build row + test) left in the worktree is
+  quarantined to work/p194/drafts/ and out of GFX_STAGES; the reusable halves land (sim_chain,
+  tasm, mk_namerow_cave, glyphsrc --pc-show + tests). Next gates: corrected census + family
+  re-split, then the hooked-build stager entry trace; cave only on convergence AND a working
+  hook. Entry: the pass-194 file.
 - **Pass 192 (2026-12-19)**: the vision gate gains its video channel and the whole inventory is
   re-adjudicated on the current build. `tools/vclip.py` clips a route frame range to mp4 (ffmpeg
   bundle in `work/venv`, imageio-ffmpeg) and decimates it to a frame sequence (`seq_cmd`, ffmpeg 9
@@ -1536,3 +1548,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-191-2026-12-19-the-name-raster-advances-exactly-7px-across-an-8px-tile-grid-so-no-clean-cell-pitch-expresses-it-and-the-final-slot-reports-with-the-option-set.md
 - docs/passes/pass-192-2026-12-19-the-vision-gate-gains-a-video-channel-sequences-decimated-to-multi-image-reads-and-the-cursor-question-becomes-temporal.md
 - docs/passes/pass-193-2026-12-19-the-additive-tone-rule-converges-on-15-of-27-jp-band-stores-and-the-ewram-r3-dump-shows-the-read-pointer-is-a-scratch-register-so-the-new-stop-clause-fires.md
+- docs/passes/pass-194-2026-12-19-the-jp-band-census-is-36-stores-not-27-the-re-staging-pass-conflates-the-residual-families-and-the-bl-hook-at-c06-drops-the-stager-to-one-entry-per-window-so-the-stop-clause-fires.md

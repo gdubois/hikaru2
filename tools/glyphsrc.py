@@ -64,6 +64,9 @@ def main():
                     help="at each hit with a plausible EWRAM rec, dump the rec object, "
                          "P=u32[rec+8], and the composite-writer source window "
                          "(src = P + [sp+58]*([sp+64]+r6-[sp+54]) + rnd(r9/2) - 4)")
+    ap.add_argument("--pc-show", metavar="HEX",
+                    help="summary line with the hit count for exactly this pc "
+                        "(hex); the top-12 table hides rare pcs under hot noise")
     ap.add_argument("--r3dump", type=int, default=0, metavar="LEN",
                     help="at each hit, hexdump LEN bytes at r3 (the live read pointer "
                          "of the composite writer, EWRAM art row + pad window)")
@@ -138,15 +141,18 @@ def main():
               % (hits[0], core.frame_counter, pc, lr, info.address,
                  info.type.wp.oldValue, info.type.wp.newValue,
                  info.type.wp.accessType), flush=True)
-        print("      " + " ".join("%s=%08X" % (n, core.cpu.gprs[i])
+        # libmgba gprs come back as signed c_int; mask to u32 so high-bit-set
+        # regs never print with a leading '-' (pass 194: that broke the sim's
+        # reg regex and silently dropped 9 of 36 stager hits).
+        print("      " + " ".join("%s=%08X" % (n, core.cpu.gprs[i] & 0xFFFFFFFF)
                                   for i, n in enumerate(NAMES)), flush=True)
         for off in slots:
             v = rd_u32(sp + off)
             print("      [sp+%02X] = %s" % (off, "%08X" % v if v is not None else "????????"),
                   flush=True)
         if a.r3dump:
-            print("      r3=%08X:" % core.cpu.gprs[3], flush=True)
-            print(hexdump(core.cpu.gprs[3], a.r3dump), flush=True)
+            print("      r3=%08X:" % (core.cpu.gprs[3] & 0xFFFFFFFF), flush=True)
+            print(hexdump(core.cpu.gprs[3] & 0xFFFFFFFF, a.r3dump), flush=True)
         rec = rd_u32(sp + 0x28)
         base = rd_u32(sp + 0x24)
         if rec is not None:
@@ -241,6 +247,8 @@ def main():
     print("ran %d frames, %d hits (%s)" % (frame, hits[0], a.type))
     for ad, n in sorted(per_addr.items()):
         print("  addr %08X x%d" % (ad, n))
+    if a.pc_show:
+        print("  pc %s x%d" % (a.pc_show, per_pc.get(int(a.pc_show, 16), 0)))
     for pc, n in per_pc.most_common(12):
         o = max(0, pc - 0x08000000 - 4)
         ins = next(dis.disasm(rom[o:o + 6], o), None)
