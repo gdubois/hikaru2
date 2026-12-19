@@ -1068,8 +1068,13 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   cannot adjudicate, and the bl-encoding triangle (shipped 7df145f9 vs ARM-rule split vs keystone)
   left no agreed decoder. Next slice: arbitrate encoders against RENDERED-TEXT ground truth
   (pass-178 0x405A2/7df12ffa -> 0x1BDA04 proven on-screen; pass-174 cave1 row), then re-capture
-  the predicate with a verified trampoline. Entries: the pass-175/176/177/178/179 files in
-  docs/passes/.
+  the predicate with a verified trampoline. Pass 181 (2026-12-19): the revert experiment supersedes
+  the predicate thread - byte-reverting the two code rows on scratch ROMs gives the per-row damage
+  map: row 1 fixes composer-narrow but stalls the dialog and turns alnum to BAR; row 2 fixes
+  demo+alnum codes but drops the dialog name and stalls commit; the dialog renders its name ONLY
+  with both rows off (wide, v0.8.3). Pass 179's "alnum bar pre-existing" is overturned (its nohook
+  removed cave2 as well). Next: NOP-matrix site-to-surface map, then a dialog-safe gate. Entries:
+  the pass-175/176/177/178/179/180/181 files in docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
@@ -1348,3 +1353,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-178-2026-12-19-the-wide-branch-fullwidth-codes-restage-through-cave2-closing-the-idle-demo.md
 - docs/passes/pass-180-2026-12-19-the-self-loop-discriminator-proves-the-hook-site-live-on-late-typing-but-the-hook-bl-version-never-runs-the-trampoline.md
 - docs/passes/pass-179-2026-12-19-record-gated-hook-timebox-stalled-alnum-bars-are-pre-existing-on-nohook.md
+- docs/passes/pass-181-2026-12-19-the-revert-experiment-per-row-damage-map-dialog-works-only-with-both-code-rows-off.md
