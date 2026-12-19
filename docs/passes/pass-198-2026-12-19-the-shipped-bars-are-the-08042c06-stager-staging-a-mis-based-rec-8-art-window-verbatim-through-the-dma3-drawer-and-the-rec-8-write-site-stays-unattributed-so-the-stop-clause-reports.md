@@ -52,4 +52,17 @@ gate-1 additive model (36 stores, maskB index = sl, new = old + w) against the r
 If (a) finds the write site is a table entry rather than computed, the data-stage TSV route
 applies and needs the coordinator build gate (ping "commit point") before commit.
 
+## Follow-up corrections (same slot, later in-session)
+1. **e15 is NOT shipped.** The item-3 / handoff premise "bars persist WITH e15 in place" is wrong:
+patches/code_pillnarrow.tsv is comment-only ("reverted by pass 183... no code rows ship") and the
+shipped 0x405C2 holds the original narrow-path bytes (06 20 b0 80 = movs r0,#6), not the bl-hook.
+e15 never entered the shipped build, so it cannot fix the pill; the bars persist purely from the
+rec+8 defect in the running index-7 path, independent of e15.
+2. **The producer tail is NOT the rec+8 write site.** work/p198/producer_disasm.txt (producer
+family 0x40DF0-0x40FB8, 215 instr) is a text-layout routine - string walk over r7, char-class
+check via bl 0x43280, X-position strb writes - with no rec+8 word store anywhere in the range.
+Next (a)'s "producer tail 0x40F60-0x40FB8" candidate is ruled out; the rec+8 write site is in the
+e11 cave image or a record-builder outside this range. The stop-clause conclusion is unchanged
+(write site still unattributed); (a)'s search space narrows to the e11 cave / record builder.
+
 Entry: this file.
