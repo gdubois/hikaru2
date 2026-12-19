@@ -32,7 +32,6 @@ g25 | free-play opponent-select board: the win/draw counter labels beside each p
 g26 | free-play match: the nigiri parity pill during the black/white animation (f3300-f3750) | OBJ tile art | raw 4bpp tiles blitted verbatim into OBJ VRAM 0x17300, no container | 奇数 | ODD | OBJ pal 14 (0x3C0): ink 1 white, body 6 pill green, antialias 2/4/5 | pill ring x10-38 y139-153; repainted interior x12-35 y141-151 | patches/gfx_matchpill.tsv | 0xB6D29C+0x80,0xB6D45C+0x80 | painted
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 
-## shipped (18)
 ## shipped (19)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS

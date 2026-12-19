@@ -61,3 +61,15 @@ pipeline reaches entry but the OK focus never takes - so no committed-name
 shot exists yet; the commit/SRAM path is byte-untouched by this patch (hook =
 4 B narrow prologue, cave unused elsewhere, wide path identical), and same-key
 press suppression in the keyboard is pre-existing behaviour, not this patch.
+
+## Integration (coordinator, 2026-12-18/19)
+
+- Build from the integrated tree: `build.py` green - 40 gfx stages (the new
+  `patches/code_pillnarrow.tsv` row registered), build sha1
+  `de89a3f7b2f2edf6a1567c45dd0171bd9d5edbb2`.
+- Full suite on the built ROM: `tools/check.py` 585 passed, 12 skipped.
+- `docs/text-index.md` regenerated from the TSV (the stale duplicate
+  `## shipped (18)` header dropped by the generator); the regenerated view is
+  what ships.
+- Vision gate re-driven on the current build over the whole inventory
+  (`tools/vision_qa.py drive` + session-judge `record`), verdicts below.

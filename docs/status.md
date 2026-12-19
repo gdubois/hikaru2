@@ -1,6 +1,16 @@
 # Status
 
-## Resume here (2026-12-18: pass 173 - bug 2 (name pill render) fully diagnosed end-to-end and the fix DISPATCHED: the carrier slices are clean 6x12 2bpp Latin art (low nibble = left pixel), the narrow stager stages them 3 B/row into band 0x020329B8, and the pill blit is a raw DMA3 band copy in 8x8 8bpp wide-kana geometry (drawer 0x726C, mailbox 0x40000D4) - the 8 B DMA rows straddle the narrow rows = the striped "cramped font" the user sees; JP never types ASCII in the pill so the mismatch never surfaced there; subagent PillNarrowBlit owns the drawer-side narrow-blit surgery + scratch proof; pass 170's vision gate stands red on exactly bug 2 by design; v0.8.3 remains the published release - the next cut rides the user's go)
+## Resume here (2026-12-19: pass 175 - the pass-174 narrow hook covers only the composer queue: alnum-mode typing, the idle demo string and a hook-caused confirm-dialog stall join the widened DemoPillNarrow slice (five vision acceptance surfaces); inventory row name_confirm_dialog stays stale until re-rooted post-fix; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 175 (2026-12-19)**: coordinator forensics on the hooked build (sha de89a3f7):
+  alnum-mode typing and the idle demo string still render bars (the hook at 0x405C2
+  intercepts only the composer queue; count byte 0x2A9C0 = 6 by f1500 yet pill = bars);
+  clean glyphs carry a magenta top-row ink artifact (carrier index-3 nibbles on a magenta
+  palette entry); and the hook REGRESSES the confirm dialog - nohook f1700 shows dialog
+  text and f2000 commits to the menu, the build freezes an empty dialog f1700-f3100.
+  Slice widened to five vision surfaces and re-dispatched (DemoPillNarrow). Inventory row
+  name_confirm_dialog (docs/re/vision-screens.tsv, frame 1700) is stale until re-rooted to
+  the settled-text frame after the fix. Pass-174 commits pushed (661625c..83adc08).
+  Entry: the pass-175 file in docs/passes/.
 - **Pass 173 (2026-12-18)**: bug 2 diagnosis closed (docs only + dispatch). Corrects two
   pass-172 claims: the carrier is NOT JP-era placeholder art (offline decode of 0x41/0x42/
   0x6F/0x57 at 6x12 2bpp low-nibble-first yields readable letters) and the "staged band is
@@ -1009,6 +1019,12 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   pixel. Per-glyph W lookup proven functional (mixed runs legible) - the broken path is
   a W-indexed/W-value-dependent fetch taken only on the all-W settled name. Work product:
   work/bug2b/pokebox/findings.md. NametailRE (static tail) running on the same facts.
+  Pass 175 (2026-12-19) on the pass-174 hooked build (sha de89a3f7): the hook at 0x405C2
+  covers only the composer queue - alnum-mode typing and the idle demo string still show
+  bars; clean glyphs carry a magenta top-row ink artifact; and the hook REGRESSES the
+  confirm dialog (nohook A/B: nohook f1700 dialog text + f2000 commit vs build frozen
+  empty f1700-f3100). Slice widened to five vision surfaces (DemoPillNarrow).
+  Entry: the pass-175 file in docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
@@ -1280,3 +1296,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-169-2026-12-18-the-unbypassable-vision-gate-lands-as-tooling-and-the-inventory-loses-its-mid-animation-frames.md
 - docs/passes/pass-170-2026-12-18-the-vision-inventory-loses-its-stale-frame-maps-one-surface-per-row-and-the-gate-re-drives-red-only-on-bug-2.md
 - docs/passes/pass-171-2026-12-18-the-dialogcode-trampoline-is-reverted-and-the-name-glyph-set-path-uses-the-code-as-its-row-base.md
+- docs/passes/pass-174-2026-12-18-the-name-pill-restages-narrow-ascii-at-six-p-pitch.md
+- docs/passes/pass-175-2026-12-19-the-narrow-hook-covers-one-queue-only-alnum-demo-and-dialog-stall-join-the-slice.md
