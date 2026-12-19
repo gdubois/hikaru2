@@ -63,3 +63,18 @@ no marker store ever observed on either leg.
 Decision unchanged: the per-surface hook-fire predicate stays open; unblocking requires
 an instruction-level capture (instruction watchpoint at 0x405C2/0x405A2 or an mGBA
 gdb stub) or a repaired ramwp range mapping. Dialog stall and alnum bar stay open.
+
+## Addendum (pass 181, 2026-12-19): Evidence A's "pre-existing" claim is WITHDRAWN
+The nohook A/B behind Evidence A reverted BOTH TSV rows (config C: 0x405C2 prologue
+restored AND cave2 hook removed), so the bars it saw on "nohook" were cave2-absent
+bars, not a pre-existing stripe. The coordinator's decisive per-config experiment
+(scratches work/gfx/p181/scratch_revert.gba = row 1 reverted + cave2 kept, and
+scratch_textonly.gba = both rows reverted) gives the corrected per-row damage map:
+- A row1+row2: dialog empty + commit stall; alnum BAR; demo narrow.
+- B row2 only: dialog "Name:" with no name text + commit stall; alnum narrow; demo narrow.
+- C neither: dialog wide name + commits; alnum BAR; demo BAR.
+- D row1 only: dialog stall; alnum BAR; demo BAR.
+So row 1 (the 0x405C2 narrow hook) is what turns alnum to BAR and stalls the dialog,
+and row 2 (cave2) is what drops the dialog name text and stalls commit; the alnum BAR
+is hook-configuration-dependent, not pre-existing. The slug above keeps the withdrawn
+claim as history; this addendum is the live record.
