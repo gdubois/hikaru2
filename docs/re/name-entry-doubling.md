@@ -1093,3 +1093,17 @@ f1700 and the alnum pill still carries the bar stripe at f1700-f2000 with the ac
 frozen (f1900 == f2000; nohook commits by ~f1790) - both pre-pass-178 open state, not
 regressions of the wide-branch hook; the next slice is the record-gated dialog attempt.
 The ink cap stays open.
+
+## Addendum (pass 180, 2026-12-19): the hook site is live but the bl encoding is not trusted
+The predicate-capture slot replaced the four hook bytes at 0x405C2 with a self-loop
+(E000 E000): the late leg spins (39.3 s run vs 1.5 s) and f1300+ shows a blank pill,
+proving the site executes on the composer typing path. The same leg with the hook bl
+(7df1cdfa) plus a keystone-assembled trampoline at 0x1BDB60 completes normally and
+renders byte-identical to the shipped-hook baseline - the trampoline body (whose final
+`bx r2` with r2 = 0 would leave mapped code) never ran. Two harness lessons fall out:
+keystone's literal-pool offsets must be re-verified against a capstone disassembly of
+the final bytes (its own ldr immediates misread its pool), and a thumb bl encoding is
+GT-verified per imm11, not per family - 7df1cdfa (imm11 0x2CD) diverges from
+capstone@VA where the GT2-verified 7df145f9 (imm11 0x145) lands. The hook-fire
+predicate therefore stays unpinned until either a GT-verified encoding per target or a
+decode-independent side-effect probe exists. See the pass-180 entry.

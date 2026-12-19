@@ -1,6 +1,8 @@
 # Status
 
 ## Resume here (2026-12-19: pass 175 - the pass-174 narrow hook covers only the composer queue: alnum-mode typing, the idle demo string and a hook-caused confirm-dialog stall join the widened DemoPillNarrow slice (five vision acceptance surfaces); inventory row name_confirm_dialog stays stale until re-rooted post-fix; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 180 (2026-12-19)**: predicate-capture slot: self-loop discriminator (E000 at 0x405C2) proves the hook site live on late typing (39s spin, blank f1301 pill), yet the hook-bl + trampoline leg renders identical to baseline in 1.5s - mGBA never ran the trampoline body, so the unverified bl encoding 7df1cdfa (imm11 0x2CD) silently does not branch where capstone@VA says bl 0x1BDB60; keystone literal-pool offsets also misread their own pool; marker window 0x0201C100 dead at every dump frame on all three legs; predicate stays unpinned; TSV stays pass-178; docs-only commit.
+  Entry: the pass-180 file in docs/passes/.
 - **Pass 179 (2026-12-19)**: timeboxed record-gated-hook slot stopped at the predicate evidence: alnum BAR proven pre-existing (nohook A/B identical bars f1500/f1700); ramwp watchpoint pin incoherent (3.2M ROM-space hits in cave1 loop); caller scan vs capstone disagree on the fn call sites; no variant built on a guessed predicate; TSV stays pass-178; docs-only commit.
   Entry: the pass-179 file in docs/passes/.
 - **Pass 178 (2026-12-19)**: DemoPillNarrow slot: wide-branch hook at 0x405A2 -> cave2 at 0x1BDA04 scans a code->ASCII map and restages fullwidth Latin (idle demo 0x8276 x8) through the pass-174 narrow recipe; idle-demo bars closed on scratch (f1200-f1320 typewriter walks 2-8 narrow glyphs, vision-read) and on the built ROM (sha f4f286e); dialog stall and alnum bar stay open (coordinator f1700/f1900/f2000 evidence), ink cap open.
@@ -1344,4 +1346,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-176-2026-12-19-the-narrow-hook-cave-cannot-cross-the-prologue-register-contract-dialog-stall-demo-bars-and-the-ink-cap-stay-open.md
 - docs/passes/pass-177-2026-12-19-two-cave-variants-for-the-dialog-stall-disproven-the-hook-corrupts-the-alnum-record-path-upstream-of-the-consumer.md
 - docs/passes/pass-178-2026-12-19-the-wide-branch-fullwidth-codes-restage-through-cave2-closing-the-idle-demo.md
+- docs/passes/pass-180-2026-12-19-the-self-loop-discriminator-proves-the-hook-site-live-on-late-typing-but-the-hook-bl-version-never-runs-the-trampoline.md
 - docs/passes/pass-179-2026-12-19-record-gated-hook-timebox-stalled-alnum-bars-are-pre-existing-on-nohook.md
