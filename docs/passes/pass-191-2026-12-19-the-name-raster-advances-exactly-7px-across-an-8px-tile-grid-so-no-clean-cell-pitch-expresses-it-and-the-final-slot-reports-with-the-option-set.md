@@ -1,4 +1,4 @@
-# Pass 191 (2026-12-19): the name raster advances exactly 7 px across an 8 px tile grid, so no clean per-glyph cell pitch exists - the final defect-2 slot reports with the option set
+## Pass 191 (2026-12-19): the name raster advances exactly 7px across an 8px tile grid, so no clean cell pitch expresses it - and the final slot reports with the option set
 
 ## What this pass was
 

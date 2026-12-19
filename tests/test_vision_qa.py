@@ -81,6 +81,91 @@ def test_gate_passes_only_on_matching_sha_with_every_row_true(tmp_path):
     assert not ok
 
 
+def test_parse_video_specs():
+    assert vq.parse_video("-") is None
+    assert vq.parse_video("100-200") == {"f0": 100, "f1": 200, "step": 25}
+    assert vq.parse_video("100-200@10") == {"f0": 100, "f1": 200, "step": 10}
+    for bad in ("100", "200-100", "a-b", "100-200@0x10"):
+        with pytest.raises(ValueError):
+            vq.parse_video(bad)
+
+
+def test_load_inv_accepts_the_optional_video_column(tmp_path):
+    inv = tmp_path / "inv.tsv"
+    inv.write_text("alpha\ttools/routes/menu.txt\t10\t-\tq one\thist\t100-200@25\n"
+                   "beta\ttools/routes/menu.txt\t20\t-\tq two\thist\n", encoding="utf-8")
+    rows = vq.load_inv(str(inv))
+    assert rows[0]["video"] == {"f0": 100, "f1": 200, "step": 25}
+    assert rows[1]["video"] is None
+
+
+def test_gate_requires_video_verdicts_when_row_declares_video(tmp_path):
+    inv = tmp_path / "inv.tsv"
+    inv.write_text("alpha\ttools/routes/menu.txt\t10\t-\tq one\thist\t100-200@25\n",
+                   encoding="utf-8")
+    rom = tmp_path / "rom.gba"
+    rom.write_bytes(b"x")
+    sha = vq.sha1(str(rom))
+    still = [("alpha", "10", "q one", True, "ok", "m", "http", sha, 1)]
+    ok, reasons = vq.gate(str(rom), _results(tmp_path, still), str(inv))
+    assert not ok and any("video" in r and "no vision verdict" in r for r in reasons)
+    full = still + [("alpha", "v100", "q one", True, "ok", "m", "http", sha, 1)]
+    ok, reasons = vq.gate(str(rom), _results(tmp_path, full, "full.tsv"), str(inv))
+    assert ok, reasons
+
+
+def test_judge_reads_video_sequence_as_multiple_images(tmp_path):
+    """The temporal read: one call per question with the sequence frames attached in
+    order; stills keep their one-image calls. Verdict keys: stills by frame, sequence
+    by v<clip start>."""
+    import json as _json
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    seen = []
+
+    class H(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = _json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append(len(body["messages"][0]["content"]))
+            resp = _json.dumps({"choices": [{"message": {"content":
+                '{"verdict": true, "note": "ok"}'}}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(resp)))
+            self.end_headers()
+            self.wfile.write(resp)
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        shots = []
+        for i in (1, 2):
+            p = tmp_path / f"s{i}.png"
+            p.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 50)
+            shots.append({"frame": i, "path": str(p)})
+        seq = []
+        for i in range(3):
+            p = tmp_path / f"v{i}.png"
+            p.write_bytes(b"\x89PNG\r\n\x1a\n" + b"1" * 50)
+            seq.append(str(p))
+        manifest = {"rom_sha": "ab" * 20, "rows": [
+            {"screen": "s", "route": "r", "frames": [1, 2],
+             "shots": shots, "questions": ["q one?"],
+             "video": {"clip": "c.mp4", "seq": seq, "f0": 100, "f1": 200, "step": 25}}]}
+        p = str(tmp_path / "res.tsv")
+        vq.judge(manifest["rows"], manifest,
+                 "http://127.0.0.1:%d" % srv.server_address[1], None, "m", out=p)
+        keys = {(r[0], r[1]) for r in vq.read_results(p)}
+        assert {("s", "1"), ("s", "2"), ("s", "v100")} <= keys
+        assert seen == [2, 2, 4]  # two stills (text+1 image), then the sequence (text+3)
+    finally:
+        srv.shutdown()
+
+
 def test_gate_inert_without_a_build_but_still_reads_results(tmp_path):
     inv = _fake_inv(tmp_path)
     ok, reasons = vq.gate(str(tmp_path / "absent.gba"), str(tmp_path / "no.tsv"), inv)

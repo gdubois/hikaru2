@@ -14,6 +14,12 @@ ROM sha) or FAILED. Save-state warps never count - drive is cold-boot only.
     python3 -X utf8 tools/vision_qa.py gate      # exit 1 unless every row PASSes on this build
     python3 -X utf8 tools/vision_qa.py all       # drive + judge + gate
 
+Rows may carry a 7th column, the video segment `F0-F1[@step]` (`-` = none): drive records an
+mp4 clip through tools/vclip.py and decimates it to a frame sequence; judge attaches that
+sequence to every question as multiple images in chronological order (the portable temporal
+read - the session judge accepts images only, the mp4 stays on disk for backends that play
+video). A row with a video segment must also PASS its sequence verdicts on the build.
+
 Backend config, first hit wins: --api-base/--api-key/--model flags, the environment
 (LM_STUDIO_API_BASE / LM_STUDIO_API_KEY / VISION_MODEL), then `work/vision.env`
 (gitignored KEY=VALUE lines). The backend is any OpenAI-compatible /chat/completions
@@ -25,6 +31,7 @@ latest run wins per key); the manifest of the last drive is `work/qa/vision/mani
 """
 import argparse
 import base64
+import glob
 import hashlib
 import json
 import os
@@ -46,6 +53,7 @@ MANIFEST = os.path.join(WORK, "manifest.json")
 BUILD = os.path.join(ROOT, "build", "Hikaru no Go 2 (English).gba")
 ENV_FILE = os.path.join(ROOT, "work", "vision.env")
 SHIM = os.path.join(TOOLS, "mgba-build", "mgba-shim.so")
+import vclip  # noqa: E402  (same dir; pure helpers + clip/sequence recording)
 COLS = ("screen", "frame", "question", "verdict", "note", "model", "provenance",
         "rom_sha", "ts")
 
@@ -53,6 +61,19 @@ COLS = ("screen", "frame", "question", "verdict", "note", "model", "provenance",
 def sha1(path):
     with open(path, "rb") as fh:
         return hashlib.sha1(fh.read()).hexdigest()
+
+
+def parse_video(spec):
+    """'F0-F1[@step]' -> {"f0", "f1", "step"}; '-' -> None."""
+    if spec == "-":
+        return None
+    m = re.fullmatch(r"(\d+)-(\d+)(?:@(\d+))?", spec)
+    if not m:
+        raise ValueError("video spec needs F0-F1[@step]: %r" % spec)
+    f0, f1 = int(m.group(1)), int(m.group(2))
+    if f1 < f0:
+        raise ValueError("video range reversed: %r" % spec)
+    return {"f0": f0, "f1": f1, "step": int(m.group(3) or 25)}
 
 
 def load_inv(path=INV):
@@ -63,16 +84,18 @@ def load_inv(path=INV):
             if line.startswith("#") or not line.strip():
                 continue
             f = line.rstrip("\n").split("\t")
-            if len(f) != 6:
-                raise ValueError("inventory row needs 6 columns: %r" % line[:80])
-            screen, route, frames, pokes, checklist, history = f
+            if len(f) not in (6, 7):
+                raise ValueError("inventory row needs 6 or 7 columns: %r" % line[:80])
+            screen, route, frames, pokes, checklist, history = f[:6]
+            video = parse_video(f[6]) if len(f) == 7 else None
             frames = [int(x) for x in frames.split(",")]
             questions = [q.strip() for q in checklist.split(";") if q.strip()]
             if not questions:
                 raise ValueError("%s: empty checklist" % screen)
             rows.append({"screen": screen, "route": route, "frames": frames,
                          "pokes": [] if pokes == "-" else pokes.split(","),
-                         "questions": questions, "history": history})
+                         "questions": questions, "history": history,
+                         "video": video})
     seen = set()
     for row in rows:
         if row["screen"] in seen:
@@ -145,9 +168,10 @@ def drive(rows, rom=BUILD, out=WORK, attempts=2):
         if not shots:
             raise RuntimeError("%s: drive failed after %d attempts: %s"
                                % (row["screen"], attempts, last[-300:]))
+        video = record_video(row, rom, out) if row["video"] else None
         manifest["rows"].append({"screen": row["screen"], "route": row["route"],
                                  "frames": row["frames"], "shots": shots,
-                                 "questions": row["questions"]})
+                                 "questions": row["questions"], "video": video})
         print("drive %s: %s" % (row["screen"], ", ".join(
             "f%d" % s["frame"] for s in shots)))
     with open(MANIFEST, "w", encoding="utf-8") as fh:
@@ -155,13 +179,48 @@ def drive(rows, rom=BUILD, out=WORK, attempts=2):
     return manifest
 
 
-def _chat(api_base, api_key, model, text, image_path):
-    """One OpenAI-compatible vision call; returns the raw content string."""
-    with open(image_path, "rb") as fh:
-        b64 = base64.b64encode(fh.read()).decode()
-    body = {"model": model, "temperature": 0, "messages": [{"role": "user", "content": [
-        {"type": "text", "text": text},
-        {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}}]}]}
+def record_video(row, rom, out):
+    """Clip the row's video segment and decimate it to a frame sequence.
+
+    Returns {"clip", "seq", f0, f1, step}; raises when either half fails - a
+    drive must not ship a hole, the stills rule extended to the sequence.
+    """
+    v = row["video"]
+    vdir = os.path.join(out, "vclip", row["screen"])
+    os.makedirs(vdir, exist_ok=True)
+    cmd = [sys.executable, os.path.join(TOOLS, "vclip.py"), rom,
+           "--route", os.path.join(ROOT, row["route"]),
+           "--range", "%d,%d" % (v["f0"], v["f1"]),
+           "--out", vdir, "--name", row["screen"]]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    got = re.search(r"clip f\d+-\d+ -> (\S+)", proc.stdout) \
+        if proc.returncode == 0 else None
+    if not got:
+        raise RuntimeError("%s: vclip failed: %s"
+                           % (row["screen"], (proc.stdout + proc.stderr).strip()[-300:]))
+    clip = got.group(1)
+    seqdir = os.path.join(vdir, "seq")
+    os.makedirs(seqdir, exist_ok=True)
+    proc = subprocess.run(
+        vclip.seq_cmd(vclip.find_ffmpeg(None), clip, v["step"], seqdir),
+        capture_output=True, text=True)
+    seq = sorted(glob.glob(os.path.join(seqdir, "f*.png")))
+    if proc.returncode != 0 or len(seq) < 2:
+        raise RuntimeError("%s: sequence extract failed: %s"
+                           % (row["screen"], (proc.stdout + proc.stderr).strip()[-300:]))
+    return {"clip": clip, "seq": seq, "f0": v["f0"], "f1": v["f1"], "step": v["step"]}
+
+
+def _chat_seq(api_base, api_key, model, text, paths):
+    """One OpenAI-compatible vision call with the sequence frames attached in order."""
+    content = [{"type": "text", "text": text}]
+    for path in paths:
+        with open(path, "rb") as fh:
+            b64 = base64.b64encode(fh.read()).decode()
+        content.append({"type": "image_url",
+                        "image_url": {"url": "data:image/png;base64," + b64}})
+    body = {"model": model, "temperature": 0,
+            "messages": [{"role": "user", "content": content}]}
     req = urllib.request.Request(api_base.rstrip("/") + "/chat/completions",
                                  data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
@@ -169,6 +228,11 @@ def _chat(api_base, api_key, model, text, image_path):
         req.add_header("Authorization", "Bearer " + api_key)
     with urllib.request.urlopen(req, timeout=120) as resp:
         return json.load(resp)["choices"][0]["message"]["content"]
+
+
+def _chat(api_base, api_key, model, text, image_path):
+    """One OpenAI-compatible vision call; returns the raw content string."""
+    return _chat_seq(api_base, api_key, model, text, [image_path])
 
 
 def _verdict(content):
@@ -201,6 +265,19 @@ def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
                             "http", sha, int(time.time())))
                 print("judge %s f%d: %s" % (row["screen"], shot["frame"],
                                             "PASS" if verdict else "FAIL"))
+        if row.get("video"):
+            v = row["video"]
+            for q in row["questions"]:
+                text = ("You are checking a FRAME SEQUENCE (chronological frames) of one "
+                        "screen of a translated GBA game for rendered-text or motion bugs. "
+                        "Question: %s\nAnswer with JSON only: "
+                        '{"verdict": true|false, "note": "<what you saw>"}' % q)
+                verdict, note = _verdict(
+                    _chat_seq(api_base, api_key, model, text, v["seq"]))
+                new.append((row["screen"], "v%d" % v["f0"], q, verdict, note, model,
+                            "http", sha, int(time.time())))
+                print("judge %s video f%d-%d: %s"
+                      % (row["screen"], v["f0"], v["f1"], "PASS" if verdict else "FAIL"))
     write_results(new, out)
     return new
 
@@ -265,6 +342,19 @@ def gate(rom=BUILD, results=RESULTS, inv=INV):
                 elif r[3] != "true" or not r[5] or not r[6]:
                     reasons.append("%s f%d: verdict=%s model=%r provenance=%r" %
                                    (row["screen"], frame, r[3], r[5], r[6]))
+        if row.get("video"):
+            v = row["video"]
+            for q in row["questions"]:
+                r = have.get((row["screen"], "v%d" % v["f0"], q))
+                if r is None:
+                    reasons.append("%s video f%d-%d: no vision verdict"
+                                   % (row["screen"], v["f0"], v["f1"]))
+                elif r[7] != sha:
+                    reasons.append("%s video: verdict from another build sha"
+                                   % row["screen"])
+                elif r[3] != "true" or not r[5] or not r[6]:
+                    reasons.append("%s video: verdict=%s model=%r provenance=%r"
+                                   % (row["screen"], r[3], r[5], r[6]))
     return not reasons, reasons
 
 
