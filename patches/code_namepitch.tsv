@@ -22,11 +22,21 @@
 # 12 px vs the body's 6 (pass 153) - the user-visible double width the pill fix
 # (pass 154) left behind. The half-width path already rounds (v+sign)>>1 at
 # 0x40ACE-0x40AD2, so the second trampoline re-runs the same table scan at
-# 0x08FFFE38: a byte-identical copy of cave 1 (branches are PC-relative and
-# shift with the base; only the return pool word changes, 0x08040AA9) whose
-# ldr r3,[pc,#0] pool word sits at 0x40AA4 - the window is an exact fit. Codes
-# with no key keep the full pitch. The pill (queue 0x2FFB8) is untouched: its
-# X is re-laid by the e11 queue cave (pass 154), not here. Disassembly around
-# 0x40AA0; RE addendum in docs/re/name-entry-doubling.md.
+# 0x08FFFE38. pass 197 extends cave 2 past cave 1's halving: on a table hit it
+# ALSO rewrites the record's code16 at [r6] (parked in r1 at entry; r1 is dead
+# across the window - reloaded at 0x40AAE) with the table's ASCII value
+# (ldrh r2,[r5,#2]; strh r2,[r1]), so the consumer takes the narrow leg and the
+# name renders as clean 6x12 body glyphs at the halved 6 px pitch instead of
+# the wide 12 px art squeezed into 6 px (the defect-2 dialog bars). The record
+# is the layout routine's per-frame display scratch (EWRAM queue 0x2FA78), NOT
+# the save source: the 13-byte write at accept time reads the input/confirmed
+# buffer (mov r1,r9 at 0x38256; strlen writer 0x07B0A8 reads input+0x12), so
+# the rewrite cannot leak into the save and old saves stay readable. Register
+# contract: push/pop {r4-r7}, r0 = advance out, r10 read-only, r4 source
+# read-only; r1/r2/r3 dead across the window (reloaded at 0x40AAE/0x40B14/
+# 0x40B18). Codes with no key keep the full pitch and the wide record. The pill
+# (queue 0x2FFB8) is untouched: its X is re-laid by the e11 queue cave (pass
+# 154), not here, and its records are already narrow (no table hit).
+# Disassembly around 0x40AA0; RE addendum in docs/re/name-entry-doubling.md.
 264864	8e20400050440088	004b184739feff08
 16776760	0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000	f0b48e20400050440022805e2278637812021a43064d2e88002e06d0964201d00435f8e7c30fc0184010f0bc014b18476c24e208a90a0408

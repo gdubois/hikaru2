@@ -49,7 +49,9 @@ QUEUE_CAVE = 0x16AC88      # queue hook cave (code_queuehook.tsv), 88 bytes
 PITCH_SITE1 = 0x4093A      # wrap-check writer trampoline (10 bytes)
 PITCH_SITE2 = 0x40AA0      # cursor-advance writer trampoline (8 bytes)
 PITCH_CAVE1 = 0xFFFE00     # halving cave 1 (text tail), 56 bytes
-PITCH_CAVE2 = 0xFFFE38     # halving cave 2 (text tail), 56 bytes
+PITCH_CAVE2 = 0xFFFE38     # halving + record-rewrite cave 2 (text tail), 64 bytes
+SAVE_WRITER = 0x38250      # 13-byte save write: mov r1,r9 @0x38256, bl @0x38258
+STRLEN_WRITER = 0x07B0A8   # strlen-driven save writer reads input+0x12
 
 
 def _rows(path):
@@ -133,13 +135,24 @@ def test_both_pitch_writers_trampoline_to_the_halving_caves():
     assert struct.unpack_from("<I", rom, PITCH_SITE2 + 4)[0] == 0x08FFFE39
 
 
-def test_the_two_caves_are_identical_except_for_the_return_word():
+def test_cave1_is_the_pure_halving_and_cave2_adds_the_record_rewrite():
     rom = patched(NAMEPITCH)
     c1 = bytes(rom[PITCH_CAVE1:PITCH_CAVE1 + 56])
-    c2 = bytes(rom[PITCH_CAVE2:PITCH_CAVE2 + 56])
-    assert c1[:-4] == c2[:-4], "the cave bodies diverged beyond the return word"
+    c2 = bytes(rom[PITCH_CAVE2:PITCH_CAVE2 + 64])
     assert struct.unpack("<I", c1[-4:])[0] == 0x08040945  # returns into 0x40944
     assert struct.unpack("<I", c2[-4:])[0] == 0x08040AA9  # returns into 0x40AA8
+    # cave 2 = cave 1's scan+halving with the record rewrite inserted: the
+    # record pointer is parked in r1 at entry, and the hit branch stores the
+    # table's ASCII halfword ([r5,#2]) into it before the (pitch+sign)>>1.
+    ins = _disasm(rom, PITCH_CAVE2, 56)
+    seq = [(m, o) for m, o in ins]
+    assert seq[0] == ("push", "{r4, r5, r6, r7}"), seq[0]
+    assert seq[1] == ("mov", "r1, r6"), seq[1]
+    hit = _find_seq(seq, ["ldrh", "strh", "lsrs", "adds", "asrs"])
+    assert hit is not None, "cave 2 lacks the hit-branch rewrite+halving"
+    assert "[r5, #2]" in seq[hit][1], f"the ASCII value is not read at [r5,#2]: {seq[hit][1]}"
+    assert seq[hit + 1] == ("strh", "r2, [r1]"), seq[hit + 1]
+    assert _imm(seq[hit + 4][1]) == 1, f"the halving shift is not >>1: {seq[hit + 4][1]}"
 
 
 def test_the_cave_halves_only_table_hit_codes():
