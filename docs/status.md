@@ -1549,3 +1549,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-192-2026-12-19-the-vision-gate-gains-a-video-channel-sequences-decimated-to-multi-image-reads-and-the-cursor-question-becomes-temporal.md
 - docs/passes/pass-193-2026-12-19-the-additive-tone-rule-converges-on-15-of-27-jp-band-stores-and-the-ewram-r3-dump-shows-the-read-pointer-is-a-scratch-register-so-the-new-stop-clause-fires.md
 - docs/passes/pass-194-2026-12-19-the-jp-band-census-is-36-stores-not-27-the-re-staging-pass-conflates-the-residual-families-and-the-bl-hook-at-c06-drops-the-stager-to-one-entry-per-window-so-the-stop-clause-fires.md
+- docs/passes/pass-196-2026-12-19-the-dialog-name-shares-the-clean-label-printer-queue-yet-the-wide-w-art-is-byte-identical-to-jp-and-only-the-en-pitch-cave-squashes-it-so-cave-encoding-conversion-outranks-a-data-repaint.md
