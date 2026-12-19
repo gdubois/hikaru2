@@ -1037,7 +1037,14 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   forensics pinned); ink cap: palette block 0x50000C0 index-3 remap staged with zero visual
   change (block not attr-selectable), cap source unresolved, row reverted as visually inert.
   No ROM change landed; patches/code_pillnarrow.tsv back to the exact pass-174 shape.
-  Entries: the pass-175 and pass-176 files in docs/passes/.
+  Pass 177 (2026-12-19): two more variants timeboxed and disproven (stager-replay stub;
+  + callee-saved preservation) - composer clean in both, dialog empty in both. Whole-WRAM
+  f1800 diff pins the corruption UPSTREAM of the dialog consumer: the hooked build's
+  namelist window 0x201B71A-0x201B7EC carries a repeating 0x37-row pattern + "DATA" where
+  nohook carries the preset names; the hook path corrupts a namelist record when it runs for
+  a non-pill caller (variant A replayed the narrow-body continuation instead of the bl the
+  hook overwrote, 7df145f9). Next: record-pointer-gated hook + correct original replay.
+  Entries: the pass-175/176/177 files in docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
