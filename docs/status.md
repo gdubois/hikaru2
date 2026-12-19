@@ -1,6 +1,22 @@
 # Status
 
-## Resume here (2026-12-19: pass 187 - bug (2) defect 1 lands: the narrow atlas W slice (0x0880D1B8) repaints from a vertical barcode to a legible hand-authored 6x12 W (patches/gfx_nameatlas_w.tsv + build.py GFX_STAGES + text-index g28 + tests/test_gfx_nameatlas_w.py); defect 2 (the narrow band geometry, EN 4 B/row word vs JP 8 B/row clean, DMA blit copies flat in wide geometry) is measured and reported as NOT bounded to one store-site/band-write constant, so it stops per clause 3 and the pill still bars; no drawer/printer hook touched; WSL suite 599/12; v0.8.3 remains the published release)
+## Resume here (2026-12-19: pass 188 - defect 2 (narrow band geometry) stops with measurements: the stager site is confirmed as the function 0x0804293C / store 0x08042C06 (NOT pass-174's 0x405C2; the input-path 0x0800A4D0 is the zero-clear fill, not glyph data) and the additive store (*ip = dst_old + src, ink-cap masks 0x08689D68/D88/DA8) is confirmed as the cumulative-sum bar source, but the wide target cell layout is NOT derived (body-font extraction NOT started) and rowclamp/tiles-per-glyph are NOT statically resolvable (the 2D bitset allocation + re-staging passes make dst non-linear, and the f1299 band dump is ambiguous between 32 B and 64 B per glyph), so no cave is authored and the pill still bars; defect 1 (W repaint) remains landed per pass 187; no drawer/printer hook touched; no build/emulator run this slot; v0.8.3 remains the published release)
+- **Pass 188 (2026-12-19)**: defect 2 stopped with measurements (no code, no build, no emulator
+  run - static RE of work/p185/stager-disasm.txt + stager-decode.txt and a decode of the existing
+  f1299 band dump work/p185/run2_fullband.txt). Confirmed: the stager is the function
+  0x0804293C-0x08042C18 (sole CPU writer of the name tile rows, store 0x08042C06; the input-path
+  0x0800A4D0 is the zero-clear fill, NOT glyph data; pass-174's 0x405C2 does not stage the pill),
+  and the inner-loop store is ADDITIVE (*ip = dst_old + src, ink-cap via masks 0x08689D68/D88/DA8)
+  so the bars are cumulative sums across presses (f1299 re-writes land 00000007 then 79797907 at
+  the same addr 0x020329FC). The f1299 band decode (6 tiles at 32 B pitch + re-staging passes +
+  x-tile value shifts, 48 writes) is ambiguous between 32 B and 64 B per glyph (2D bitset
+  allocation makes dst non-linear), so rowclamp/tiles-per-glyph are NOT statically resolvable; the
+  wide target cell layout is NOT derived (body-font extraction NOT started) and the stager's
+  dialog safety is UNVERIFIED, so no cave is authored (scope/risk vs the pass-174/181/182/183
+  revert history). Next: runtime probe (ramwp.py --addr 0x020329D8 on name_alnum_all_a.txt) to pin
+  rows/tiles + dump the JP/keyboard wide layout + verify the confirm dialog, then adapt the
+  pass-185 decode's design (8 absolute rows x 4 B, absolute stores at store 0x42C06; dst/cursor/
+  fill/Loop A untouched). Entry: the pass-188 file.
 - **Pass 187 (2026-12-19)**: bug (2) defect 1 lands as a gfx stage. The narrow atlas (base
   0x0880C57C, P=base+36*code, 6x12 2bpp low-nibble-left) decodes clean for all ASCII except W
   (0x57 = barcode at 0x0880D1B8). Repaint = patches/gfx_nameatlas_w.tsv (one 36 B row, old =
@@ -1133,6 +1149,20 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   option B not cleanly scoped (band format unpinned; pass 174/178/183 drawer-side attempts
   reverted). Reported per clause 3. Leads: repaint the W slice; dump the all-A band (new route
   tools/routes/name_alnum_all_a.txt) to pin the narrow geometry. Entry: the pass-186 file.
+  Pass 187 (2026-12-19) landed defect 1 (the W slice 0x0880D1B8 repainted to a legible 6x12 W,
+  patches/gfx_nameatlas_w.tsv). Pass 188 (2026-12-19) stopped defect 2 with measurements (no
+  code): the stager is confirmed as the function 0x0804293C / store 0x08042C06 (the input-path
+  0x0800A4D0 is the zero-clear fill, NOT glyph data; pass-174's 0x405C2 does not stage the pill),
+  and the inner-loop store is ADDITIVE (*ip = dst_old + src, ink-cap masks 0x08689D68/D88/DA8) so
+  the bars are cumulative sums across presses (f1299 re-writes: 00000007 then 79797907 at the same
+  addr). The f1299 band decode (6 tiles at 32 B pitch + re-staging + x-tile value shifts, 48
+  writes) is ambiguous between 32 B and 64 B per glyph (the 2D bitset allocation makes dst
+  non-linear), so rowclamp/tiles-per-glyph are NOT statically resolvable; the wide target layout
+  is NOT derived (body-font extraction NOT started) and the stager's dialog safety is unverified,
+  so no cave is authored. Next: runtime probe (ramwp.py --addr 0x020329D8 on name_alnum_all_a.txt)
+  to pin rows/tiles + dump the JP/keyboard wide layout + verify the confirm dialog, then adapt the
+  pass-185 decode's design (8 absolute rows x 4 B at store 0x42C06; dst/cursor/fill/Loop A
+  untouched). Entry: the pass-188 file.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
@@ -1421,3 +1451,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-185-2026-12-19-the-zero-hits-were-never-armed-not-a-dead-harness-the-band-writer-re-derived-as-the-composer-store-0x08042c06-reading-per-code-rom-art-slices.md
 - docs/passes/pass-186-2026-12-19-the-atlas-decodes-as-the-clean-body-font-except-a-barcode-w-but-the-pill-bars-even-clean-glyphs-bug-2-splits-into-a-data-defect-and-a-band-geometry-defect-both-options-unclean-reported-per-clause.md
 - docs/passes/pass-187-2026-12-19-the-atlas-w-slice-repaints-as-a-legible-6x12-w-and-the-narrow-band-geometry-is-reported-as-unbounded.md
+- docs/passes/pass-188-2026-12-19-defect-2-stops-with-measurements-the-stager-site-and-additive-bar-source-are-confirmed-the-wide-layout-and-rowclamp-need-a-runtime-probe.md
