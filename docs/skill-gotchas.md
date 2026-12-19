@@ -130,3 +130,8 @@
   atlas's GBA base 0x0880C57C is file offset 0x80C57C (subtract 0x08000000), so the W slice
   (code 0x57, P = base + 36*code) is file offset 0x80D1B8 - indexing the ROM with the GBA
   address reads the wrong bytes and "decodes" garbage. (pass 187)
+- `tools/mgba_run.py` boots only under WSL: the python bindings are a linux-cpython-314 build
+  (`tools/mgba-build/python/lib.linux-x86_64-cpython-314`) and the eReader shim preload lives in
+  the `mgba_env` boot seam; Windows python dies on `mgba._pylib` / `EReaderScanLoadImageA`.
+  Measure glyph pitch only on fresh 240x160 `--shot` frames - old pass crops (e.g.
+  `work/p191/shots/pill_f1600.png`, 840x228) are not screen-sized and mis-scaled pitch reads. (pass 191)

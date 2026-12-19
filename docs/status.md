@@ -1504,3 +1504,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-188-2026-12-19-defect-2-stops-with-measurements-the-stager-site-and-additive-bar-source-are-confirmed-the-wide-layout-and-rowclamp-need-a-runtime-probe.md
 - docs/passes/pass-189-2026-12-19-defect-2-second-stop-the-cache-builder-allocates-tiles-per-cell-and-the-en-wide-vs-narrow-cell-design-is-unresolved.md
 - docs/passes/pass-190-2026-12-19-the-keyboard-labels-are-a-baked-8x7-embossed-font-on-16-px-cells-not-the-6x12-atlas-and-the-single-keypress-band-probe-pins-the-narrow-rowclamp-and-the-4-slot-glyph-footprint-so-the-strict-stop-clause-fires.md
+- docs/passes/pass-191-2026-12-19-the-name-raster-advances-exactly-7px-across-an-8px-tile-grid-so-no-clean-cell-pitch-expresses-it-and-the-final-slot-reports-with-the-option-set.md
