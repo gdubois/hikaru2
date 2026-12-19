@@ -1,6 +1,22 @@
 # Status
 
-## Resume here (2026-12-19: pass 188 - defect 2 (narrow band geometry) stops with measurements: the stager site is confirmed as the function 0x0804293C / store 0x08042C06 (NOT pass-174's 0x405C2; the input-path 0x0800A4D0 is the zero-clear fill, not glyph data) and the additive store (*ip = dst_old + src, ink-cap masks 0x08689D68/D88/DA8) is confirmed as the cumulative-sum bar source, but the wide target cell layout is NOT derived (body-font extraction NOT started) and rowclamp/tiles-per-glyph are NOT statically resolvable (the 2D bitset allocation + re-staging passes make dst non-linear, and the f1299 band dump is ambiguous between 32 B and 64 B per glyph), so no cave is authored and the pill still bars; defect 1 (W repaint) remains landed per pass 187; no drawer/printer hook touched; no build/emulator run this slot; v0.8.3 remains the published release)
+## Resume here (2026-12-19: pass 189 - defect 2 (narrow band geometry) stops a second time under Main's relaxed cave constraint: both probes ran - Probe A decoded the cache builder at 0x08042CB4 as a "find free run of N bits" tile allocator over the bitset at base+8 (the cached u16 is a per-8x8-cell tile index in first-free-bit order; the *2 in cache-idx is a u16 byte stride, not 2 tiles/glyph, so the 32-vs-64 B region question is ill-posed - tiles are per-cell), and Probe B verified work/p189/ f1400 is a clean JP full-name surface (ぬねの) at base=0x02031240 (cache 0x020321C8, tile rows 0x020329D8) whose tile allocation is glyph-structured (each fullwidth glyph = 4 consecutive tiles, 2 xtile x 2 ytile = 128 B, 16 px pitch) but scattered across tiles by per-cell row offsets, so the band is a dynamic tilemap, not a fixed-stride row layout. The remaining blocker is the UNRESOLVED EN wide-vs-narrow cell design (pass 154/155's 7 px queue pitch vs the DMA3 16 px wide geometry) plus unverified dialog safety - not static resolvability. No cave authored, pill still bars; defect 1 (W repaint) remains landed per pass 187; no drawer/printer hook touched; no build/emulator run this slot; v0.8.3 remains the published release)
+- **Pass 189 (2026-12-19)**: defect 2 stops a second time (relaxed cave constraint slot; no
+  code, no build, no emulator run - static RE of the cache builder + analysis of work/p189/'s
+  clean JP full-name band dump). Probe A: the cache builder at 0x08042CB4 is a "find free run of
+  N bits" tile allocator over the bitset at base+8 (called r1=1); the cached u16 is a per-8x8-cell
+  tile index in first-free-bit order, and the *2 in idx=(xtile%32)*2+(ytile%32)*64 is a u16 byte
+  stride (32x32 grid at base+0xF88), NOT "2 tiles per glyph" - the 32-vs-64 B region question is
+  ill-posed (tiles are per-cell). Probe B: f1400 is a clean JP full-name (ぬねの); base=0x02031240
+  confirmed (cache 0x020321C8, tile rows 0x020329D8); 14 cells at xtile 2..8/ytile 3..4 -> tiles
+  1..14; each fullwidth glyph = 4 consecutive tiles (2 xtile x 2 ytile = 128 B, 16 px pitch),
+  strokes scattered across tiles by per-cell row offsets (band_tiles_strip). The band is a dynamic
+  tilemap, not a fixed-stride layout. Main's relaxation clears pass-188's cursor/dst blocker, but
+  the EN wide-vs-narrow cell design is UNRESOLVED (pass 154/155's 7 px queue pitch vs the DMA3
+  16 px wide geometry), rowclamp is position-dependent, and dialog safety is unverified, so no
+  cave is authored. Next: decide the EN cell design, single-keypress ramwp probe at 0x020329D8 to
+  pin narrow rowclamp, extract the keyboard narrow row layout, verify the confirm dialog. Entry:
+  the pass-189 file.
 - **Pass 188 (2026-12-19)**: defect 2 stopped with measurements (no code, no build, no emulator
   run - static RE of work/p185/stager-disasm.txt + stager-decode.txt and a decode of the existing
   f1299 band dump work/p185/run2_fullband.txt). Confirmed: the stager is the function
@@ -1163,6 +1179,17 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   to pin rows/tiles + dump the JP/keyboard wide layout + verify the confirm dialog, then adapt the
   pass-185 decode's design (8 absolute rows x 4 B at store 0x42C06; dst/cursor/fill/Loop A
   untouched). Entry: the pass-188 file.
+  Pass 189 (2026-12-19) stopped defect 2 a second time under Main's relaxed cave constraint (the
+  cave may own the per-row write loop). Probe A: the cache builder at 0x08042CB4 is a per-8x8-cell
+  tile allocator (finds a free run of N bits over the bitset at base+8; the cached u16 is a tile
+  index in first-free-bit order, the *2 in cache-idx is a u16 byte stride, NOT 2 tiles/glyph, so
+  the 32-vs-64 B region question is ill-posed). Probe B: work/p189/ f1400 is a clean JP full-name
+  (ぬねの) at base=0x02031240 (cache 0x020321C8, tile rows 0x020329D8); allocation is glyph-
+  structured (4 consecutive tiles/glyph = 128 B, 16 px pitch) but scattered by per-cell row
+  offsets, so the band is a dynamic tilemap, not a fixed stride. The EN wide-vs-narrow cell design
+  is UNRESOLVED, rowclamp is position-dependent, and dialog safety is unverified, so no cave is
+  authored. Next: decide the EN cell design + single-keypress ramwp probe at 0x020329D8 + extract
+  the keyboard narrow row layout + verify the confirm dialog. Entry: the pass-189 file.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
@@ -1452,3 +1479,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-186-2026-12-19-the-atlas-decodes-as-the-clean-body-font-except-a-barcode-w-but-the-pill-bars-even-clean-glyphs-bug-2-splits-into-a-data-defect-and-a-band-geometry-defect-both-options-unclean-reported-per-clause.md
 - docs/passes/pass-187-2026-12-19-the-atlas-w-slice-repaints-as-a-legible-6x12-w-and-the-narrow-band-geometry-is-reported-as-unbounded.md
 - docs/passes/pass-188-2026-12-19-defect-2-stops-with-measurements-the-stager-site-and-additive-bar-source-are-confirmed-the-wide-layout-and-rowclamp-need-a-runtime-probe.md
+- docs/passes/pass-189-2026-12-19-defect-2-second-stop-the-cache-builder-allocates-tiles-per-cell-and-the-en-wide-vs-narrow-cell-design-is-unresolved.md
