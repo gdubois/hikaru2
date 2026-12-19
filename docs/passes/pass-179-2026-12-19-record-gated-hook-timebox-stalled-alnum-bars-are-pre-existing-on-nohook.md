@@ -42,3 +42,24 @@ r6/lr at the hook per surface (repair ramwp range grammar or an instruction watc
 confirm bubble. With those, variant 1 (range gate: in-range restage, out-of-range
 replay `0620 b080` + `b 0x405C6` preserving the original one-register clobber) is a
 small build. Ink cap stays queued after this.
+## Evidence D (post-179 live segment): the trampoline-marker capture also fails to fire
+Three hook/trampoline iterations on the p178 scratch base (trampoline at 0x1BDB58,
+marker stores of r6/lr into EWRAM windows 0x0203FFF0 and 0x0201C100, then bx cave1),
+run over `name_entry_type_late` (f1399 dump) and `name_alnum_confirm` (f1999 dump):
+no marker store ever observed on either leg.
+- Encoding triangle does not close. The only empirically proven hook bytes are the
+  shipped `7df145f9` (hw1 0xF17D, hw2 0xF945 -> cave1 0x1BD850, pass-174 vision proof).
+  The ARM-rule field split for that pair needs hw2 0xFE45 (imm11 bit10 set); keystone
+  emits 0xFAC9 for the same site targeting 0x1BDB58; the hand-rolled rule emits 0xFEC9.
+  Shipped-vs-keystone is linear in imm11 (delta hw2 0x184 -> delta target 0x308 = 2x)
+  but no bit-split rule reproduces the shipped pair, and neither keystone nor hand-rolled
+  bytes produced a marker store under mGBA. capstone 6.0.0 cannot arbitrate: its thumb
+  bl target print on the known-good shipped bytes is 0x81BD850 (true + 0x01000000).
+- Watchpoint arbitration is unavailable: `ramwp --range 0x020329C0:160 --type write
+  --from 700` on the p178 scratch (shipped hook) over the late route reports only the
+  f777 stm zero-clear (pc 0xA4D4, lr 0x419F1/0x41AC3) - no cave1 row stores at the
+  typing frames, which contradicts the pass-174/178 vision proof, so the range filter
+  (already suspect per Evidence B) cannot adjudicate hook fire either.
+Decision unchanged: the per-surface hook-fire predicate stays open; unblocking requires
+an instruction-level capture (instruction watchpoint at 0x405C2/0x405A2 or an mGBA
+gdb stub) or a repaired ramwp range mapping. Dialog stall and alnum bar stay open.
