@@ -1,6 +1,7 @@
 # Status
 
-## Resume here (2026-12-19: pass 185 - the watchpoint harness is revived (the p184 zero-hits were never-armed runs: --frames is the TOTAL run length; mgba_env.check_arm_window now fails loudly in ramwp/glyphsrc/blitwp) and the 0x020329D8 band writer is re-derived (composer store 0x08042C06, per-code ROM art slices via rec+8, shape+6 tone remap); the name-art slice stops at writer+formula per its clause - patch design is the next slot's call; v0.8.3 remains the published release)
+## Resume here (2026-12-19: pass 186 - the name atlas decodes as the clean body font except a barcode W (direct ROM decode of 0x0880C57C+36*code, 6x12 2bpp low-nibble-left), but the composer pill distorts even the clean glyphs (all-A = compressed bars-with-hats); bug (2) splits into a W data defect + a narrow band-geometry defect; option A (repoint P) is engine-computed and a no-op on clean slices, option B (store-site cave) needs the unpinned band format - reported per clause 3; the all-A leg route lands; v0.8.3 remains the published release)
+- **Pass 186 (2026-12-19)**: the patch-design slot pass 185 deferred. Direct ROM decode of the narrow carrier (base 0x0880C57C, P=base+36*code, 6x12 2bpp low-nibble-left) shows a clean correct body font for all ASCII 0x20..0x7E EXCEPT W (0x57 = vertical barcode at 0x0880D1B8, unpatched original data); vision crops show the pill bars even the clean glyphs (all-A = compressed bars-with-hats, all-W = bars + magenta cap) while the keyboard renders the same font clean. Bug (2) splits: defect 1 = corrupt W slice data, defect 2 = narrow band packing/blit geometry distorting every glyph (pass 173's EN 3 B/row striped vs JP 8 B/row clean). Option A unavailable (P engine-computed in IWRAM; atlas already body font); option B not cleanly scoped (band format unpinned; pass 174/178/183 drawer-side attempts reverted). Reported per clause 3; leads: repaint the W slice + dump the all-A band to pin the narrow geometry. All-A leg route (tools/routes/name_alnum_all_a.txt) lands with frame map. Docs + route only; no TSV/build/push. Entry: the pass-186 file.
 - **Pass 185 (2026-12-19)**: WP harness root-caused and revived: every p184 "0 hits" reading
   was a never-armed watchpoint (--frames is the TOTAL run length; --from >= --frames or past
   plan end f1388 ended the loop before arming). mgba_env.check_arm_window now fails loudly in
@@ -1105,6 +1106,19 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   with both rows off (wide, v0.8.3). Pass 179's "alnum bar pre-existing" is overturned (its nohook
   removed cave2 as well). Next: NOP-matrix site-to-surface map, then a dialog-safe gate. Entries:
   the pass-175/176/177/178/179/180/181 files in docs/passes/.
+  Pass 182-185 (2026-12-19): NOP-matrix, predicate-capture, record-gated-hook, revert
+  damage-map, printer-hook revert (183), and the WP-harness revive (185) all stopped without a
+  fix; 185 re-derived the band writer (composer store 0x08042C06, per-code slices P=u32[rec+8],
+  shape+6 tone) and stopped per clause. Pass 186 (2026-12-19) splits bug (2) into two defects by
+  direct ROM decode + vision: the narrow atlas (0x0880C57C + 36*code, 6x12 2bpp low-nibble-left)
+  is a clean body font for all ASCII except W (0x57 = vertical barcode at 0x0880D1B8, unpatched
+  original data), yet the pill bars even the clean glyphs (all-A = compressed bars-with-hats;
+  all-W = bars + magenta cap) while the keyboard renders the same font clean. Defect 1 = corrupt
+  W slice; defect 2 = narrow band packing/blit geometry (pass 173's EN 3 B/row striped vs JP
+  8 B/row clean). Option A unavailable (P engine-computed in IWRAM; atlas already body font);
+  option B not cleanly scoped (band format unpinned; pass 174/178/183 drawer-side attempts
+  reverted). Reported per clause 3. Leads: repaint the W slice; dump the all-A band (new route
+  tools/routes/name_alnum_all_a.txt) to pin the narrow geometry. Entry: the pass-186 file.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
@@ -1391,3 +1405,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-183-2026-12-19-the-printer-hooks-are-reverted-to-rejected-the-dialog-returns-and-the-name-art-slice-takes-over.md
 - docs/passes/pass-184-2026-12-19-the-0x6debbc-reachability-verdict-the-reachable-quiz-draws-the-b-family-and-the-match-draws-start-banter-while-the-problem-course-tutor-feedback-stays-beyond-the-frontier.md
 - docs/passes/pass-185-2026-12-19-the-zero-hits-were-never-armed-not-a-dead-harness-the-band-writer-re-derived-as-the-composer-store-0x08042c06-reading-per-code-rom-art-slices.md
+- docs/passes/pass-186-2026-12-19-the-atlas-decodes-as-the-clean-body-font-except-a-barcode-w-but-the-pill-bars-even-clean-glyphs-bug-2-splits-into-a-data-defect-and-a-band-geometry-defect-both-options-unclean-reported-per-clause.md
