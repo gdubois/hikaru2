@@ -1,6 +1,17 @@
 # Status
 
-## Resume here (2026-12-19: pass 184 - the 0x6DEBBC/0x6DEBC8 reachability verdict closes the last open rendering bug: the reachable campaign-tutorial quiz draws the B family and the freeplay match draws start-banter, the problem-course tutor feedback stays beyond the route frontier; v0.8.3 remains the published release - the next cut rides the user's go)
+## Resume here (2026-12-19: pass 185 - the watchpoint harness is revived (the p184 zero-hits were never-armed runs: --frames is the TOTAL run length; mgba_env.check_arm_window now fails loudly in ramwp/glyphsrc/blitwp) and the 0x020329D8 band writer is re-derived (composer store 0x08042C06, per-code ROM art slices via rec+8, shape+6 tone remap); the name-art slice stops at writer+formula per its clause - patch design is the next slot's call; v0.8.3 remains the published release)
+- **Pass 185 (2026-12-19)**: WP harness root-caused and revived: every p184 "0 hits" reading
+  was a never-armed watchpoint (--frames is the TOTAL run length; --from >= --frames or past
+  plan end f1388 ended the loop before arming). mgba_env.check_arm_window now fails loudly in
+  ramwp/glyphsrc/blitwp; tests/test_wp_harness.py gates the trap + a live sanity WP on queue
+  0x0202FFB8 (2 passed). Band writer re-derived on the build state (all-W leg): fill
+  0x0800A4D0 clears 0x020329D8, composer store 0x08042C06 (str r0,[r2], cursor +4/word) writes
+  tone-remapped (shape+6) 2bpp rows from per-code art slice P=u32[rec+8] (W: 0x0880D1B8 vs
+  base hira: 0x087F7B24, bytes verified on disk); per-code input proven by base-vs-build
+  contrast (same site, different words); band is DMA source only. p184's identical a/w dumps
+  void the all-A-vs-all-W comparison; A=alnum[0] needs a new route (flagged). Writer is engine
+  code with no data window: reported and stopped per clause. Entry: the pass-185 file.
 - **Pass 184 (2026-12-19)**: the 0x6DEBBC attribution closes under the "VRAM is not a test"
   attribution clause: the reachable campaign-tutorial quiz draws the B family (0x6DF5CC/0x6DF60C,
   wrong side "Wrong.") and the freeplay match draws start-banter ("All right! Win again to..."),
@@ -1379,3 +1390,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-181-2026-12-19-the-revert-experiment-per-row-damage-map-dialog-works-only-with-both-code-rows-off.md
 - docs/passes/pass-183-2026-12-19-the-printer-hooks-are-reverted-to-rejected-the-dialog-returns-and-the-name-art-slice-takes-over.md
 - docs/passes/pass-184-2026-12-19-the-0x6debbc-reachability-verdict-the-reachable-quiz-draws-the-b-family-and-the-match-draws-start-banter-while-the-problem-course-tutor-feedback-stays-beyond-the-frontier.md
+- docs/passes/pass-185-2026-12-19-the-zero-hits-were-never-armed-not-a-dead-harness-the-band-writer-re-derived-as-the-composer-store-0x08042c06-reading-per-code-rom-art-slices.md

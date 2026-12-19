@@ -1,0 +1,66 @@
+"""The route-probe arming contract + watchpoint-harness liveness (pass 184 addendum).
+
+Every "0 hits" reading on the v0.8.3 build state was a watchpoint that never armed:
+--frames is the TOTAL run length, so an invocation with --from >= --frames (or past
+the route plan end) ended the frame loop before the arm frame, and the tool printed
+"0 hits" that read as quiet RAM. mgba_env.check_arm_window now fails loudly; these
+tests gate both halves:
+  1. the trap guard fires in all three armed probes (ramwp, glyphsrc, blitwp);
+  2. the harness is alive: a sanity WP on the name-entry queue (0x0202FFB8,
+     provably written on the type_late route between f1300 and f1500) reports hits
+     - 0 hits on a known-hot address means the attach is broken, not quiet RAM."""
+import os
+import subprocess
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROM = os.path.join(ROOT, "rom", "Hikaru no Go 2 (Japan).gba")
+ROUTE = os.path.join(ROOT, "tools", "routes", "name_entry_type_late.txt")
+RAMWP = os.path.join(ROOT, "tools", "shared", "tools", "ramwp.py")
+GLYPHSRC = os.path.join(ROOT, "tools", "glyphsrc.py")
+PROBES = [RAMWP, GLYPHSRC, os.path.join(ROOT, "tools", "blitwp.py")]
+
+
+def _run(tool, *args):
+    return subprocess.run([sys.executable, "-X", "utf8", tool] + list(args),
+                          capture_output=True, text=True)
+
+
+def _hits(out):
+    ran = [l for l in out.splitlines() if l.startswith("ran ")]
+    assert ran, out
+    return int(ran[-1].split(",")[1].split()[0])
+
+
+def test_arm_window_trap_fails_loudly_in_every_probe():
+    # --frames is the TOTAL run length: "--from 500 --frames 100" never reaches
+    # the arm frame. The guard must exit non-zero with the "never arm" message
+    # before any ROM is read, so a dummy rom path is fine.
+    for tool in PROBES:
+        r = _run(tool, "nonexistent.gba", "--route", ROUTE,
+                 "--from", "500", "--frames", "100")
+        assert r.returncode != 0, tool
+        assert "never arm" in r.stdout + r.stderr, tool
+        # ...and past the route plan end (type_late ends at f1388) with a
+        # generous --frames: same silent-0-hits shape, same loud failure.
+        r = _run(tool, "nonexistent.gba", "--route", ROUTE,
+                 "--from", "2000", "--frames", "3000")
+        assert r.returncode != 0, tool
+        assert "never arm" in r.stdout + r.stderr, tool
+
+
+@pytest.mark.skipif(not os.path.exists(ROM), reason="base ROM not in this checkout")
+def test_sanity_watchpoint_on_the_live_queue_reports_hits():
+    # 0x0202FFB8 is the name-entry queue: the type_late route writes it between
+    # f1300 and f1500 (proven frame map). Arm at f1200, run to f1500 (the plan
+    # ends at f1388). A live harness reports hits; the p184 "0 hits" runs were
+    # all never-armed (--from 1200 --frames 300 read as "the harness is dead").
+    for tool in (RAMWP, GLYPHSRC):
+        r = _run(tool, ROM, "--route", ROUTE, "--from", "1200", "--frames", "1500",
+                 "--addr", "0x0202FFB8", "--max", "5")
+        assert r.returncode == 0, r.stderr
+        assert "armed" in r.stdout, r.stdout
+        assert _hits(r.stdout) > 0, \
+            "%s: 0 hits on a provably-live address - the attach is dead" % tool

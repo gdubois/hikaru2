@@ -25,7 +25,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared", "tools"))
-from mgba_env import ensure_env, parse_pokes, KEYS, plan_of  # noqa: E402  (boot seam + route grammar)
+from mgba_env import check_arm_window, ensure_env, parse_pokes, KEYS, plan_of  # noqa: E402  (boot seam + route grammar)
 ensure_env()  # sys.path + the LD_PRELOAD re-exec; must precede the bindings
 from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB  # noqa: E402
 from mgba import log as _log  # noqa: E402
@@ -65,7 +65,8 @@ def main():
     ap.add_argument("--route", required=True)
     ap.add_argument("--frames", type=int, required=True)
     ap.add_argument("--from", dest="frm", type=int, default=0,
-                    help="run this many frames before arming the watchpoint")
+                    help="run this many frames before arming the watchpoint "
+                         "(must be < --frames, the TOTAL run length, and inside the route plan)")
     ap.add_argument("--addr", type=lambda x: int(x, 0), default=0x040000DC,
                     help="watch address (default DMA3 CNT)")
     ap.add_argument("--range", help="ARM:LEN[:STEP] - one watchpoint every STEP (0x200)")
@@ -76,6 +77,7 @@ def main():
     ap.add_argument("--max", type=int, default=60, help="detailed hits to print")
     ap.add_argument("--poke", action="append", default=[])
     a = ap.parse_args()
+    check_arm_window(a.frm, a.frames, plan_of(a.route))
 
     rom = open(a.rom, "rb").read()
     dis = Cs(CS_ARCH_ARM, CS_MODE_THUMB)

@@ -119,9 +119,10 @@
   at every frame"). `--dump REGION:start:len` writes at RUN END, not frame-synced. For a
   frame-synced sub-range: whole-region `--ramdump F:wram=out.bin` + slice offline, and
   `ls -la` the dump before concluding anything is zero.
-- hikaru2 pass 184: tools/glyphsrc.py (ramwp watchpoints) returned 0 hits on a sanity
-  watchpoint against the name-entry queue that provably changes frame-to-frame on the
-  v0.8.3 build state - the attach/WP install fails silently. NEVER trust a null watchpoint
-  result on this build without first sanity-WPing a known-hot address (the queue, or any
-  per-frame written EWRAM slot); a "0 hits" there means the harness is dead, not that the
-  region is cold.
+- hikaru2 pass 184 claim RETRACTED by pass 185: the "watchpoint harness dead on v0.8.3"
+  verdict was wrong - every 0-hit run was a NEVER-ARMED watchpoint. The trap: ramwp/glyphsrc
+  `--frames` is the TOTAL run length, so `--from 1200 --frames 300` ends the frame loop at
+  f300 before arming and prints "0 hits" that reads as dead attach (a sanity WP on a
+  known-hot address still reads 0 - the arm never happened). mgba_env.check_arm_window now
+  fails loudly on `--from >= --frames` and on an arm frame past the route-plan end, in all
+  armed probes; tests/test_wp_harness.py gates both the trap and a live sanity WP.
