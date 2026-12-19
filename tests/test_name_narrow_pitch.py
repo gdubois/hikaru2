@@ -155,6 +155,240 @@ def test_cave1_is_the_pure_halving_and_cave2_adds_the_record_rewrite():
     assert _imm(seq[hit + 4][1]) == 1, f"the halving shift is not >>1: {seq[hit + 4][1]}"
 
 
+def test_the_rewrite_cannot_reach_the_save_path():
+    # The 13-byte save write reads the input/confirmed buffer (mov r1,r9 at
+    # 0x38256, strlen writer 0x07B0A8 reads input+0x12); the layout record the
+    # cave rewrites is per-frame display scratch. Pin: no namepitch row writes
+    # anywhere near the save writers, and those writer bytes are untouched.
+    rom = patched(NAMEPITCH)
+    for off, old, new in _rows(NAMEPITCH):
+        for win in (SAVE_WRITER, STRLEN_WRITER):
+            assert off + len(new) <= win or off >= win + 16, \
+                f"a namepitch row at {off:#x} touches the save writer at {win:#x}"
+    assert bytes(rom[SAVE_WRITER:SAVE_WRITER + 16]) == bytes(
+        open(ROM, "rb").read()[SAVE_WRITER:SAVE_WRITER + 16])
+
+
+# --------------------------------------------------------------------------
+# pass 197: mini thumb emulator over the committed cave-2 bytes. Hit fixture
+# = a real table key (0x8276, the measured dialog name code) -> the record's
+# code16 must become the table's ASCII value and the pitch halve; miss
+# fixture = kana 0x82A0 (no key) -> record and pitch untouched.
+# --------------------------------------------------------------------------
+RAM_BASE = 0x0202A000
+
+
+class Cave2Emu:
+    """Executes the cave-2 subset (push/pop, mov/lsr/asr/adds/cmp, ldr/ldrb/
+    ldrh/ldrsh/strh, pc-relative ldr, b/beq/bne, bx) over a RAM window."""
+
+    def __init__(self, rom, ram):
+        self.rom = rom
+        self.ram = ram
+        self.r = [0] * 16
+        self.z = False
+        self.target = None
+
+    def _load(self, addr, n):
+        if 0x08000000 <= addr < 0x08000000 + len(self.rom):
+            o = addr - 0x08000000
+            assert 0 <= o + n <= len(self.rom), f"rom access {addr:#x}"
+            return bytes(self.rom[o:o + n])
+        o = addr - RAM_BASE
+        assert 0 <= o + n <= len(self.ram), f"ram access {addr:#x}"
+        return self.ram[o:o + n]
+
+    def _store(self, addr, data):
+        o = addr - RAM_BASE
+        assert 0 <= o + len(data) <= len(self.ram), f"ram access {addr:#x}"
+        self.ram[o:o + len(data)] = data
+
+    def step(self):
+        pc = self.r[15]
+        hw = struct.unpack_from("<H", self.rom, pc - 0x08000000)[0]
+        self.r[15] = pc + 2
+        if hw == 0xB4F0:
+            return self._push([4, 5, 6, 7])
+        if hw == 0xBCF0:
+            return self._pop([4, 5, 6, 7])
+        if hw == 0x4631:
+            return self._mov(1, 6)
+        mn, ops = self._decode(pc, hw)
+        parts, depth, cur = [], 0, ""
+        for ch in ops:
+            if ch == "[" and depth == 0:
+                depth = 1
+            elif ch == "]" and depth == 1:
+                depth = 0
+            if ch == "," and depth == 0:
+                parts.append(cur.strip())
+                cur = ""
+            else:
+                cur += ch
+        parts.append(cur.strip())
+
+        def reg(p):
+            return int(p[1:], 0)
+
+        def imm(p):
+            return int(p.lstrip("#"), 0)
+
+        def mem(p):
+            body = p.strip("[]")
+            bits = [b.strip() for b in body.split(",")]
+            rn = reg(bits[0])
+            if len(bits) > 1:
+                off = imm(bits[1]) if bits[1].startswith("#") else self.r[reg(bits[1])]
+            else:
+                off = 0
+            return self.r[rn] + off
+
+        if mn == "movs":
+            self.r[reg(parts[0])] = imm(parts[1])
+        elif mn in ("lsls", "lsrs", "asrs"):
+            rd, rm, sh = reg(parts[0]), reg(parts[1]), imm(parts[2])
+            v = self.r[rm]
+            if mn == "lsls":
+                self.r[rd] = (v << sh) & 0xFFFFFFFF
+            elif mn == "lsrs":
+                self.r[rd] = v >> sh
+            else:
+                sv = (v - (1 << 16)) if v & 0x8000 else v
+                self.r[rd] = (sv >> sh) & 0xFFFFFFFF
+        elif mn == "orrs":
+            self.r[reg(parts[0])] |= self.r[reg(parts[1])]
+        elif mn == "adds":
+            if parts[1].startswith("#"):  # adds rd, #imm
+                self.r[reg(parts[0])] = (self.r[reg(parts[0])] + imm(parts[1])) & 0xFFFFFFFF
+            elif len(parts) == 2:  # adds rd, rm  =>  rd += rm
+                rd = reg(parts[0])
+                self.r[rd] = (self.r[rd] + self.r[reg(parts[1])]) & 0xFFFFFFFF
+            else:  # adds rd, rn, rm  =>  rd = rn + rm
+                self.r[reg(parts[0])] = (self.r[reg(parts[1])] + self.r[reg(parts[2])]) & 0xFFFFFFFF
+        elif mn == "add":
+            if len(parts) == 2:  # add rd, rm  =>  rd += rm
+                rd = reg(parts[0])
+                self.r[rd] = (self.r[rd] + self.r[reg(parts[1])]) & 0xFFFFFFFF
+            else:
+                self.r[reg(parts[0])] = (self.r[reg(parts[1])] + self.r[reg(parts[2])]) & 0xFFFFFFFF
+        elif mn == "cmp":
+            res = self.r[reg(parts[0])] - (imm(parts[1]) if parts[1].startswith("#")
+                                           else self.r[reg(parts[1])])
+            self.z = res == 0
+        elif mn == "ldrb":
+            self.r[reg(parts[0])] = self._load(mem(parts[1]), 1)[0]
+        elif mn in ("ldrh", "ldrsh"):
+            v = struct.unpack("<h" if mn == "ldrsh" else "<H",
+                              self._load(mem(parts[1]), 2))[0]
+            self.r[reg(parts[0])] = v & 0xFFFFFFFF
+        elif mn == "strh":
+            self._store(mem(parts[1]), struct.pack("<H", self.r[reg(parts[0])]))
+        elif mn == "ldr":
+            bits = [b.strip() for b in parts[1].strip("[]").split(",")]
+            addr = ((pc + 4) & ~3) + imm(bits[1])
+            self.r[reg(parts[0])] = struct.unpack(
+                "<I", self.rom[addr - 0x08000000:addr - 0x08000000 + 4])[0]
+        elif mn == "b":
+            self.r[15] = imm(parts[0])
+        elif mn == "beq":
+            self.r[15] = imm(parts[0]) if self.z else self.r[15]
+        elif mn == "bne":
+            self.r[15] = self.r[15] if self.z else imm(parts[0])
+        elif mn == "bx":
+            self.target = self.r[reg(parts[0])]
+            self.r[15] = self.target
+        else:
+            raise AssertionError(f"unhandled {mn} {ops}")
+
+    def _decode(self, pc, hw):
+        md = _MD
+        for ins in md.disasm(struct.pack("<H", hw), pc):
+            return ins.mnemonic, ins.op_str
+        raise AssertionError("bad halfword")
+
+    def _push(self, regs):
+        for reg in regs:
+            self.r[13] -= 4
+            self._store(self.r[13], struct.pack("<I", self.r[reg]))
+
+    def _pop(self, regs):
+        for reg in reversed(regs):
+            self.r[reg] = struct.unpack("<I", self._load(self.r[13], 4))[0]
+            self.r[13] += 4
+
+    def _mov(self, rd, rm):
+        self.r[rd] = self.r[rm]
+
+    def run(self, max_steps=10000):
+        for _ in range(max_steps):
+            if self.target is not None:
+                return
+            self.step()
+        raise AssertionError("cave did not return")
+
+
+_MD = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB)
+
+
+def _cave2_env():
+    rom = patched(QUEUEHOOK, NAMEPITCH)
+    ram = bytearray(0x1000)
+    emu = Cave2Emu(rom, ram)
+    # printer stand: pitch field at r10+0x11C = 12 (the measured wide advance)
+    emu.r[10] = RAM_BASE + 0x000
+    struct.pack_into("<h", ram, 0x11C, 12)
+    # source pair + record stand
+    emu.r[4] = RAM_BASE + 0x100
+    emu.r[6] = RAM_BASE + 0x200
+    emu.r[7] = 0x33  # cursor x must survive
+    emu.r[13] = RAM_BASE + 0x800  # stack top inside the RAM window
+    emu.r[15] = PITCH_CAVE2 + 0x08000000
+    emu.r[14] = 0xDEADBEEF
+    return rom, ram, emu
+
+
+def _table_pair(rom, key):
+    o = key - 0x08000000
+    t = 0x08E2246C - 0x08000000
+    while True:
+        k, v = struct.unpack_from("<HH", rom, t)
+        assert k != 0, "key not in table"
+        if k == key:
+            return v
+        t += 4
+
+
+def test_cave2_rewrites_a_table_hit_record_and_halves_the_pitch():
+    rom, ram, emu = _cave2_env()
+    key = 0x8276  # the measured dialog name code (pass 196 queue dump)
+    ascii_val = _table_pair(rom, key)
+    # the source pair is SJIS byte order (lead first): the cave composes
+    # (byte[r4]<<8)|byte[r4+1] and compares it against the table keys
+    struct.pack_into(">H", ram, 0x100, key)
+    struct.pack_into("<H", ram, 0x200, key)  # the record's code16 slot, wide
+    emu.run()
+    assert emu.target == 0x08040AA9, hex(emu.target)
+    assert struct.unpack_from("<H", ram, 0x200)[0] == ascii_val, \
+        "the record code16 was not rewritten to the table's ASCII value"
+    assert emu.r[0] == 6, f"the pitch did not halve: {emu.r[0]}"
+    assert emu.r[7] == 0x33, "the cursor x register was clobbered"
+    assert emu.r[4] == RAM_BASE + 0x100 and emu.r[6] == RAM_BASE + 0x200, \
+        "the register contract (r4/r6 survive) broke"
+
+
+def test_cave2_leaves_a_no_key_record_and_pitch_untouched():
+    rom, ram, emu = _cave2_env()
+    key = 0x82A0  # kana: no table key
+    struct.pack_into(">H", ram, 0x100, key)
+    struct.pack_into("<H", ram, 0x200, key)
+    emu.run()
+    assert emu.target == 0x08040AA9, hex(emu.target)
+    assert struct.unpack_from("<H", ram, 0x200)[0] == key, \
+        "a no-key code must keep its wide record"
+    assert emu.r[0] == 12, f"the pitch must stay wide: {emu.r[0]}"
+    assert emu.r[7] == 0x33, "the cursor x register was clobbered"
+
+
 def test_the_cave_halves_only_table_hit_codes():
     rom = patched(NAMEPITCH)
     ins = _disasm(rom, PITCH_CAVE1, 52)  # code region (the return pool word is data)
