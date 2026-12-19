@@ -1070,3 +1070,26 @@ open with the forensics in docs/passes/pass-176-*.md: demo staging is an init-ti
 charbase/tile path (band empty pre-typing, no WRAM staging between f1000-f1200), and
 the magenta cap is not palette index 3 of the 0x50000C0 block (remap staged into VRAM
 with no visual change; that block is also not attr-selectable).
+
+## Addendum (pass 178, 2026-12-19): the demo bars are fullwidth codes on the wide branch
+The idle demo string is u16 code units in the scene block (0x0202A9A8), typed one per
+tick: EN `0x8276` (fullwidth W) x8, JP `0x82ca` x4. Codes above 0xFF take the wide
+branch at 0x405A2; its resolver has no wide carrier for fullwidth Latin, so the band
+gets DMA-fed padding and the pill shows uniform vertical bars (watchpoints see no CPU
+write into the band - the bars are staged upstream, which is why pass 176 read the band
+empty pre-typing). Fix shape (pass 178, `patches/code_pillnarrow.tsv` rows 3-4): hook
+the wide prologue to cave2 at 0x1BDA04; cave2 scans a code->ASCII map (0x824F-0x8259
+digits, 0x8260-0x827A uppercase, 0x8281-0x829A lowercase, 2-byte zero terminator); on a
+hit it restages the narrow carrier exactly like the pass-174 cave (record header w=6
+h=12, resolver param 5, 36 B slice spread into band+slot*64 as 4 B rows at 6 px pitch)
+and rejoins the consumer tail at 0x405EA leaving the same two saved halfwords on the
+stack as the proven cave; on a miss it replays the wide prologue and returns to
+0x405A6, so real kana never touches the narrow path. Proof: scratch
+`work/gfx/p178/scratch.gba`, route name_entry_type f1200-f1320 every 20 frames plus the
+type_late leg, all shots vision-read (`work/qa/mgba/p178/{demo,late}/`, zooms
+`work/qa/mgba/p178/zoom/`): demo walks 2-8 narrow W glyphs, cursor rides, no bars.
+Open (coordinator built-ROM vision, sha f4f286e): the confirm dialog bubble is empty at
+f1700 and the alnum pill still carries the bar stripe at f1700-f2000 with the accept
+frozen (f1900 == f2000; nohook commits by ~f1790) - both pre-pass-178 open state, not
+regressions of the wide-branch hook; the next slice is the record-gated dialog attempt.
+The ink cap stays open.

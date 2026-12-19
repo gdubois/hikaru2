@@ -1,6 +1,8 @@
 # Status
 
 ## Resume here (2026-12-19: pass 175 - the pass-174 narrow hook covers only the composer queue: alnum-mode typing, the idle demo string and a hook-caused confirm-dialog stall join the widened DemoPillNarrow slice (five vision acceptance surfaces); inventory row name_confirm_dialog stays stale until re-rooted post-fix; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 178 (2026-12-19)**: DemoPillNarrow slot: wide-branch hook at 0x405A2 -> cave2 at 0x1BDA04 scans a code->ASCII map and restages fullwidth Latin (idle demo 0x8276 x8) through the pass-174 narrow recipe; idle-demo bars closed on scratch (f1200-f1320 typewriter walks 2-8 narrow glyphs, vision-read) and on the built ROM (sha f4f286e); dialog stall and alnum bar stay open (coordinator f1700/f1900/f2000 evidence), ink cap open.
+  Entry: the pass-178 file in docs/passes/.
 - **Pass 177 (2026-12-19)**: timeboxed slot: stager-replay stub and callee-saved register preservation both disproven (dialog empty at every shot); WRAM diff puts the corruption upstream of the dialog consumer in the alnum record path; no static external caller (pointer-table dispatch); TSV reverted to pass-174; docs-only commit.
   Entry: the pass-177 file in docs/passes/.
 - **Pass 176 (2026-12-19)**: DemoPillNarrow slot: three cave variants (slot gate, zero-store removal, tail replay) disproven by rendered-text shots; dialog stall attributed to register clobber across the hook (model, open); demo bars and ink cap stay open with forensics; TSV reverted to the pass-174 shape; docs-only commit.
@@ -1320,3 +1322,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-175-2026-12-19-the-narrow-hook-covers-one-queue-only-alnum-demo-and-dialog-stall-join-the-slice.md
 - docs/passes/pass-176-2026-12-19-the-narrow-hook-cave-cannot-cross-the-prologue-register-contract-dialog-stall-demo-bars-and-the-ink-cap-stay-open.md
 - docs/passes/pass-177-2026-12-19-two-cave-variants-for-the-dialog-stall-disproven-the-hook-corrupts-the-alnum-record-path-upstream-of-the-consumer.md
+- docs/passes/pass-178-2026-12-19-the-wide-branch-fullwidth-codes-restage-through-cave2-closing-the-idle-demo.md
