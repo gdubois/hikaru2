@@ -1053,3 +1053,20 @@ session (all black-box, mGBA + paint/decode on a scratch copy; no ROM change):
   "who owns this RAM" (`--ramdump F:wram=out.bin`, slice at 0x2000000 base); `ramwp --type
   read` names DMA-source owners even when the read is the DMA controller's; JP-vs-EN band
   comparison at the same address discriminates staged formats.
+
+## Addendum (pass 176, 2026-12-19): the cave cannot cross the prologue register contract
+Three cave variants were built and vision-proved on scratch `work/gfx/p176/scratch.gba`:
+a slot<8 gate, removal of the `[r6,#0x12]` zero store, and a literal-branch tail replay
+of the consumer continuation 0x405C6-0x405EA. Composer pill stayed clean in all three
+(`work/qa/mgba/p176/zoom/pill_f001300_gated.png`, `_v3.png`, `_v4.png`); the confirm
+dialog stayed empty in all three at f1700/f1800 against the nohook baseline rendering
+"Name: WWWWWWW / Is th" (`zoom/conf_f001700*.png`, `zoom/conf_f001800.png`,
+`zoom/nohook_conf_f001700.png`). Model: the hook's `bl` + cave clobber r0-r7/r12 across
+the narrow prologue, which originally clobbers only r0; v1 skips the continuation and
+v4 replays it with clobbered registers, both stalling the dialog typewriter. Next
+attempt: register-preserving cave (`push {r0-r7, lr}` / `pop.w {r0-r7, pc}`) or moving
+the restage out of the prologue. Demo bars (surface 2) and the ink cap (surface 3) stay
+open with the forensics in docs/passes/pass-176-*.md: demo staging is an init-time
+charbase/tile path (band empty pre-typing, no WRAM staging between f1000-f1200), and
+the magenta cap is not palette index 3 of the 0x50000C0 block (remap staged into VRAM
+with no visual change; that block is also not attr-selectable).

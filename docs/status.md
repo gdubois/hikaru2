@@ -1,6 +1,8 @@
 # Status
 
 ## Resume here (2026-12-19: pass 175 - the pass-174 narrow hook covers only the composer queue: alnum-mode typing, the idle demo string and a hook-caused confirm-dialog stall join the widened DemoPillNarrow slice (five vision acceptance surfaces); inventory row name_confirm_dialog stays stale until re-rooted post-fix; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 176 (2026-12-19)**: DemoPillNarrow slot: three cave variants (slot gate, zero-store removal, tail replay) disproven by rendered-text shots; dialog stall attributed to register clobber across the hook (model, open); demo bars and ink cap stay open with forensics; TSV reverted to the pass-174 shape; docs-only commit.
+  Entry: the pass-176 file in docs/passes/.
 - **Pass 175 (2026-12-19)**: coordinator forensics on the hooked build (sha de89a3f7):
   alnum-mode typing and the idle demo string still render bars (the hook at 0x405C2
   intercepts only the composer queue; count byte 0x2A9C0 = 6 by f1500 yet pill = bars);
@@ -1298,3 +1300,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-171-2026-12-18-the-dialogcode-trampoline-is-reverted-and-the-name-glyph-set-path-uses-the-code-as-its-row-base.md
 - docs/passes/pass-174-2026-12-18-the-name-pill-restages-narrow-ascii-at-six-p-pitch.md
 - docs/passes/pass-175-2026-12-19-the-narrow-hook-covers-one-queue-only-alnum-demo-and-dialog-stall-join-the-slice.md
+- docs/passes/pass-176-2026-12-19-the-narrow-hook-cave-cannot-cross-the-prologue-register-contract-dialog-stall-demo-bars-and-the-ink-cap-stay-open.md
