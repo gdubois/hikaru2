@@ -1,6 +1,29 @@
 # Status
 
-## Resume here (2026-12-19: pass 189 - defect 2 (narrow band geometry) stops a second time under Main's relaxed cave constraint: both probes ran - Probe A decoded the cache builder at 0x08042CB4 as a "find free run of N bits" tile allocator over the bitset at base+8 (the cached u16 is a per-8x8-cell tile index in first-free-bit order; the *2 in cache-idx is a u16 byte stride, not 2 tiles/glyph, so the 32-vs-64 B region question is ill-posed - tiles are per-cell), and Probe B verified work/p189/ f1400 is a clean JP full-name surface (ぬねの) at base=0x02031240 (cache 0x020321C8, tile rows 0x020329D8) whose tile allocation is glyph-structured (each fullwidth glyph = 4 consecutive tiles, 2 xtile x 2 ytile = 128 B, 16 px pitch) but scattered across tiles by per-cell row offsets, so the band is a dynamic tilemap, not a fixed-stride row layout. The remaining blocker is the UNRESOLVED EN wide-vs-narrow cell design (pass 154/155's 7 px queue pitch vs the DMA3 16 px wide geometry) plus unverified dialog safety - not static resolvability. No cave authored, pill still bars; defect 1 (W repaint) remains landed per pass 187; no drawer/printer hook touched; no build/emulator run this slot; v0.8.3 remains the published release)
+## Resume here (2026-12-19: pass 190 - defect 2 stops a third time under the strict stop clause: the assigned single-keypress band probe pinned the narrow band layout (store 0x08042C0A, 4 B per pixel row, 4 tile slots per glyph at 0x20 pitch, art+pad streams each row-clamped 7/5 with a 1-row lead gap), and the keyboard-vs-pill comparison refuted the design decision's premise - the keyboard labels are a baked 8x7 embossed white/black font on 16 px cells, not the 6x12 atlas, and their pixels are not a plain BG region of the runtime VRAM dump, so the keyboard path is a separate scene-init surface unreachable from the stager's band. "Pixel-identical to keyboard narrow rendering (same rasters, same narrow pitch)" is unimplementable as stated under the no-relayout constraint; a retarget decision is needed (body/dialog 6x12 atlas at body pitch, keyboard font as new art, or defect-2-only band fix). No code, no build, no push; defect 1 (W repaint) remains landed per pass 187; v0.8.3 remains the published release)
+- **Pass 190 (2026-12-19)**: defect 2 stops a third time under the strict stop clause (design-decision
+  slot: pixel-identical to keyboard narrow rendering; no code, no build, no emulator run beyond the
+  assigned probe). Step 1 refuted the pin's premise: the keyboard labels (work/p186/allA shots) are
+  a baked 8x7 embossed font - white (255) core, 1 px black (0) shadow on panel (148) - on 16 px
+  cells (grid at x15/31), not the 6x12 atlas at narrow pitch; the atlas slices decode to a
+  different topology (11 ink rows vs 7), so same-raster is impossible. Keyboard glyph bytes are not
+  found in the full 96 KB dump work/p186/allA/vram1490.bin (dump sound: flat run 9472 B) under 4bpp
+  contiguous/phase-split, 8bpp and 1bpp packings with all index assignments (2bpp excluded by
+  palette depth) -> the label pixels are not a plain BG region; its path is a separate scene-init
+  surface, not the stager's band (band trace shows the stager writes only pill rows). Step 2
+  (assigned single-keypress probe, work/p190/wp_band_firstpress.log; scratch.gba, name_alnum_all_a,
+  armed f1494, wp 0x020329D8:0x80:4): 24 stores, pc=0x08042C0A, lr=0x08042A45, 4 B per pixel row;
+  per glyph 4 tile slots at 0x020329D8/F8/0x2A18/0x2A38 (0x20 pitch); art stream (r3=0x08047D30)
+  12 rows clamped 7+5 (slot 0 rows 1-7, slot 2 rows 0-4), pad stream (r3=0x08047D14) same clamp
+  (slot 1 rows 1-7 zero, slot 3 rows 0-4 shadow words); top-tile row 0 and bottom-tile rows 5-7
+  left unwritten (zero-fill) -> rowclamp is per tile-row chunk (7 into an 8-row tile with a 1-row
+  lead gap), not a per-glyph constant. Strict stop clause fired (condition 1: keyboard path
+  unreachable + premise contradiction); steps 3-4 (dialog gate, cave) not attempted at stop time;
+  addendum (same slot) ran the dialog gate as a baseline (name_commit renders clean unhooked,
+  work/p190/gate/) and recorded a derivation negative: the probed band row words match no clean
+  atlas placement under 4 orderings x offsets 0-9 x all tone-map permutations, so row-word
+  synthesis itself must be rewritten on any retarget. Next: retarget decision for Main; the pinned
+  band layout above is the starting point for any candidate. Entry: the pass-190 file.
 - **Pass 189 (2026-12-19)**: defect 2 stops a second time (relaxed cave constraint slot; no
   code, no build, no emulator run - static RE of the cache builder + analysis of work/p189/'s
   clean JP full-name band dump). Probe A: the cache builder at 0x08042CB4 is a "find free run of
@@ -1480,3 +1503,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-187-2026-12-19-the-atlas-w-slice-repaints-as-a-legible-6x12-w-and-the-narrow-band-geometry-is-reported-as-unbounded.md
 - docs/passes/pass-188-2026-12-19-defect-2-stops-with-measurements-the-stager-site-and-additive-bar-source-are-confirmed-the-wide-layout-and-rowclamp-need-a-runtime-probe.md
 - docs/passes/pass-189-2026-12-19-defect-2-second-stop-the-cache-builder-allocates-tiles-per-cell-and-the-en-wide-vs-narrow-cell-design-is-unresolved.md
+- docs/passes/pass-190-2026-12-19-the-keyboard-labels-are-a-baked-8x7-embossed-font-on-16-px-cells-not-the-6x12-atlas-and-the-single-keypress-band-probe-pins-the-narrow-rowclamp-and-the-4-slot-glyph-footprint-so-the-strict-stop-clause-fires.md
