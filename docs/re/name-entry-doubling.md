@@ -1107,3 +1107,32 @@ GT-verified per imm11, not per family - 7df1cdfa (imm11 0x2CD) diverges from
 capstone@VA where the GT2-verified 7df145f9 (imm11 0x145) lands. The hook-fire
 predicate therefore stays unpinned until either a GT-verified encoding per target or a
 decode-independent side-effect probe exists. See the pass-180 entry.
+
+## Addendum (pass 184 session, 2026-12-19): the render carrier window is NOT the A094 formula window; stop-and-report
+Black-box + static forensics on the v0.8.3 code state (sha 6d9868ce, hooks reverted), route
+name_entry_type_late, scratch `work/p184/scratch.gba`:
+- Queue ground truth (wram dumps f1300/f1500 @0x0202FFB8, stride-4 {code16,x8,y8}): typed
+  presses store code 0x57 with x pitch 7 - the queue remap cave DOES fire on the composer
+  path and the entries are narrow-class. But the on-screen typed glyph is a sparse diagonal
+  slash (~3 px strokes), not the body 'W'.
+- Probe 7 (zero ALL 256 narrow windows 0x0880C57C..0x0880E97C before boot): f1300 pill
+  pixels unchanged except the cursor dot. Probe 9 (uniform ink shape 3 in window(0x57) only):
+  same cursor-only diff. Probe 8 (zero wide base(2)+72*idx, idx<=255) and probe 5 (delta
+  region) likewise inert on the glyph. The A094(5)/A094(2) formula windows hold no rendered
+  art - consistent with pass 138 leg A and the pass 166 retraction.
+- The live staged band IS at EWRAM 0x020329D8 (w1300b.bin: 4-byte row words, tone nibbles
+  {0,7,8,9} = shape+6 remap, row-1 shapes [0,3,0,3,1,3] = the diagonal slash): the band is
+  written per press, but its content matches NO verbatim ROM geometry: 6-row-verified search
+  over 13 row strides (2..36) x 3 nibble domains (lo/hi/2bpp) x full 16 MB = 0 hits; the
+  remapped tone bytes themselves appear nowhere verbatim either.
+- tools/glyphsrc.py watchpoints return 0 hits even on the queue (sanity: the queue provably
+  changes between f1300/f1500) - the watchpoint harness is silently dead on this build
+  state, so every WP-based "region is cold / writer is DMA" reading from this session is
+  VOID, not evidence. DMA reg block (0x040000D0) shows no writes in-frame either.
+Conclusion: after the probes above plus the 137/138/166/171/172 forensics, the carrier window
+the band content is copied from cannot be identified from ROM alone. Per the assignment's
+stop clause this session stops here and reports. What a next pass would need: a working
+watchpoint harness on this build (fix or replace tools/glyphsrc.py attach), or a DMA-trace
+capture (mGBA dma tracing, not reg watchpoints) to see the band-fill source pointer, or
+runtime poke-erase of 0x020329D8 to confirm the band->pill hop before chasing the band's
+writer. Probe artifacts: work/p184/{probe*,w1*,v*}.bin + late/ shots.

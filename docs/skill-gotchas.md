@@ -119,3 +119,9 @@
   at every frame"). `--dump REGION:start:len` writes at RUN END, not frame-synced. For a
   frame-synced sub-range: whole-region `--ramdump F:wram=out.bin` + slice offline, and
   `ls -la` the dump before concluding anything is zero.
+- hikaru2 pass 184: tools/glyphsrc.py (ramwp watchpoints) returned 0 hits on a sanity
+  watchpoint against the name-entry queue that provably changes frame-to-frame on the
+  v0.8.3 build state - the attach/WP install fails silently. NEVER trust a null watchpoint
+  result on this build without first sanity-WPing a known-hot address (the queue, or any
+  per-frame written EWRAM slot); a "0 hits" there means the harness is dead, not that the
+  region is cold.
