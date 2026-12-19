@@ -1061,7 +1061,13 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   scan disagrees with capstone at 0x399A8/0x39AA4/0x39FC2), so no variant was built on a guessed
   predicate; TSV stays pass-178 shape. Next slice: marker-store trampoline for r6/lr per surface,
   hand-decode the caller sites, bubble-rect crop for the dialog A/B, then variant 1 only if the
-  predicate lands. Entries: the pass-175/176/177/178/179 files in docs/passes/.
+  predicate lands. Pass 179 addendum (Evidence D): trampoline-marker capture also failed - no
+  marker store ever observed (the trampoline's own bl encoding is suspect), ramwp range filter
+  cannot adjudicate, and the bl-encoding triangle (shipped 7df145f9 vs ARM-rule split vs keystone)
+  left no agreed decoder. Next slice: arbitrate encoders against RENDERED-TEXT ground truth
+  (pass-178 0x405A2/7df12ffa -> 0x1BDA04 proven on-screen; pass-174 cave1 row), then re-capture
+  the predicate with a verified trampoline. Entries: the pass-175/176/177/178/179 files in
+  docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
