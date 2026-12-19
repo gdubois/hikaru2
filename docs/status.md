@@ -1046,7 +1046,13 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   nohook carries the preset names; the hook path corrupts a namelist record when it runs for
   a non-pill caller (variant A replayed the narrow-body continuation instead of the bl the
   hook overwrote, 7df145f9). Next: record-pointer-gated hook + correct original replay.
-  Entries: the pass-175/176/177 files in docs/passes/.
+  Pass 178 (2026-12-19): idle demo CLOSED - the demo string is u16 code units (EN 0x8276 fullwidth
+  W x8) and codes > 0xFF take the wide branch at 0x405A2, whose resolver has no wide carrier for
+  fullwidth Latin; cave2 (0x1BDA04, 342 B) restages the narrow carrier on a code->ASCII map hit
+  and replays the wide prologue on miss. Proof: demo leg f1200-f1320 walks 2->8 narrow glyphs,
+  coordinator built-ROM read f2600 clean. Dialog stall + alnum BAR remain OPEN on the pass-178
+  build (f1700 bubble empty, BAR f1700-f2000, accept frozen; nohook commits ~f1790) - record-gated
+  hook is the next slice. Entries: the pass-175/176/177/178 files in docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
