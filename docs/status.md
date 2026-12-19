@@ -1,6 +1,13 @@
 # Status
 
 ## Resume here (2026-12-19: pass 175 - the pass-174 narrow hook covers only the composer queue: alnum-mode typing, the idle demo string and a hook-caused confirm-dialog stall join the widened DemoPillNarrow slice (five vision acceptance surfaces); inventory row name_confirm_dialog stays stale until re-rooted post-fix; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 183 (2026-12-19)**: the printer hooks are reverted: patches/code_pillnarrow.tsv rows 1-2
+  archived to docs/re/rejected/ (dialog regression per the pass 181 config matrix + pass 182 NOP
+  matrix), tests/test_name_pillnarrow.py deleted with them, rebuild byte-identical to sha1
+  6d9868ce (v0.8.3 code state); built-ROM proof: confirm dialog renders + commits (f1700/f2000).
+  splitstatus gate repaired (pass-180/182 headings). Name-family defect (2) is now art/remap-level
+  only: slice NameWindowArt dispatched. Unreleased - rides the user's go.
+  Entry: the pass-183 file in docs/passes/.
 - **Pass 182 (2026-12-19)**: NOP-matrix slot on config B (0x399A8/0x39AA4/0x39FC2 zeroed one at a time): no site NOP moves any observed pixel at f1260/f1301/f1320/f1500/f1700/f2000 - no site-to-surface map, slot stops per protocol; two matrix cells do not reproduce: config-B alnum is BAR (not narrow; the coordinator's own scratch_revert f1500 full frame shows the stripe) and composer-narrow appears with row 1 reverted (late f1301 narrow W + ink cap in all four variants), so the row-1-is-the-composer-fix attribution is unsupported; TSV untouched; docs-only commit.
   Entry: the pass-182 file in docs/passes/.
 - **Pass 180 (2026-12-19)**: predicate-capture slot: self-loop discriminator (E000 at 0x405C2) proves the hook site live on late typing (39s spin, blank f1301 pill), yet the hook-bl + trampoline leg renders identical to baseline in 1.5s - mGBA never ran the trampoline body, so the unverified bl encoding 7df1cdfa (imm11 0x2CD) silently does not branch where capstone@VA says bl 0x1BDB60; keystone literal-pool offsets also misread their own pool; marker window 0x0201C100 dead at every dump frame on all three legs; predicate stays unpinned; TSV stays pass-178; docs-only commit.
@@ -1362,3 +1369,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-180-2026-12-19-the-self-loop-discriminator-proves-the-hook-site-live-on-late-typing-but-the-hook-bl-version-never-runs-the-trampoline.md
 - docs/passes/pass-179-2026-12-19-record-gated-hook-timebox-stalled-alnum-bars-are-pre-existing-on-nohook.md
 - docs/passes/pass-181-2026-12-19-the-revert-experiment-per-row-damage-map-dialog-works-only-with-both-code-rows-off.md
+- docs/passes/pass-183-2026-12-19-the-printer-hooks-are-reverted-to-rejected-the-dialog-returns-and-the-name-art-slice-takes-over.md

@@ -1,4 +1,4 @@
-# Pass 180 (2026-12-19): the self-loop discriminator
+## Pass 180 (2026-12-19): the-self-loop-discriminator-proves-the-hook-site-live-on-late-typing-but-the-hook-bl-version-never-runs-the-trampoline
 
 ## What this slot was
 The predicate-capture slot that pass 179 left open: pin which queue surface fires the

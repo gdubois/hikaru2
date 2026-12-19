@@ -1,4 +1,4 @@
-# Pass 182 (2026-12-19): the-nop-matrix-on-config-b-yields-no-site-to-surface-map-and-two-matrix-cells-do-not-reproduce
+## Pass 182 (2026-12-19): the-nop-matrix-on-config-b-yields-no-site-to-surface-map-and-two-matrix-cells-do-not-reproduce
 
 ## What this slot was
 Coordinator slice after the pass-181 config matrix: find a dialog-safe configuration that
