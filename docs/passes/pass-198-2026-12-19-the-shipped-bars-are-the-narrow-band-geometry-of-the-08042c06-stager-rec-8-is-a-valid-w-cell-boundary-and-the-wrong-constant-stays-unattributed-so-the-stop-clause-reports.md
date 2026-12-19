@@ -69,5 +69,24 @@ check via bl 0x43280, X-position strb writes - with no rec+8 word store anywhere
 Next (a)'s "producer tail 0x40F60-0x40FB8" candidate is ruled out; the rec+8 write site is in the
 e11 cave image or a record-builder outside this range. The stop-clause conclusion is unchanged
 (write site still unattributed); (a)'s search space narrows to the e11 cave / record builder.
+3. **The rec+8 write site is attributed and the rec+8 VALUE is correct - Next (b)'s "re-base rec+8"
+is falsified; the wrong constant is the stager's window/pack geometry.** The record-builder on the
+running pill path is func `0x08040CBC`; its narrow leg (`code <= 0xFF`, branch at `0x40D48`)
+computes `rec+8 = carrier_resolve(u32[r6+4]=5) + u16[r6+0x12](=36) * code` and stores it at
+`0x08040D60`. Probe: `work/p198/rec8_only.log` HIT 4101 (line 111555), f=1167, post-store
+pc=08040D64, `addr=03007DB4` (= rec `03007DAC` + 8), `new=0880D1B8`. That value is
+`0x0880C57C + 36*0x57` - exactly the `gfx_nameatlas_w.tsv` W-cell boundary (patch file offset
+8442296 = `0x80D1B8`), and the shipped bytes at `0x0880D1B8` are byte-identical to the patch's NEW
+image, so the record-builder lands the clean patched W for the narrow code `0x57` the queue
+carries (the e11 cave's 0x8276->0x0057 remap feeds it). This completes item 2's narrowed search
+(the write site is the record builder, not the e11 cave) and rules out Next (b): rec+8 is not stale
+for the narrow code, so there is nothing to re-base. The stager reads the correct rec+8 (glyphsrc
+HIT 1 `P=0880D1B8`) yet lands item 2's band nibbles, so the bars are produced by the stager's
+narrow band window/pack geometry mis-reading the correct art base (the `3 B/row` 2bpp window read
++ `(le32>>4)|(b4<<28)` pack staged into the band the drawer consumes as `4bpp 8x16` sprite rows at
+6 px OAM pitch, passes 174/178) - not by an art-base defect. The e15 printer-hook route is already
+rejected in the archive (dialog regression; "row 1 fixes nothing the base narrow path does not
+already do"), and gate 3 closes a pure gfx data patch; the stager geometry wrong constant stays
+unattributed, so the stop clause stands.
 
 Entry: this file.
