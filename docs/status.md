@@ -1026,7 +1026,16 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   bars; clean glyphs carry a magenta top-row ink artifact; and the hook REGRESSES the
   confirm dialog (nohook A/B: nohook f1700 dialog text + f2000 commit vs build frozen
   empty f1700-f3100). Slice widened to five vision surfaces (DemoPillNarrow).
-  Entry: the pass-175 file in docs/passes/.
+  Pass 176 (2026-12-19): three cave variants (slot<8 gate, zero-store removal, literal-branch
+  tail replay of 0x405C6-0x405EA) built and vision-read on the scratch: composer clean in all,
+  dialog empty in all - the stall is modeled as register clobber (the hook's bl + cave clobber
+  r0-r7/r12 across a prologue that originally clobbers only r0); nohook keeps registers and
+  renders. Register-preserving cave is the next attempt (timeboxed, two variants). Demo bars
+  confirmed NOT the queue consumer (band fills only while typing; init-time charbase/tile path,
+  forensics pinned); ink cap: palette block 0x50000C0 index-3 remap staged with zero visual
+  change (block not attr-selectable), cap source unresolved, row reverted as visually inert.
+  No ROM change landed; patches/code_pillnarrow.tsv back to the exact pass-174 shape.
+  Entries: the pass-175 and pass-176 files in docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
