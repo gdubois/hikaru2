@@ -1,0 +1,72 @@
+# name_alnum_all_a: all-A name leg (alnum mode, six A keys typed) + name_commit's OK dance.
+# Why all-A: the bug ticket's proof set needs the alnum[0] glyph ('A', pool idx 0) on every
+# name surface; the cursor only rests on idx 0 at the keyboard's home column, so the route
+# walks there before typing. Pass 186 measured the home column at row 4 col 2 ('W'): the
+# mode dance's up/up land there, which is why name_alnum_confirm types six W (its header)
+# while an untouched cursor would sit on 'A'. Proof shot at f1490 (cursor on 'A' pre-type)
+# pins the walk; if that shot shows the cursor anywhere but row 0 col 0, re-measure the
+# walk (up/down/left/right counts) before trusting the typed name.
+# Frame map (prefix = name_alnum_confirm, proven run 15 / pass 154 / pass 186 rerun):
+#   A f240, A f302, START f544 2f, START f786 10f hold, START f886 10f hold;
+#   300 idle -> settled f1196; +96 idle -> f1292.
+#   up f1292 (row 6 mode row); select f1312 (mode 0->1); select f1332 (mode 1->2 alnum);
+#   up f1352, up f1372 (row 4 composer, col 2 = 'W').
+#   Walk: up f1390/1408/1426/1444 (row 4 -> row 0); left f1462/1480 (col 2 -> col 0 = 'A').
+#   a x6 f1498/1516/1534/1552/1570/1588 (six A glyphs, slots base+6+counter*2);
+#   typed by ~f1600.
+#   Tail = name_commit's proven dance: +40 idle -> f1646; 30f START hold f1646-f1675
+#   lights OK; +60 -> f1736; a f1736 opens the confirm dialog (~f1746-1804);
+#   +100 -> f1836; a f1836 accepts -> commit writes ~f1836-1894; +210 idle -> f2046 end.
+#   Shot frames: 1490 (cursor-on-A proof), 1600 (pill, all-A), 1760/1800 (confirm dialog).
+240 -
+2 a
+60 -
+2 a
+240 -
+2 start
+240 -
+10 start
+90 -
+10 start
+300 -
+96 -
+2 up
+20 -
+2 select
+20 -
+2 select
+20 -
+2 up
+20 -
+2 up
+20 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 up
+16 -
+2 left
+16 -
+2 left
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+16 -
+2 a
+40 -
+30 start
+60 -
+2 a
+100 -
+2 a
+210 -
