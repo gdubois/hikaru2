@@ -1,6 +1,21 @@
 # Status
 
-## Resume here (2026-12-19: pass 190 - defect 2 stops a third time under the strict stop clause: the assigned single-keypress band probe pinned the narrow band layout (store 0x08042C0A, 4 B per pixel row, 4 tile slots per glyph at 0x20 pitch, art+pad streams each row-clamped 7/5 with a 1-row lead gap), and the keyboard-vs-pill comparison refuted the design decision's premise - the keyboard labels are a baked 8x7 embossed white/black font on 16 px cells, not the 6x12 atlas, and their pixels are not a plain BG region of the runtime VRAM dump, so the keyboard path is a separate scene-init surface unreachable from the stager's band. "Pixel-identical to keyboard narrow rendering (same rasters, same narrow pitch)" is unimplementable as stated under the no-relayout constraint; a retarget decision is needed (body/dialog 6x12 atlas at body pitch, keyboard font as new art, or defect-2-only band fix). No code, no build, no push; defect 1 (W repaint) remains landed per pass 187; v0.8.3 remains the published release)
+## Resume here (2026-12-19: pass 193 - the free-tail-cave slot stops under the new stop clause: the composite-writer chain (pack from the rec/P source window, maskA[s44] & maskB[sl], per-nibble tone add v = 3*rec[0x12]+6, additive store) replays 15 of 27 JP band stores bit-exact, the EWRAM r3 dump proves r3 at store time is a scratch register and not the read pointer, and the residual 12 stores split into a mask-edge family and an additive-fire family that no tested hypothesis (maskB index sl vs sl-1, additive gated on old dst) closes; no cave authored, no build, no surface proof. The pinned band layout and the pass-191 7 px sliced-advance fingerprint stand; any retarget must start from the sim harness and dumps, not from a live r3 read.)
+- **Pass 193 (2026-12-19)**: defect 2 stops a fourth time, under the stop clause Main attached to
+  the free-tail-cave slot. Step 1 landed `tools/glyphsrc.py --r3dump LEN` (hexdump of r3 at every
+  hit; argparse + live-line tests in tests/test_wp_harness.py) and re-ran the JP name_commit route
+  over the band window: 27 detailed stager stores (work/p192/jp2_glyphsrc.log). Step 2: the r3
+  window at store hits is pointer garbage / zero runs - r3 is a scratch register by 0x08042C0A, so
+  the read source is only reachable through the probe's rec/P window (rec = 0x03007DAC, P =
+  u32[rec+8] = 0x087F7B24 glyph 0 / 0x087F91EC glyph 1). The chain simulator
+  (work/p192/sim_chain.py) replays pack (s60 shift path) -> maskA[s44] & maskB[sl] -> per-nibble
+  tone add v = 3*i16[rec+0x12]+6 (= 6 on JP) at idx s44+i -> additive store old+w: 15/27 exact
+  (every first-write art row of glyph 0 included). Residual 12: mask-edge family (offs 28/64/68/
+  96/100/104/108: observed col-0/col-7 keep-drop pattern matches neither maskB[sl] nor
+  maskB[sl-1]) and additive-fire family (offs 36/44/60/80: masked pack has ink but observed word
+  carries no tone add). Hypothesis matrix 15/6/15/6 - no closure; stop clause fired; cave, TSV,
+  build and proof not attempted. Next: any retarget starts from sim_chain.py + the p192 dumps.
+  Entry: the pass-193 file.
 - **Pass 190 (2026-12-19)**: defect 2 stops a third time under the strict stop clause (design-decision
   slot: pixel-identical to keyboard narrow rendering; no code, no build, no emulator run beyond the
   assigned probe). Step 1 refuted the pin's premise: the keyboard labels (work/p186/allA shots) are
@@ -1505,3 +1520,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-189-2026-12-19-defect-2-second-stop-the-cache-builder-allocates-tiles-per-cell-and-the-en-wide-vs-narrow-cell-design-is-unresolved.md
 - docs/passes/pass-190-2026-12-19-the-keyboard-labels-are-a-baked-8x7-embossed-font-on-16-px-cells-not-the-6x12-atlas-and-the-single-keypress-band-probe-pins-the-narrow-rowclamp-and-the-4-slot-glyph-footprint-so-the-strict-stop-clause-fires.md
 - docs/passes/pass-191-2026-12-19-the-name-raster-advances-exactly-7px-across-an-8px-tile-grid-so-no-clean-cell-pitch-expresses-it-and-the-final-slot-reports-with-the-option-set.md
+- docs/passes/pass-193-2026-12-19-the-additive-tone-rule-converges-on-15-of-27-jp-band-stores-and-the-ewram-r3-dump-shows-the-read-pointer-is-a-scratch-register-so-the-new-stop-clause-fires.md

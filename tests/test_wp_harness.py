@@ -51,6 +51,27 @@ def test_arm_window_trap_fails_loudly_in_every_probe():
         assert "never arm" in r.stdout + r.stderr, tool
 
 
+def test_glyphsrc_advertises_the_r3dump_option():
+    # pass 192: the composite-writer source window is the read pointer r3 at
+    # store time in principle, but r3 is a scratch register by the store PC;
+    # --r3dump exists so a run can capture what r3 actually holds per hit.
+    r = _run(GLYPHSRC, "--help")
+    assert r.returncode == 0, r.stderr
+    assert "--r3dump" in r.stdout, r.stdout
+
+
+@pytest.mark.skipif(not os.path.exists(ROM), reason="base ROM not in this checkout")
+def test_glyphsrc_r3dump_prints_the_r3_window_at_each_hit():
+    # Same live band window as the sanity test, two hits, --r3dump 8: every
+    # hit block must carry an "r3=" label line plus its hexdump row.
+    r = _run(GLYPHSRC, ROM, "--route", ROUTE, "--from", "1200", "--frames", "1500",
+             "--addr", "0x0202FFB8", "--max", "2", "--r3dump", "8")
+    assert r.returncode == 0, r.stderr
+    out = r.stdout
+    assert "r3=" in out, out
+    assert any(l.startswith("      r3=") for l in out.splitlines()), out
+
+
 @pytest.mark.skipif(not os.path.exists(ROM), reason="base ROM not in this checkout")
 def test_sanity_watchpoint_on_the_live_queue_reports_hits():
     # 0x0202FFB8 is the name-entry queue: the type_late route writes it between

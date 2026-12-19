@@ -64,6 +64,9 @@ def main():
                     help="at each hit with a plausible EWRAM rec, dump the rec object, "
                          "P=u32[rec+8], and the composite-writer source window "
                          "(src = P + [sp+58]*([sp+64]+r6-[sp+54]) + rnd(r9/2) - 4)")
+    ap.add_argument("--r3dump", type=int, default=0, metavar="LEN",
+                    help="at each hit, hexdump LEN bytes at r3 (the live read pointer "
+                         "of the composite writer, EWRAM art row + pad window)")
     a = ap.parse_args()
     check_arm_window(a.frm, a.frames, plan_of(a.route))
 
@@ -141,6 +144,9 @@ def main():
             v = rd_u32(sp + off)
             print("      [sp+%02X] = %s" % (off, "%08X" % v if v is not None else "????????"),
                   flush=True)
+        if a.r3dump:
+            print("      r3=%08X:" % core.cpu.gprs[3], flush=True)
+            print(hexdump(core.cpu.gprs[3], a.r3dump), flush=True)
         rec = rd_u32(sp + 0x28)
         base = rd_u32(sp + 0x24)
         if rec is not None:
