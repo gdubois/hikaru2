@@ -1054,7 +1054,14 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   and replays the wide prologue on miss. Proof: demo leg f1200-f1320 walks 2->8 narrow glyphs,
   coordinator built-ROM read f2600 clean. Dialog stall + alnum BAR remain OPEN on the pass-178
   build (f1700 bubble empty, BAR f1700-f2000, accept frozen; nohook commits ~f1790) - record-gated
-  hook is the next slice. Entries: the pass-175/176/177/178 files in docs/passes/.
+  hook is the next slice. Pass 179 (2026-12-19): timebox stop-and-report. The alnum BAR is
+  PRE-EXISTING (identical 7-bar stripe hooked vs nohook at f1500/f1700) - not hook-caused, reclassified
+  to its own slice (staging-path pin); the r6 gate can never close it. The gate predicate stayed
+  unpinable (ramwp watchpoint incoherent: cave-loop pc, ROM-space addr, r6=0x007DAC; thumb-bl caller
+  scan disagrees with capstone at 0x399A8/0x39AA4/0x39FC2), so no variant was built on a guessed
+  predicate; TSV stays pass-178 shape. Next slice: marker-store trampoline for r6/lr per surface,
+  hand-decode the caller sites, bubble-rect crop for the dialog A/B, then variant 1 only if the
+  predicate lands. Entries: the pass-175/176/177/178/179 files in docs/passes/.
   (1) closed by pass 165; (2) stays open until fixed and re-proven per the ruling
   (route + step shots + vision read). Closure bar for (2), user-confirmed 2026-12-18:
   LLM vision on emulator-rendered frames is the ONLY closer - VRAM/EWRAM dumps and
