@@ -135,3 +135,7 @@
   the `mgba_env` boot seam; Windows python dies on `mgba._pylib` / `EReaderScanLoadImageA`.
   Measure glyph pitch only on fresh 240x160 `--shot` frames - old pass crops (e.g.
   `work/p191/shots/pill_f1600.png`, 840x228) are not screen-sized and mis-scaled pitch reads. (pass 191)
+- hikaru2: `tools/splitstatus.py --check` slugs the WHOLE heading line (lowercase, `[^a-z0-9]+`
+  to dashes) and requires a `## ` first line, so a pass filename must be derived from the final
+  heading text ("15 of 27" slugs to "15-of-27"); a paraphrased slug or a `# ` title fails the gate.
+  (pass 193)
