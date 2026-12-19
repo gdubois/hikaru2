@@ -1,6 +1,11 @@
 # Status
 
-## Resume here (2026-12-19: pass 175 - the pass-174 narrow hook covers only the composer queue: alnum-mode typing, the idle demo string and a hook-caused confirm-dialog stall join the widened DemoPillNarrow slice (five vision acceptance surfaces); inventory row name_confirm_dialog stays stale until re-rooted post-fix; v0.8.3 remains the published release - the next cut rides the user's go)
+## Resume here (2026-12-19: pass 184 - the 0x6DEBBC/0x6DEBC8 reachability verdict closes the last open rendering bug: the reachable campaign-tutorial quiz draws the B family and the freeplay match draws start-banter, the problem-course tutor feedback stays beyond the route frontier; v0.8.3 remains the published release - the next cut rides the user's go)
+- **Pass 184 (2026-12-19)**: the 0x6DEBBC attribution closes under the "VRAM is not a test"
+  attribution clause: the reachable campaign-tutorial quiz draws the B family (0x6DF5CC/0x6DF60C,
+  wrong side "Wrong.") and the freeplay match draws start-banter ("All right! Win again to..."),
+  neither the A family; the A family is attributed to the problem-course tutor feedback
+  (stream 0x6DEAA0), a scene no current route reaches. Docs-only; entry: the pass-184 file.
 - **Pass 183 (2026-12-19)**: the printer hooks are reverted: patches/code_pillnarrow.tsv rows 1-2
   archived to docs/re/rejected/ (dialog regression per the pass 181 config matrix + pass 182 NOP
   matrix), tests/test_name_pillnarrow.py deleted with them, rebuild byte-identical to sha1
@@ -1103,7 +1108,7 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   and a preferred consumer-side cave fix (draw the circle at 130+7n) gated on pinning
   the circle's consumer. The revert build types via `tools/routes/name_entry_type_late.txt`
   (activation ~f1200-1290 on this build; pre-activation presses are ignored).
-- OPEN (2026-12-17, pass 159): the problem-course feedback pair's second family - `0x6DEBBC`
+- RESOLVED (2026-12-19, pass 184, attribution): the problem-course feedback pair's second family - `0x6DEBBC`
   "Correct." / `0x6DEBC8` "Incorrect." (stream `0x6DEAA0`) - draws in a context no route
   reaches yet. Pass 158 closed the round-9 JP feedback sighting on a byte repoint alone, and
   the quiz's rendered pair is proven on-screen to be `0x6DF5CC`/`0x6DF60C` (route
@@ -1122,7 +1127,10 @@ playtest round 9, the 8-char extension, the small-glyph pick), not generic playt
   frontier pass 34 left open (HINT-driven go play). Mitigation recorded: both A strings are
   corpus members behind the pass-119 rewrap width gate, and A's JP is a byte-duplicate of
   B's proven strings. Next lever: HINT-driven league play, vision-read the wrong side -
-  "Incorrect." vs "Wrong." is the discriminator. Entry: the pass-161 file.
+  "Incorrect." vs "Wrong." is the discriminator. Entry: the pass-161 file. **Pass 184
+  (2026-12-19) closed it by attribution**: the reachable campaign-tutorial quiz draws the B
+  family (wrong side "Wrong.") and the freeplay match draws start-banter, so the A family's
+  problem-course-tutor context (stream 0x6DEAA0) is the un-reached one. Entry: the pass-184 file.
 - RESOLVED (2026-12-17, pass 158): the Management / Options / Rename confirmation and the
   problem course's correct-answer feedback (正解です。) rendered Japanese in the English build
   (round 9, `cramped_name.ss0`). The gap was in the extraction tool, not the translation:
@@ -1370,3 +1378,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-179-2026-12-19-record-gated-hook-timebox-stalled-alnum-bars-are-pre-existing-on-nohook.md
 - docs/passes/pass-181-2026-12-19-the-revert-experiment-per-row-damage-map-dialog-works-only-with-both-code-rows-off.md
 - docs/passes/pass-183-2026-12-19-the-printer-hooks-are-reverted-to-rejected-the-dialog-returns-and-the-name-art-slice-takes-over.md
+- docs/passes/pass-184-2026-12-19-the-0x6debbc-reachability-verdict-the-reachable-quiz-draws-the-b-family-and-the-match-draws-start-banter-while-the-problem-course-tutor-feedback-stays-beyond-the-frontier.md
