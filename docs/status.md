@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-20: decision 38 ruled - the user took Branch B, the dedicated open-ended RE slot, and pass 211 is running its fixed scope: repair the broken instruments on edited builds (mgba_bp SIGABRT, glyphsrc post-increment pc attribution), then trace the composite-store suppression under the repaired instruments (store-address provenance, loop-control divergence, revalidation/re-copy site, DMA3 consumer desync), then retry the in-place pack rewrite ONLY behind a named safe-edit contract + the full proof gate. The bounded mechanism space stays exhausted (ten falsified levers, passes 200-210; pass 210 falsified flag-dependence on both axes). The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+## Resume here (2026-12-20: decision 39 - pass 212 names the pill-bar mechanism with trace evidence (geometry, not counts: four sheared-writing families feed the consumed band; the DMA3 pitch fields are falsified) and exhausts the byte-in-place levers; the per-pass row-offset correction is authorized as a data-table patch or a minimal cave hook (pass 213, PillGeom212 revived); proof gate + commit-point ping unchanged; abort-and-park terminal on census collapse, ILLEGAL_OP>0, dialog regression, or save corruption. The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+- **Pass 212 (2026-12-20)**: mechanism named, no landing - legal 0x46C0 edits keep the 60/60 store
+  census and ILLEGAL_OP=0 yet render the identical white-bar pill (the earlier claims re-derived and
+  SUPPORTED); the consumed band (words 8-39 = pill tiles 1-4) is written by FOUR sheared families
+  (A c=-8 rows 1-7, B c=-4 rows 1-7, C c=+16 rows 0-4, D c=+20 rows 0-4); every DMA3 field is
+  row-granular (pitch falsified; a drawer destination shift relocates the whole span); the contract
+  reported to Main: per-pass row-offset correction at 0x08042B42-0x08042B6A beyond byte-in-place.
+  Entry: the pass-212 file.
 - **Pass 211 (2026-12-20)**: decision 38 instrument repair landed and proven - glyphsrc samples
   only DEBUGGER_ENTER_WATCHPOINT entries and pins the post-increment pc with a `prev:` disasm (the
   shipped 60-store census reproduces: 312 hits, `rw pc 08042B4E x60` + `rw pc 08042C0A x60`; the
@@ -1614,3 +1621,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-209-2026-12-20-the-three-named-probes-falsify-the-last-landing-space-flat-band-dma3-no-code-to-tile-table-queue-stage-time-only-0x0816-stage-time-consumer-so-the-parked-landing-space-is-closed.md
 - docs/passes/pass-210-2026-12-20-the-flag-dependence-census-falsifies-the-fourth-bounded-mechanism-test-pack-region-flags-are-dead-the-flag-preserving-edit-still-stages-an-empty-pill-and-the-collapse-is-not-flag-mediated-so-the-user-branch-is-blocking.md
 - docs/passes/pass-211-2026-12-20-the-instruments-are-repaired-and-proven-the-60-store-census-reproduces-and-the-edited-build-yields-a-sane-hit-table-0xbf00-is-ill-in-mgba-killing-the-f2-nop-edit-and-the-bounded-fix-space-stays-exhausted.md
+- docs/passes/pass-212-2026-12-20-the-pill-bar-mechanism-is-named-geometry-not-counts-four-sheared-families-write-the-consumed-band-and-the-byte-in-place-levers-exhaust.md
