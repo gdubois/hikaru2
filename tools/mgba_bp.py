@@ -10,8 +10,11 @@ any of the four argument registers) for every hit.
       --bp 0x08029044 --bp 0x0802906c [--nostr] [--route tools/routes/x.txt] --frames 7801 \
       [--poke 800:0x0202A9A8:6] [--max 40]
 
-Addresses are GBA bus addresses (ROM 0x08000000+). The hit prints BEFORE the breakpoint
-address executes, i.e. r0/r1 are the call arguments of a routine entered at --bp.
+Addresses are GBA bus addresses (ROM 0x08000000+). mGBA steps one instruction, then
+checks breakpoints, so a hit prints AFTER the --bp instruction has executed: the printed
+pc is the following address and r0-r3 are their post-instruction values. At a routine's
+first instruction the call arguments are still in r0-r3 unless that instruction
+overwrites them.
 """
 import argparse
 import collections
@@ -103,7 +106,10 @@ def main():
         b = ffi.new("struct mBreakpoint *")
         b.address = ad
         b.segment = -1
-        b.type = lib.BREAKPOINT_SOFTWARE
+        # mGBA's ARM platform aborts on BREAKPOINT_SOFTWARE (unimplemented TODO,
+        # src/arm/debugger/debugger.c ARMDebuggerSetBreakpoint); hardware breakpoints
+        # are the supported kind - checked every instruction by ARMDebuggerCheckBreakpoints.
+        b.type = lib.BREAKPOINT_HARDWARE
         b.condition = ffi.NULL
         dbg.platform.setBreakpoint(dbg.platform, b)
         keep.append(b)
@@ -122,7 +128,17 @@ def main():
             if frame >= a.frames:
                 break
             core.set_keys(raw=mask)
-            core.run_frame()
+            # core.run_frame() -> _GBACoreRunFrame -> ARMRunLoop steps in a tight
+            # `while (cycles < nextEvent)` loop and NEVER calls checkBreakpoints, so PC
+            # breakpoints armed on the debugger platform are never consulted (0 hits,
+            # fast runtime). mDebuggerRunFrame is the debugger-driven run: it loops
+            # mDebuggerRun (state RUNNING + breakpoints -> core->step one instruction +
+            # platform->checkBreakpoints) until the frame counter advances, so every
+            # instruction is checked. A hit sets state=PAUSED via mDebuggerEnter; with no
+            # `paused` callback the next mDebuggerRun flips it back to RUNNING, so the
+            # route auto-resumes after each hit. One call == one frame, keeping `frame`
+            # and the poke schedule in lockstep with run_frame.
+            lib.mDebuggerRunFrame(dbg)
             for f0, ad, val, w in pokes:
                 if f0 == frame:
                     poke(core, ad, val, w)

@@ -1,10 +1,15 @@
 # Status
 
 ## Resume here (2026-12-20: decision 38 ruled - the user took Branch B, the dedicated open-ended RE slot, and pass 211 is running its fixed scope: repair the broken instruments on edited builds (mgba_bp SIGABRT, glyphsrc post-increment pc attribution), then trace the composite-store suppression under the repaired instruments (store-address provenance, loop-control divergence, revalidation/re-copy site, DMA3 consumer desync), then retry the in-place pack rewrite ONLY behind a named safe-edit contract + the full proof gate. The bounded mechanism space stays exhausted (ten falsified levers, passes 200-210; pass 210 falsified flag-dependence on both axes). The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
-- **Pass 211 (2026-12-20, in progress)**: decision 38 scope - instrument repair first (proven by
-  reproducing the shipped 60-store census on a shipped build and a sane hit table on an edited
-  build), suppression trace second, contract-gated rewrite third; steps 4-5 report terminal. Entry:
-  the pass-211 file when it lands.
+- **Pass 211 (2026-12-20)**: decision 38 instrument repair landed and proven - glyphsrc samples
+  only DEBUGGER_ENTER_WATCHPOINT entries and pins the post-increment pc with a `prev:` disasm (the
+  shipped 60-store census reproduces: 312 hits, `rw pc 08042B4E x60` + `rw pc 08042C0A x60`; the
+  edited build yields a sane hit table, not 317k bogus ROM-addr hits), and mgba_bp moves to
+  BREAKPOINT_HARDWARE + mDebuggerRunFrame (SIGABRT RC=134 gone, the breakpoint fires). Decisive
+  finding: the F2 edit's 0xBF00 Thumb nop is ILL in mGBA's decoder - the edited build faults ~317k
+  ILLEGAL_OP events over 1200 frames and the composite stores collapse to 1 hit, killing the
+  nop-edit hypothesis. The suppression trace for LEGAL in-place edits stays open (the repaired
+  instruments now enable it); the contract-gated rewrite stays blocked. Entry: the pass-211 file.
 - **Pass 210 (2026-12-20)**: the flag-dependence test - the coordinator-ruling-gated fourth
   bounded mechanism test - falsifies on two axes: tools/pill_flag_census.py proves every
   pack-region flag (0x42B98-0x42BB3) is overwritten by an intervening write before any of the 5
@@ -1608,3 +1613,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-208-2026-12-20-the-pill-handler-is-not-among-the-seven-printer-callers-bank-mapping-falsifies-the-pin-yet-the-clean-printer-is-vram-direct-tilemap-and-its-callable-signature-stays-undrivable-so-the-reroute-parks.md
 - docs/passes/pass-209-2026-12-20-the-three-named-probes-falsify-the-last-landing-space-flat-band-dma3-no-code-to-tile-table-queue-stage-time-only-0x0816-stage-time-consumer-so-the-parked-landing-space-is-closed.md
 - docs/passes/pass-210-2026-12-20-the-flag-dependence-census-falsifies-the-fourth-bounded-mechanism-test-pack-region-flags-are-dead-the-flag-preserving-edit-still-stages-an-empty-pill-and-the-collapse-is-not-flag-mediated-so-the-user-branch-is-blocking.md
+- docs/passes/pass-211-2026-12-20-the-instruments-are-repaired-and-proven-the-60-store-census-reproduces-and-the-edited-build-yields-a-sane-hit-table-0xbf00-is-ill-in-mgba-killing-the-f2-nop-edit-and-the-bounded-fix-space-stays-exhausted.md

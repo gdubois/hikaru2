@@ -132,9 +132,23 @@ def main():
     shown = [0]
     per_pc = collections.Counter()
     per_addr = collections.Counter()
+    skipped = collections.Counter()  # reason -> count of non-watchpoint entries dropped
+    illegal_pc = collections.Counter()  # pc -> count of ILLEGAL_OP entries (pass 211 repair)
     pc_only = int(a.pc_only, 16) if a.pc_only else None
 
     def entered(dbg, reason, info):
+        if reason != lib.DEBUGGER_ENTER_WATCHPOINT:
+            # mGBA invokes `entered` for every debugger entry, not just watchpoint
+            # hits. Non-watchpoint reasons (illegal-op / manual / breakpoint / ...)
+            # carry a different info union, so reading them as info.type.wp yields
+            # garbage: on the edited build the nop range at 0x08042BAC fired ~317k
+            # such entries that drowned the 60-store census, and the shipped run's
+            # pc=0x0000001C noise is the same class. Only DEBUGGER_ENTER_WATCHPOINT
+            # carries a valid info.type.wp; sample the pc only for those.
+            skipped[reason] += 1
+            if reason == lib.DEBUGGER_ENTER_ILLEGAL_OP:
+                illegal_pc[core.cpu.pc & 0xFFFFFFFF] += 1
+            return
         pc = core.cpu.pc
         lr = core.cpu.gprs[14]
         sp = core.cpu.gprs[13]
@@ -254,6 +268,20 @@ def main():
             frame += 1
         core.set_keys(raw=0)
     print("ran %d frames, %d hits (%s)" % (frame, hits[0], a.type))
+    if skipped:
+        rnames = {lib.DEBUGGER_ENTER_MANUAL: "MANUAL", lib.DEBUGGER_ENTER_ATTACHED: "ATTACHED",
+                  lib.DEBUGGER_ENTER_BREAKPOINT: "BREAKPOINT",
+                  lib.DEBUGGER_ENTER_ILLEGAL_OP: "ILLEGAL_OP",
+                  lib.DEBUGGER_ENTER_STACK: "STACK"}
+        for r, n in skipped.most_common():
+            print("  skipped non-watchpoint reason %s x%d" % (rnames.get(r, "?%d" % r), n))
+    if illegal_pc:
+        for pc, n in illegal_pc.most_common(12):
+            o = max(0, pc - 0x08000000 - 6)
+            insns = list(dis.disasm(rom[o:o + 16], o))
+            ctx = " | ".join("%08X %s %s" % (i.address, i.mnemonic, i.op_str)
+                             for i in insns[:5])
+            print("  illegal_op pc %08X x%-4d ctx: %s" % (pc, n, ctx))
     if pc_only is not None:
         print("  --pc-only %s: %d detail block(s) emitted" % (a.pc_only, shown[0]))
     for ad, n in sorted(per_addr.items()):
