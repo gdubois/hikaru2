@@ -163,3 +163,33 @@ def test_the_shipped_narrow_path_encodes_the_misaligned_pack():
     assert imm(at(0x08042BB0)[0]) == 28
     # additive store old+w at 0x08042C02 = gate-1's rule, present in code.
     assert at(0x08042C02)[0].mnemonic == "adds"
+
+
+# ---- pass 200: pin gate-1's additive rule against the clean 6 px target ----
+
+# W rows 0-6 under gate-1: new = old + w with old=0 (gate_old=False), w =
+# clean 3-byte pack at window=row_start plus the +6 tone addend on nonzero
+# nibbles k=0..7; the drawer reads n0-n5 at 6 px so n6-n7 stay zero.
+GATE1_CLEAN_WORDS = [0x890089] * 3 + [0x898989] * 3 + [0x89890] * 1
+
+
+def gate1_clean_word(row):
+    art3 = W_ART[3 * row:3 * row + 3]
+    w = 0
+    for k, v in enumerate(_px(art3)):
+        if v:
+            v += TONE
+        w |= v << (4 * k)
+    return w & 0xFFFFFFFF
+
+
+def test_gate1_additive_rule_reproduces_the_clean_six_px_words():
+    got = [gate1_clean_word(r) for r in range(7)]
+    assert got == GATE1_CLEAN_WORDS, ["%08X" % g for g in got]
+    for row in range(7):
+        w = gate1_clean_word(row)
+        n = _nibbles(w)
+        assert n[6] == 0 and n[7] == 0, row
+        # the additive rule must diverge from the shipped bars on every row
+        # (ink at n0-n5 vs n3-n7): that divergence is the defect.
+        assert shipped_band_word(row) != w, row
