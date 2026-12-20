@@ -193,3 +193,39 @@ def test_gate1_additive_rule_reproduces_the_clean_six_px_words():
         # the additive rule must diverge from the shipped bars on every row
         # (ink at n0-n5 vs n3-n7): that divergence is the defect.
         assert shipped_band_word(row) != w, row
+
+
+# ---- pass 200 continuation: pin the attributed caller + store contract ----
+
+@pytest.mark.skipif(not os.path.exists(ROM), reason="needs the shipped game-2 ROM")
+def test_the_attributed_caller_and_store_contract_bytes():
+    """The writer/caller geometry the pass-200 probe line rests on.
+
+    Caller function 0x42944 stages one cell per iteration of the loop at
+    0x42A18-0x42A6E: gate `bne` on a done-mark, `bl` into the stager stub
+    0x42CB4 (lr=0x42A45 at every store hit), `strh` done-mark back. The
+    stager's composite store is additive (old base [sp+0x5c]) inside a row
+    loop bounded by [sp+0x4c], entered past the leg gate `beq` at 0x42B70.
+    """
+    capstone = pytest.importorskip("capstone", reason="needs capstone")
+    rom = open(ROM, "rb").read()
+    md = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB)
+
+    def at(addr, n=2):
+        o = addr - 0x08000000
+        return list(md.disasm(bytes(rom[o:o + n]), addr))[0]
+
+    # caller cell loop: done-gate, stub call, done-mark write.
+    assert at(0x08042A38).mnemonic == "bne"
+    assert at(0x08042A40, 4).mnemonic == "bl"
+    assert at(0x08042A48).mnemonic == "strh"
+    # leg gate between the wide verbatim leg and the narrow pack leg.
+    assert at(0x08042B70).mnemonic == "beq"
+    # additive old base + composite store + row-loop bound.
+    assert at(0x08042C00).mnemonic == "ldr"
+    assert "#0x5c" in at(0x08042C00).op_str
+    assert at(0x08042C06).mnemonic == "str"
+    assert at(0x08042C0A).mnemonic == "ldr"
+    assert "#0x4c" in at(0x08042C0A).op_str
+    assert at(0x08042C0C).mnemonic == "cmp"
+    assert at(0x08042C0E).mnemonic == "ble"

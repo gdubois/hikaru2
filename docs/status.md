@@ -1,6 +1,14 @@
 # Status
 
-## Resume here (2026-12-19: pass 194 - the fifth stop: the JP band census is 36 composite stores not 27 (the sim regex dropped 9 and a same-frame re-staging pass conflated both residual families; mid-run the chain replayed all 36 bit-exact but the first-fire/re-fire split is unpinned), and the 4-byte bl hook at 0x08042C06 drops the stager's name-screen run from 21 band stores to 1 on EN scratch builds while tail-only stubs stay harmless, so the hook mechanism and the corrected family split are the two named missing measurements; the unproven cave stage is quarantined to work/p194/drafts/ and out of GFX_STAGES. The pinned band layout and the pass-191 7 px sliced-advance fingerprint stand.)
+## Resume here (2026-12-20: pass 200 continuation - defect-2 pill stays blocked under the stop clause: the shipped bars are attributed by probe line to the 0x08042C06 stager store (additive old base [sp+0x5c], 60 store hits over 40 frames, zero hits at e15's cave so e15 is out of the pill path), yet three value-level in-place edits inside 0x42B70-0x42BB3 (pack rewrite, verbatim pack, leg-gate nop) each collapse the composite stores to zero in un-instrumented runs and land nowhere in EWRAM; the bp debugger aborts and the watchpoint tool emits ~317k bogus hits on edited builds, so the post-store suppression trigger stays unattributed; the caller contract (cell loop 0x42A18-0x42A6E via bl 0x42CB4 stub, strh done-mark) is decoded for a future fix slot. The dialog surface stays fixed (pass 197).)
+- **Pass 200 (2026-12-20)**: defect 2 pill fix slot stops under the stop clause with the writer
+  fully attributed and the fix space proven unreachable: the clean narrow pack computes the right
+  word at runtime (r2 = 0x00230023 on scratch_bis_B) yet any in-place code edit in the
+  store-pair/leg region collapses the composite stores to zero (B/A+B/A+B+C/A+B+C+D bisect, plus
+  the continuation's F4 leg-gate nop), the collapsed composite lands nowhere in EWRAM, and the
+  instruments that could explain the suppression are broken on this build (mgba_bp RC=134;
+  glyphsrc 317k bogus ROM-addr hits on edited builds). Caller + store contract decoded and
+  pinned (tests/test_pill_stager_geometry.py). Entry: the pass-200 file.
 - **Pass 194 (2026-12-19)**: defect 2 stops a fifth time with the census corrected and the hook
   falsified as shipped. 36 composite stores at pc=08042C0A (not 27: the sim regex dropped 9;
   a 12-store re-staging pass in frame f=1167 conflates pass 193's two residual families);

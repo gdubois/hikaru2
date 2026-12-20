@@ -63,4 +63,41 @@ surface stays in defect-2 geometry-state while the dialog surface (pass 197) sta
 Tests: tests/test_pill_stager_geometry.py now pins gate-1's additive rule (new = old + w,
 old=0, tone k=0..7, n6-n7 zero) against the clean 6 px words and pins their divergence from the
 shipped bars.
+
+## Continuation (2026-12-20, post-commit 51148bc): store-pc probe line, leg-gate collapse, broken instruments, and the caller contract
+1. **The shipped bar word is attributed to the store by a probe line, not inference.**
+   `glyphsrc --range 0x020329B8:0x140:4 --type rw --r3dump 8 --slots 44,4C` on shipped
+   (work/p205/r3dump_contrast.log): HIT f=1167 pc=08042C0A addr=020329DC old=00000000
+   new=90089000, r0=90089000, r2=020329DC, [sp+44]=3, sl=7; the 40-frame pc table shows 60
+   store hits at 08042C0A and ZERO hits at 0x81BD850 - e15's cave is not on the pill path, the
+   bars are the 0x42C06 stager. The additive source decodes at 0x42C00-0x42C06:
+   `ldr r1,[sp,#0x5c]` / `adds r0,r1,r2` / `mov r2,ip` / `str r0,[r2]`.
+2. **The collapse family extends to leg selection (a value-only edit).** F4 scratch = shipped
+   with the leg-gate `beq` at 0x42B70 nopped (2 bytes, forcing the wide leg, no register-usage
+   change): the un-instrumented ramdump band at f1200 is all zero (vs shipped's 21 composite
+   words) and the f1700 shot shows an empty pill on an intact keyboard screen (no route desync).
+   With B (pack rewrite) and F2 (verbatim pack, >>4+b4 nopped) that is three value-level edits
+   inside 0x42B70-0x42BB3, all collapsing the composite stores.
+3. **The collapsed composite lands nowhere in EWRAM.** Full-dump diff f2_wram1200 vs s1200:
+   only 3 unrelated words differ (02020048/02020050/0202C2CC); the 21 band words are zero on
+   F2 and nonzero on shipped. The store is not writing to a relocated address - it never
+   executes past the first row pass (head-read hits 1 vs shipped 60).
+4. **The instruments needed to explain the collapse are broken on this build.** mgba_bp aborts
+   (RC=134, twice); glyphsrc on edited builds reports ~317k bogus ROM-addr hits on the nop bytes
+   (addr 08042BAC x317242, pc 08042BB0) that drown the pc table, and pc attribution is
+   post-increment. The shipped run's table is clean (312 hits).
+5. **Structural aliasing ruled out.** Zero data-word references into 0x08042B50-0x08042C1F
+   anywhere in the ROM; no RAM-executed copy of the pack sequence (1a 78 58 78 00 02 02 43) in
+   any EWRAM dump. The fragility is control-state, not a data alias.
+6. **Caller contract decoded (the piece pass 195 reserved).** Caller function 0x42944: the
+   per-cell loop 0x42A18-0x42A6E gates on `ldrh [r5] == 0` (bne skips done cells), calls the
+   stager via `bl 0x42CB4` (stub; lr=0x42A45 at every store hit), and writes the stager's u16
+   return back to [r5] as a done-mark (`strh r0,[r5]`, 0x42A48). The stager row loop
+   0x42B48-0x42C0E is bounded by [sp+0x4c]; the additive old base is [sp+0x5c]. The 21-entry
+   re-invocation family is this cell loop; the suppression trigger under a value edit stays
+   unattributed with working instruments - the stop clause stands.
+Tests: tests/test_pill_stager_geometry.py adds the caller/store contract pin (cell gate bne at
+0x42A38, stub bl at 0x42A40, done-mark strh at 0x42A48, leg gate beq at 0x42B70, additive old
+base ldr [sp+0x5c] at 0x42C00, store str at 0x42C06, row bound ldr [sp+0x4c] at 0x42C0A +
+cmp/ble at 0x42C0C/0x42C0E).
 Entry: this file.
