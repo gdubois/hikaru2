@@ -1,6 +1,25 @@
 # Status
 
-## Resume here (2026-12-20: pass 206 - the defect-2 pill route class is falsified under the stop clause: the measured window law is deterministic (src - P = 3*r6 + c per pass over 60 shipped stores, zero slope violations, c stable across frames per pass) yet the art-side inverse encoding is algebraically unsolvable (the straddled bytes at window+3/+4 pin disjoint nibbles on consecutive inked rows - 7 conflicts over W glyph rows 0-10, tools/pill_inverse_proof.py), and the cave-2 lever is ruled out on the pill record (encoding-only strh r2,[r1] at 0x08FFFE5C; pill records already narrow, no table hit), so Main brings the branch to the user. The dialog surface stays fixed (pass 197).)
+## Resume here (2026-12-20: pass 209 running - the defect-2 pill inventory is closed at eight falsified levers (terminal report, passes 200-208) and the only untried space is the three named probes the pass-208 entry parked: the pill tilemap writer (redirect ruling attached: a data-addressable code->tile table makes the data-side redirect a landing candidate on the full proof gate), the 0x0816 overlay loader offset, and the printer draw-time string source - plus a coordinator ruling for a fourth bounded mechanism test (flag dependence across the 0x42B98-0x42BB3 region boundary) if all three falsify. All four falsified -> the branch to the user becomes blocking: release with the pill bars documented as a known defect, or a dedicated open-ended RE slot. The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+- **Pass 209 (2026-12-20, in progress)**: the three named probes as bounded traces under work/p209/,
+  fact+log per probe, early-end per probe; probe (iii) first because its table result is the only
+  data-side landing candidate left. Entry: the pass-209 file when it lands.
+- **Pass 208 (2026-12-20)**: the printer reroute falsifies AS SPECIFIED and parks: on the
+  name-entry screen the pill name chain runs through the 0x0816 overlay window's handler (queue
+  reads 0x0816ACA6/B2, dispatcher leg [sp+44]=0x08043259, entry table ROM 0x0C92AC) whose ROM image
+  is not linear, and the seven printer-core callers sit in windows unmapped on this screen; the
+  destination proof stands and HELPS the class - the clean dialog printer is VRAM-direct tilemap
+  (entry 0x08008054 -> bl 0x08008088 -> blit 0x08008120 -> stores 0x08008192 at 0x0600C1A3+,
+  tile-data runs 0xF300/0x17B0B dialog-time only) while the pill is the disjoint band-staged domain
+  DMAd at 0x06000000+, with ZERO band writes on the commit route. 0x08040744 is a layout engine,
+  not a (string,x,y) callable. Entry: the pass-208 file.
+- **Pass 207 (2026-12-20)**: e15 dies on the running pill path on three probes (band byte-identical
+  ref-vs-e15 at f1200/f1500; zero cave-pc hits on a 400-hit band watchpoint; the sole divergence is
+  e15's band still holding bars at f1700 = the pass-181 late-stall signature), so the dialog matrix
+  precondition was false and the matrix correctly skipped. Handed over: the drawer row loop
+  0x080072E4-4A (one DMA3 per draw row), the wrapper->drawer call at 0x4918, the queue/producer
+  family split, and the seven printer-core callers. tools/bars_metric.py + pill_narrow_probe.py
+  sweep land. Entry: the pass-207 file.
 - **Pass 206 (2026-12-20)**: the art-side inverse-encoding slot stops under the stop clause: the
   window law is measured deterministic (slope 3, per-pass c, work/p205/win_table.log); the inverse
   solve is proven algebraically unsolvable by the straddle coupling (tools/pill_inverse_proof.py);
