@@ -1,6 +1,10 @@
 # Status
 
-## Resume here (2026-12-20: pass 210 landed - the flag-dependence test - the coordinator-ruling-gated fourth bounded mechanism test - falsifies: tools/pill_flag_census.py proves every pack-region flag (0x42B98-0x42BB3) is overwritten by an intervening write before any of the 5 branch consumers (0 live flags, DEAD), and the flag-preserving clean-pack edit still stages an empty pill (work/p198/flagpres). With the eight falsified levers and the three named probes, the bounded mechanism space is exhausted and the user branch is blocking: release with the pill bars documented as a known defect, or a dedicated open-ended RE slot. The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+## Resume here (2026-12-20: decision 38 ruled - the user took Branch B, the dedicated open-ended RE slot, and pass 211 is running its fixed scope: repair the broken instruments on edited builds (mgba_bp SIGABRT, glyphsrc post-increment pc attribution), then trace the composite-store suppression under the repaired instruments (store-address provenance, loop-control divergence, revalidation/re-copy site, DMA3 consumer desync), then retry the in-place pack rewrite ONLY behind a named safe-edit contract + the full proof gate. The bounded mechanism space stays exhausted (ten falsified levers, passes 200-210; pass 210 falsified flag-dependence on both axes). The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+- **Pass 211 (2026-12-20, in progress)**: decision 38 scope - instrument repair first (proven by
+  reproducing the shipped 60-store census on a shipped build and a sane hit table on an edited
+  build), suppression trace second, contract-gated rewrite third; steps 4-5 report terminal. Entry:
+  the pass-211 file when it lands.
 - **Pass 210 (2026-12-20)**: the flag-dependence test - the coordinator-ruling-gated fourth
   bounded mechanism test - falsifies on two axes: tools/pill_flag_census.py proves every
   pack-region flag (0x42B98-0x42BB3) is overwritten by an intervening write before any of the 5
