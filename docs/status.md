@@ -1,6 +1,13 @@
 # Status
 
-## Resume here (2026-12-20: pass 209 landed - the defect-2 pill inventory is closed at eight falsified levers (terminal report, passes 200-208) and the three named probes the pass-208 entry parked have all falsified (pass 209: the pill tilemap writer is a flat band DMA3 with no code->tile table, the queue 0x0202FFB8 is read only at stage time and never at draw time, and the 0x0816 handler is a stage-time record consumer), closing the parked landing space. The remaining bounded step is a coordinator ruling for the fourth mechanism test (flag dependence across the 0x42B98-0x42BB3 region boundary); if it falsifies, the branch to the user becomes blocking: release with the pill bars documented as a known defect, or a dedicated open-ended RE slot. The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+## Resume here (2026-12-20: pass 210 landed - the flag-dependence test - the coordinator-ruling-gated fourth bounded mechanism test - falsifies: tools/pill_flag_census.py proves every pack-region flag (0x42B98-0x42BB3) is overwritten by an intervening write before any of the 5 branch consumers (0 live flags, DEAD), and the flag-preserving clean-pack edit still stages an empty pill (work/p198/flagpres). With the eight falsified levers and the three named probes, the bounded mechanism space is exhausted and the user branch is blocking: release with the pill bars documented as a known defect, or a dedicated open-ended RE slot. The dialog surface stays fixed (pass 197); the ship gate stays red until the pill verdicts re-run green.)
+- **Pass 210 (2026-12-20)**: the flag-dependence test - the coordinator-ruling-gated fourth
+  bounded mechanism test - falsifies on two axes: tools/pill_flag_census.py proves every
+  pack-region flag (0x42B98-0x42BB3) is overwritten by an intervening write before any of the 5
+  branch consumers (0 live flags, DEAD), and the flag-preserving clean-pack edit still stages an
+  empty pill (work/p198/flagpres, 4 identical frames). The in-place-edit collapse is therefore
+  not flag-mediated. With the eight falsified levers and the three named probes, the bounded
+  mechanism space is exhausted and the user branch is blocking. Entry: the pass-210 file.
 - **Pass 209 (2026-12-20)**: the three named probes falsify the last landing space and close the
   parked bounded fix space: the pill row is a flat band DMA3 with no code->tile table (drawer
   pc 0x08007330, the pc=0x0000001C rows watchpoint artifacts), the queue 0x0202FFB8 is read only
@@ -1596,3 +1603,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-207-2026-12-20-the-pill-bars-writer-is-attributed-and-e15-is-ruled-out-of-the-running-path-with-three-fresh-probes-yet-every-fix-lever-stays-blocked-and-the-printer-reroute-head-start-map-is-handed-on.md
 - docs/passes/pass-208-2026-12-20-the-pill-handler-is-not-among-the-seven-printer-callers-bank-mapping-falsifies-the-pin-yet-the-clean-printer-is-vram-direct-tilemap-and-its-callable-signature-stays-undrivable-so-the-reroute-parks.md
 - docs/passes/pass-209-2026-12-20-the-three-named-probes-falsify-the-last-landing-space-flat-band-dma3-no-code-to-tile-table-queue-stage-time-only-0x0816-stage-time-consumer-so-the-parked-landing-space-is-closed.md
+- docs/passes/pass-210-2026-12-20-the-flag-dependence-census-falsifies-the-fourth-bounded-mechanism-test-pack-region-flags-are-dead-the-flag-preserving-edit-still-stages-an-empty-pill-and-the-collapse-is-not-flag-mediated-so-the-user-branch-is-blocking.md
