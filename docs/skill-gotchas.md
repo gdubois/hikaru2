@@ -139,3 +139,9 @@
   to dashes) and requires a `## ` first line, so a pass filename must be derived from the final
   heading text ("15 of 27" slugs to "15-of-27"); a paraphrased slug or a `# ` title fails the gate.
   (pass 193)
+- Windows-native `git status`/`git diff` LIES on this repo: the pass-doc filenames exceed MAX_PATH,
+  so git cannot stat them and reports a wall of phantom `M` entries (`fatal: ... Filename too long`
+  on diff); and whole-file `M`s on `tools/shared/*` with identical line counts are EOL flips
+  (CRLF vs LF), not content - `git diff --ignore-cr-at-eol` comes back empty. Run git under WSL
+  (`wsl bash -c "cd /mnt/d/... && git ..."`) before believing any dirty-tree report here; restore
+  EOL-only submodule dirt with `git checkout -- .` inside the submodule, never by committing it. (pass 210)
