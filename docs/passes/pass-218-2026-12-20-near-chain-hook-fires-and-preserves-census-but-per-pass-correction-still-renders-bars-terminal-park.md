@@ -1,4 +1,4 @@
-## Pass 218 (2026-12-20): near chain hook fires and preserves census, but the per-pass correction still renders white bars - terminal park
+## Pass 218 (2026-12-20): near-chain hook fires and preserves census, but per-pass correction still renders bars - terminal park
 
 Slot: PillNear218 (task agent). No commits; no build/, qa_shots, or ROM writes.
 Artifacts under `work/p218/` (ephemeral): builders, census/cave-bp logs, shot dirs,

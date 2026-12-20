@@ -1,4 +1,4 @@
-## Pass 216 (2026-12-20): pill-bar writer-site correction - terminal park: near BL fires, geometry correction empties the pill and reboots
+## Pass 216 (2026-12-20): pill-bar writer-site correction - terminal park: near BL fires, but geometry correction empties pill and reboots
 
 The per-pass row-offset correction (Decision 39/40) was implemented as
 writer-site cave hooks and proven to fire, but applying it does not render

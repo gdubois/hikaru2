@@ -1,4 +1,4 @@
-## Pass 219 (2026-12-20): hooking the r12 computation upstream - STEP 1 gate passed, STEP 2 control isolation fails (r6 and r12 are coupled through [sp+0x48]) - terminal park
+## Pass 219 (2026-12-20): r12 hook fires but r6 and r12 are coupled through sp48 - terminal park
 Slot: PillR12219 (task agent). No commits; no build/, qa_shots, or ROM writes.
 Artifacts under `work/p219/` (ephemeral): builders, census/probe logs, shot dirs,
 band dumps and decodes. This entry embeds the load-bearing facts because `work/`

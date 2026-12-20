@@ -33,7 +33,7 @@ g26 | free-play match: the nigiri parity pill during the black/white animation (
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 g28 | name entry / dialog: the narrow body-font atlas W glyph on every name surface and body text | tile art (2bpp narrow atlas) | 6x12 2bpp low-nibble-left, 3 bytes/row, slice P = 0x0880C57C + 36*code | - | W - the atlas decodes as the clean body font for all ASCII 0x20..0x7E except W | font ink tones 0 (clear) / 2 (+) / 3 (@) | - | patches/gfx_nameatlas_w.tsv | 0x80D1B8+0x24 | painted
 
-## shipped (19)
+## shipped (20)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -56,6 +56,7 @@ e12 | name entry: the 7th full-width glyph press is rejected - the pill matches 
 e13 | name entry/confirm dialog: the wide name chars lay out at the narrow body pitch - the dialogue double-width is gone | engine code patch | - | - | - | - | - | patches/code_namepitch.tsv | * | shipped
 e14 | name entry: the flashing circle cursor tracks the narrow glyph pitch (14px -> 7px) | engine code patch | - | - | - | - | consumer bl 0x0800BD26 hooks to cave 0x0816AD50; cave halves x (>>1)+65 before the draw call | patches/code_circletrack.tsv | * | shipped
 e15 | name entry: typed ASCII restages into the pill drawer band at 6 px pitch | engine code patch | - | - | - | - | - | patches/code_pillnarrow.tsv | * | shipped
+e16 | name entry: drawer-hook synthesis cave fills pill band words 8-55 from the live name string | engine code patch | - | - | - | - | - | patches/code_pillunshear.tsv | * | shipped
 
 ## nothing (3)
 
