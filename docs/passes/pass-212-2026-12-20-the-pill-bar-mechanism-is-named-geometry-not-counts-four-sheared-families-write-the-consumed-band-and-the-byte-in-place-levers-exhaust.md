@@ -1,4 +1,4 @@
-# Pass 212 (2026-12-20): the pill-bar mechanism is named - geometry, not counts - four sheared families write the consumed band and the byte-in-place levers exhaust
+## Pass 212 (2026-12-20): the pill-bar mechanism is named - geometry, not counts - four sheared families write the consumed band and the byte-in-place levers exhaust
 
 Slot: PillGeom212 (task agent, 1h18m). No commits; no build/, qa_shots, or ROM writes. Artifacts under
 `work/p212/` (ephemeral): `STEP_REPORT.md`, census logs, band decodes, dma3 logs, shot dirs, scratch
