@@ -195,6 +195,34 @@ def test_gate1_additive_rule_reproduces_the_clean_six_px_words():
         assert shipped_band_word(row) != w, row
 
 
+# ---- pass 206: pin the art-side inverse-encoding falsification ----
+
+def test_pass206_art_side_inverse_is_unsolvable_under_the_straddle_coupling():
+    """The measured window law (slope 3, 5-byte read) makes the shipped nibble
+    map unsolvable for any inverse-encoded art region: the straddled byte at
+    window+3 is b3 of row r (high nibble pinned 0 by clean n6=0) and b0 of row
+    r+1 (high nibble pinned px0(r+1)+6), disjoint whenever px0 has ink.
+    tools/pill_inverse_proof.py is the analysis; this pins the algebra."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "pill_inverse_proof", os.path.join(REPO, "tools", "pill_inverse_proof.py"))
+    pip = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pip)
+    px_rows = [[a & 0xF, a >> 4, b & 0xF, b >> 4, c & 0xF, c >> 4]
+               for a, b, c in zip(W_ART[0::3], W_ART[1::3], W_ART[2::3])]
+    # a single row IS solvable (the map inverts nibble-wise; the two pinned
+    # zero nibbles are the only self-constraints and they hold)...
+    t0 = pip.clean_nibbles(px_rows[0])
+    req = pip.required_high_low(t0)
+    assert req[(3, 1)] == 0 and req[(4, 0)] == 0
+    assert req[(0, 1)] == t0[0] << 4 and req[(1, 0)] == t0[1]
+    assert req[(1, 1)] == t0[2] << 4 and req[(3, 0)] == t0[5] - 6
+    # ...but no two consecutive inked rows are: the straddle is disjoint.
+    for r in (0, 1, 2, 3, 4, 5):
+        assert pip.straddle_conflict(pip.clean_nibbles(px_rows[r]),
+                                     pip.clean_nibbles(px_rows[r + 1])) is not None, r
+
+
 # ---- pass 200 continuation: pin the attributed caller + store contract ----
 
 @pytest.mark.skipif(not os.path.exists(ROM), reason="needs the shipped game-2 ROM")

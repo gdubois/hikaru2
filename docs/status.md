@@ -1,6 +1,12 @@
 # Status
 
-## Resume here (2026-12-20: pass 200 continuation - defect-2 pill stays blocked under the stop clause: the shipped bars are attributed by probe line to the 0x08042C06 stager store (additive old base [sp+0x5c], 60 store hits over 40 frames, zero hits at e15's cave so e15 is out of the pill path), yet three value-level in-place edits inside 0x42B70-0x42BB3 (pack rewrite, verbatim pack, leg-gate nop) each collapse the composite stores to zero in un-instrumented runs and land nowhere in EWRAM; the bp debugger aborts and the watchpoint tool emits ~317k bogus hits on edited builds, so the post-store suppression trigger stays unattributed; the caller contract (cell loop 0x42A18-0x42A6E via bl 0x42CB4 stub, strh done-mark) is decoded for a future fix slot. The dialog surface stays fixed (pass 197).)
+## Resume here (2026-12-20: pass 206 - the defect-2 pill route class is falsified under the stop clause: the measured window law is deterministic (src - P = 3*r6 + c per pass over 60 shipped stores, zero slope violations, c stable across frames per pass) yet the art-side inverse encoding is algebraically unsolvable (the straddled bytes at window+3/+4 pin disjoint nibbles on consecutive inked rows - 7 conflicts over W glyph rows 0-10, tools/pill_inverse_proof.py), and the cave-2 lever is ruled out on the pill record (encoding-only strh r2,[r1] at 0x08FFFE5C; pill records already narrow, no table hit), so Main brings the branch to the user. The dialog surface stays fixed (pass 197).)
+- **Pass 206 (2026-12-20)**: the art-side inverse-encoding slot stops under the stop clause: the
+  window law is measured deterministic (slope 3, per-pass c, work/p205/win_table.log); the inverse
+  solve is proven algebraically unsolvable by the straddle coupling (tools/pill_inverse_proof.py);
+  the cave-2 lever is disasm'd and ruled out (encoding-only, never fires on the already-narrow pill
+  record); no data-side implementation attempted since no solve exists; the falsification is pinned
+  in tests/test_pill_stager_geometry.py (7 passed). Entry: the pass-206 file.
 - **Pass 200 (2026-12-20)**: defect 2 pill fix slot stops under the stop clause with the writer
   fully attributed and the fix space proven unreachable: the clean narrow pack computes the right
   word at runtime (r2 = 0x00230023 on scratch_bis_B) yet any in-place code edit in the
@@ -1563,3 +1569,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-198-2026-12-19-the-pill-bars-are-the-08042c06-stager-narrow-window-and-shift-pack-dropping-px5-rec-8-is-a-valid-w-cell-and-the-fix-is-a-narrow-branch-instruction-rewrite-not-a-constant-patch.md
 - docs/passes/pass-199-2026-12-19-the-landing-confirms-the-clean-pack-target-and-the-maska-maskb-tone-coupling-but-the-toned-narrow-branch-probe-renders-an-empty-pill-because-the-s44-sl-r8-indices-and-the-row-window-offset-are-unco-adjusted-defect-geometry-state.md
 - docs/passes/pass-200-2026-12-20-the-clean-narrow-pack-computes-the-right-word-at-runtime-yet-every-in-place-rewrite-of-the-store-pair-region-collapses-the-composite-stores-extending-gate-2-so-the-fix-stays-blocked-under-the-stop-clause.md
+- docs/passes/pass-206-2026-12-20-the-measured-window-law-is-deterministic-at-slope-3-yet-the-art-side-inverse-encoding-is-algebraically-unsolvable-under-the-straddle-coupling-and-the-cave-2-lever-is-ruled-out-on-the-pill-record-so-the-stop-clause-fires.md
