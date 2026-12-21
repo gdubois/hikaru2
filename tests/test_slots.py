@@ -23,7 +23,7 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7396
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "37384a88eeb8feffd1a5a8b63f486dafab4950e8848f94bb64e311fa6688e301"  # 2026-12-21: options footer slots 0x6FE8A8/0x6FE9A4 are " Gender / Sex" (was " Gender & Name"); 7396 rows, grammar unchanged
+        "cad846816114cdd282760783cf691f776f2b4cf7ba3dac1c8cdc0562efe336b8"  # 2026-12-21 pass 225: survival panel formats - %s路盤 x4 -> "%s-board", %s子・ x2 -> "%s stones " (trailing space preserved); 7396 rows, grammar unchanged
 
 
 def test_options_footer_leading_space():
