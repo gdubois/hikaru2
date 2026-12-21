@@ -1633,3 +1633,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-219-2026-12-20-r12-hook-fires-but-r6-and-r12-are-coupled-through-sp48-terminal-park.md
 - docs/passes/pass-220-2026-12-21-gated-circletrack-cave-committed-pass-217-pill-cave-adjudicated-on-the-shipped-build.md
 - docs/passes/pass-221-2026-12-21-pill-cave-writes-both-tile-rows-of-each-glyph-pair.md
+- docs/passes/pass-222-2026-12-21-pill-unshear-stager-cracked-rewrite-lands-options-footer-unclipped-rename-typed-name-rows-join-the-battery.md
+- docs/passes/pass-223-2026-12-21-footer-advance-fixed-at-the-true-field-obj-0xce-descriptor-0xa-10-16.md

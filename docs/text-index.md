@@ -33,7 +33,6 @@ g26 | free-play match: the nigiri parity pill during the black/white animation (
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 g28 | name entry / dialog: the narrow body-font atlas W glyph on every name surface and body text | tile art (2bpp narrow atlas) | 6x12 2bpp low-nibble-left, 3 bytes/row, slice P = 0x0880C57C + 36*code | - | W - the atlas decodes as the clean body font for all ASCII 0x20..0x7E except W | font ink tones 0 (clear) / 2 (+) / 3 (@) | - | patches/gfx_nameatlas_w.tsv | 0x80D1B8+0x24 | painted
 
-## shipped (20)
 ## shipped (21)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
