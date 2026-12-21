@@ -1636,3 +1636,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-222-2026-12-21-pill-unshear-stager-cracked-rewrite-lands-options-footer-unclipped-rename-typed-name-rows-join-the-battery.md
 - docs/passes/pass-223-2026-12-21-footer-advance-fixed-at-the-true-field-obj-0xce-descriptor-0xa-10-16.md
 - docs/passes/pass-224-2026-12-21-six-stale-en-screenkeys-repinned-baseline-re-measured-row-by-row.md
+- docs/passes/pass-225-2026-12-21-survival-course-panel-fixed-in-the-en-format-slots-vision-gate-green-on-all-13-screens.md
