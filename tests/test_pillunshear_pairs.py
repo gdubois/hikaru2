@@ -1,0 +1,89 @@
+"""Pill-unshear cave: every glyph position must render the same char in
+both tile rows.
+
+The pill tilemap (VRAM dump base 0xF000) pairs two tiles per glyph
+position: row 3 cols 16-21 = tiles [1, 2, 5, 7, 9, 11], row 4 =
+[3, 4, 6, 8, 10, 12]. The pass-217 cave wrote tile k+1 from char k only,
+so the bottom row showed the wrong char (tile 3 = char 2 under tile 1 =
+char 0) and glyphs 3-5 used the engine's sheared tiles 7-12. The fix in
+tools/mk_pillunshear_cave.py writes each char into both pair tiles:
+tile = 2k+1+j for k >= 2, k+1+2j for k < 2 (j = 0 top, 1 bottom).
+
+These tests pin the mapping in the assembled cave (disassembly shape) and
+in the shipped TSV, so a future edit that drops the pair loop or changes
+the formula fails here instead of shipping a two-char-per-glyph pill.
+Emulator vision proof (name_entry_type + name_entry_distinct, pair rows
+identical) is the rendering gate; this test guards the code that produces
+it.
+"""
+import importlib.util
+import os
+import struct
+import sys
+
+from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+spec = importlib.util.spec_from_file_location(
+    "mk_pillunshear_cave", os.path.join(ROOT, "tools", "mk_pillunshear_cave.py"))
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+
+# Tilemap truth (VRAM dump base 0xF000, rows 3/4, cols 16-21).
+TOP_ROW = [1, 2, 5, 7, 9, 11]
+BOT_ROW = [3, 4, 6, 8, 10, 12]
+
+
+def pill_tile(k, j):
+    """Reference model of the cave's tile formula."""
+    return 2 * k + 1 + j if k >= 2 else k + 1 + 2 * j
+
+
+def disasm(cave_bytes):
+    md = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
+    return list(md.disasm(cave_bytes, mod.CAVE))
+
+
+def test_formula_covers_all_twelve_tiles_exactly_once():
+    tiles = [pill_tile(k, j) for k in range(6) for j in (0, 1)]
+    assert sorted(tiles) == list(range(1, 13))
+    assert [pill_tile(k, 0) for k in range(6)] == TOP_ROW
+    assert [pill_tile(k, 1) for k in range(6)] == BOT_ROW
+
+
+def test_assembled_cave_has_pair_loop_and_formula():
+    cave = mod.assemble(mod.CAVE, mod.CAVE_ASM)
+    assert len(cave) <= mod.PAD_END - mod.CAVE
+    insns = disasm(cave)
+    mnems = [(i.mnemonic, i.op_str) for i in insns]
+    # k >= 2 arm: tile = 2k+1+j (lsls r1, r5, #1; adds r1, r1, #1)
+    assert ("lsls", "r1, r5, #1") in mnems
+    assert ("adds", "r1, r1, #1") in mnems
+    # r7 (j) is added once in the k >= 2 arm (2k+1+j) and twice in the
+    # k < 2 arm (k+1+2j).
+    assert mnems.count(("adds", "r1, r1, r7")) == 3
+    # j loop bound 2, char loop bound 6
+    assert ("cmp", "r7, #2") in mnems
+    assert ("cmp", "r5, #6") in mnems
+    # dest = B + 32*tile (shift by 5), not the old B + 32 + 32*k
+    assert ("lsls", "r1, r1, #5") in mnems
+    assert ("adds", "r1, r1, #32") not in mnems
+
+
+def test_shipped_tsv_matches_builder():
+    tsv = os.path.join(ROOT, "patches", "code_pillunshear.tsv")
+    rows = {}
+    for line in open(tsv, encoding="utf-8"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        off, old, new = line.rstrip("\n").split("\t")
+        rows[int(off)] = (bytes.fromhex(old), bytes.fromhex(new))
+    assert mod.HOOK - mod.BASE in rows
+    assert mod.CAVE - mod.BASE in rows
+    assert rows[mod.HOOK - mod.BASE][1] == mod.assemble(mod.HOOK, "bl 0x%08X" % mod.CAVE)
+    assert rows[mod.CAVE - mod.BASE][1] == mod.assemble(mod.CAVE, mod.CAVE_ASM)
+    # old bytes are the base-ROM bytes: hook is the displaced str/movs,
+    # cave region is zero padding.
+    assert rows[mod.HOOK - mod.BASE][0].hex() == "1060c027"
+    assert set(rows[mod.CAVE - mod.BASE][0]) == {0}
