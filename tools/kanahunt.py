@@ -127,6 +127,12 @@ def main():
                 # one machine-readable row per shot; `qa_shots.py` pins these counts, because
                 # the EN name-entry keyboard legitimately collides with kana fragments and a
                 # blanket zero gate cannot say that - a *changed* count can.
+                # A user .ss0 that is not a PNG (foreign savestate) makes kana_ink die
+                # before "hits:" - skip it loudly; the tour _en.png rows are the gate.
+                if "hits:" not in out:
+                    print("WARN: skipping %s - kana_ink produced no hits line" % target,
+                          file=sys.stderr)
+                    continue
                 counts[os.path.relpath(target, ROOT)] = int(out.rsplit("hits:", 1)[1])
     for path, n in sorted(counts.items()):
         print("kana\t%s\t%d" % (path, n))

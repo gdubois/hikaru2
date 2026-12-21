@@ -1,23 +1,31 @@
 #!/usr/bin/env python3
-"""Drawer-hook synthesis cave for the name-entry pill (pass 217, pair fix).
+"""Drawer-hook synthesis cave for the name-entry pill (pass 217 + pair fix
++ stager-cracked rewrite).
 
 Hook at 0x08007316 (SAD store, displaced `str r0,[r2]` + `movs r7,#0xC0`
 replayed at the end). On row 0 with B == 0x020329B8 (the pill band), the
 cave synthesizes the pill band tiles directly from the live name string:
 6 {u16 code, u16 glyph-id} entries at 0x0202FFB8 (low halfword = ASCII).
-Clean-atlas slice P = 0x0880C57C + 36*code, 12 rows x 3 bytes, 2bpp
-nibbles (high nibble first); tile row r = glyph row r+2, glyph pixels 0-5
-at nibbles 1-6, tones +6 (1->7, 2->8, 3->9, as the validated stager pack).
+Atlas slice P = 0x0880C57C + 36*code, 12 rows x 3 bytes, 2bpp nibbles.
+
+The engine's own stager (cracked from native VRAM captures of typed names,
+verified bit-exact on 18 glyphs) works as follows: glyph k writes into
+tile pair [(1,3),(2,4),(5,6),(7,8),(9,10),(11,12)][k]; top tile row r
+reads atlas row r-1, bottom tile row r reads atlas row r+7 (out of range
+= blank); atlas bytes are read LOW nibble first, pixel n lands at local
+x = 3-k+n with tone = nibble+6; a pixel landing at x<0 or x>=8 spills
+into the neighbouring glyph's tile at x+8 / x-8. The cave replicates this
+exactly (glyphs drawn k=5..0 so spill read-modify-writes land after the
+neighbour's row stores). The earlier cave used high-nibble-first order,
+row r+2 and no shift, producing striped blobs instead of the narrow
+glyphs.
 
 The pill tilemap (base 0xF000 in the VRAM dump) pairs two tiles per glyph
 position: row 3 cols 16-21 = tiles [1, 2, 5, 7, 9, 11] and row 4 =
 [3, 4, 6, 8, 10, 12], so glyph k uses tiles (1,3), (2,4), (5,6), (7,8),
-(9,10), (11,12). The pass-217 cave wrote tile k+1 from char k only, so the
-bottom row showed the wrong char (tile 3 = char 2 under tile 1 = char 0)
-and glyphs 3-5 used the engine's sheared tiles 7-12. This builder writes
-each char into BOTH of its pair tiles: tile = 2k+1+j for k >= 2, k+1+2j
-for k < 2 (j = 0 top, 1 bottom). Data writes only; all registers preserved
-(.synth6 pushes/pops r0-r2, r4-r7, lr; the cave pushes {r0-r7, lr}).
+(9,10), (11,12): tile = 2k+1+j for k >= 2, k+1+2j for k < 2 (j = 0 top,
+1 bottom). Data writes only; all registers preserved (.synth6 pushes/pops
+r0-r2, r4-r7, lr; the cave pushes {r0-r7, lr}).
 
 Cave at 0x081BDA04 (842 B unreferenced zero run; 0x08FFxxxx caves do not
 execute on this mGBA core). Writes patches/code_pillunshear.tsv (hook row +
@@ -44,8 +52,9 @@ cave:
     cmp r0, r1
     bne .restore
     mov r4, r0              ; r4 = B
-    movs r5, #0             ; r5 = char index k
-.char_loop:
+    movs r5, #6             ; countdown: k = 5..0 (spills land after the
+.char_loop:                 ; neighbour tile's row stores)
+    subs r5, r5, #1         ; r5 = k
     ldr r7, =0x0202FFB8     ; name entries: {u16 code, u16 glyph-id} x6
     lsls r0, r5, #2         ; 4*k
     ldrh r6, [r7, r0]       ; code (low halfword)
@@ -62,7 +71,7 @@ cave:
     adds r0, r0, r1         ; 36*code
     ldr r1, =0x0880C57C
     adds r0, r0, r1         ; r0 = P (glyph slice base)
-    mov r6, r0              ; r6 = P (row loop clobbers r0 with store offset)
+    mov r6, r0              ; r6 = P
     movs r7, #0             ; r7 = j (0 = top tile, 1 = bottom tile)
 .tile_loop:
     cmp r5, #2
@@ -80,65 +89,218 @@ cave:
     adds r1, r1, r4         ; r1 = dest = B + 32*tile
     movs r2, #0             ; r2 = tile row r
 .row_loop:
-    lsls r3, r2, #1         ; 2r
-    adds r3, r3, r2         ; 3r
-    adds r3, r3, #6         ; 3*(r+2)
-    adds r3, r3, r6         ; r3 = src = P + 3*(r+2)
-    bl .synth6              ; -> r3 = word (px 0-5 at nibbles 1-6)
+    cmp r7, #0
+    bne .bot_row
+    cmp r2, #0
+    beq .row_zero           ; top tile row 0 = atlas row -1 (blank)
+    subs r3, r2, #1         ; atlas row a = r-1 (top)
+    b .row_have
+.bot_row:
+    adds r3, r2, #7         ; atlas row a = r+7 (bottom)
+    cmp r3, #12
+    bhs .row_zero           ; a >= 12 (blank)
+.row_have:
+    push {r1}               ; save dest (src computation clobbers r1)
+    movs r0, #3
+    subs r0, r0, r5         ; shift s = 3-k
+    lsls r1, r3, #1
+    adds r1, r1, r3         ; 3a
+    adds r1, r1, r6         ; src = P + 3a
+    mov r3, r1
+    bl .synth6              ; r3 = word (pixels at x = s+n, in-range only)
+    pop {r1}                ; dest restored
+    b .row_store
+.row_zero:
+    movs r3, #0             ; blank row
     lsls r0, r2, #2
     str r3, [r1, r0]
+    b .next_row
+.row_store:
+    lsls r0, r2, #2
+    str r3, [r1, r0]
+    ; spill pixels landing outside this tile into the neighbour's tile
+    cmp r5, #0
+    beq .sp0                ; k=0 pixel 5 -> tile(1,j) x=0
+    cmp r5, #4
+    beq .sp4                ; k=4 pixel 0 -> tile(3,j) x=7
+    cmp r5, #5
+    beq .sp5                ; k=5 pixels 0,1 -> tile(4,j) x=6,7
+    b .next_row
+.next_row:
     adds r2, r2, #1
     cmp r2, #8
     blo .row_loop
     adds r7, r7, #1
     cmp r7, #2
     blo .tile_loop
-    adds r5, r5, #1
-    cmp r5, #6
-    blo .char_loop
+    cmp r5, #0
+    bne .char_loop
 .restore:
     pop {r0-r7, pc}
-.synth6:                    ; r3 = src (3 atlas bytes) -> r3 = word
-    push {r0-r2, r4-r7, lr}
-    ldrb r4, [r3]           ; b0
-    ldrb r5, [r3, #1]       ; b1
-    ldrb r6, [r3, #2]       ; b2
-    lsrs r0, r4, #4         ; b0.hi -> nibble 1
+.sp0:                       ; r6=P, r7=j, r2=row, r4=B; pixel 5 -> tile(1,j) x=0
+    cmp r7, #0
+    bne .sp0b
+    subs r3, r2, #1
+    b .sp0a
+.sp0b:
+    adds r3, r2, #7
+.sp0a:
+    lsls r1, r3, #1
+    adds r1, r1, r3
+    adds r1, r1, r6         ; src
+    ldrb r1, [r1, #2]       ; byte 2
+    lsrs r1, r1, #4         ; pixel 5 = hi nibble
+    beq .next_row
+    adds r1, r1, #6         ; tone
+    lsls r3, r7, #1
+    adds r3, r3, #2         ; tile = 2 + 2j
+    lsls r3, r3, #5
+    adds r3, r3, r4
+    lsls r0, r2, #2
+    adds r3, r3, r0         ; byte addr (x=0 -> byte 0)
+    ldrb r0, [r3]
     lsls r0, r0, #4
-    lsls r1, r4, #28        ; b0.lo -> nibble 2 (shift pair: mGBA drops
-    lsrs r1, r1, #28        ; the 32-bit ands #0xF keystone emits)
-    lsls r1, r1, #8
-    adds r0, r0, r1
-    lsrs r1, r5, #4         ; b1.hi -> nibble 3
-    lsls r1, r1, #12
-    adds r0, r0, r1
-    lsls r1, r5, #28        ; b1.lo -> nibble 4
-    lsrs r1, r1, #28
-    lsls r1, r1, #16
-    adds r0, r0, r1
-    lsrs r1, r6, #4         ; b2.hi -> nibble 5
-    lsls r1, r1, #20
-    adds r0, r0, r1
-    lsls r1, r6, #28        ; b2.lo -> nibble 6
-    lsrs r1, r1, #28
-    lsls r1, r1, #24
-    adds r0, r0, r1
-    movs r2, #1             ; nibble counter 1..6
-.plus_loop:
-    lsls r3, r2, #2
-    movs r7, r0
-    lsrs r7, r7, r3
-    lsls r7, r7, #28        ; nibble -> low bits (shift pair, no ands)
-    lsrs r7, r7, #28
-    beq .plus_next
-    movs r7, #6
-    lsls r7, r7, r3
-    adds r0, r0, r7         ; tone +6 (1->7, 2->8, 3->9)
-.plus_next:
-    adds r2, r2, #1
-    cmp r2, #7
-    bls .plus_loop
-    mov r3, r0
+    lsrs r0, r0, #4         ; keep hi nibble
+    adds r0, r0, r1         ; lo = tone
+    strb r0, [r3]
+    b .next_row
+.sp4:                       ; pixel 0 -> tile(3,j) x=7 (byte 3, hi)
+    cmp r7, #0
+    bne .sp4b
+    subs r3, r2, #1
+    b .sp4a
+.sp4b:
+    adds r3, r2, #7
+.sp4a:
+    lsls r1, r3, #1
+    adds r1, r1, r3
+    adds r1, r1, r6         ; src
+    ldrb r1, [r1]           ; byte 0
+    lsls r1, r1, #28
+    lsrs r1, r1, #28        ; pixel 0 = lo nibble
+    beq .next_row
+    adds r1, r1, #6         ; tone
+    adds r3, r7, #7         ; tile = 7 + j
+    lsls r3, r3, #5
+    adds r3, r3, r4
+    lsls r0, r2, #2
+    adds r3, r3, r0
+    adds r3, r3, #3         ; byte 3
+    ldrb r0, [r3]
+    lsls r0, r0, #28
+    lsrs r0, r0, #28        ; keep lo nibble
+    lsls r1, r1, #4
+    adds r0, r0, r1         ; hi = tone
+    strb r0, [r3]
+    b .next_row
+.sp5:                       ; pixels 0,1 -> tile(4,j) x=6,7 (byte 3 lo,hi)
+    cmp r7, #0
+    bne .sp5b
+    subs r3, r2, #1
+    b .sp5a
+.sp5b:
+    adds r3, r2, #7
+.sp5a:
+    lsls r1, r3, #1
+    adds r1, r1, r3
+    adds r1, r1, r6         ; src
+    push {r1}               ; save src
+    ldrb r0, [r1]           ; byte 0, lo = pixel 0
+    lsls r0, r0, #28
+    lsrs r0, r0, #28
+    cmp r0, #0
+    beq .sp5_1
+    adds r0, r0, #6
+    adds r3, r7, #7         ; tile = 9 + j (Thumb-1 imm cap 7)
+    adds r3, r3, #2
+    lsls r3, r3, #5
+    adds r3, r3, r4
+    lsls r1, r2, #2
+    adds r3, r3, r1
+    adds r3, r3, #3         ; byte 3
+    ldrb r1, [r3]
+    lsls r1, r1, #4
+    lsrs r1, r1, #4         ; keep hi nibble
+    adds r1, r1, r0         ; lo = tone
+    strb r1, [r3]
+.sp5_1:
+    pop {r1}                ; src
+    ldrb r0, [r1]           ; byte 0, hi = pixel 1
+    lsrs r0, r0, #4
+    cmp r0, #0
+    beq .next_row
+    adds r0, r0, #6
+    adds r3, r7, #7         ; tile = 9 + j (Thumb-1 imm cap 7)
+    adds r3, r3, #2
+    lsls r3, r3, #5
+    adds r3, r3, r4
+    lsls r1, r2, #2
+    adds r3, r3, r1
+    adds r3, r3, #3         ; byte 3
+    ldrb r1, [r3]
+    lsls r1, r1, #28
+    lsrs r1, r1, #28        ; keep lo nibble
+    lsls r0, r0, #4
+    adds r1, r1, r0         ; hi = tone
+    strb r1, [r3]
+    b .next_row
+.synth6:                    ; r0 = shift s, r3 = src -> r3 = word
+    push {r0-r2, r4-r7, lr} ; pixels n=0..5 at x = s+n, low nibble first,
+    ldrb r4, [r3]           ; b0; tone = nibble+6; x outside 0..7 skipped
+    ldrb r5, [r3, #1]       ; b1 (spills are handled by the caller)
+    ldrb r6, [r3, #2]       ; b2
+    movs r7, #0             ; word
+    movs r1, #0             ; n
+.n_loop:
+    ; parity of n via shift pair (Thumb-1 has no tst-immediate)
+    movs r2, r1
+    lsls r2, r2, #31
+    lsrs r2, r2, #31        ; r2 = n & 1
+    bne .hi
+    cmp r1, #2
+    blo .b0e
+    cmp r1, #4
+    blo .b1e
+    mov r2, r6              ; n=4 even -> b2
+    b .nib_lo
+.b0e:
+    mov r2, r4              ; n=0 -> b0
+    b .nib_lo
+.b1e:
+    mov r2, r5              ; n=2 -> b1
+    b .nib_lo
+.hi:
+    cmp r1, #2
+    blo .b0h
+    cmp r1, #4
+    blo .b1h
+    mov r2, r6              ; n=5 -> b2
+    b .nib_hi
+.b0h:
+    mov r2, r4              ; n=1 -> b0
+    b .nib_hi
+.b1h:
+    mov r2, r5              ; n=3 -> b1
+.nib_hi:
+    lsrs r2, r2, #4         ; odd n: hi nibble
+    b .nib
+.nib_lo:
+    lsls r2, r2, #28        ; even n: lo nibble (shift pair, no ands)
+    lsrs r2, r2, #28
+.nib:
+    beq .n_next             ; nibble 0 -> transparent
+    adds r3, r0, r1         ; x = s + n
+    cmp r3, #8
+    bhs .n_next             ; x >= 8 (or negative, as unsigned) -> spill
+    adds r2, r2, #6         ; tone
+    lsls r3, r3, #2         ; 4*x
+    lsls r2, r2, r3
+    adds r7, r7, r2
+.n_next:
+    adds r1, r1, #1
+    cmp r1, #6
+    blo .n_loop
+    mov r3, r7
     pop {r0-r2, r4-r7, pc}
 """
 
@@ -184,16 +346,18 @@ def main(argv):
 
     base_bytes = open(base_path, "rb").read()
     with open(tsv_path, "w") as fh:
-        fh.write("# pass 217 + pair fix: drawer-hook pill synthesis cave. Hook at the SAD store\n"
-                 "# 0x08007316 (displaced str/movs replayed); cave at 0x081BDA04 in an\n"
-                 "# 842 B unreferenced zero run (0x08FFxxxx caves do not execute here).\n"
-                 "# On row 0 with B == 0x020329B8 the cave rewrites band tiles 1-12\n"
-                 "# (both rows of every glyph pair: (1,3),(2,4),(5,6),(7,8),(9,10),\n"
-                 "# (11,12)) from the live name entries at 0x0202FFB8 ({u16 code,\n"
-                 "# u16 glyph-id} x6, low halfword = ASCII) via the clean atlas\n"
-                 "# 0x0880C57C (P = base + 36*code, tile row r = glyph row r+2,\n"
-                 "# glyph pixels 0-5 at nibbles 1-6, tones +6). Generated by\n"
-                 "# tools/mk_pillunshear_cave.py.\n")
+        fh.write("# pass 217 + pair fix + stager-cracked rewrite: drawer-hook pill\n"
+                 "# synthesis cave. Hook at the SAD store 0x08007316 (displaced\n"
+                 "# str/movs replayed); cave at 0x081BDA04 in an 842 B unreferenced\n"
+                 "# zero run (0x08FFxxxx caves do not execute here). On row 0 with\n"
+                 "# B == 0x020329B8 the cave rewrites band tiles 1-12 (both rows of\n"
+                 "# every glyph pair: (1,3),(2,4),(5,6),(7,8),(9,10),(11,12)) from\n"
+                 "# the live name entries at 0x0202FFB8 ({u16 code, u16 glyph-id}\n"
+                 "# x6, low halfword = ASCII) via the atlas 0x0880C57C\n"
+                 "# (P = base + 36*code): top tile row r = atlas row r-1, bottom\n"
+                 "# row r = atlas row r+7, low nibble first, pixel n at x = 3-k+n,\n"
+                 "# tone = nibble+6, out-of-range pixels spill into the neighbour\n"
+                 "# glyph's tile. Generated by tools/mk_pillunshear_cave.py.\n")
         fh.write("%d\t%s\t%s\n" % (HOOK - BASE, base_bytes[HOOK - BASE:HOOK - BASE + 4].hex(), hook.hex()))
         fh.write("%d\t%s\t%s\n" % (CAVE - BASE, base_bytes[CAVE - BASE:CAVE - BASE + len(cave)].hex(), cave.hex()))
     print("wrote", tsv_path)

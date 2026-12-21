@@ -63,12 +63,30 @@ def test_assembled_cave_has_pair_loop_and_formula():
     # r7 (j) is added once in the k >= 2 arm (2k+1+j) and twice in the
     # k < 2 arm (k+1+2j).
     assert mnems.count(("adds", "r1, r1, r7")) == 3
-    # j loop bound 2, char loop bound 6
+    # j loop bound 2; char loop counts DOWN k=5..0 (spills land after
+    # the neighbour's row stores)
     assert ("cmp", "r7, #2") in mnems
-    assert ("cmp", "r5, #6") in mnems
+    assert ("movs", "r5, #6") in mnems
+    assert ("subs", "r5, r5, #1") in mnems
+    assert ("cmp", "r5, #0") in mnems
     # dest = B + 32*tile (shift by 5), not the old B + 32 + 32*k
     assert ("lsls", "r1, r1, #5") in mnems
     assert ("adds", "r1, r1, #32") not in mnems
+    # Stager-cracked transform (native VRAM captures, 18 glyphs bit-exact):
+    # shift s = 3-k, top atlas row r-1, bottom atlas row r+7, a>=12 blank,
+    # low nibble first (lsls #28 / lsrs #28 pairs), tone +6.
+    assert ("subs", "r0, r0, r5") in mnems
+    assert ("subs", "r3, r2, #1") in mnems
+    assert ("adds", "r3, r2, #7") in mnems
+    assert ("cmp", "r3, #0xc") in mnems
+    assert ("lsls", "r2, r2, #0x1c") in mnems
+    assert ("lsrs", "r2, r2, #0x1c") in mnems
+    assert ("adds", "r2, r2, #6") in mnems
+    # Out-of-range pixels spill into neighbour tiles: k=4 -> tile 7+j,
+    # k=5 -> tile 9+j, k=0 -> tile 2+2j (lsls r3, r7, #1; adds #2).
+    assert ("adds", "r3, r7, #7") in mnems
+    # tile 9+j: #9 exceeds the Thumb-1 immediate range, so two steps
+    assert mnems.count(("adds", "r3, r3, #2")) >= 2
 
 
 def test_shipped_tsv_matches_builder():

@@ -41,6 +41,12 @@ SCREENS: dict[str, tuple[str, list[int], list[str]]] = {
     "mgmt": ("tools/routes/mgmt.txt", [2100], ["800:0x0202A9A8:6"]),  # マネージメント submenu, fresh SRAM
     "rankrec": ("tools/routes/rankrec.txt", [2450], ["800:0x0202A9A8:6"]),  # 成績管理
     "options": ("tools/routes/options.txt", [2550], ["800:0x0202A9A8:6"]),  # オプション
+    # rename confirm dialog (Change your name / Is that OK?, settled f2750, pass-158
+    # pointer-word layout); the bad-rename savestate regression row
+    "rename_confirm": ("tools/routes/rename_confirm.txt", [2750], ["800:0x0202A9A8:6"]),
+    # typed name in the pill (route types 'bb99'): proves the narrow-atlas pill
+    # synthesis (pass 217 + stager-cracked rewrite); the bad-pill-render row
+    "name_entry_typed": ("tools/routes/name_native_mmwwaa.txt", [1399], []),
     "champion": ("tools/routes/champion.txt", [2200], ["800:0x0202A9A8:6"]),  # キャンペーンモード entry
     "freeplay": ("tools/routes/freeplay.txt", [2200], ["800:0x0202A9A8:6"]),  # フリー対局モード entry
     "server": ("tools/routes/server.txt", [2200], ["800:0x0202A9A8:6"]),  # サーバイバルモード entry

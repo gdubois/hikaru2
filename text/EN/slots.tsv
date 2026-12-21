@@ -6527,8 +6527,8 @@
 0x6F6A88	U/D:Cut L,R:Board↓START:End
 0x6FA218	Save slots full.↓Cannot overwrite save.↓Erase one, are you sure?
 0x6FA260	Save complete.
-0x6FE8A8	Gender & Name
-0x6FE9A4	Gender & Name
+0x6FE8A8	 Gender / Sex
+0x6FE9A4	 Gender / Sex
 0x6FE9B4	Reset Data
 0x6FE9C4	Change Key Layout
 0x6FEA2C	Erase ALL the↓data. Are you sure?

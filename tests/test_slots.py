@@ -23,7 +23,17 @@ def test_overlay_parse_snapshot():
     blob = "\n".join(f"{slot}\t{value!r}" for slot, value in rows)
     assert len(rows) == 7396
     assert hashlib.sha256(blob.encode()).hexdigest() == \
-        "b4a54e23494850a3fcb38145f22b5ba52c8ad8537c72cb92b12699f9371a819d"  # 2026-12-17: pass-158 - the string_start relaxation claimed 13 slots; 12 gained EN rows (the 6 rank-record arrows are EN==JP, the kana palette row 0x036FB4 stays JP via LOW_KEEP); 7396 rows, grammar unchanged
+        "37384a88eeb8feffd1a5a8b63f486dafab4950e8848f94bb64e311fa6688e301"  # 2026-12-21: options footer slots 0x6FE8A8/0x6FE9A4 are " Gender / Sex" (was " Gender & Name"); 7396 rows, grammar unchanged
+
+
+def test_options_footer_leading_space():
+    """The options-screen footer (0x6FE8A8/0x6FE9A4) draws at a fixed start one
+    narrow char left of x=0 (measured: every string loses its first char, rest
+    intact), so both slots carry a leading space; without it the settled
+    options screen reads 'nder & Name'. Cold-boot proven on scratch_footer3."""
+    en = dict(read_slots(SLOTS))
+    assert en[0x6FE8A8] == " Gender / Sex"
+    assert en[0x6FE9A4] == " Gender / Sex"
 
 
 
