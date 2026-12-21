@@ -1,0 +1,32 @@
+# pass 223: footer/hint printer ASCII advance - CE (descriptor +0xA, obj+0xCE) 10 -> 16.
+# The 0x40DF0 layout routine advances ASCII chars by obj+0xCE/2 (0x40FD0-0x40FD8) and
+# fullwidth chars by obj+0xCC (0x40F5E-0x40F78). JP strings are all fullwidth (advance 10,
+# clean); EN ASCII strings inherited CE=10 (advance 5) into 8px glyph tiles, shearing
+# every following glyph over the previous one's right stem (vision: "Gen-? Sex",
+# m+e -> n). CE=16 gives advance 8 = glyph width, clean (proven on scratch crops
+# 2026-12-21: "Gender / Sex", "Stone Browser" class footers, no magenta, no merges).
+# The addendum to pass 222 mislabeled the field as obj+0xC8 (box width, 16) - C8/CC
+# edits were vision-tested and had no effect; only +0xA (obj+0xCE) moves the advance.
+# Sites: every descriptor with CA=1, CC=10, CE=10 (strict scan, 16 hits) plus the
+# 0x6F15B4 table head whose string follows its 5-entry table. EN strings confirmed
+# for all five y=147/148 footers (Free Setup / NEW GAME / New Game / E cancels the
+# link / Stone Browser / Save complete. / Gender / Sex); the remaining table entries
+# share the printer and font, and CE feeds only the ASCII advance + 0x81AB y-step
+# (no 0x81AB in EN strings), so the change is inert for fullwidth-only use.
+7105546	0a00	1000
+7135754	0a00	1000
+7159126	0a00	1000
+7161478	0a00	1000
+7175254	0a00	1000
+7277134	0a00	1000
+7280062	0a00	1000
+7290518	0a00	1000
+7290598	0a00	1000
+7296050	0a00	1000
+7308986	0a00	1000
+7309098	0a00	1000
+7309306	0a00	1000
+7309338	0a00	1000
+7309402	0a00	1000
+7309562	0a00	1000
+7332058	0a00	1000
