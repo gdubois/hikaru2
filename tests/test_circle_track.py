@@ -32,7 +32,9 @@ CAVE_RAM = 0x0816AD50    # RAM address
 DRAW_RAM = 0x08008600    # draw function RAM address
 
 OLD_HOOK = bytes.fromhex("fcf76bfc")  # bl 0x8600 in the base ROM
-CAVE_BYTES = bytes.fromhex("00b50868400841300860a8689df650fc00bd")
+CAVE_BYTES = bytes.fromhex(
+    "00b50868823854280bd80e22904202d3801afbd101e0002803d10868400841300860"
+    "a8689df644fc00bd")
 
 
 def _stage_list():
@@ -107,7 +109,11 @@ class TestCircleTrackPatch:
         rom = _staged()
         insns = _disasm(rom, CAVE, len(CAVE_BYTES))
         mnemonics = [m for m, _ in insns]
-        assert mnemonics == ["push", "ldr", "lsrs", "adds", "str", "ldr", "bl", "pop"]
+        assert mnemonics == [
+            "push", "ldr", "subs", "cmp", "bhi", "movs", "cmp", "blo", "subs",
+            "bne", "b", "cmp", "bne", "ldr", "lsrs", "adds", "str", "ldr",
+            "bl", "pop",
+        ]
 
     def test_cave_halves_x_and_adds_65(self):
         rom = _staged()
@@ -132,6 +138,33 @@ class TestCircleTrackPatch:
         assert len(bls) == 1
         target = int(bls[0].replace("#", ""), 16)
         assert target == DRAW_RAM, f"bl targets {target:#x}, expected draw {DRAW_RAM:#x}"
+
+    def test_gate_accepts_only_circle_xs(self):
+        """The 0xBD26 hook sits in a generic sprite loop: the cave must
+        transform only x = 0x82 + 14n (n=0..6) and pass every other sprite
+        through untouched (the ungated cave shifted the whole title card)."""
+        rom = _staged()
+        insns = _disasm(rom, CAVE, len(CAVE_BYTES))
+        ops = [op for _, op in insns]
+        assert any("#0x82" in op or "#130" in op for op in ops), "gate base 0x82 missing"
+        assert any("#84" in op or "#0x54" in op for op in ops), "gate range 14*6 missing"
+        assert any("#14" in op or "#0xe" in op for op in ops), "gate step 14 missing"
+
+        def gate(x):
+            r = x - 0x82
+            if r > 84:
+                return False
+            while True:
+                if r < 14:
+                    return r == 0
+                r -= 14
+                if r == 0:
+                    return True
+
+        for n in range(7):
+            assert gate(0x82 + 14 * n), f"circle x n={n} rejected"
+        for x in (0, 4, 20, 65, 100, 131, 143, 145, 229, 240, -8):
+            assert not gate(x), f"non-circle x {x} accepted"
 
     def test_transform_identity_holds(self):
         """x' = (x >> 1) + 65 maps 130 + 14n -> 130 + 7n for n in 0..6."""

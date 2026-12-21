@@ -46,12 +46,35 @@ CAVE = 0x0816AD50          # zero-run tail after the nameguard cave
 RUN_END = 0x0816AE10       # first FF pad byte (zeros end at 0x16AE0F)
 
 # T1 push {lr} = 0xB500, T1 pop {pc} = 0xBD00 - proven on ARM7TDMI by queue_hook.py.
+# GATE (pass 218): the 0xBD26 hook sits in a generic sprite-update loop, so
+# every sprite the engine draws through 0x8600 passes the cave. The transform
+# applies ONLY when [r1] is one of the circle's x values, 0x82 + 14n (n=0..6,
+# the counter clamp from pass 121); any other x falls through to the draw
+# untouched. Without the gate the title card (and every other sprite screen)
+# renders shifted - proven by bisect (code_circletrack alone: 19052 diff px
+# vs JP at the title route; text-only and gfx-only builds are 0-diff).
 CAVE_CODE = """\
 push {{lr}}
+ldr r0, [r1]
+subs r0, r0, #0x82
+cmp r0, #84
+bhi draw
+movs r2, #14
+gate_loop:
+cmp r0, r2
+blo gate_rem
+subs r0, r0, r2
+bne gate_loop
+b transform
+gate_rem:
+cmp r0, #0
+bne draw
+transform:
 ldr r0, [r1]
 lsrs r0, r0, #1
 adds r0, #65
 str r0, [r1]
+draw:
 ldr r0, [r5, #8]
 bl {DRAW:#x}
 pop {{pc}}
@@ -101,7 +124,9 @@ def build(rom):
     cave = bytes(enc)
     verify_no_t2(cave, "cave")
     verify_capstone(cave, CAVE, [
-        "push", "ldr", "lsrs", "adds", "str", "ldr", "bl", "pop"
+        "push", "ldr", "subs", "cmp", "bhi", "movs", "cmp", "blo", "subs",
+        "bne", "b", "cmp", "bne", "ldr", "lsrs", "adds", "str", "ldr", "bl",
+        "pop",
     ], "cave")
 
     # --- Hook (bl HOOK -> CAVE, 4 bytes) ---
