@@ -105,3 +105,31 @@ def test_shipped_tsv_matches_builder():
     # cave region is zero padding.
     assert rows[mod.HOOK - mod.BASE][0].hex() == "1060c027"
     assert set(rows[mod.CAVE - mod.BASE][0]) == {0}
+
+
+def test_w_flag_read_inside_synth6_not_before_bl():
+    """W is 6px wide at atlas pitch; the cave narrows it to 4px by skipping
+    edge pixels n=0 and n=5 in .synth6. The is-W flag must be read from P
+    inside .synth6 (after its push, before b2 clobbers r6) and reloaded
+    from the stack each .n_loop iteration, because the parity test
+    overwrites r2. Reading it in the caller instead clobbered the row
+    counter r2 and the pop restored the flag, not the row: infinite loop,
+    white screen on the first pill write."""
+    cave = mod.assemble(mod.CAVE, mod.CAVE_ASM)
+    insns = disasm(cave)
+    mnems = [(i.mnemonic, i.op_str) for i in insns]
+    bl_at = [n for n, (m, _) in enumerate(mnems) if m == "bl"]
+    assert len(bl_at) == 1
+    # No flag extraction in the caller (before the only bl).
+    assert ("lsrs", "r2, r6, #0x1c") not in mnems[: bl_at[0]]
+    # Inside .synth6: flag from P, saved on the stack, reloaded per n.
+    synth_at = mnems.index(("push", "{r0, r1, r2, r4, r5, r6, r7, lr}"))
+    assert synth_at > bl_at[0]
+    synth = mnems[synth_at:]
+    assert ("lsrs", "r2, r6, #0x1c") in synth
+    assert ("ldr", "r2, [sp]") in synth
+    assert ("push", "{r2}") in synth
+    assert ("pop", "{r2}") in synth
+    # Edge skip: n==0 (blo) and n==5 (beq) only when flag set.
+    assert ("cmp", "r1, #1") in synth and any(m == "blo" for m, _ in synth)
+    assert ("cmp", "r1, #5") in synth and any(m == "beq" for m, _ in synth)

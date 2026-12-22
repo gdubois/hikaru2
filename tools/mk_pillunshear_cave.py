@@ -74,7 +74,13 @@ cave:
     adds r0, r0, r1         ; 36*code
     ldr r1, =0x0880C57C
     adds r0, r0, r1         ; r0 = P (glyph slice base)
-    mov r6, r0              ; r6 = P
+    cmp r6, #0x57           ; W: flag bit 28 on P - W renders 4 px
+    bne .have_p             ; (n=1..4), not 6: at pitch 7 a full-width
+    movs r1, #1             ; W's diagonal strokes chain into a
+    lsls r1, r1, #28        ; zigzag strip. Pitch/queue/cursor are
+    adds r0, r0, r1         ; pitch-7 fixed, so narrow the glyph,
+.have_p:                     ; not the advance.
+    mov r6, r0              ; r6 = P (bit 28 set iff code == 'W')
     movs r7, #0             ; r7 = j (0 = top tile, 1 = bottom tile)
 .tile_loop:
     cmp r5, #2
@@ -108,9 +114,12 @@ cave:
     subs r0, r0, r5         ; shift s = 3-k
     lsls r1, r3, #1
     adds r1, r1, r3         ; 3a
-    adds r1, r1, r6         ; src = P + 3a
+    lsls r3, r6, #4
+    lsrs r3, r3, #4         ; r3 = P with is-W flag bit cleared
+    adds r1, r1, r3         ; src = P + 3a
     mov r3, r1
     bl .synth6              ; r3 = word (pixels at x = s+n, in-range only)
+                            ; (synth6 reads the is-W flag from P in r6)
     pop {r1}                ; dest restored
     b .row_store
 .row_zero:
@@ -153,7 +162,13 @@ cave:
     adds r0, r0, r1
     ldr r1, =0x0880C57C
     adds r0, r0, r1
-    mov r6, r0              ; r6 = P
+    cmp r6, #0x57           ; same is-W flag as the main pass
+    bne .sp_have_p
+    movs r1, #1
+    lsls r1, r1, #28
+    adds r0, r0, r1
+.sp_have_p:
+    mov r6, r0              ; r6 = P (bit 28 set iff code == 'W')
     movs r7, #0             ; j
 .sp_j:
     movs r2, #0             ; row r
@@ -195,6 +210,8 @@ cave:
 .restore:
     pop {r0-r7, pc}
 .sp0:                       ; r6=P, r7=j, r2=row, r4=B; pixel 5 -> tile(1,j) x=0
+    lsrs r0, r6, #28        ; W edge pixel: dropped (n=1..4 only)
+    bne .sp_done
     cmp r7, #0
     bne .sp0b
     subs r3, r2, #1
@@ -204,7 +221,9 @@ cave:
 .sp0a:
     lsls r1, r3, #1
     adds r1, r1, r3
-    adds r1, r1, r6         ; src
+    lsls r3, r6, #4
+    lsrs r3, r3, #4
+    adds r1, r1, r3         ; src (flag bit cleared)
     ldrb r1, [r1, #2]       ; byte 2
     lsrs r1, r1, #4         ; pixel 5 = hi nibble
     beq .sp_done
@@ -222,6 +241,8 @@ cave:
     strb r0, [r3]
     b .sp_done
 .sp4:                       ; pixel 0 -> tile(3,j) x=7 (byte 3, hi)
+    lsrs r0, r6, #28        ; W edge pixel: dropped (n=1..4 only)
+    bne .sp_done
     cmp r7, #0
     bne .sp4b
     subs r3, r2, #1
@@ -231,7 +252,9 @@ cave:
 .sp4a:
     lsls r1, r3, #1
     adds r1, r1, r3
-    adds r1, r1, r6         ; src
+    lsls r3, r6, #4
+    lsrs r3, r3, #4
+    adds r1, r1, r3         ; src (flag bit cleared)
     ldrb r1, [r1]           ; byte 0
     lsls r1, r1, #28
     lsrs r1, r1, #28        ; pixel 0 = lo nibble
@@ -251,6 +274,8 @@ cave:
     strb r0, [r3]
     b .sp_done
 .sp5:                       ; pixels 0,1 -> tile(4,j) x=6,7 (byte 3 lo,hi)
+    lsrs r0, r6, #28        ; W: both edge pixels dropped (n=1..4 only;
+    bne .sp_done            ; n=1 would land at x=-1 via main loop too)
     cmp r7, #0
     bne .sp5b
     subs r3, r2, #1
@@ -260,7 +285,9 @@ cave:
 .sp5a:
     lsls r1, r3, #1
     adds r1, r1, r3
-    adds r1, r1, r6         ; src
+    lsls r3, r6, #4
+    lsrs r3, r3, #4
+    adds r1, r1, r3         ; src (flag bit cleared)
     push {r1}               ; save src
     ldrb r0, [r1]           ; byte 0, lo = pixel 0
     lsls r0, r0, #28
@@ -301,14 +328,24 @@ cave:
     adds r1, r1, r0         ; hi = tone
     strb r1, [r3]
     b .sp_done
-.synth6:                    ; r0 = shift s, r3 = src -> r3 = word
+.synth6:                    ; r0 = shift s, r3 = src, r6 = P -> r3 = word
     push {r0-r2, r4-r7, lr} ; pixels n=0..5 at x = s+n, low nibble first,
+    lsrs r2, r6, #28        ; is-W flag from P (before b2 clobbers r6)
+    push {r2}               ; flag at [sp]; parity overwrites r2
     ldrb r4, [r3]           ; b0; tone = nibble+6; x outside 0..7 skipped
     ldrb r5, [r3, #1]       ; b1 (spills are handled by the caller)
     ldrb r6, [r3, #2]       ; b2
     movs r7, #0             ; word
     movs r1, #0             ; n
 .n_loop:
+    ldr r2, [sp]            ; is-W flag (parity overwrites r2 below)
+    cmp r2, #0              ; is-W: skip edge pixels n=0 and n=5
+    beq .parity
+    cmp r1, #1
+    blo .n_next
+    cmp r1, #5
+    beq .n_next
+.parity:
     ; parity of n via shift pair (Thumb-1 has no tst-immediate)
     movs r2, r1
     lsls r2, r2, #31
@@ -358,6 +395,7 @@ cave:
     cmp r1, #6
     blo .n_loop
     mov r3, r7
+    pop {r2}                ; discard flag
     pop {r0-r2, r4-r7, pc}
 """
 
