@@ -436,6 +436,14 @@ INK = {pair: 10 for pair in VALUES}
 # both, so one declared index settles both screens - no per-screen palette work.
 INK[0xF71140] = 4
 
+# The management submenu's Records / Games bars (pass 228): same white-fill + dark-outline
+# JP art as 0xF71140, but here the white fill wins the count outright (15: 187/208 px
+# against outline 4: 144/168), so modal ink painted both flat white - invisible on the
+# light-gray pills while Collection / Options modal dark and read. One declared dark
+# index settles both, same OBJ palette 12 as the main-menu bar above.
+INK[0xF71E80] = 4
+INK[0xF720C0] = 4
+
 # The campaign scene-transition cards (pass 71, work/gfx/sweep/CARDS.md): 16 standalone
 # HG02+HG05 OBJ pairs in one bank (0x98ECF8-0x992E48), all loading into the same strip
 # slots 0x380-0x3BF (OBJ VRAM 0x17000); 2 ship via gfx_campaign_titles' carriers (pass 58).
