@@ -1641,4 +1641,5 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-227-2026-12-22-first-full-automated-vision-gate-206-verdicts-60-fails-one-pill-drawer-root-family.md
 - docs/passes/pass-228-2026-12-22-management-submenu-records-games-bars-go-dark.md
 - docs/passes/pass-229-2026-12-22-name-pill-w-narrowed-in-the-cave-collection-pill-source-traced-to-wram-descriptors.md
+- docs/passes/pass-230-2026-12-22-pass-2-footer-writer-pinned-the-pass-217-pill-cave-was-firing-on-footer-draws.md
 - docs/passes/pass-231-2026-12-22-vision-gate-adjudication-17-parked-kanji-rows-and-layout-by-design-questions-narrowed.md
