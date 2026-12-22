@@ -1639,3 +1639,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-225-2026-12-21-survival-course-panel-fixed-in-the-en-format-slots-vision-gate-green-on-all-13-screens.md
 - docs/passes/pass-226-2026-12-21-footer-shear-is-in-the-drawer-not-the-layout.md
 - docs/passes/pass-227-2026-12-22-first-full-automated-vision-gate-206-verdicts-60-fails-one-pill-drawer-root-family.md
+- docs/passes/pass-229-2026-12-22-name-pill-w-narrowed-in-the-cave-collection-pill-source-traced-to-wram-descriptors.md
