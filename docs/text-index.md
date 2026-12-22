@@ -33,7 +33,7 @@ g26 | free-play match: the nigiri parity pill during the black/white animation (
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 g28 | name entry / dialog: the narrow body-font atlas W glyph on every name surface and body text | tile art (2bpp narrow atlas) | 6x12 2bpp low-nibble-left, 3 bytes/row, slice P = 0x0880C57C + 36*code | - | W - the atlas decodes as the clean body font for all ASCII 0x20..0x7E except W | font ink tones 0 (clear) / 2 (+) / 3 (@) | - | patches/gfx_nameatlas_w.tsv | 0x80D1B8+0x24 | painted
 
-## shipped (21)
+## shipped (22)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -58,6 +58,7 @@ e14 | name entry: the flashing circle cursor tracks the narrow glyph pitch (14px
 e15 | name entry: typed ASCII restages into the pill drawer band at 6 px pitch | engine code patch | - | - | - | - | - | patches/code_pillnarrow.tsv | * | shipped
 e16 | name entry: drawer-hook synthesis cave fills pill band words 8-55 from the live name string | engine code patch | - | - | - | - | - | patches/code_pillunshear.tsv | * | shipped
 e17 | footer/hint printers (options footer, y=147 hints, Stone Browser / Save complete. footers) | engine code patch | - | - | - | - | - | patches/code_footeradvance.tsv | 0x6C2F0A+0x2,0x6C2F1A+0x2,0x6C2F8A+0x2,0x6C2F9A+0x2,0x6C6C0A+0x2,0x6C743E+0x2,0x6CE20A+0x2,0x6CED9E+0x2,0x6CEDDE+0x2,0x6CEDEE+0x2,0x6D1ABE+0x2,0x6D3D56+0x2,0x6D4646+0x2,0x6D4656+0x2,0x6D4686+0x2,0x6D46A6+0x2,0x6D7C56+0x2,0x6F0A4E+0x2,0x6F15BE+0x2,0x6F2ABA+0x2,0x6F2ACA+0x2,0x6F2ADA+0x2,0x6F2AEA+0x2,0x6F2AFA+0x2,0x6F2B0A+0x2,0x6F2B7A+0x2,0x6F2B8A+0x2,0x6F2B9A+0x2,0x6F2BAA+0x2,0x6F2BBA+0x2,0x6F2BCA+0x2,0x6F3E96+0x2,0x6F3EA6+0x2,0x6F3EE6+0x2,0x6F3EF6+0x2,0x6F3F36+0x2,0x6F5432+0x2,0x6F86BA+0x2,0x6F86CA+0x2,0x6F86EA+0x2,0x6F86FA+0x2,0x6F870A+0x2,0x6F871A+0x2,0x6F872A+0x2,0x6F873A+0x2,0x6F874A+0x2,0x6F878A+0x2,0x6F879A+0x2,0x6F87BA+0x2,0x6F87CA+0x2,0x6F87DA+0x2,0x6F87EA+0x2,0x6F87FA+0x2,0x6F880A+0x2,0x6F881A+0x2,0x6F882A+0x2,0x6F883A+0x2,0x6F885A+0x2,0x6F886A+0x2,0x6F887A+0x2,0x6F88FA+0x2,0x6FE0DA+0x2 | shipped
+e18 | name entry pill: drawer-hook cave gated on the name-composer glyph-id range (0x19xx) so footer draws stay with the printer | engine code patch | - | - | - | - | - | patches/code_drawerfix.tsv | * | shipped
 
 ## nothing (3)
 

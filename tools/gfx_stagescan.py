@@ -35,11 +35,57 @@ def rows():
     return out
 
 
+def payloads():
+    """{(file, offset): (old, new)} byte strings for every hex-payload row."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "patches", "*.tsv"))):
+        for ln in open(path, encoding="utf-8"):
+            if ln.startswith("#") or not ln.strip():
+                continue
+            f = ln.rstrip("\n").split("\t")
+            if len(f) < 3:
+                continue
+            try:
+                out[(os.path.basename(path), int(f[0]))] = (
+                    bytes.fromhex(f[1]), bytes.fromhex(f[2]))
+            except ValueError:
+                continue
+    return out
+
+
+def stage_order():
+    """GFX_STAGES order as written in build.py (parsed, not imported - importing
+    build.py runs the build)."""
+    import re
+    src = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
+    return re.findall(r'"(patches/[^"]+\.tsv)"', src)
+
+
+def chains(pa, a0, pb, b0, pay, order):
+    """True when the stage later in GFX_STAGES rewrites the earlier stage's
+    bytes with old == previous new on the whole overlap (a layered rewrite,
+    e.g. code_drawerfix vs code_pillunshear; build.py's drift assert is the
+    byte-level proof)."""
+    first, second = (pa, pb) if order.index("patches/" + pa) < order.index("patches/" + pb) \
+        else (pb, pa)
+    first_off, second_off = (a0, b0) if first == pa else (b0, a0)
+    old = pay.get((first, first_off))
+    new = pay.get((second, second_off))
+    if not old or not new:
+        return False
+    for i in range(max(first_off, second_off),
+                   min(first_off + len(old[1]), second_off + len(new[0]))):
+        if new[0][i - second_off] != old[1][i - first_off]:
+            return False
+    return True
+
+
 def overlaps():
     spans = sorted(((o, o + n, p) for p, o, n in rows()), key=lambda s: (s[0], s[1]))
+    pay, order = payloads(), stage_order()
     bad = 0
     for (a0, a1, pa), (b0, b1, pb) in zip(spans, spans[1:]):
-        if b0 < a1:
+        if b0 < a1 and not chains(pa, a0, pb, b0, pay, order):
             print("OVERLAP %s:%06X-%06X  vs  %s:%06X-%06X" % (pa, a0, a1, pb, b0, b1))
             bad += 1
     print("%d stage rows, %d collisions" % (len(spans), bad))

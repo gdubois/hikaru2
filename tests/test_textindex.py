@@ -18,6 +18,15 @@ def test_markdown_view_is_current():
     assert committed == textindex.md(), "regenerate: python3 tools/textindex.py --md"
 
 
+def test_layered_stage_chains_against_its_predecessor():
+    """code_drawerfix rewrites the cave code_pillunshear wrote, so e18's range
+    legitimately overlaps e16's; the reverse order is not a chain."""
+    assert textindex.chains("patches/code_drawerfix.tsv", "patches/code_pillunshear.tsv",
+                            0x1BDA04, 0x1BDA04 + 0x274, 0x1BDA04, 0x1BDA04 + 0x274)
+    assert not textindex.chains("patches/code_pillunshear.tsv", "patches/code_drawerfix.tsv",
+                                0x1BDA04, 0x1BDA04 + 0x274, 0x1BDA04, 0x1BDA04 + 0x274)
+
+
 def test_probes_can_record_findings(tmp_path):
     """--found updates a row in place, keeps the column count, and rolls back a write
     that would leave the catalogue disagreeing with the shipped stages."""

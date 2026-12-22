@@ -41,6 +41,39 @@ def load(path=None):
     return head, rows
 
 
+def stage_bytes(name):
+    """{offset: (old, new)} byte strings for a gfx stage TSV."""
+    out = {}
+    for row in open(os.path.join(ROOT, name), encoding="utf-8"):
+        if not row.strip() or row.startswith("#"):
+            continue
+        parts = row.rstrip("\n").split("\t")
+        if len(parts) < 3:
+            continue
+        out[int(parts[0])] = (bytes.fromhex(parts[1]), bytes.fromhex(parts[2]))
+    return out
+
+
+def chains(new_stage, old_stage, a, b, c, d):
+    """True when the new stage rewrites bytes the old stage wrote, chaining
+    old == previous new on every byte of the intersection (a layered stage
+    diffed against the earlier stage's output, e.g. code_drawerfix vs
+    code_pillunshear)."""
+    lo, hi = max(a, c), min(b, d)
+    new = stage_bytes(new_stage)
+    old = stage_bytes(old_stage)
+    for o, (_old_old, old_new) in old.items():
+        for i, byte in enumerate(old_new):
+            off = o + i
+            if not lo <= off < hi:
+                continue
+            hit = next(((x, v) for x, v in new.items()
+                        if x <= off < x + len(v[0])), None)
+            if not hit or hit[1][0][off - hit[0]] != byte:
+                return False
+    return True
+
+
 def stage_runs(name):
     """(start, end) of every byte range the gfx stage writes, in ROM order."""
     runs = []
@@ -82,7 +115,7 @@ def check(path=None):
         bad.append("duplicate id in text-index.tsv")
     stages = sorted(n for n in os.listdir(os.path.join(ROOT, "patches")) if n.endswith(".tsv"))
     stage_writes = {s: stage_runs(os.path.join("patches", s)) for s in stages}
-    claimed = {}                       # (start, end) -> row id that owns those bytes
+    claimed = {}                       # (start, end) -> (row id, stage) owning those bytes
     for row in rows:
         if row["status"] not in STATUSES:
             bad.append("%s: unknown status %r" % (row["id"], row["status"]))
@@ -97,13 +130,13 @@ def check(path=None):
                 bad.append("%s: '*' needs a patches/*.tsv stage" % row["id"])
             continue
         for a, b in row_ranges(row):
-            for (c, d), who in list(claimed.items()):
-                if a < d and c < b:
+            for (c, d), (who, who_stage) in list(claimed.items()):
+                if a < d and c < b and not chains(stage, who_stage, a, b, c, d):
                     bad.append("%s range %s overlaps %s" % (row["id"], hex_range(a, b), who))
-            claimed[(a, b)] = row["id"]
+            claimed[(a, b)] = (row["id"], stage)
     for stage, runs in stage_writes.items():
         for a, b in runs:
-            if not [who for (c, d), who in claimed.items() if c <= a and b <= d]:
+            if not [who for (c, d), (who, _stage) in claimed.items() if c <= a and b <= d]:
                 bad.append("%s writes %s, no text-index row covers it" % (stage, hex_range(a, b)))
     for row in rows:
         if row["status"] not in ("open", "dead", "kept-jp", "out-of-scope", "nothing"):
