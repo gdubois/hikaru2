@@ -7,21 +7,34 @@
 # 2026-12-21: "Gender / Sex", "Stone Browser" class footers, no magenta, no merges).
 # The addendum to pass 222 mislabeled the field as obj+0xC8 (box width, 16) - C8/CC
 # edits were vision-tested and had no effect; only +0xA (obj+0xCE) moves the advance.
-# Sites: every descriptor with CA=1, CC=10, CE=10 (strict scan, 16 hits) plus the
-# 0x6F15B4 table head whose string follows its 5-entry table. EN strings confirmed
-# for all five y=147/148 footers (Free Setup / NEW GAME / New Game / E cancels the
-# link / Stone Browser / Save complete. / Gender / Sex); the remaining table entries
-# share the printer and font, and CE feeds only the ASCII advance + 0x81AB y-step
-# (no 0x81AB in EN strings), so the change is inert for fullwidth-only use.
+# Sites: every descriptor with CA=1, CC=10, CE=10 - 62 hits, tail flag (+14)
+# 0100/0101/0102 included. Pass 223 patched 17 (strict scan, tail 0100 only);
+# pass 226 added the other 45 after the champion/freeplay/server footers still
+# sheared at advance 5 (the 28 tail-0100 set was not enough). EN strings confirmed for the y=147/148 footers (Free
+# Setup / NEW GAME / New Game / E cancels the link / Stone Browser / Save
+# complete. / Gender / Sex); the remaining table entries share the printer and
+# font, and CE feeds only the ASCII advance + 0x81AB y-step (no 0x81AB in EN
+# strings), so the change is inert for fullwidth-only use.
 7105546	0a00	1000
 7135754	0a00	1000
+7138718	0a00	1000
+7150270	0a00	1000
 7159126	0a00	1000
+7161430	0a00	1000
 7161478	0a00	1000
 7175254	0a00	1000
 7277134	0a00	1000
 7280062	0a00	1000
+7285434	0a00	1000
+7285626	0a00	1000
+7285642	0a00	1000
+7285658	0a00	1000
+7285674	0a00	1000
+7285690	0a00	1000
+7285706	0a00	1000
 7290518	0a00	1000
 7290598	0a00	1000
+7290678	0a00	1000
 7296050	0a00	1000
 7308986	0a00	1000
 7309098	0a00	1000

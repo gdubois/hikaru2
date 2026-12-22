@@ -142,15 +142,16 @@ def test_judge_reads_video_sequence_as_multiple_images(tmp_path):
     srv = HTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
+        from PIL import Image
         shots = []
         for i in (1, 2):
             p = tmp_path / f"s{i}.png"
-            p.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 50)
+            Image.new("RGB", (240, 160)).save(p)
             shots.append({"frame": i, "path": str(p)})
         seq = []
         for i in range(3):
             p = tmp_path / f"v{i}.png"
-            p.write_bytes(b"\x89PNG\r\n\x1a\n" + b"1" * 50)
+            Image.new("RGB", (240, 160)).save(p)
             seq.append(str(p))
         manifest = {"rom_sha": "ab" * 20, "rows": [
             {"screen": "s", "route": "r", "frames": [1, 2],
@@ -216,8 +217,9 @@ def test_judge_hits_backend_and_records_verdicts(tmp_path):
     srv = HTTPServer(("127.0.0.1", 0), H)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
+        from PIL import Image
         shot = tmp_path / "s.png"
-        shot.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 100)
+        Image.new("RGB", (240, 160)).save(shot)
         manifest = {"rom_sha": "ab" * 20, "rows": [
             {"screen": "s", "route": "r", "frames": [1],
              "shots": [{"frame": 1, "path": str(shot)}],

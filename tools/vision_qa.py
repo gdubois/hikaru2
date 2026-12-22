@@ -33,12 +33,14 @@ import argparse
 import base64
 import glob
 import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -212,11 +214,22 @@ def record_video(row, rom, out):
 
 
 def _chat_seq(api_base, api_key, model, text, paths):
-    """One OpenAI-compatible vision call with the sequence frames attached in order."""
+    """One OpenAI-compatible vision call with the sequence frames attached in order.
+
+    Shots are 240x160: too small for a VLM to read pixel-art glyphs reliably
+    (muse-glimmer-1.5 read the same six W's as legible at f1220 and "cramped
+    zigzag marks" at f1300). Magnify 3x nearest-neighbour before sending -
+    same pixels, readable scale."""
+    from PIL import Image, ImageFile
+    ImageFile.LOAD_TRUNCATED_IMAGES = True
     content = [{"type": "text", "text": text}]
     for path in paths:
-        with open(path, "rb") as fh:
-            b64 = base64.b64encode(fh.read()).decode()
+        im = Image.open(path).convert("RGB")
+        if im.width < 720:
+            im = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
+        buf = io.BytesIO()
+        im.save(buf, "PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode()
         content.append({"type": "image_url",
                         "image_url": {"url": "data:image/png;base64," + b64}})
     body = {"model": model, "temperature": 0,
@@ -226,8 +239,22 @@ def _chat_seq(api_base, api_key, model, text, paths):
                                  headers={"Content-Type": "application/json"})
     if api_key:
         req.add_header("Authorization", "Bearer " + api_key)
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return json.load(resp)["choices"][0]["message"]["content"]
+    # The local endpoint stalls under load; a single 120s timeout used to
+    # kill the whole judge run and discard every verdict. Retry with backoff.
+    for attempt, wait in enumerate((0, 5, 15, 45, 90)):
+        if wait:
+            time.sleep(wait)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                return json.load(resp)["choices"][0]["message"]["content"]
+        except urllib.error.HTTPError as e:
+            if e.code < 500:
+                raise
+            if attempt == 4:
+                raise
+        except (urllib.error.URLError, TimeoutError, OSError):
+            if attempt == 4:
+                raise
 
 
 def _chat(api_base, api_key, model, text, image_path):
@@ -253,10 +280,15 @@ def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
         raise SystemExit("judge: no vision model configured (VISION_MODEL / --model / "
                          "work/vision.env); the gate needs a real model name")
     sha = rom_sha or manifest["rom_sha"]
+    # Crash-resume: skip keys already judged on this exact build sha.
+    done = {(r[0], str(r[1]), r[2]) for r in read_results(out) if r[7] == sha} \
+        if os.path.exists(out) else set()
     new = []
     for row in rows:
         for shot in row["shots"]:
             for q in row["questions"]:
+                if (row["screen"], str(shot["frame"]), q) in done:
+                    continue
                 text = ("You are checking one frame of a translated GBA game for rendered-text "
                         "bugs. Question: %s\nAnswer with JSON only: "
                         '{"verdict": true|false, "note": "<what you saw>"}' % q)
@@ -264,7 +296,7 @@ def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
                 new.append((row["screen"], shot["frame"], q, verdict, note, model,
                             "http", sha, int(time.time())))
                 print("judge %s f%d: %s" % (row["screen"], shot["frame"],
-                                            "PASS" if verdict else "FAIL"))
+                                            "PASS" if verdict else "FAIL"), flush=True)
         if row.get("video"):
             v = row["video"]
             for q in row["questions"]:
@@ -272,13 +304,19 @@ def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
                         "screen of a translated GBA game for rendered-text or motion bugs. "
                         "Question: %s\nAnswer with JSON only: "
                         '{"verdict": true|false, "note": "<what you saw>"}' % q)
+                if (row["screen"], "v%d" % v["f0"], q) in done:
+                    continue
                 verdict, note = _verdict(
                     _chat_seq(api_base, api_key, model, text, v["seq"]))
                 new.append((row["screen"], "v%d" % v["f0"], q, verdict, note, model,
                             "http", sha, int(time.time())))
                 print("judge %s video f%d-%d: %s"
-                      % (row["screen"], v["f0"], v["f1"], "PASS" if verdict else "FAIL"))
-    write_results(new, out)
+                      % (row["screen"], v["f0"], v["f1"], "PASS" if verdict else "FAIL"),
+                      flush=True)
+        # Flush per screen: a later stall must not discard earlier verdicts.
+        if new:
+            write_results(new, out)
+            new = []
     return new
 
 

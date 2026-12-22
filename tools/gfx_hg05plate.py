@@ -585,6 +585,18 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
                     0 <= gy + dy < gh and 0 <= gx + dx < gw and grid[gy + dy][gx + dx]
                     for dy in (-1, 0, 1) for dx in (-1, 0, 1))
                  for gx in range(gw)] for gy in range(gh)]
+        # A 5 px letter's notch and the 1 px gap between letters sit within 1 px
+        # of ink on every side, so the ring floods them solid (the collection tabs'
+        # "Etiquette" / "Trade"): drop ring cells whose four neighbours are all
+        # ink or ring - those fill notches; cells open to a blank or the border
+        # keep the outline.
+        for gy in range(gh):
+            for gx in range(gw):
+                if ring[gy][gx] and all(
+                        0 <= gy + dy < gh and 0 <= gx + dx < gw
+                        and (grid[gy + dy][gx + dx] or ring[gy + dy][gx + dx])
+                        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                    ring[gy][gx] = False
         for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
             for y in range(y0, y1):
                 for x in range(x0, x1):

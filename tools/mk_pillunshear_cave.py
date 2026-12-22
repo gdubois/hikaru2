@@ -15,8 +15,11 @@ reads atlas row r-1, bottom tile row r reads atlas row r+7 (out of range
 = blank); atlas bytes are read LOW nibble first, pixel n lands at local
 x = 3-k+n with tone = nibble+6; a pixel landing at x<0 or x>=8 spills
 into the neighbouring glyph's tile at x+8 / x-8. The cave replicates this
-exactly (glyphs drawn k=5..0 so spill read-modify-writes land after the
-neighbour's row stores). The earlier cave used high-nibble-first order,
+exactly. Spills run in a second pass after every glyph tile is stored:
+writing a spill during the glyph's own row loop lets the neighbour's
+later row store clobber it, and the spill read-modify-write must keep
+the nibble it does not write (a second cave entry re-applies spills, so
+they must be idempotent). The earlier cave used high-nibble-first order,
 row r+2 and no shift, producing striped blobs instead of the narrow
 glyphs.
 
@@ -118,14 +121,9 @@ cave:
 .row_store:
     lsls r0, r2, #2
     str r3, [r1, r0]
-    ; spill pixels landing outside this tile into the neighbour's tile
-    cmp r5, #0
-    beq .sp0                ; k=0 pixel 5 -> tile(1,j) x=0
-    cmp r5, #4
-    beq .sp4                ; k=4 pixel 0 -> tile(3,j) x=7
-    cmp r5, #5
-    beq .sp5                ; k=5 pixels 0,1 -> tile(4,j) x=6,7
-    b .next_row
+    b .next_row             ; spills run in a second pass (all tiles stored
+                            ; first: a spill written now would be clobbered
+                            ; by the neighbour glyph's row store)
 .next_row:
     adds r2, r2, #1
     cmp r2, #8
@@ -135,6 +133,65 @@ cave:
     blo .tile_loop
     cmp r5, #0
     bne .char_loop
+    ; spill pass: k=5 -> tile(9,j) x=6,7; k=4 -> tile(7,j) x=7;
+    ; k=0 -> tile(2,j) x=0. Handlers return via .sp_done.
+    movs r5, #5
+.sp_kp:
+    ldr r7, =0x0202FFB8
+    lsls r0, r5, #2
+    ldrh r6, [r7, r0]
+    cmp r6, #0x20
+    blo .sp_blank
+    cmp r6, #0x7E
+    bhi .sp_blank
+    b .sp_have
+.sp_blank:
+    movs r6, #0x20
+.sp_have:
+    lsls r0, r6, #5
+    lsls r1, r6, #2
+    adds r0, r0, r1
+    ldr r1, =0x0880C57C
+    adds r0, r0, r1
+    mov r6, r0              ; r6 = P
+    movs r7, #0             ; j
+.sp_j:
+    movs r2, #0             ; row r
+.sp_r:
+    cmp r7, #0
+    bne .sp_bot
+    cmp r2, #0
+    beq .sp_next            ; top row 0: atlas row -1 (blank)
+    b .sp_call
+.sp_bot:
+    cmp r2, #5
+    bhs .sp_next            ; bottom row r+7 >= 12
+.sp_call:
+    cmp r5, #0
+    beq .sp0
+    cmp r5, #4
+    beq .sp4
+    b .sp5
+.sp_next:
+    adds r2, r2, #1
+    cmp r2, #8
+    blo .sp_r
+    adds r7, r7, #1
+    cmp r7, #2
+    blo .sp_j
+    cmp r5, #5
+    beq .sp_to4
+    cmp r5, #4
+    beq .sp_to0
+    b .restore
+.sp_to4:
+    subs r5, r5, #1         ; 5 -> 4
+    b .sp_kp
+.sp_to0:
+    movs r5, #0
+    b .sp_kp
+.sp_done:
+    b .sp_next
 .restore:
     pop {r0-r7, pc}
 .sp0:                       ; r6=P, r7=j, r2=row, r4=B; pixel 5 -> tile(1,j) x=0
@@ -150,7 +207,7 @@ cave:
     adds r1, r1, r6         ; src
     ldrb r1, [r1, #2]       ; byte 2
     lsrs r1, r1, #4         ; pixel 5 = hi nibble
-    beq .next_row
+    beq .sp_done
     adds r1, r1, #6         ; tone
     lsls r3, r7, #1
     adds r3, r3, #2         ; tile = 2 + 2j
@@ -159,11 +216,11 @@ cave:
     lsls r0, r2, #2
     adds r3, r3, r0         ; byte addr (x=0 -> byte 0)
     ldrb r0, [r3]
-    lsls r0, r0, #4
-    lsrs r0, r0, #4         ; keep hi nibble
+    lsrs r0, r0, #4
+    lsls r0, r0, #4         ; keep HI nibble (write into lo)
     adds r0, r0, r1         ; lo = tone
     strb r0, [r3]
-    b .next_row
+    b .sp_done
 .sp4:                       ; pixel 0 -> tile(3,j) x=7 (byte 3, hi)
     cmp r7, #0
     bne .sp4b
@@ -178,7 +235,7 @@ cave:
     ldrb r1, [r1]           ; byte 0
     lsls r1, r1, #28
     lsrs r1, r1, #28        ; pixel 0 = lo nibble
-    beq .next_row
+    beq .sp_done
     adds r1, r1, #6         ; tone
     adds r3, r7, #7         ; tile = 7 + j
     lsls r3, r3, #5
@@ -192,7 +249,7 @@ cave:
     lsls r1, r1, #4
     adds r0, r0, r1         ; hi = tone
     strb r0, [r3]
-    b .next_row
+    b .sp_done
 .sp5:                       ; pixels 0,1 -> tile(4,j) x=6,7 (byte 3 lo,hi)
     cmp r7, #0
     bne .sp5b
@@ -219,8 +276,8 @@ cave:
     adds r3, r3, r1
     adds r3, r3, #3         ; byte 3
     ldrb r1, [r3]
-    lsls r1, r1, #4
-    lsrs r1, r1, #4         ; keep hi nibble
+    lsrs r1, r1, #4
+    lsls r1, r1, #4         ; keep HI nibble (write into lo)
     adds r1, r1, r0         ; lo = tone
     strb r1, [r3]
 .sp5_1:
@@ -228,7 +285,7 @@ cave:
     ldrb r0, [r1]           ; byte 0, hi = pixel 1
     lsrs r0, r0, #4
     cmp r0, #0
-    beq .next_row
+    beq .sp_done
     adds r0, r0, #6
     adds r3, r7, #7         ; tile = 9 + j (Thumb-1 imm cap 7)
     adds r3, r3, #2
@@ -243,7 +300,7 @@ cave:
     lsls r0, r0, #4
     adds r1, r1, r0         ; hi = tone
     strb r1, [r3]
-    b .next_row
+    b .sp_done
 .synth6:                    ; r0 = shift s, r3 = src -> r3 = word
     push {r0-r2, r4-r7, lr} ; pixels n=0..5 at x = s+n, low nibble first,
     ldrb r4, [r3]           ; b0; tone = nibble+6; x outside 0..7 skipped
