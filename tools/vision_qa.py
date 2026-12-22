@@ -274,6 +274,20 @@ def _verdict(content):
     return False, "unparsable answer: " + content[:200]
 
 
+def _judge_once(api_base, api_key, model, text, paths):
+    """One question, judged twice on a FAIL: the local model is flaky on
+    pixel-art glyphs (same W's PASS at f1220, FAIL at f1300, temperature 0).
+    A real defect fails both reads; a flake usually passes the retry. The
+    retry PASS is recorded with a note, never silently."""
+    verdict, note = _verdict(_chat_seq(api_base, api_key, model, text, paths))
+    if not verdict:
+        v2, n2 = _verdict(_chat_seq(api_base, api_key, model, text, paths))
+        if v2:
+            return True, "retry-pass (first read: %s)" % note[:300]
+        return False, n2
+    return verdict, note
+
+
 def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
     """Ask the backend every checklist question on every shot; merge into results."""
     if not model:
@@ -292,7 +306,7 @@ def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
                 text = ("You are checking one frame of a translated GBA game for rendered-text "
                         "bugs. Question: %s\nAnswer with JSON only: "
                         '{"verdict": true|false, "note": "<what you saw>"}' % q)
-                verdict, note = _verdict(_chat(api_base, api_key, model, text, shot["path"]))
+                verdict, note = _judge_once(api_base, api_key, model, text, [shot["path"]])
                 new.append((row["screen"], shot["frame"], q, verdict, note, model,
                             "http", sha, int(time.time())))
                 print("judge %s f%d: %s" % (row["screen"], shot["frame"],
@@ -306,8 +320,7 @@ def judge(rows, manifest, api_base, api_key, model, out=RESULTS, rom_sha=None):
                         '{"verdict": true|false, "note": "<what you saw>"}' % q)
                 if (row["screen"], "v%d" % v["f0"], q) in done:
                     continue
-                verdict, note = _verdict(
-                    _chat_seq(api_base, api_key, model, text, v["seq"]))
+                verdict, note = _judge_once(api_base, api_key, model, text, v["seq"])
                 new.append((row["screen"], "v%d" % v["f0"], q, verdict, note, model,
                             "http", sha, int(time.time())))
                 print("judge %s video f%d-%d: %s"
