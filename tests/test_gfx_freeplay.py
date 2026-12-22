@@ -27,6 +27,7 @@ BARS = os.path.join(ROOT, "patches", "gfx_freeplay_bars.tsv")
 WORDS = os.path.join(ROOT, "patches", "gfx_freeplay_words.tsv")
 
 MAPS = [0x83CEE8, 0x866588, 0x825C04, 0x826D4C, 0x826468, 0x82596C, 0xEDC908]
+# 0x868A80 (the NEW badge) is owned by patches/gfx_newbadge.tsv, not this stage
 PAIRS = [0x868320, 0x868560, 0x8687F0]
 
 

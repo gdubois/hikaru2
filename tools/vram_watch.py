@@ -22,9 +22,10 @@ import mgba.core  # noqa: E402
 
 _log.silence()
 from mgba_run import KEYS, plan_of  # noqa: E402
+from mgba_env import poke as poke32  # noqa: E402
 
 
-def run_to(route, rom_path, stop_frame=None, region="vram"):
+def run_to(route, rom_path, stop_frame=None, region="vram", pokes=None):
     core = mgba.core.load_path(rom_path)
     core.reset()
     n = 0
@@ -39,6 +40,9 @@ def run_to(route, rom_path, stop_frame=None, region="vram"):
             core.set_keys(raw=mask)
             core.run_frame()
             n += 1
+            if pokes and n in pokes:
+                for paddr, pval in pokes[n]:
+                    poke32(core, paddr, pval)
         core.set_keys(raw=0)
     return core, n
 
@@ -52,7 +56,13 @@ def main():
     ap.add_argument("--at", type=int, help="skip the search: single-step frame AT-1")
     ap.add_argument("--max-steps", type=int, default=200000)
     ap.add_argument("--regs-each", action="store_true", help="print regs on every PC")
+    ap.add_argument("--poke", action="append", default=[],
+                    help="FRAME:ADDR:VAL applied after that frame's render")
     a = ap.parse_args()
+    from mgba_env import parse_pokes, poke as do_poke
+    pokes = {}
+    for fr, addr, val, _w in parse_pokes(a.poke):
+        pokes.setdefault(fr, []).append((addr, val))
 
     addr, ln = [int(x, 0) for x in a.win.split(":")]
     ref = open(a.ref, "rb").read()
@@ -74,6 +84,9 @@ def main():
                 core.set_keys(raw=mask)
                 core.run_frame()
                 frame += 1
+                if pokes and frame in pokes:
+                    for paddr, pval in pokes[frame]:
+                        poke32(core, paddr, pval)
                 if bytes(bytearray(view[addr:addr + ln])) == want:
                     matched = True
                     break
@@ -85,7 +98,7 @@ def main():
             return
         print("window match first at frame %d" % frame, flush=True)
 
-    core, _ = run_to(a.route, a.rom, stop_frame=frame - 1)
+    core, _ = run_to(a.route, a.rom, stop_frame=frame - 1, pokes=pokes)
     view = core.memory.vram.u8
     before = bytes(bytearray(view[addr:addr + ln]))
     writers = {}

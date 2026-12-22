@@ -166,6 +166,11 @@ BANDS = {
     # that can be resumed (glossary.md 中断 records-card ruling) and QUIT would collide with the
     # 中断 SELECT-bar tab in the same table. OPEN is 23 px of the 32 px canvas.
     0xEDC5A8: {"OPEN": [(0, 0, 0, 32, 16, 0, 3, 1)]},   # HG02 at 0xEDC5A8, HG05 header 0xEDC5C0
+    # the NEW badge on the freeplay NEW GAME pill (f2200): the JP ROM itself bakes
+    # "NEW" at 5 px pitch into the 16x8 (item 1) + 8x8 (item 0) tiles, overlapping;
+    # 0x868A80 (the NEW badge, items 1 = 16x8 badge, 0 = 8x8 cap) is owned by
+    # tools/gfx_newbadge.py (raw tiles, peaked W, cap blanked): an HG05 repaint
+    # here painted the cap too and the two stages fought over the same bytes.
     # the rules / support tab row (pass 60): the strip pair bakes the whole pill row - both
     # caps, the arrows, the GO! pill AND the neighbouring tab's katakana - while the standalone
     # word sprites ride on top of it and only partly cover that bake, so painting the words
@@ -236,10 +241,12 @@ BANDS = {
     # Copy: W / D, the letters the shipped rankrec engine row already uses
     # (`W%2d L%2d D%2d`, text/EN/slots.tsv 0x2DC8C) - the 13x12 px slot cannot hold WINS /
     # DRAWS, so a full word means moving the label engine-side (copy call for the user).
+    # cap box spans the full 8 px: the 7 px W never reaches the cap, but the JP 勝
+    # ink does (cols 4-7) - a 4 px box left the glyph's right edge as a clipped blob
     0x841148: {"":  [(2, 54, 30, 64, 32, 3)],
-               "W": [(2, 54, 32, 64, 44, 3, 1, 14), (0, 0, 0, 4, 12, 3, 1, 14)]},
+               "W": [(2, 54, 32, 64, 44, 3, 1, 14), (0, 0, 0, 8, 12, 3, 1, 14)]},
     0x841A58: {"":  [(2, 54, 30, 64, 32, 6)],
-               "W": [(2, 54, 32, 64, 44, 6, 1, 14), (0, 0, 0, 4, 12, 6, 1, 14)]},
+               "W": [(2, 54, 32, 64, 44, 6, 1, 14), (0, 0, 0, 8, 12, 6, 1, 14)]},
     0x842368: {"D": [(1, 13, 2, 28, 14, 5, 1, 14)]},
     # The campaign scene card 0x9908B8 (日本棋院 囲碁研修センター / 受験者控室 - table row 6 of
     # the campaign card table, docs/re/cards-990138.md). Two lines: the 32x16 items only cover
@@ -325,6 +332,13 @@ VALUE_DX = {
     0xF717E0: -11,  # Free game   ink was 11 px right
     0xF71490: -9,   # Survival    ink was 9 px right
     0xF71140: -2,   # Management  ink was 2 px right
+}
+# Per-pair canvas-centring shift for BANDS words: the VS counters' W centres in the
+# summed body+cap canvas and lands entirely in the body box, its right stroke on the
+# box bevel; -2 puts it on the kanji's left edge (screen x66) with clearance.
+BAND_DX = {
+    0x841148: -2,  # left VS box 勝 -> W
+    0x841A58: -2,  # right VS box 勝 -> W
 }
 VALUES = {
     # board size (五路盤 is not in the freeplay ring; it shows on the course setups)
@@ -564,16 +578,21 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
     changed: dict[int, int] = {}
     for word, boxes in BANDS[pair].items():
         item_boxes = []
+        pts_cache = {}  # one decode per item: later specs must see earlier blanks
         for spec in boxes:
             item, x0, y0, x1, y1 = spec[:5]
             off, blen = runs[item]
-            w, h = hg05.item_dims(labels[item], blen // 32)
-            cols = w // 8
-            pts = [[0] * w for _ in range(h)]
-            for t in range(blen // 32):
-                for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):
-                    for px, v in enumerate(row):
-                        pts[(t // cols) * 8 + py][(t % cols) * 8 + px] = v
+            if item in pts_cache:
+                w, h, cols, pts = pts_cache[item]
+            else:
+                w, h = hg05.item_dims(labels[item], blen // 32)
+                cols = w // 8
+                pts = [[0] * w for _ in range(h)]
+                for t in range(blen // 32):
+                    for py, row in enumerate(atlas_codec.dec(rom[off + t * 32:off + t * 32 + 32])):
+                        for px, v in enumerate(row):
+                            pts[(t // cols) * 8 + py][(t % cols) * 8 + px] = v
+                pts_cache[item] = (w, h, cols, pts)
             box = [pts[y][x] for y in range(y0, y1) for x in range(x0, x1)]
             body = spec[5] if len(spec) > 5 else collections.Counter(box).most_common(1)[0][0]
             nz = collections.Counter(v for v in box if v and v != body)
@@ -595,21 +614,22 @@ def repaint_band(rom: bytearray, pair: int) -> tuple[list, dict]:
                  for gx in range(gw)] for gy in range(gh)]
         # A 5 px letter's notch and the 1 px gap between letters sit within 1 px
         # of ink on every side, so the ring floods them solid (the collection tabs'
-        # "Etiquette" / "Trade"): drop ring cells whose four neighbours are all
-        # ink or ring - those fill notches; cells open to a blank or the border
-        # keep the outline.
+        # "Etiquette" / "Trade", the OPEN badge): drop ring cells bracketed by
+        # ink or ring on BOTH left and right - those are gap columns and counters,
+        # not silhouette. (The old all-four-neighbours rule kept border-row gap
+        # cells, whose out-of-bounds neighbour counted as open.)
+        orig = [row[:] for row in ring]
         for gy in range(gh):
             for gx in range(gw):
-                if ring[gy][gx] and all(
-                        0 <= gy + dy < gh and 0 <= gx + dx < gw
-                        and (grid[gy + dy][gx + dx] or ring[gy + dy][gx + dx])
-                        for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                if ring[gy][gx] and 0 < gx < gw - 1 and (
+                        grid[gy][gx - 1] or orig[gy][gx - 1]) and (
+                        grid[gy][gx + 1] or orig[gy][gx + 1]):
                     ring[gy][gx] = False
         for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
             for y in range(y0, y1):
                 for x in range(x0, x1):
                     pts[y][x] = body
-        woff = plate_core.centre(avail_w, gw)    # centred in the summed box canvas
+        woff = plate_core.centre(avail_w, gw) + BAND_DX.get(pair, 0)
         acc = 0
         for (item, x0, y0, x1, y1, pts, cols, body, fill, edge) in item_boxes:
             oy = y0 + (y1 - y0 - gh) // 2

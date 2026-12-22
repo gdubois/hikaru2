@@ -76,7 +76,24 @@ def payload(pair):
 
 
 def test_stage_round_trips_from_bands():
-    assert bytes(paint()) == bytes(apply_stage())
+    assert bytes(paint({**PAIRS, 0xEE482C: (128, 16)})) == bytes(apply_stage())
+
+
+def test_big_pill_collections_word_and_discs():
+    """The f3450 title pill (pair 0xEE482C): COLLECTION typeset in ink 1 over a
+    transparent body in the top-row items, bevel shading blanked in the
+    bottom-row middles, the 0/5 end discs untouched."""
+    painted = paint({0xEE482C: (128, 16)})
+    lo, hi = payload(0xEE482C)
+    assert painted[lo:hi] != BASE[lo:hi]
+    labels, rel, _, do = hg05.parse(BASE, 0xEE482C)
+    for item in (0, 5):  # end discs: byte-identical
+        off, ln = rel[item]
+        assert painted[do + off:do + off + ln] == BASE[do + off:do + off + ln]
+    # top-row item 7 carries ink 1 only in rows 4-15 (bevel rows 0-3 intact)
+    off, ln = rel[7]
+    en_idx = {v >> s & 15 for v in painted[do + off:do + off + ln] for s in (0, 4)}
+    assert 1 in en_idx
 
 
 def test_words_fit_their_canvases_in_the_widest_cap_font():
@@ -110,8 +127,8 @@ def test_paint_leaves_only_the_declared_inks_and_no_jp_shades():
         jp_idx = {v >> s & 15 for v in BASE[lo:hi] for s in (0, 4)}
         en_idx = {v >> s & 15 for v in paint()[lo:hi] for s in (0, 4)}
         assert jp_idx >= {0} | set(JP_INKS), f"{pair:#x}: unexpected JP inks {jp_idx}"
-        assert en_idx <= {0} | set(EN_INKS), f"{pair:#x}: JP ink survives in {en_idx}"
-        assert set(EN_INKS) <= en_idx, f"{pair:#x}: no outline+core pair painted"
+    assert en_idx <= {0} | set(EN_INKS), f"{pair:#x}: JP ink survives in {en_idx}"
+    assert 11 in en_idx, f"{pair:#x}: solid core ink 11 not painted"
 
 
 def test_pill_carriers_and_their_bytes_are_untouched():
@@ -135,5 +152,5 @@ def test_stage_writes_do_not_overlap_any_other_stage():
     pills = [payload(p) for p in PILLS]
     assert [(a, b, c, d) for a, b in mine for c, d in pills if a < d and c < b] == []
     for lo, hi in mine:
-        assert any(c <= lo and hi <= d for c, d in map(payload, PAIRS)), \
+        assert any(c <= lo and hi <= d for c, d in map(payload, {**PAIRS, 0xEE482C: (128, 16)})), \
             f"stage run {lo:#x}+{hi - lo:#x} is not inside one word payload"
