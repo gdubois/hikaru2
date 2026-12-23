@@ -213,13 +213,32 @@ BANDS = {
     # Ink declared, not modal: the JP display type is a 1 px dark-navy OUTLINE (OBJ bank 6
     # index 4, 271 of the 550 ink pixels of 0xEE572C) around a mid-blue CORE (index 11, 151);
     # modal ink would paint navy letters with a blue halo - the inverse of the JP look.
-    0xEE572C: {"Collection": [(2, 0, 0, 32, 16, 0, 11, 4),
-                              (1, 0, 0, 32, 16, 0, 11, 4),
-                              (0, 0, 0, 16, 16, 0, 11, 4)]},   # 80x16 canvas
-    0xEE59FC: {"Etiquette":  [(1, 0, 0, 32, 16, 0, 11, 4),
-                              (0, 0, 0, 32, 16, 0, 11, 4)]},   # 64x16 canvas
-    0xEE5C3C: {"Trade":      [(1, 0, 0, 32, 16, 0, 11, 4),
-                              (0, 0, 0, 16, 16, 0, 11, 4)]},   # 48x16 canvas
+    # edge = fill (11): a 1 px outline around 5 px glyphs at pitch 6 merges
+    # adjacent letters on screen (pass 234); solid mid-blue reads as JP's core.
+    0xEE572C: {"Collection": [(2, 0, 0, 32, 16, 0, 11, 11),
+                              (1, 0, 0, 32, 16, 0, 11, 11),
+                              (0, 0, 0, 16, 16, 0, 11, 11)]},   # 80x16 canvas
+    0xEE59FC: {"Etiquette":  [(1, 0, 0, 32, 16, 0, 11, 11),
+                              (0, 0, 0, 32, 16, 0, 11, 11)]},   # 64x16 canvas
+    0xEE5C3C: {"Trade":      [(1, 0, 0, 32, 16, 0, 11, 11),
+                              (0, 0, 0, 16, 16, 0, 11, 11)]},   # 48x16 canvas
+    # the collection submenu's big title pill f3450 (pair 0xEE482C): the top row
+    # (items 10/9/8/7, OAM x 64/96/128/160) bakes 碁石コレクション into shaded
+    # embossed tiles over a transparent interior; rows 4-15 hold the text, rows 0-3
+    # are the top bevel. Body 0 (transparent), ink 1 in OBJ pals 6/14.
+    0xEE482C: {"COLLECTION": [(10, 0, 4, 32, 16, 0, 1, 1),
+                              (9, 0, 4, 32, 16, 0, 1, 1),
+                              (8, 0, 4, 32, 16, 0, 1, 1),
+                              (7, 0, 4, 32, 16, 0, 1, 1)],    # 128x12 canvas
+               # the bottom-row middle items (1-4) carry only bevel shading under
+               # the kanji; blank it (rows 5-6 / 13-14 border stripes and the
+               # 0/5 discs stay).
+               # pts lays the 4 tiles as one 32x8 row, so item rows 0-4 and
+               # 8-12 are the two x-halves of rows 0-4.
+               "": [(4, 0, 0, 16, 5, 0), (4, 16, 0, 32, 5, 0),
+                    (3, 0, 0, 16, 5, 0), (3, 16, 0, 32, 5, 0),
+                    (2, 0, 0, 16, 5, 0), (2, 16, 0, 32, 5, 0),
+                    (1, 0, 0, 16, 5, 0), (1, 16, 0, 32, 5, 0)]},
     # The rules/support panel value rows (にぎり/五路盤/九路盤/…/5目半/ノーマル/なし/最良)
     # are NOT declared here: they ride their own HG02+HG05 pair per value, so they live in
     # `VALUES` below (pass 65). Pass 60 parked them on a wrong reading of the OAM shapes;

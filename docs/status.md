@@ -1645,3 +1645,4 @@ One file per entry, listed below; `grep -rn "pass 49" docs/passes/` finds one by
 - docs/passes/pass-231-2026-12-22-vision-gate-adjudication-17-parked-kanji-rows-and-layout-by-design-questions-narrowed.md
 - docs/passes/pass-232-2026-12-22-full-vision-gate-18-fails-triaged-vs-record-composer-pinned-dialog-frames-reprobed-judge-retry-once.md
 - docs/passes/pass-233-2026-12-22-menu-button-ascii-advance-5-printer-pinned-by-exclusion-counters-fragment-is-a-fixed-slot-remnant.md
+- docs/passes/pass-234-2026-12-22-new-badge-owned-by-one-stage-counters-was-leftover-ink.md

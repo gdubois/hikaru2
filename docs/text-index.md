@@ -3,7 +3,7 @@
 Every piece of text in the patch in one place. Source of truth: `docs/text-index.tsv`, cross-checked against the shipped patch stages by `tools/textindex.py` (run from `tools/check.py`'s pytest suite).
 `RANGES` are ROM offsets in the post-text image; `*` means the whole write-set of `STAGE`. Notes are in the TSV only (`tools/textindex.py --dump ID`).
 
-## painted (25)
+## painted (26)
 
 ID | SCREEN | KIND | ENCODING | JP | EN | PALETTE | BOX | STAGE | RANGES | STATUS
 --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -32,6 +32,7 @@ g25 | free-play opponent-select board: the win/draw counter labels beside each p
 g26 | free-play match: the nigiri parity pill during the black/white animation (f3300-f3750) | OBJ tile art | raw 4bpp tiles blitted verbatim into OBJ VRAM 0x17300, no container | 奇数 | ODD | OBJ pal 14 (0x3C0): ink 1 white, body 6 pill green, antialias 2/4/5 | pill ring x10-38 y139-153; repainted interior x12-35 y141-151 | patches/gfx_matchpill.tsv | 0xB6D29C+0x80,0xB6D45C+0x80 | painted
 g27 | options screen: the top-left screen title (white katakana on the black strip), above the OPTIONS banner | BG tile art (HG01 strip + HG04 atlas) | HG01+HG04 map+atlas 0xEDD190+0xEDD218 | オプション | OPTIONS | body 12 = the black strip, ink 1 = white (fill/edge 1/1); the JP AA ramp 8-11 blanked | 30x2 map; word box x8-56, rows 0-16; the JP word owns cells 1-6 of both rows (bottom row runs right-to-left) | patches/gfx_options_header.tsv | * | painted
 g28 | name entry / dialog: the narrow body-font atlas W glyph on every name surface and body text | tile art (2bpp narrow atlas) | 6x12 2bpp low-nibble-left, 3 bytes/row, slice P = 0x0880C57C + 36*code | - | W - the atlas decodes as the clean body font for all ASCII 0x20..0x7E except W | font ink tones 0 (clear) / 2 (+) / 3 (@) | - | patches/gfx_nameatlas_w.tsv | 0x80D1B8+0x24 | painted
+g29 | free-play entry: the NEW badge over the selected entry-screen button | OBJ tile art | raw 4bpp tiles (no container) | - | NEW | OBJ pal 11, ink 9 dark navy, no outline | 16x8 sprite (tiles 0x16b/0x16c, hardware flipx) | patches/gfx_newbadge.tsv | 0x868AF0+0x20,0x868B10+0x20,0x868B30+0x20,0x868B50+0x20,0x868B70+0x20,0x868B90+0x20,0x868BB0+0x20,0x868BD0+0x20,0x868BF0+0x20,0x868C10+0x20,0x868C30+0x20,0x868C50+0x20 | painted
 
 ## shipped (22)
 
